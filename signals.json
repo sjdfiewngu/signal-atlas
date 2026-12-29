@@ -12,7 +12,168 @@
     "isSampleData": false,
     "verified": true,
     "verifiedAt": "2026-12-29T16:55:00+08:00",
-    "dataNote": "新闻事实、摘要与数字来自所列来源网站，已于 2026-12-29 核验；权重、关联强度与较上一快照升降为 SIGNAL ATLAS 编辑部判断，不构成投资建议。"
+    "dataNote": "新闻事实、摘要与数字来自所列来源网站，已于 2026-12-29 核验；权重 = 信源充分度（按来源属性算出）+ 政策影响 + 市场敏感度（后两项由编辑部按锚点评分），不构成投资建议。",
+    "scoring": {
+      "formula": "权重 = 信源充分度(/40) + 政策影响(/35) + 市场敏感度(/25)，满分 100",
+      "note": "信源充分度由每条信号 source.evidence 中的三项属性按规则算出，可在来源信息里逐项核对；政策影响与市场敏感度为编辑部按下列锚点评分。全部评分均为编辑部判断，不是来源网站的事实。",
+      "tieBreaker": "综合权重相同时，依次按政策影响、信源充分度、市场敏感度得分排序。",
+      "dimensions": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "max": 40,
+          "summary": "这条消息的来源有多扎实、多容易复核。三项来源属性相加得出，不靠主观印象。",
+          "subitems": [
+            {
+              "key": "tier",
+              "label": "来源层级",
+              "max": 16,
+              "hint": "这条信息由谁首发、经过几手。",
+              "anchors": [
+                {
+                  "key": "first-hand",
+                  "label": "一手首发",
+                  "points": 16,
+                  "desc": "媒体在现场或直接采访发布方，或发布方直接披露"
+                },
+                {
+                  "key": "wire",
+                  "label": "通讯社通稿",
+                  "points": 13,
+                  "desc": "通讯社采写发布的通稿"
+                },
+                {
+                  "key": "original",
+                  "label": "原创报道",
+                  "points": 11,
+                  "desc": "媒体原创稿，基于公开材料或采访整理"
+                },
+                {
+                  "key": "repost",
+                  "label": "转载",
+                  "points": 9,
+                  "desc": "转载其他媒体原创稿，原稿可追溯"
+                },
+                {
+                  "key": "secondhand",
+                  "label": "转述综述",
+                  "points": 7,
+                  "desc": "转述外媒或汇总多方消息，非原发"
+                }
+              ]
+            },
+            {
+              "key": "material",
+              "label": "材料来源",
+              "max": 12,
+              "hint": "是否引用了可直接查证的一手文件或数据。",
+              "anchors": [
+                {
+                  "key": "primary",
+                  "label": "一手材料",
+                  "points": 12,
+                  "desc": "直接引用原始文件或数据：法案文本、公司发布、会议纪要、官方统计"
+                },
+                {
+                  "key": "secondary",
+                  "label": "二手转述",
+                  "points": 6,
+                  "desc": "消息人士、外媒转述、机构转述"
+                },
+                {
+                  "key": "none",
+                  "label": "未见材料",
+                  "points": 0,
+                  "desc": "未引用可查材料"
+                }
+              ]
+            },
+            {
+              "key": "granularity",
+              "label": "信息颗粒度",
+              "max": 12,
+              "hint": "是否给出可核对的具体口径。",
+              "anchors": [
+                {
+                  "key": "detailed",
+                  "label": "可核验细节",
+                  "points": 12,
+                  "desc": "给出可核对的数字、日期、主体与口径"
+                },
+                {
+                  "key": "partial",
+                  "label": "部分细节",
+                  "points": 8,
+                  "desc": "有数字但缺少关键口径或出处"
+                },
+                {
+                  "key": "qualitative",
+                  "label": "仅定性",
+                  "points": 5,
+                  "desc": "只有趋势与判断，没有可核数字"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "max": 35,
+          "summary": "是否改变规则与约束：立法、监管、央行决策、产业战略，以及适用范围与持续时间。编辑部按锚点评分。",
+          "anchors": [
+            {
+              "range": "30–35",
+              "label": "系统性规则",
+              "desc": "立法、监管、央行决策、国家级产业战略，或针对这类规则的关键进展（落地或受阻都会改变预期）"
+            },
+            {
+              "range": "24–29",
+              "label": "行业级安排",
+              "desc": "面向单一行业的政策、预算、监管适配或合规框架"
+            },
+            {
+              "range": "18–23",
+              "label": "程序性进展",
+              "desc": "工作组、磋商、倡议、调查等尚未落地的动作，或行业层面的景气信号"
+            },
+            {
+              "range": "0–17",
+              "label": "弱政策关联",
+              "desc": "政策含义间接或有限"
+            }
+          ]
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "max": 25,
+          "summary": "对价格、资本流向与产业链的即期冲击，窗口通常在 1–5 个交易日。编辑部按锚点评分。",
+          "anchors": [
+            {
+              "range": "21–25",
+              "label": "即时重定价",
+              "desc": "直接改变供给、盈利预期或资金成本，数个交易日内反映在价格上"
+            },
+            {
+              "range": "14–20",
+              "label": "中期传导",
+              "desc": "影响单一行业或资产的中期预期，数周到数季度传导"
+            },
+            {
+              "range": "7–13",
+              "label": "间接影响",
+              "desc": "经二级链条传导，可测影响有限"
+            },
+            {
+              "range": "0–6",
+              "label": "基本无感",
+              "desc": "对市场价格与资本流向几乎没有可测影响"
+            }
+          ]
+        }
+      ]
+    }
   },
   "domains": {
     "politics": {
@@ -47,8 +208,8 @@
       "title": "摩尔线程发布“庐山”工程，旗舰 GPU MTT S6000 亮相",
       "shortTitle": "庐山GPU工程",
       "summary": "12月29日，摩尔线程在北京举行 2026 MUSA 开发者大会，宣布全国产化“庐山”工程，覆盖芯片设计、晶圆制造、封测、模组、整机、超节点与智算集群。公司发布旗舰 GPU MTT S6000（AI 算力为上代 S5000 的 3 倍）、C256 超节点及夸娥十万卡集群方案（240 EFLOPS，稳定性预计超 95%）。",
-      "weight": 96,
-      "previousWeight": 88,
+      "weight": 98,
+      "previousWeight": 90,
       "time": "14:56",
       "publishedAt": "2026-12-29T14:56:00+08:00",
       "location": {
@@ -62,23 +223,32 @@
         "name": "科创板日报",
         "url": "https://www.chinastarmarket.cn/detail/2575576",
         "verified": true,
-        "articleTitle": "摩尔线程官宣全国产化“庐山”工程 新一代GPU支撑“国芯训国模”落地"
+        "articleTitle": "摩尔线程官宣全国产化“庐山”工程 新一代GPU支撑“国芯训国模”落地",
+        "evidence": {
+          "tier": "first-hand",
+          "material": "primary",
+          "granularity": "detailed",
+          "basis": "科创板日报首发报道 2026 MUSA 开发者大会，引用公司发布的 GPU、超节点与集群方案参数。"
+        }
       },
       "weightBreakdown": [
         {
-          "label": "信源密度",
-          "score": 38,
-          "max": 40
+          "label": "信源充分度",
+          "score": 40,
+          "max": 40,
+          "key": "source"
         },
         {
           "label": "政策影响",
           "score": 34,
-          "max": 35
+          "max": 35,
+          "key": "policy"
         },
         {
           "label": "市场敏感度",
           "score": 24,
-          "max": 25
+          "max": 25,
+          "key": "market"
         }
       ],
       "related": [
@@ -115,8 +285,8 @@
       "title": "美《2026年出口管制现代化法案》将不经签署自动生效",
       "shortTitle": "美芯片管制法案",
       "summary": "美国参议院12月20日一致通过、众议院12月21日以331票赞成通过《2026年出口管制现代化法案》。特朗普12月27日表示不会签署但也不会阻止其生效，法案将不经总统签字自动生效。根据法案，英伟达更先进 Blackwell 系列对华出口受限，部分许可须提前15天向国会通报；管制还延伸至第三方转运与云端算力服务。",
-      "weight": 94,
-      "previousWeight": 90,
+      "weight": 93,
+      "previousWeight": 89,
       "time": "09:07",
       "publishedAt": "2026-12-29T09:07:45+08:00",
       "location": {
@@ -130,23 +300,32 @@
         "name": "中国日报中文网",
         "url": "https://ex.chinadaily.com.cn/exchange/partners/82/rss/channel/cn/columns/sz8srm/stories/WS6b3307f8e4b0e14252fd3c45.html",
         "verified": true,
-        "articleTitle": "芯片法案背后藏着哪些博弈"
+        "articleTitle": "芯片法案背后藏着哪些博弈",
+        "evidence": {
+          "tier": "original",
+          "material": "primary",
+          "granularity": "detailed",
+          "basis": "中国日报中文网原创稿，引用法案文本、参众两院表决结果与 15 天通报条款。"
+        }
       },
       "weightBreakdown": [
         {
-          "label": "信源密度",
-          "score": 36,
-          "max": 40
+          "label": "信源充分度",
+          "score": 35,
+          "max": 40,
+          "key": "source"
         },
         {
           "label": "政策影响",
           "score": 35,
-          "max": 35
+          "max": 35,
+          "key": "policy"
         },
         {
           "label": "市场敏感度",
           "score": 23,
-          "max": 25
+          "max": 25,
+          "key": "market"
         }
       ],
       "related": [
@@ -178,8 +357,8 @@
       "title": "日本央行纪要警示暂缓加息风险，日元逼近162关口",
       "shortTitle": "日银纪要预警",
       "summary": "日本央行12月会议意见摘要显示，多名政策委员提及日元走弱带来的通胀风险；一名委员指出，随着美联储和欧洲央行转向加息，日元面临贬值压力，并称“此次会议若暂缓加息，风险很大”。12月29日亚洲时段，美元兑日元报162.76附近。",
-      "weight": 91,
-      "previousWeight": 86,
+      "weight": 87,
+      "previousWeight": 82,
       "time": "07:53",
       "publishedAt": "2026-12-29T07:53:18+08:00",
       "location": {
@@ -193,23 +372,32 @@
         "name": "新华财经 · 中国金融信息网",
         "url": "https://www.cnfin.com/yw-lb/detail/20261229/4514997_1.html",
         "verified": true,
-        "articleTitle": "国际金融市场早知道：12月29日"
+        "articleTitle": "国际金融市场早知道：12月29日",
+        "evidence": {
+          "tier": "secondhand",
+          "material": "primary",
+          "granularity": "detailed",
+          "basis": "新华财经每日综述，引述日本央行 12 月会议意见摘要原文与日元汇率报价。"
+        }
       },
       "weightBreakdown": [
         {
-          "label": "信源密度",
-          "score": 35,
-          "max": 40
+          "label": "信源充分度",
+          "score": 31,
+          "max": 40,
+          "key": "source"
         },
         {
           "label": "政策影响",
           "score": 33,
-          "max": 35
+          "max": 35,
+          "key": "policy"
         },
         {
           "label": "市场敏感度",
           "score": 23,
-          "max": 25
+          "max": 25,
+          "key": "market"
         }
       ],
       "related": [
@@ -236,8 +424,8 @@
       "title": "欧盟电动汽车“欧洲制造”规则谈判破裂",
       "shortTitle": "欧盟电车规则",
       "summary": "欧盟成员国未能就《工业加速器法案》中的电动汽车“欧洲制造”规则达成一致，12月21日大使级讨论仅数分钟便告结束，谈判推迟至2027年。草案要求汽车零部件（不含电池）价值的70%须在欧盟或伙伴国生产，约70%在欧销售的电动汽车无法获得相关补贴。",
-      "weight": 87,
-      "previousWeight": 92,
+      "weight": 80,
+      "previousWeight": 85,
       "time": "15:37",
       "publishedAt": "2026-12-29T15:37:00+08:00",
       "location": {
@@ -251,23 +439,32 @@
         "name": "第一财经",
         "url": "https://cacs.mofcom.gov.cn/article/flfwpt/jyjdy/cgal/202612/190160.html",
         "verified": true,
-        "articleTitle": "讨论数分钟即散场，欧盟电动汽车“欧洲制造”规则谈判破裂"
+        "articleTitle": "讨论数分钟即散场，欧盟电动汽车“欧洲制造”规则谈判破裂",
+        "evidence": {
+          "tier": "repost",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "商务部服贸平台转载第一财经稿，消息来自成员国大使级讨论的转述，报道给出 70% 等口径。"
+        }
       },
       "weightBreakdown": [
         {
-          "label": "信源密度",
-          "score": 34,
-          "max": 40
+          "label": "信源充分度",
+          "score": 27,
+          "max": 40,
+          "key": "source"
         },
         {
           "label": "政策影响",
           "score": 32,
-          "max": 35
+          "max": 35,
+          "key": "policy"
         },
         {
           "label": "市场敏感度",
           "score": 21,
-          "max": 25
+          "max": 25,
+          "key": "market"
         }
       ],
       "related": [
@@ -304,8 +501,8 @@
       "title": "《复仇者联盟5》蝉联北美周末票房，迪士尼全球票房破60亿美元",
       "shortTitle": "北美圣诞档",
       "summary": "《复仇者联盟5：毁灭之日》上映第二个周末北美票房约1.18亿美元，全球累计15.45亿美元；《勇敢者游戏：失控世界》开画约5600万美元。圣诞周末北美大盘预计2.752亿美元，为影史第二高；迪士尼2026年全球票房突破60亿美元，成为今年首家达此里程碑的制片厂。",
-      "weight": 84,
-      "previousWeight": 78,
+      "weight": 87,
+      "previousWeight": 81,
       "time": "12-28",
       "publishedAt": "2026-12-28T06:45:35+00:00",
       "location": {
@@ -319,23 +516,32 @@
         "name": "The Hollywood Reporter",
         "url": "https://www.hollywoodreporter.com/dailyedition/28-12-2026/1236786330",
         "verified": true,
-        "articleTitle": "‘Jumanji’ Devours Second-Best Franchise Opening With $56M as ‘Doomsday’ Hits $1.5B Globally"
+        "articleTitle": "‘Jumanji’ Devours Second-Best Franchise Opening With $56M as ‘Doomsday’ Hits $1.5B Globally",
+        "evidence": {
+          "tier": "first-hand",
+          "material": "primary",
+          "granularity": "detailed",
+          "basis": "The Hollywood Reporter 行业首发报道，引用片厂与票房机构的周末估算数据。"
+        }
       },
       "weightBreakdown": [
         {
-          "label": "信源密度",
-          "score": 37,
-          "max": 40
+          "label": "信源充分度",
+          "score": 40,
+          "max": 40,
+          "key": "source"
         },
         {
           "label": "政策影响",
           "score": 23,
-          "max": 35
+          "max": 35,
+          "key": "policy"
         },
         {
           "label": "市场敏感度",
           "score": 24,
-          "max": 25
+          "max": 25,
+          "key": "market"
         }
       ],
       "related": [
@@ -362,8 +568,8 @@
       "title": "DeepSeek 等中国 AI 企业加速转向华为芯片训练与推理",
       "shortTitle": "昇腾集结AI",
       "summary": "《日经中文网》12月29日报道，DeepSeek 12月14日发布的 V4.1 Flash 改进版在训练环节同时使用英伟达与华为芯片，此前华为芯片仅用于推理；月之暗面 Kimi K3.2 Flash、MiniMax M4 也完成华为芯片推理适配。华为轮值董事长徐直军称 2026 年昇腾出货量已突破 100 万颗；受订单带动，中芯国际第三季度工厂开工率达 97%。",
-      "weight": 81,
-      "previousWeight": 74,
+      "weight": 72,
+      "previousWeight": 65,
       "time": "14:59",
       "publishedAt": "2026-12-29T14:59:24+08:00",
       "location": {
@@ -377,23 +583,32 @@
         "name": "IT之家",
         "url": "https://m.ithome.com/html/1049101.htm",
         "verified": true,
-        "articleTitle": "日媒称中国 AI 向华为半导体集结：昇腾代工厂开工率达 97%，明年出货目标超 200 万颗"
+        "articleTitle": "日媒称中国 AI 向华为半导体集结：昇腾代工厂开工率达 97%，明年出货目标超 200 万颗",
+        "evidence": {
+          "tier": "secondhand",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "IT之家转述《日经中文网》报道，含出货量、开工率等数字，未附一手文件。"
+        }
       },
       "weightBreakdown": [
         {
-          "label": "信源密度",
-          "score": 34,
-          "max": 40
+          "label": "信源充分度",
+          "score": 25,
+          "max": 40,
+          "key": "source"
         },
         {
           "label": "政策影响",
           "score": 26,
-          "max": 35
+          "max": 35,
+          "key": "policy"
         },
         {
           "label": "市场敏感度",
           "score": 21,
-          "max": 25
+          "max": 25,
+          "key": "market"
         }
       ],
       "related": [
@@ -425,8 +640,8 @@
       "title": "韩国成立“韩中文化合作协调工作组”",
       "shortTitle": "韩中文化工作组",
       "summary": "韩国文化体育观光部12月29日成立“韩中文化合作协调工作组”并召开首次会议，由长官姜由桢任组长，电影、动漫、游戏、音乐、出版、旅游及经贸专家参与。借韩中自贸协定第二阶段谈判实质完成之机，韩方将讨论扩大文化内容与旅游企业进入中国市场的机会。",
-      "weight": 76,
-      "previousWeight": 79,
+      "weight": 78,
+      "previousWeight": 81,
       "time": "15:30",
       "publishedAt": "2026-12-29T15:30:00+08:00",
       "location": {
@@ -440,23 +655,32 @@
         "name": "韩联社",
         "url": "https://cn.yna.co.kr/view/ACK20261229002400881",
         "verified": true,
-        "articleTitle": "韩国成立专门工作组推动韩中文化合作发展"
+        "articleTitle": "韩国成立专门工作组推动韩中文化合作发展",
+        "evidence": {
+          "tier": "wire",
+          "material": "primary",
+          "granularity": "detailed",
+          "basis": "韩联社通稿，基于韩国文化体育观光部公告与首次会议信息。"
+        }
       },
       "weightBreakdown": [
         {
-          "label": "信源密度",
-          "score": 35,
-          "max": 40
+          "label": "信源充分度",
+          "score": 37,
+          "max": 40,
+          "key": "source"
         },
         {
           "label": "政策影响",
           "score": 23,
-          "max": 35
+          "max": 35,
+          "key": "policy"
         },
         {
           "label": "市场敏感度",
           "score": 18,
-          "max": 25
+          "max": 25,
+          "key": "market"
         }
       ],
       "related": [
@@ -483,8 +707,8 @@
       "title": "印度加速免税进口原糖，本季进口量或达300万吨",
       "shortTitle": "印度糖进口",
       "summary": "受国际糖价回落与国内减产推动，印度贸易商已在免税配额下采购70万至80万吨原糖，其中约40万吨到港；本榨季进口总量最高可能达300万吨。印度政府已将免税进口窗口延长至2027年7月，ISMA 预计2026/27榨季净产量同比下降约5%至2650万吨。",
-      "weight": 71,
-      "previousWeight": 68,
+      "weight": 65,
+      "previousWeight": 62,
       "time": "15:07",
       "publishedAt": "2026-12-29T15:07:53+08:00",
       "location": {
@@ -498,23 +722,32 @@
         "name": "新浪财经 · 环球市场播报",
         "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-29/doc-inkfurph9843342.shtml",
         "verified": true,
-        "articleTitle": "印度糖厂加速免税进口原糖以弥补国内减产缺口"
+        "articleTitle": "印度糖厂加速免税进口原糖以弥补国内减产缺口",
+        "evidence": {
+          "tier": "secondhand",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "新浪财经《环球市场播报》转述外媒与贸易商口径，含进口量与本榨季预估。"
+        }
       },
       "weightBreakdown": [
         {
-          "label": "信源密度",
-          "score": 31,
-          "max": 40
+          "label": "信源充分度",
+          "score": 25,
+          "max": 40,
+          "key": "source"
         },
         {
           "label": "政策影响",
           "score": 20,
-          "max": 35
+          "max": 35,
+          "key": "policy"
         },
         {
           "label": "市场敏感度",
           "score": 20,
-          "max": 25
+          "max": 25,
+          "key": "market"
         }
       ],
       "related": [

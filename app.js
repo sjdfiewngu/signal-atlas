@@ -86,6 +86,40 @@
   }
 
   function deltaOf(signal) { return signal.weight - signal.previousWeight; }
+  function scoring() { return state.data?.meta?.scoring || null; }
+  function scoringDims() { return scoring()?.dimensions || []; }
+  function scoringDim(key) { return scoringDims().find((d) => d.key === key) || null; }
+  function factorScore(signal, key) {
+    const dim = scoringDim(key);
+    const f = (signal.weightBreakdown || []).find((x) => x.key === key || (dim && x.label === dim.label));
+    return f ? Number(f.score) || 0 : 0;
+  }
+  function computeSourceScore(signal) {
+    const dim = scoringDim('source');
+    const ev = signal.source?.evidence;
+    if (!dim || !ev || !Array.isArray(dim.subitems)) return null;
+    let total = 0;
+    const parts = [];
+    dim.subitems.forEach((sub) => {
+      const anchor = (sub.anchors || []).find((a) => a.key === ev[sub.key]);
+      if (!anchor) return;
+      total += anchor.points;
+      parts.push({ key: sub.key, label: sub.label, anchorLabel: anchor.label, points: anchor.points, max: sub.max, hint: sub.hint || '', desc: anchor.desc || '' });
+    });
+    return parts.length === dim.subitems.length ? { total, parts } : null;
+  }
+  function applyScoring(data) {
+    const dim = scoringDim('source');
+    if (!dim) return;
+    (data.signals || []).forEach((s) => {
+      const res = computeSourceScore(s);
+      if (!res) return;
+      const factor = (s.weightBreakdown || []).find((f) => f.key === 'source' || f.label === dim.label);
+      if (factor) { factor.score = res.total; factor.max = dim.max; }
+      s._sourceParts = res.parts;
+      s.weight = (s.weightBreakdown || []).reduce((n, f) => n + (Number(f.score) || 0), 0);
+    });
+  }
   function dataNote() { return state.data?.meta?.dataNote || state.data?.meta?.sampleNotice || ''; }
   function allVerified() { return state.signals.length > 0 && state.signals.every((s) => s.source?.verified); }
   function sourceLabel(signal) { return signal.source?.name || '待补充'; }
@@ -152,7 +186,11 @@
   function hydrate(data) {
     if (!data || !Array.isArray(data.signals) || !data.domains) throw new Error('signals.json 结构不正确');
     state.data = data;
-    state.signals = [...data.signals].sort((a, b) => b.weight - a.weight);
+    applyScoring(data);
+    state.signals = [...data.signals].sort((a, b) => b.weight - a.weight
+      || factorScore(b, 'policy') - factorScore(a, 'policy')
+      || factorScore(b, 'source') - factorScore(a, 'source')
+      || factorScore(b, 'market') - factorScore(a, 'market'));
     state.byId = new Map(state.signals.map((s) => [s.id, s]));
     state.degree = new Map(state.signals.map((s) => [s.id, 0]));
     const seen = new Set();
@@ -312,15 +350,65 @@
     return `<span class="weight-inline"><span class="weight-inline-label">权重</span><span class="weight-inline-value">${weight}</span></span>`;
   }
 
+  function factorTip(dim) {
+    if (!dim) return '';
+    if (dim.subitems) {
+      return dim.subitems.map((sub) => `${sub.label}（满分 ${sub.max}）：${sub.anchors.map((a) => `${a.label} ${a.points}`).join(' / ')}`).join('；');
+    }
+    return (dim.anchors || []).map((a) => `${a.range} ${a.label}`).join('；');
+  }
+
   function factorList(signal) {
-    return `<div class="factor-list">${(signal.weightBreakdown || []).map((f) => {
+    const dims = scoringDims();
+    const rows = (signal.weightBreakdown || []).map((f) => {
       const pct = clamp((f.score / f.max) * 100, 0, 100);
-      return `<div class="factor-row">
-        <span class="factor-label">${esc(f.label)}</span>
+      const dim = dims.find((d) => d.key === f.key || d.label === f.label);
+      const tipId = `tip-${signal.id}-${f.key || f.label}`;
+      const info = dim ? `<span class="factor-info-wrap">
+          <button type="button" class="factor-info" aria-describedby="${esc(tipId)}" aria-label="查看${esc(dim.label)}评分标准">i</button>
+          <span class="factor-tip" role="tooltip" id="${esc(tipId)}"><strong>${esc(dim.label)} · 满分 ${dim.max}</strong><span>${esc(dim.summary)}</span><em>${esc(factorTip(dim))}</em></span>
+        </span>` : '';
+      const detail = f.key === 'source' && signal._sourceParts
+        ? `<div class="factor-parts">${signal._sourceParts.map((x) => `<span class="factor-part"><em>${esc(x.label)}</em>${esc(x.anchorLabel)} <b>+${x.points}</b></span>`).join('')}</div>`
+        : '';
+      return `<div class="factor-row${detail ? ' has-parts' : ''}">
+        <span class="factor-label">${esc(f.label)}${info}</span>
         <span class="factor-track" role="img" aria-label="${esc(f.label)} ${f.score} / ${f.max}"><span class="factor-fill" style="width:${pct}%"></span></span>
         <span class="factor-value">${f.score} <span>/ ${f.max}</span></span>
-      </div>`;
-    }).join('')}</div>`;
+      </div>${detail}`;
+    }).join('');
+    return `<div class="factor-list">${rows}</div>`;
+  }
+
+  function rubricDetails() {
+    const sc = scoring();
+    if (!sc) return '';
+    const body = scoringDims().map((dim) => {
+      const groups = dim.subitems
+        ? dim.subitems.map((sub) => `<div class="rubric-group">
+            <div class="rubric-subhead"><strong>${esc(sub.label)}</strong><span>满分 ${sub.max}</span></div>
+            ${(sub.anchors || []).map((a) => `<div class="rubric-row"><span class="rubric-key">${esc(a.label)}</span><span class="rubric-points">${a.points} 分</span><span class="rubric-desc">${esc(a.desc)}</span></div>`).join('')}
+          </div>`).join('')
+        : (dim.anchors || []).map((a) => `<div class="rubric-row"><span class="rubric-key">${esc(a.label)}</span><span class="rubric-points">${esc(a.range)}</span><span class="rubric-desc">${esc(a.desc)}</span></div>`).join('');
+      return `<div class="rubric-dim">
+          <h4><span>${esc(dim.label)}</span><em>满分 ${dim.max}</em></h4>
+          <p>${esc(dim.summary)}</p>
+          ${groups}
+        </div>`;
+    }).join('');
+    return `<details class="rubric">
+      <summary>评分标准与锚点</summary>
+      <div class="rubric-body">
+        <p class="rubric-formula">${esc(sc.formula || '')}</p>
+        ${body}
+        <p class="rubric-note">${esc(sc.tieBreaker || '')}<br>${esc(sc.note || '')}</p>
+      </div>
+    </details>`;
+  }
+
+  function evidenceSummary(signal) {
+    if (!signal._sourceParts) return '';
+    return `${signal._sourceParts.map((p) => `${p.label}：${p.anchorLabel} +${p.points}`).join('　·　')}。${signal.source?.evidence?.basis || ''}`;
   }
 
   function relatedRows(signal, mode = 'buttons') {
@@ -431,7 +519,7 @@
       const selected = sig.id === state.selectedId;
       const d = domainOf(sig);
       const side = markerLabelSide(sig);
-      return `<button type="button" class="map-marker domain-${sig.domain}${selected ? ' is-selected' : ''}" style="left:${p.xPct.toFixed(3)}%;top:${p.yPct.toFixed(3)}%;--dot:${markerSize(sig.weight).toFixed(1)}px" data-map-marker="${esc(sig.id)}" aria-pressed="${selected}" aria-label="${esc(sig.title)}，${esc(d.label)}，权重 ${sig.weight}，${esc(sig.location.name)}。点击查看卡片并选中">
+      return `<button type="button" class="map-marker domain-${sig.domain}${selected ? ' is-selected' : ''}" style="left:${p.xPct.toFixed(3)}%;top:${p.yPct.toFixed(3)}%;--dot:${markerSize(sig.weight).toFixed(1)}px;--wz:${Math.round(sig.weight / 10)}" data-map-marker="${esc(sig.id)}" aria-pressed="${selected}" aria-label="${esc(sig.title)}，${esc(d.label)}，权重 ${sig.weight}，${esc(sig.location.name)}。点击查看卡片并选中">
         <span class="marker-dot" aria-hidden="true"></span>
         <span class="marker-label side-${esc(side)}">${esc(sig.shortTitle)}</span>
       </button>`;
@@ -738,6 +826,14 @@
      GRAPH VIEW
      ------------------------------------------------------------------------ */
 
+  function graphRadius(weight) {
+    const ws = state.signals.map((s) => s.weight);
+    const minW = Math.min(...ws);
+    const maxW = Math.max(...ws);
+    if (maxW === minW) return 84;
+    return 60 + ((weight - minW) / (maxW - minW)) * 52;
+  }
+
   function tierFor(baseR) {
     if (baseR >= 110) return 'xl';
     if (baseR >= 90) return 'l';
@@ -831,6 +927,7 @@
       <div class="detail-section">
         <div class="detail-section-head"><h3>权重构成</h3><span>综合 ${s.weight} / 100</span></div>
         ${factorList(s)}
+        ${rubricDetails()}
       </div>
       <div class="detail-actions">
         <button type="button" class="btn btn-primary" data-action="open-brief" data-id="${esc(s.id)}">查看完整简报 ${ICONS.arrowRight}</button>
@@ -905,8 +1002,9 @@
       stage.style.height = `${H}px`;
       const scale = W / GRAPH.W;
       state.signals.forEach((sig) => {
-        const b = GRAPH.base[sig.id] || { x: 500, y: 310, r: 60 };
-        positions.set(sig.id, { x: b.x * scale, y: b.y * scale, r: b.r * scale, tier: tierFor(b.r) });
+        const b = GRAPH.base[sig.id] || { x: 500, y: 310 };
+        const r = graphRadius(sig.weight);
+        positions.set(sig.id, { x: b.x * scale, y: b.y * scale, r: r * scale, tier: tierFor(r) });
       });
     } else {
       H = 440;
@@ -1223,6 +1321,8 @@
       lines.push('');
       lines.push(`- 领域：${d.label} / ${d.en}`);
       lines.push(`- 权重：${s.weight}（较上一快照 ${deltaOf(s) > 0 ? '+' : ''}${deltaOf(s)}）`);
+      lines.push(`- 权重构成：${(s.weightBreakdown || []).map((f) => `${f.label} ${f.score}/${f.max}`).join(' · ')}`);
+      if (s._sourceParts) lines.push(`- 信源评估：${s._sourceParts.map((x) => `${x.label}·${x.anchorLabel} +${x.points}`).join('；')}`);
       lines.push(`- 发布时间：${formatUTC8(s.publishedAt)} (UTC+8)`);
       lines.push(`- 地点：${s.location.name} · ${s.location.region}（${s.location.lat}, ${s.location.lon}）`);
       lines.push(`- 来源：${sourceLabel(s)}${s.source?.verified ? '（已核验）' : '（待核实）'}`);
@@ -1307,12 +1407,14 @@
             <p><strong>${verified ? `来源已核验 · ${esc(sourceLabel(s))}` : '来源待补充、链接待补充，当前内容为示例数据。'}</strong></p>
             ${s.source?.articleTitle ? `<p>原文标题：《${esc(s.source.articleTitle)}》</p>` : ''}
             <p>发布时间：${esc(formatUTC8(s.publishedAt))} (UTC+8)　·　原文链接：${/^https?:\/\//i.test(url) ? `<a class="meta-val is-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">打开原文 ${ICONS.external}</a>` : esc(url)}</p>
-            <p>${verified ? `已于 ${esc(formatUTC8(state.data?.meta?.verifiedAt || state.data?.meta?.snapshot))} 核验；权重、关联与升降为编辑部判断。` : '上线前请逐条核实标题、数字、来源与链接，再关闭示例数据标记。'}</p>
+            ${s._sourceParts ? `<p>来源评估：${esc(evidenceSummary(s))}</p>` : ''}
+            <p>${verified ? `已于 ${esc(formatUTC8(state.data?.meta?.verifiedAt || state.data?.meta?.snapshot))} 核验；信源充分度按来源属性算分，政策影响、市场敏感度按锚点由编辑部评分，关联与升降为编辑部判断。` : '上线前请逐条核实标题、数字、来源与链接，再关闭示例数据标记。'}</p>
           </div>
         </div>
         <div class="drawer-section">
           <h3>权重构成（综合 ${s.weight} / 100）</h3>
           ${factorList(s)}
+          ${rubricDetails()}
         </div>
         <div class="drawer-section">
           <h3>直接关联（${degreeOf(s.id)} 条）</h3>
@@ -1576,6 +1678,44 @@
     $$('[data-state-action="retry"]', root).forEach((btn) => btn.addEventListener('click', retryLoad));
   }
 
+  function bindFactorTips() {
+    const hideAll = (except) => $$('.factor-info-wrap.is-open').forEach((w) => { if (w !== except) w.classList.remove('is-open'); });
+    const show = (wrap) => {
+      hideAll(wrap);
+      wrap.classList.add('is-open');
+      const tip = wrap.querySelector('.factor-tip');
+      const btn = wrap.querySelector('.factor-info');
+      if (!tip || !btn) return;
+      const r = btn.getBoundingClientRect();
+      const tw = tip.offsetWidth;
+      const th = tip.offsetHeight;
+      const margin = 10;
+      const left = Math.min(Math.max(r.left - 12, margin), Math.max(margin, window.innerWidth - tw - margin));
+      let top = r.bottom + 8;
+      if (top + th > window.innerHeight - margin && r.top - th - 8 > margin) top = r.top - th - 8;
+      tip.style.left = `${Math.round(left)}px`;
+      tip.style.top = `${Math.round(top)}px`;
+    };
+    document.addEventListener('mouseover', (e) => {
+      const wrap = e.target.closest?.('.factor-info-wrap');
+      if (wrap) show(wrap);
+    });
+    document.addEventListener('mouseout', (e) => {
+      const wrap = e.target.closest?.('.factor-info-wrap');
+      if (wrap && !wrap.contains(e.relatedTarget) && !wrap.matches(':focus-within')) wrap.classList.remove('is-open');
+    });
+    document.addEventListener('focusin', (e) => {
+      const wrap = e.target.closest?.('.factor-info-wrap');
+      if (wrap) show(wrap);
+    });
+    document.addEventListener('focusout', (e) => {
+      const wrap = e.target.closest?.('.factor-info-wrap');
+      if (!wrap) return;
+      setTimeout(() => { if (!wrap.matches(':hover') && !wrap.matches(':focus-within')) wrap.classList.remove('is-open'); }, 0);
+    });
+    document.addEventListener('scroll', () => hideAll(null), true);
+  }
+
   function bindGlobalEvents() {
     $$('.nav-tab').forEach((btn) => {
       btn.addEventListener('click', () => setView(btn.dataset.nav));
@@ -1610,6 +1750,7 @@
         if (state.view === 'map') updateMapPopover();
       }, 120);
     });
+    bindFactorTips();
     setInterval(tickClock, 1000);
   }
 

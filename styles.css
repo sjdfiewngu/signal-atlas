@@ -554,7 +554,7 @@ a.source-link:hover { border-color: color-mix(in srgb, var(--dom) 48%, var(--lin
   border-radius: 50%;
   background: transparent;
   cursor: pointer;
-  z-index: 3;
+  z-index: var(--wz, 3);
 }
 .marker-dot {
   position: relative;
@@ -576,7 +576,7 @@ a.source-link:hover { border-color: color-mix(in srgb, var(--dom) 48%, var(--lin
 }
 .map-marker:hover .marker-dot,
 .map-marker:focus-visible .marker-dot { transform: scale(1.2); }
-.map-marker.is-selected { z-index: 5; }
+.map-marker.is-selected { z-index: 12; }
 .map-marker.is-selected .marker-dot {
   box-shadow:
     0 0 0 5px color-mix(in srgb, var(--dom) 30%, transparent),
@@ -936,12 +936,93 @@ a.source-link:hover { border-color: color-mix(in srgb, var(--dom) 48%, var(--lin
 .related-weight { font-family: var(--font-num); font-size: 12px; font-weight: 650; color: var(--text-2); width: 24px; text-align: right; flex: none; }
 
 .factor-list { display: flex; flex-direction: column; gap: 10px; }
-.factor-row { display: grid; grid-template-columns: 82px minmax(0, 1fr) 62px; align-items: center; gap: 10px; }
-.factor-label { font-size: 13px; color: var(--text-2); white-space: nowrap; }
+.factor-row { display: grid; grid-template-columns: 98px minmax(0, 1fr) 62px; align-items: center; gap: 10px; }
+.factor-label { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--text-2); white-space: nowrap; }
+.factor-info-wrap { position: relative; display: inline-flex; flex: none; }
+.factor-info {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--text-3);
+  font-family: var(--font-num);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: help;
+}
+.factor-info:hover, .factor-info:focus-visible { border-color: var(--focus); color: var(--focus); outline: none; }
+.factor-tip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 252px;
+  z-index: 90;
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 11px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--panel-3);
+  color: var(--text-2);
+  box-shadow: var(--shadow-pop);
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: normal;
+  text-align: left;
+}
+.factor-tip strong { font-size: 12px; font-weight: 650; color: var(--text); }
+.factor-tip em { font-style: normal; font-size: 12px; color: var(--text-3); }
+.factor-info-wrap.is-open .factor-tip { display: flex; }
+.factor-parts { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: -5px; }
+.factor-part { display: inline-flex; align-items: baseline; gap: 4px; font-size: 12px; color: var(--text-3); white-space: nowrap; }
+.factor-part em { font-style: normal; color: var(--text-3); }
+.factor-part b { font-family: var(--font-num); font-weight: 600; color: var(--focus); }
 .factor-track { height: 6px; border-radius: 3px; background: var(--panel-2); overflow: hidden; }
 .factor-fill { height: 100%; border-radius: 3px; background: var(--focus); }
 .factor-value { font-family: var(--font-num); font-size: 12.5px; font-weight: 600; color: var(--text); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .factor-value span { color: var(--text-3); font-weight: 500; }
+
+/* Scoring rubric inside detail panel & drawer */
+.rubric { border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); min-width: 0; }
+.rubric > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.rubric > summary::-webkit-details-marker { display: none; }
+.rubric > summary::after { content: "展开"; flex: none; font-size: 12px; font-weight: 500; color: var(--text-3); }
+.rubric[open] > summary::after { content: "收起"; }
+.rubric[open] > summary { border-bottom: 1px solid var(--line-soft); }
+.rubric > summary:hover, .rubric > summary:focus-visible { color: var(--text); outline: none; }
+.rubric-body { display: flex; flex-direction: column; gap: 12px; padding: 12px; }
+.rubric-formula { font-size: 12px; line-height: 1.6; font-weight: 600; color: var(--focus); }
+.rubric-dim h4 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 650; color: var(--text); }
+.rubric-dim h4 em { font-style: normal; font-family: var(--font-num); font-size: 12px; font-weight: 500; color: var(--text-3); }
+.rubric-dim > p { margin: 3px 0 0; font-size: 12px; line-height: 1.55; color: var(--text-3); }
+.rubric-group { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.rubric-subhead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 2px; font-size: 12px; color: var(--text-2); }
+.rubric-subhead strong { font-weight: 600; }
+.rubric-subhead span { font-family: var(--font-num); color: var(--text-3); }
+.rubric-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; padding: 5px 0; }
+.rubric-row + .rubric-row { border-top: 1px solid var(--line-soft); }
+.rubric-key { font-size: 12px; font-weight: 600; color: var(--text-2); }
+.rubric-points { font-family: var(--font-num); font-size: 12px; color: var(--focus); white-space: nowrap; }
+.rubric-desc { grid-column: 1 / -1; font-size: 12px; line-height: 1.5; color: var(--text-3); }
+.rubric-note { padding-top: 8px; border-top: 1px solid var(--line-soft); font-size: 12px; line-height: 1.6; color: var(--text-3); }
 .detail-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .detail-actions .btn { flex: 1; height: 40px; font-size: 12.5px; }
 
@@ -1406,8 +1487,8 @@ body.brief-light .drawer-overlay { background: rgba(30, 36, 28, 0.42); }
   .map-scroll { overflow: hidden; }
   .map-scroll-inner { min-width: 0; }
   .map-stage { aspect-ratio: 1.95 / 1; min-height: 0; }
-  .map-marker { width: calc(var(--dot, 14px) + 4px); height: calc(var(--dot, 14px) + 4px); z-index: 3; }
-  .map-marker.is-selected { z-index: 3; }
+  .map-marker { width: calc(var(--dot, 14px) + 4px); height: calc(var(--dot, 14px) + 4px); }
+  .map-marker.is-selected { z-index: 12; }
   .marker-label { font-size: 12px; padding: 3px 7px; }
   .map-marker:not(.is-selected) .marker-label { display: none; }
   .map-marker:not(.is-selected) .marker-dot { box-shadow: 0 0 0 3px color-mix(in srgb, var(--dom) 22%, transparent), 0 0 12px color-mix(in srgb, var(--dom) 42%, transparent); }
