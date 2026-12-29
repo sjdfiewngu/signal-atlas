@@ -1,0 +1,1630 @@
+/* ==========================================================================
+   SIGNAL ATLAS · interactive prototype
+   Single source of truth: signals.json
+   Views: map / graph / brief · shared selection · search / notify / export / detail
+   ========================================================================== */
+(() => {
+  'use strict';
+
+  const DOMAIN_KEYS = ['politics', 'economy', 'tech', 'culture'];
+  const MAP = { W: 1140, H: 520, LON0: -170, LON1: 180, LAT0: 78, LAT1: -58, OX: 4, OY: 10, COLS: 64, ROWS: 33, HEX_W: 17.68, ROW_H: 15.3 };
+  const GRAPH = {
+    W: 1000, H: 620,
+    base: {
+      'moore-threads': { x: 500, y: 310, r: 118 },
+      'us-chip-act': { x: 230, y: 180, r: 98 },
+      'boj-minutes': { x: 760, y: 190, r: 92 },
+      'eu-ev-rules': { x: 205, y: 440, r: 82 },
+      'hollywood-boxoffice': { x: 895, y: 350, r: 74 },
+      'deepseek-huawei': { x: 720, y: 490, r: 78 },
+      'korea-china-culture': { x: 405, y: 535, r: 66 },
+      'india-sugar': { x: 900, y: 520, r: 58 }
+    }
+  };
+  const LS = { selected: 'signal-atlas-selected', briefTheme: 'signal-atlas-brief-theme', notify: 'signal-atlas-notify-read' };
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  const ICONS = {
+    arrowRight: '<svg class="icon icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    arrowUpRight: '<svg class="icon icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 14L14 6M7 6h7v7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    arrowUp: '<svg class="icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 10V2M2.6 5.2L6 1.8l3.4 3.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    arrowDown: '<svg class="icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 2v8M2.6 6.8L6 10.2l3.4-3.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    close: '<svg class="icon icon-md" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    search: '<svg class="icon icon-md" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.6"/><path d="M13.2 13.2L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    download: '<svg class="icon icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v9M6.4 8.6L10 12.2l3.6-3.6M4 16.5h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    sun: '<svg class="icon icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.2v2M10 15.8v2M2.2 10h2M15.8 10h2M4.5 4.5l1.4 1.4M14.1 14.1l1.4 1.4M15.5 4.5l-1.4 1.4M5.9 14.1l-1.4 1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    moon: '<svg class="icon icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.8 12.6A6.4 6.4 0 017.4 4.2 6.5 6.5 0 1015.8 12.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+    alert: '<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4l9 16H3L12 4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10v4M12 17h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    empty: '<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M4 10h16M9 14h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    retry: '<svg class="icon icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10a6 6 0 10-1.8 4.3M16 4.5V10h-5.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    external: '<svg class="icon icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M11 4h5v5M16 4l-7 7M8 5H5a1 1 0 00-1 1v9a1 1 0 001 1h9a1 1 0 001-1v-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    info: '<svg class="icon icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.6"/><path d="M10 9v4M10 6.3h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'
+  };
+
+  const state = {
+    status: 'loading',
+    error: null,
+    data: null,
+    signals: [],
+    byId: new Map(),
+    edges: [],
+    degree: new Map(),
+    view: 'map',
+    selectedId: null,
+    hoveredMapId: null,
+    pinnedMapCardId: null,
+    graphFilter: 'all',
+    briefFilter: 'all',
+    briefTheme: 'dark',
+    notificationsRead: false,
+    notifyOpen: false,
+    modal: null,
+    drawerId: null,
+    preview: null,
+    popoverTimer: null,
+    toastTimer: null,
+    lastFocus: null,
+    searchQuery: ''
+  };
+
+  /* ------------------------------------------------------------------------
+     Formatting & derived data
+     ------------------------------------------------------------------------ */
+
+  function formatUTC8(iso, withDate = true) {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '待补充';
+    const t = new Date(d.getTime() + 8 * 3600 * 1000);
+    const hhmm = `${pad2(t.getUTCHours())}:${pad2(t.getUTCMinutes())}`;
+    if (!withDate) return hhmm;
+    return `${t.getUTCFullYear()}-${pad2(t.getUTCMonth() + 1)}-${pad2(t.getUTCDate())} ${hhmm}`;
+  }
+
+  function deltaOf(signal) { return signal.weight - signal.previousWeight; }
+  function dataNote() { return state.data?.meta?.dataNote || state.data?.meta?.sampleNotice || ''; }
+  function allVerified() { return state.signals.length > 0 && state.signals.every((s) => s.source?.verified); }
+  function sourceLabel(signal) { return signal.source?.name || '待补充'; }
+  function verifyLabel(signal) { return signal.source?.verified ? '已核验' : '待核实'; }
+  function selectedSignal() { return state.byId.get(state.selectedId) || state.signals[0] || null; }
+  function domainOf(signal) { return state.data.domains[signal.domain]; }
+  function degreeOf(id) { return state.degree.get(id) || 0; }
+  function relatedOf(id) {
+    const s = state.byId.get(id);
+    if (!s) return [];
+    return s.related.map((r) => ({ ...r, signal: state.byId.get(r.id) })).filter((r) => r.signal).sort((a, b) => b.strength - a.strength || b.signal.weight - a.signal.weight);
+  }
+  function isNeighbor(a, b) { return state.byId.get(a)?.related.some((r) => r.id === b) || false; }
+
+  function domainCounts() {
+    const counts = Object.fromEntries(DOMAIN_KEYS.map((k) => [k, 0]));
+    state.signals.forEach((s) => { counts[s.domain] = (counts[s.domain] || 0) + 1; });
+    return counts;
+  }
+
+  function domainDeltas() {
+    const totals = Object.fromEntries(DOMAIN_KEYS.map((k) => [k, 0]));
+    state.signals.forEach((s) => { totals[s.domain] += deltaOf(s); });
+    return totals;
+  }
+
+  function snapshotStats() {
+    return {
+      signals: state.signals.length,
+      domains: new Set(state.signals.map((s) => s.domain)).size,
+      edges: state.edges.length,
+      cadence: state.data?.meta?.cadenceHours || 12
+    };
+  }
+
+  /* ------------------------------------------------------------------------
+     Persistence & boot state
+     ------------------------------------------------------------------------ */
+
+  function readStored() {
+    try {
+      const sel = localStorage.getItem(LS.selected);
+      if (sel) state.selectedId = sel;
+      const theme = localStorage.getItem(LS.briefTheme);
+      if (theme === 'light' || theme === 'dark') state.briefTheme = theme;
+      state.notificationsRead = localStorage.getItem(LS.notify) === '1';
+    } catch { /* storage may be blocked; in-memory state still works */ }
+  }
+
+  function persistSelected() {
+    try { localStorage.setItem(LS.selected, state.selectedId || ''); } catch { /* noop */ }
+  }
+
+  function syncBodyTheme() {
+    const light = state.view === 'brief' && state.briefTheme === 'light';
+    document.body.classList.toggle('brief-light', light);
+    document.body.dataset.view = state.view;
+  }
+
+  /* ------------------------------------------------------------------------
+     Data loading & hydration
+     ------------------------------------------------------------------------ */
+
+  function hydrate(data) {
+    if (!data || !Array.isArray(data.signals) || !data.domains) throw new Error('signals.json 结构不正确');
+    state.data = data;
+    state.signals = [...data.signals].sort((a, b) => b.weight - a.weight);
+    state.byId = new Map(state.signals.map((s) => [s.id, s]));
+    state.degree = new Map(state.signals.map((s) => [s.id, 0]));
+    const seen = new Set();
+    const edges = [];
+    state.signals.forEach((s) => {
+      (s.related || []).forEach((r) => {
+        if (!state.byId.has(r.id)) return;
+        const key = [s.id, r.id].sort().join('|');
+        if (seen.has(key)) return;
+        seen.add(key);
+        edges.push({ a: s.id, b: r.id, strength: r.strength, label: r.label || '关联' });
+      });
+    });
+    state.edges = edges;
+    edges.forEach((e) => {
+      state.degree.set(e.a, (state.degree.get(e.a) || 0) + 1);
+      state.degree.set(e.b, (state.degree.get(e.b) || 0) + 1);
+    });
+    if (!state.selectedId || !state.byId.has(state.selectedId)) {
+      state.selectedId = state.signals[0]?.id || null;
+    }
+    state.status = state.signals.length ? 'ready' : 'empty';
+    state.error = null;
+    if (state.pinnedMapCardId && !state.byId.has(state.pinnedMapCardId)) state.pinnedMapCardId = null;
+    if (state.drawerId && !state.byId.has(state.drawerId)) state.drawerId = null;
+  }
+
+  async function loadData() {
+    state.status = 'loading';
+    state.error = null;
+    closeDrawer(false);
+    closeModal();
+    closeNotify();
+    render();
+    const preview = state.preview;
+    if (preview === 'loading') return;
+    if (preview === 'error') {
+      state.status = 'error';
+      state.error = '无法读取 signals.json（演示：preview=error）';
+      render();
+      return;
+    }
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 280));
+      const res = await fetch('signals.json', { cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}`.trim());
+      const data = await res.json();
+      if (preview === 'empty') data.signals = [];
+      hydrate(data);
+    } catch (err) {
+      state.status = 'error';
+      state.error = err && err.message ? err.message : '网络或文件读取错误';
+    }
+    render();
+  }
+
+  function retryLoad() {
+    state.preview = null;
+    loadData();
+  }
+
+  /* ------------------------------------------------------------------------
+     Top bar & view switching
+     ------------------------------------------------------------------------ */
+
+  function syncTopbar() {
+    $$('.nav-tab').forEach((btn) => {
+      const active = btn.dataset.nav === state.view;
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      btn.tabIndex = active ? 0 : -1;
+    });
+    const status = $('#status-text');
+    if (status) status.textContent = state.data?.meta?.snapshotLabel || '快照 12:00 (UTC+8)';
+    const sample = $('#topbar-sample');
+    if (sample) sample.hidden = !(state.data?.meta?.isSampleData ?? true);
+    const notifyBtn = $('#notify-btn');
+    if (notifyBtn) {
+      notifyBtn.classList.toggle('is-read', state.notificationsRead);
+      notifyBtn.setAttribute('aria-expanded', state.notifyOpen ? 'true' : 'false');
+    }
+  }
+
+  function setView(view, opts = {}) {
+    if (!['map', 'graph', 'brief'].includes(view)) return;
+    if (state.view !== view) {
+      state.hoveredMapId = null;
+      state.pinnedMapCardId = null;
+      state.notifyOpen = false;
+      renderNotifyPopover();
+    }
+    state.view = view;
+    if (opts.hash !== false) {
+      try { history.replaceState(null, '', `${location.pathname}${location.search}#${view}`); } catch { location.hash = view; }
+    }
+    syncBodyTheme();
+    render();
+    if (opts.scroll !== false) window.scrollTo({ top: 0, behavior: 'auto' });
+    announce(`已切换到${viewLabel(view)}`);
+  }
+
+  function viewLabel(view) {
+    return { map: '态势地图', graph: '关系图谱', brief: '情报简报' }[view] || view;
+  }
+
+  function selectSignal(id, opts = {}) {
+    if (!state.byId.has(id)) return;
+    state.selectedId = id;
+    persistSelected();
+    if (opts.pinnedMap) state.pinnedMapCardId = id;
+    if (opts.clearPinned) state.pinnedMapCardId = null;
+    state.hoveredMapId = null;
+    if (state.view === 'map') renderMap(true);
+    else if (state.view === 'graph') renderGraph();
+    else renderBrief();
+    if (state.drawerId) { state.drawerId = id; renderDrawer(); }
+    if (state.notifyOpen) renderNotifyPopover();
+    announce(`已选中 ${state.byId.get(id).shortTitle}`);
+    if (opts.focusSelector) requestAnimationFrame(() => { const el = $(opts.focusSelector); if (el) el.focus(); });
+  }
+
+  /* ------------------------------------------------------------------------
+     Shared UI builders
+     ------------------------------------------------------------------------ */
+
+  function pageHead({ eyebrow, title, subtitle, right = '', sample = true }) {
+    return `
+      <header class="page-head">
+        <div class="page-head-main">
+          <div class="eyebrow">${esc(eyebrow)}</div>
+          <div class="title-row">
+            <h1>${esc(title)}</h1>
+            ${sample && state.data?.meta?.isSampleData ? '<span class="sample-badge" title="示例数据，上线前须逐条核实">示例数据</span>' : ''}
+          ${sample && !state.data?.meta?.isSampleData && state.data?.meta?.verified ? '<span class="sample-badge is-verified" title="新闻事实、摘要与来源链接已核验">来源已核验</span>' : ''}
+          </div>
+          <p class="subtitle">${esc(subtitle)}</p>
+        </div>
+        ${right}
+      </header>`;
+  }
+
+  function statsBlock(items) {
+    return `<div class="stats">${items.map((it, i) => `${i ? '' : ''}<div class="stat"><span class="stat-value${it.accent ? ' is-accent' : ''}">${esc(it.value)}</span><span class="stat-label">${esc(it.label)}</span></div>`).join('')}</div>`;
+  }
+
+  function deltaPill(delta) {
+    const cls = delta > 0 ? 'is-up' : delta < 0 ? 'is-down' : 'is-flat';
+    const ic = delta > 0 ? ICONS.arrowUp : delta < 0 ? ICONS.arrowDown : '';
+    return `<span class="delta-pill ${cls}" title="较上一快照 ${esc(state.data?.meta?.previousSnapshotLabel || '')}">${ic}${delta > 0 ? '+' : ''}${delta}</span>`;
+  }
+
+  function tagHtml(signal, extra = '') {
+    const d = domainOf(signal);
+    return `<span class="tag ${extra}">${esc(d.label)} · ${esc(d.en)}</span>`;
+  }
+
+  function weightInline(weight) {
+    return `<span class="weight-inline"><span class="weight-inline-label">权重</span><span class="weight-inline-value">${weight}</span></span>`;
+  }
+
+  function factorList(signal) {
+    return `<div class="factor-list">${(signal.weightBreakdown || []).map((f) => {
+      const pct = clamp((f.score / f.max) * 100, 0, 100);
+      return `<div class="factor-row">
+        <span class="factor-label">${esc(f.label)}</span>
+        <span class="factor-track" role="img" aria-label="${esc(f.label)} ${f.score} / ${f.max}"><span class="factor-fill" style="width:${pct}%"></span></span>
+        <span class="factor-value">${f.score} <span>/ ${f.max}</span></span>
+      </div>`;
+    }).join('')}</div>`;
+  }
+
+  function relatedRows(signal, mode = 'buttons') {
+    const rows = relatedOf(signal.id);
+    if (!rows.length) return `<p class="state-text">当前没有已登记的关联路径。</p>`;
+    return `<div class="related-list">${rows.map((r) => {
+      const d = domainOf(r.signal);
+      const bars = `<span class="strength-bars" aria-hidden="true">${[1, 2, 3].map((n) => `<i class="${n <= r.strength ? 'on' : ''}"></i>`).join('')}</span>`;
+      if (mode === 'buttons') {
+        return `<button type="button" class="related-row domain-${r.signal.domain}" data-select-id="${esc(r.signal.id)}" aria-label="选中关联信号 ${esc(r.signal.title)}，强度 ${r.strength}">
+          <span class="related-dot"></span>
+          <span class="related-name">${esc(r.signal.shortTitle)}</span>
+          <span class="related-strength">${bars}<span>${esc(r.label)}</span></span>
+          <span class="related-weight">${r.signal.weight}</span>
+        </button>`;
+      }
+      return `<div class="related-row domain-${r.signal.domain}" style="cursor:default">
+        <span class="related-dot"></span>
+        <span class="related-name">${esc(r.signal.shortTitle)}</span>
+        <span class="related-strength">${bars}<span>${esc(r.label)}</span></span>
+        <span class="related-weight">${r.signal.weight}</span>
+      </div>`;
+    }).join('')}</div>`;
+  }
+
+  function sourceMetaRows(signal) {
+    const verified = signal.source?.verified;
+    const sourceName = signal.source?.name || '待补充';
+    const url = signal.source?.url || '待补充';
+    const linkHtml = /^https?:\/\//i.test(url)
+      ? `<a class="meta-val is-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="${esc(url)}">打开原文 ${ICONS.external}</a>`
+      : `<span class="meta-val is-warn">${esc(url)}</span>`;
+    return `
+      <div class="meta-row"><span class="meta-key">发布时间</span><span class="meta-val">${esc(formatUTC8(signal.publishedAt))} (UTC+8)</span></div>
+      <div class="meta-row"><span class="meta-key">来源</span><span class="meta-val ${verified ? '' : 'is-warn'}">${esc(sourceName)} · ${verified ? '已核验' : '待核实'}</span></div>
+      <div class="meta-row"><span class="meta-key">原文链接</span>${linkHtml}</div>`;
+  }
+
+  /* ------------------------------------------------------------------------
+     Loading / error / empty states
+     ------------------------------------------------------------------------ */
+
+  function renderLoading(view) {
+    const labels = { map: ['GLOBAL SIGNAL MAP', '全球战略态势'], graph: ['RELATION GRAPH', '信号关系图谱'], brief: ['DAILY INTELLIGENCE BRIEF', '今日情报简报'] }[view];
+    const body = view === 'brief'
+      ? `<div class="skeleton skeleton-panel" style="height:220px"></div><div class="skeleton-grid">${Array.from({ length: 4 }).map(() => '<div class="skeleton skeleton-card"></div>').join('')}</div>`
+      : `<div class="loading-layout"><div class="skeleton skeleton-panel"></div><div class="skeleton" style="height:420px;border-radius:22px"></div></div>`;
+    return `<div class="loading-wrap">
+      <header class="page-head"><div class="page-head-main"><div class="eyebrow">${labels[0]}</div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-sub" style="margin-top:12px"></div></div></header>
+      <div class="loading-note"><span class="spinner" aria-hidden="true"></span><span>正在读取 signals.json，构建三页共享数据…</span></div>
+      ${body}
+    </div>`;
+  }
+
+  function statePage(kind) {
+    if (kind === 'error') {
+      return `<section class="panel state-panel" role="alert">
+        <span class="state-icon is-error">${ICONS.alert}</span>
+        <h1 class="state-title">数据加载失败</h1>
+        <p class="state-text">无法读取 <code>signals.json</code>。请确认文件与页面在同一目录，并通过本地 HTTP 服务打开（直接双击 <code>file://</code> 时浏览器可能拦截 fetch）。${state.error ? `<br><span>错误信息：${esc(state.error)}</span>` : ''}</p>
+        <div class="state-actions">
+          <button class="btn btn-primary" type="button" data-state-action="retry">${ICONS.retry}重新加载</button>
+          <a class="btn btn-secondary" href="signals.json" target="_blank" rel="noopener">查看数据文件 ${ICONS.external}</a>
+        </div>
+      </section>`;
+    }
+    return `<section class="panel state-panel">
+      <span class="state-icon">${ICONS.empty}</span>
+      <h1 class="state-title">暂无信号数据</h1>
+      <p class="state-text"><code>signals.json</code> 中的 <code>signals</code> 目前为空。添加信号后重新加载，三个页面会自动同步。</p>
+      <div class="state-actions">
+        <button class="btn btn-primary" type="button" data-state-action="retry">${ICONS.retry}重新加载</button>
+        <a class="btn btn-secondary" href="signals.json" target="_blank" rel="noopener">查看数据文件 ${ICONS.external}</a>
+      </div>
+    </section>`;
+  }
+
+  /* ------------------------------------------------------------------------
+     MAP VIEW
+     ------------------------------------------------------------------------ */
+
+  function project(lat, lon) {
+    const x = MAP.OX + ((lon - MAP.LON0) / (MAP.LON1 - MAP.LON0)) * (MAP.COLS * MAP.HEX_W);
+    const y = MAP.OY + ((MAP.LAT0 - lat) / (MAP.LAT0 - MAP.LAT1)) * ((MAP.ROWS - 1) * MAP.ROW_H);
+    return { xPct: (x / MAP.W) * 100, yPct: (y / MAP.H) * 100, x, y };
+  }
+
+  function markerSize(weight) {
+    const minW = Math.min(...state.signals.map((s) => s.weight));
+    const maxW = Math.max(...state.signals.map((s) => s.weight));
+    if (maxW === minW) return 16;
+    return 10 + ((weight - minW) / (maxW - minW)) * 12;
+  }
+
+  function markerLabelSide(signal) {
+    return signal.location?.labelSide || 'bottom';
+  }
+
+  function renderMap(keepScroll = false) {
+    const root = $('#view-map');
+    const prevScroll = keepScroll ? ($('.map-scroll', root)?.scrollLeft || 0) : 0;
+    const s = selectedSignal();
+    if (!s) { root.innerHTML = statePage(state.status === 'empty' ? 'empty' : 'error'); bindStateActions(root); return; }
+    const meta = state.data.meta;
+    const stats = snapshotStats();
+    const markers = state.signals.map((sig) => {
+      const p = project(sig.location.lat, sig.location.lon);
+      const selected = sig.id === state.selectedId;
+      const d = domainOf(sig);
+      const side = markerLabelSide(sig);
+      return `<button type="button" class="map-marker domain-${sig.domain}${selected ? ' is-selected' : ''}" style="left:${p.xPct.toFixed(3)}%;top:${p.yPct.toFixed(3)}%;--dot:${markerSize(sig.weight).toFixed(1)}px" data-map-marker="${esc(sig.id)}" aria-pressed="${selected}" aria-label="${esc(sig.title)}，${esc(d.label)}，权重 ${sig.weight}，${esc(sig.location.name)}。点击查看卡片并选中">
+        <span class="marker-dot" aria-hidden="true"></span>
+        <span class="marker-label side-${esc(side)}">${esc(sig.shortTitle)}</span>
+      </button>`;
+    }).join('');
+
+    const legend = DOMAIN_KEYS.map((k) => {
+      const d = state.data.domains[k];
+      return `<span class="legend-item domain-${k}"><span class="legend-dot"></span>${esc(d.label)}</span>`;
+    }).join('');
+
+    root.innerHTML = `
+      ${pageHead({
+        eyebrow: `GLOBAL SIGNAL MAP / ${meta.snapshotLabel} / ${meta.isSampleData ? 'SAMPLE DATA' : 'VERIFIED SOURCES'}`,
+        title: '全球战略态势',
+        subtitle: `按经纬度投影的 ${state.signals.length} 个信号点位；默认只高亮当前选中，悬停或点击点位展开卡片，右栏同步显示详情。`,
+        right: statsBlock([
+          { value: pad2(stats.signals), label: '本轮信号', accent: true },
+          { value: pad2(stats.domains), label: '覆盖领域' },
+          { value: `${stats.cadence}h`, label: '更新周期' }
+        ])
+      })}
+      <div class="map-layout">
+        <div class="map-left">
+        <section class="panel map-panel" aria-label="全球信号分布地图">
+          <div class="panel-head">
+            <div class="panel-head-left">
+              <h2>全球信号分布</h2>
+              <span class="snapshot-chip">${esc(meta.snapshotLabel)}</span>
+            </div>
+            <span class="panel-hint">点位大小随权重变化 · 悬停或点击展开卡片</span>
+          </div>
+          <div class="map-scroll" id="map-scroll">
+            <div class="map-scroll-inner">
+              <div class="map-stage" id="map-stage">
+                <img class="hex-map" src="assets/hex-world.svg" alt="六边形像素风世界地图" draggable="false">
+                <div class="map-markers" id="map-markers">${markers}</div>
+                <div class="map-popover" id="map-popover" hidden></div>
+              </div>
+            </div>
+          </div>
+          <div class="map-foot">
+            <div class="legend">${legend}<span class="legend-item" style="color:var(--text-3)">等距圆柱投影 · 经度 -170° 至 180°</span></div>
+            <div class="map-foot-right">
+              <span>聚合 ${state.signals.length} 条${meta.isSampleData ? '示例' : '已核验'}信号</span>
+              <span class="map-foot-sep"></span>
+              <span class="foot-optional">${allVerified() ? '来源均已核验' : '来源待核验'}</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="mobile-list-wrap panel section-card" id="mobile-list-wrap">
+          <div class="section-card-head"><h3>信号列表</h3><span>按权重排序 · 点击切换选中</span></div>
+          ${renderMobileList()}
+        </div>
+
+        ${renderSourceDirectory()}
+        </div>
+
+        <aside class="map-rail" aria-label="当前选中信号与领域热度">
+          <div class="rail-head"><span>当前选中 / SELECTED</span><span>与三页共享</span></div>
+          ${renderMapSelectedCard(s)}
+          ${renderDomainDeltaCard()}
+          ${renderUpdateCard()}
+        </aside>
+      </div>`;
+
+    bindMap(root);
+    if (keepScroll) {
+      const scrollEl = $('#map-scroll', root);
+      if (scrollEl) scrollEl.scrollLeft = prevScroll;
+    }
+    if (state.pinnedMapCardId || state.hoveredMapId) updateMapPopover();
+  }
+
+  function renderSourceDirectory() {
+    const meta = state.data.meta;
+    return `<section class="panel source-dir" aria-label="本轮来源网站">
+      <div class="section-card-head">
+        <h3>本轮来源网站</h3>
+        <span>${allVerified() ? `全部 ${state.signals.length} 条已核验 · 点击打开原文` : '部分来源待补充'}</span>
+      </div>
+      <div class="source-grid">
+        ${state.signals.map((s) => {
+          const d = domainOf(s);
+          const url = s.source?.url || '';
+          const inner = `<span class="source-dot"></span>
+            <span class="source-link-main">
+              <strong>${esc(sourceLabel(s))}</strong>
+              <span>${esc(d.label)} · ${esc(s.shortTitle)} · ${esc(s.time)}</span>
+            </span>
+            ${/^https?:\/\//i.test(url) ? ICONS.external : ''}`;
+          return /^https?:\/\//i.test(url)
+            ? `<a class="source-link domain-${s.domain}" href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="打开原文：${esc(s.source?.articleTitle || s.title)}">${inner}</a>`
+            : `<span class="source-link domain-${s.domain}">${inner}</span>`;
+        }).join('')}
+      </div>
+      <p class="source-dir-note">${esc(meta.verifiedAt ? `来源核验时间：${formatUTC8(meta.verifiedAt)} (UTC+8)。原文标题、发布时间与完整链接可在「查看详情」中复核。` : '来源与链接核验中。')}</p>
+    </section>`;
+  }
+
+  function renderMapSelectedCard(s) {
+    const d = domainOf(s);
+    const delta = deltaOf(s);
+    return `<article class="panel selected-card domain-${s.domain}" id="map-selected-card">
+      <div class="selected-top">
+        <span class="tag">${esc(d.label)} · ${esc(d.en)}</span>
+        ${weightInline(s.weight)}
+      </div>
+      <h2 class="selected-title">${esc(s.title)}</h2>
+      <p class="selected-summary">${esc(s.summary)}</p>
+      <div class="meta-list">${sourceMetaRows(s)}</div>
+      <div class="related-inline">
+        <span>关联路径 <strong>${degreeOf(s.id)}</strong> 条</span>
+        ${deltaPill(delta)}
+      </div>
+      <div class="selected-actions">
+        <button type="button" class="btn btn-primary" data-action="open-brief" data-id="${esc(s.id)}">查看完整简报 ${ICONS.arrowRight}</button>
+        <button type="button" class="btn btn-secondary" data-action="open-detail" data-id="${esc(s.id)}">查看详情</button>
+      </div>
+    </article>`;
+  }
+
+  function renderDomainDeltaCard() {
+    const deltas = domainDeltas();
+    const maxAbs = Math.max(1, ...DOMAIN_KEYS.map((k) => Math.abs(deltas[k])));
+    const rows = DOMAIN_KEYS.map((k) => {
+      const d = state.data.domains[k];
+      const val = deltas[k];
+      const cls = val > 0 ? 'is-up' : val < 0 ? 'is-down' : 'is-flat';
+      const width = val === 0 ? 0 : Math.max(4, (Math.abs(val) / maxAbs) * 50);
+      const pos = val > 0 ? `left:50%;width:${width}%` : val < 0 ? `right:50%;width:${width}%` : 'display:none';
+      return `<div class="delta-row domain-${k}">
+        <span class="delta-domain"><span class="legend-dot"></span>${esc(d.label)}</span>
+        <span class="delta-track" role="img" aria-label="${esc(d.label)}较上一快照 ${val > 0 ? '上升' : val < 0 ? '下降' : '持平'} ${Math.abs(val)} 分"><span class="delta-bar ${cls}" style="${pos}"></span></span>
+        <span class="delta-value ${cls}">${val > 0 ? ICONS.arrowUp : val < 0 ? ICONS.arrowDown : ''}${val > 0 ? '+' : ''}${val}</span>
+      </div>`;
+    }).join('');
+    return `<section class="panel section-card" aria-label="领域热度较上一快照的升降">
+      <div class="section-card-head"><h3>领域热度</h3><span>较 ${esc((state.data.meta.previousSnapshotLabel || '上一快照 00:00 (UTC+8)').replace('上一快照 ', ''))}</span></div>
+      <div class="delta-rows">${rows}</div>
+    </section>`;
+  }
+
+  function countdownInfo() {
+    const meta = state.data.meta;
+    const now = Date.now();
+    const start = new Date(meta.snapshot).getTime();
+    const end = new Date(meta.nextUpdate).getTime();
+    const remaining = Math.max(0, end - now);
+    const total = Math.max(1, end - start);
+    const progress = clamp((now - start) / total, 0, 1);
+    return { remaining, progress, done: remaining <= 0 };
+  }
+
+  function formatCountdown(ms) {
+    const total = Math.max(0, Math.floor(ms / 1000));
+    const h = Math.floor(total / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    const s = total % 60;
+    return `${pad2(h)}:${pad2(m)}:${pad2(s)}`;
+  }
+
+  function elapsedLabel() {
+    const meta = state.data.meta;
+    const start = new Date(meta.snapshot).getTime();
+    const end = new Date(meta.nextUpdate).getTime();
+    const mins = Math.max(0, Math.floor((Math.min(Date.now(), end) - start) / 60000));
+    return `${Math.floor(mins / 60)}h ${pad2(mins % 60)}m`;
+  }
+
+  function renderUpdateCard() {
+    const info = countdownInfo();
+    const nextLabel = state.data.meta.nextUpdate ? formatUTC8(state.data.meta.nextUpdate, false) : '00:00';
+    return `<section class="panel section-card" aria-label="下一轮更新倒计时">
+      <div class="section-card-head"><h3>下一轮更新</h3><span>${esc(state.data.meta.updateWindowLabel || `每 ${state.data.meta.cadenceHours || 12} 小时`)}</span></div>
+      <div class="update-body">
+        <div class="countdown-row">
+          <span class="countdown" data-countdown>${info.done ? '00:00:00' : formatCountdown(info.remaining)}</span>
+          <span class="countdown-suffix">${info.done ? '等待下一轮快照' : `后更新 · 目标 ${nextLabel} (UTC+8)`}</span>
+        </div>
+        <div class="cycle-track" role="progressbar" aria-label="本轮更新周期进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(info.progress * 100)}"><div class="cycle-fill" data-cycle-fill style="width:${Math.round(info.progress * 100)}%"></div></div>
+        <div class="cycle-meta"><span data-cycle-elapsed>本轮已进行 ${elapsedLabel()}</span><span data-cycle-percent>${Math.round(info.progress * 100)}%</span></div>
+      </div>
+    </section>`;
+  }
+
+  function renderMobileList() {
+    return `<div class="related-list">${state.signals.map((s, i) => {
+      const selected = s.id === state.selectedId;
+      return `<button type="button" class="related-row domain-${s.domain}" data-map-list="${esc(s.id)}" aria-pressed="${selected}" style="${selected ? `border-color:color-mix(in srgb, var(--dom) 55%, var(--line));background:color-mix(in srgb, var(--dom) 8%, var(--panel-2))` : ''}">
+        <span class="card-rank" style="width:22px">${pad2(i + 1)}</span>
+        <span class="related-dot"></span>
+        <span class="related-name" style="white-space:normal">${esc(s.title)}</span>
+        <span class="related-weight">${s.weight}</span>
+      </button>`;
+    }).join('')}</div>`;
+  }
+
+  function renderMapPopover(id) {
+    const s = state.byId.get(id);
+    if (!s) return '';
+    const d = domainOf(s);
+    return `<div class="popover-top">
+        <span class="tag">${esc(d.label)} · ${esc(d.en)}</span>
+        <span class="popover-weight">权重 ${s.weight} · 关联 ${degreeOf(s.id)} 条</span>
+      </div>
+      <div class="popover-title">${esc(s.title)}</div>
+      <p class="popover-summary">${esc(s.summary)}</p>
+      <div class="popover-meta"><span>${esc(s.location.name)} · ${esc(s.location.region)}</span><span>${esc(formatUTC8(s.publishedAt, false))} · 来源 ${esc(sourceLabel(s))}</span></div>
+      <div class="popover-actions">
+        <button type="button" class="btn btn-secondary" data-action="open-detail" data-id="${esc(s.id)}">查看详情</button>
+        <button type="button" class="btn btn-primary" data-action="open-brief" data-id="${esc(s.id)}">完整简报 ${ICONS.arrowRight}</button>
+      </div>`;
+  }
+
+  function updateMapPopover() {
+    const stage = $('#map-stage');
+    const pop = $('#map-popover');
+    if (!stage || !pop) return;
+    if (window.innerWidth <= 760) { pop.hidden = true; return; }
+    const id = state.hoveredMapId || state.pinnedMapCardId;
+    if (!id || !state.byId.has(id)) { pop.hidden = true; return; }
+    const s = state.byId.get(id);
+    pop.innerHTML = renderMapPopover(id);
+    pop.hidden = false;
+    pop.dataset.id = id;
+    const p = project(s.location.lat, s.location.lon);
+    const stageRect = stage.getBoundingClientRect();
+    const sw = stageRect.width, sh = stageRect.height;
+    const mx = (p.xPct / 100) * sw, my = (p.yPct / 100) * sh;
+    const pw = pop.offsetWidth || 292, ph = pop.offsetHeight || 190;
+    let x = mx + 22;
+    if (x + pw > sw - 10) x = mx - pw - 22;
+    x = clamp(x, 10, Math.max(10, sw - pw - 10));
+    let y = my - ph / 2;
+    y = clamp(y, 10, Math.max(10, sh - ph - 10));
+    pop.style.left = `${Math.round(x)}px`;
+    pop.style.top = `${Math.round(y)}px`;
+  }
+
+  function clearHoverPopoverSoon() {
+    clearTimeout(state.popoverTimer);
+    state.popoverTimer = setTimeout(() => {
+      state.hoveredMapId = null;
+      updateMapPopover();
+    }, 160);
+  }
+
+  function bindMap(root) {
+    $$('[data-map-marker]', root).forEach((btn) => {
+      const id = btn.dataset.mapMarker;
+      btn.addEventListener('click', (e) => {
+        const keyboard = e.detail === 0;
+        selectSignal(id, { pinnedMap: window.innerWidth > 760, focusSelector: keyboard ? `[data-map-marker="${CSS.escape(id)}"]` : null });
+        announce(`已选中 ${state.byId.get(id).shortTitle}`);
+      });
+      btn.addEventListener('mouseenter', () => {
+        if (window.innerWidth <= 760) return;
+        clearTimeout(state.popoverTimer);
+        state.hoveredMapId = id;
+        updateMapPopover();
+      });
+      btn.addEventListener('mouseleave', () => { if (!state.pinnedMapCardId) clearHoverPopoverSoon(); else { state.hoveredMapId = null; updateMapPopover(); } });
+      btn.addEventListener('focus', () => {
+        if (window.innerWidth <= 760) return;
+        if (!state.pinnedMapCardId) { state.hoveredMapId = id; updateMapPopover(); }
+      });
+      btn.addEventListener('blur', () => { if (!state.pinnedMapCardId) clearHoverPopoverSoon(); });
+    });
+
+    const stage = $('#map-stage', root);
+    if (stage) {
+      stage.addEventListener('click', (e) => {
+        if (e.target.closest('[data-map-marker]') || e.target.closest('#map-popover')) return;
+        state.pinnedMapCardId = null;
+        state.hoveredMapId = null;
+        updateMapPopover();
+      });
+    }
+    const pop = $('#map-popover', root);
+    if (pop) {
+      pop.addEventListener('mouseenter', () => clearTimeout(state.popoverTimer));
+      pop.addEventListener('mouseleave', () => { if (!state.pinnedMapCardId) clearHoverPopoverSoon(); });
+      pop.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        handleAction(btn.dataset.action, btn.dataset.id);
+      });
+    }
+    $$('[data-map-list]', root).forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        const id = btn.dataset.mapList;
+        const keyboard = e.detail === 0;
+        selectSignal(id, { clearPinned: true, focusSelector: keyboard ? `[data-map-list="${CSS.escape(id)}"]` : null });
+      });
+    });
+    $$('#map-selected-card [data-action], .map-rail [data-action]', root).forEach((btn) => {
+      if (btn.closest('#map-popover')) return;
+      btn.addEventListener('click', () => handleAction(btn.dataset.action, btn.dataset.id));
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     GRAPH VIEW
+     ------------------------------------------------------------------------ */
+
+  function tierFor(baseR) {
+    if (baseR >= 110) return 'xl';
+    if (baseR >= 90) return 'l';
+    if (baseR >= 72) return 'm';
+    return 's';
+  }
+
+  function renderGraph() {
+    const root = $('#view-graph');
+    const s = selectedSignal();
+    if (!s) { root.innerHTML = statePage(state.status === 'empty' ? 'empty' : 'error'); bindStateActions(root); return; }
+    const meta = state.data.meta;
+    const stats = snapshotStats();
+    const counts = domainCounts();
+    const filterBtns = [`<button type="button" class="chip-btn" data-graph-filter="all" aria-pressed="${state.graphFilter === 'all'}">全部 <span class="chip-count">${state.signals.length}</span></button>`]
+      .concat(DOMAIN_KEYS.map((k) => {
+        const d = state.data.domains[k];
+        return `<button type="button" class="chip-btn domain-${k}" data-graph-filter="${k}" aria-pressed="${state.graphFilter === k}"><span class="chip-dot"></span>${esc(d.label)} <span class="chip-count">${counts[k]}</span></button>`;
+      })).join('');
+
+    root.innerHTML = `
+      ${pageHead({
+        eyebrow: `RELATION GRAPH / ${meta.snapshotLabel} / ${meta.isSampleData ? 'SAMPLE DATA' : 'VERIFIED SOURCES'}`,
+        title: '信号关系图谱',
+        subtitle: '点击任意节点，高亮与它直接关联的信号，其余节点淡化到 25%；连线标签只在选中时出现，线宽分为 3 档表示关联强度。',
+        right: statsBlock([
+          { value: pad2(stats.signals), label: '信号节点' },
+          { value: pad2(stats.edges), label: '关联路径' },
+          { value: pad2(degreeOf(s.id)), label: '当前选中关联', accent: true }
+        ])
+      })}
+      <div class="graph-layout">
+        <section class="panel graph-panel" id="graph-panel" aria-label="信号关系网络">
+          <div class="graph-toolbar">
+            <div class="graph-toolbar-title">
+              <h2>关联网络</h2>
+              <span class="snapshot-chip">${esc(meta.snapshotLabel)}</span>
+            </div>
+            <div class="graph-filter" role="group" aria-label="按领域筛选图谱">${filterBtns}</div>
+          </div>
+          <div class="graph-stage domain-${s.domain}" id="graph-stage" aria-label="关系图谱画布">
+            <svg class="graph-links" id="graph-links" aria-hidden="true"></svg>
+            <div class="graph-labels" id="graph-labels" aria-hidden="true"></div>
+            <div class="graph-nodes" id="graph-nodes"></div>
+          </div>
+          <div class="graph-mobile-picker" id="graph-mobile-picker" role="group" aria-label="选择要聚焦的信号"></div>
+          <div class="graph-foot">
+            <div class="graph-legend">
+              <span>节点越大，权重越高</span>
+              <span class="line-legend" aria-label="连线宽度分 3 档：细为强度 1，中为强度 2，粗为强度 3">关联强度 <span class="line-sample s1"></span>1 <span class="line-sample s2"></span>2 <span class="line-sample s3"></span>3</span>
+            </div>
+            <span class="graph-status" id="graph-status"></span>
+          </div>
+        </section>
+        <aside class="panel graph-detail" id="graph-detail" aria-label="当前选中信号详情">
+          ${renderGraphDetail(s)}
+        </aside>
+      </div>`;
+
+    bindGraph(root);
+    layoutGraph();
+  }
+
+  function renderGraphDetail(s) {
+    const d = domainOf(s);
+    const delta = deltaOf(s);
+    const verified = s.source?.verified;
+    const url = s.source?.url || '待补充';
+    const linkHtml = /^https?:\/\//i.test(url)
+      ? `<a class="meta-val is-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="${esc(url)}">打开原文 ${ICONS.external}</a>`
+      : `<span class="meta-val is-warn">${esc(url)}</span>`;
+    return `
+      <div class="detail-head"><span>SELECTED SIGNAL / 已选节点</span><span>${degreeOf(s.id)} 条路径</span></div>
+      <div class="selected-top">
+        <span class="tag">${esc(d.label)} · ${esc(d.en)}</span>
+        ${weightInline(s.weight)}
+      </div>
+      <h2 class="detail-title">${esc(s.title)}</h2>
+      <p class="detail-summary">${esc(s.summary)}</p>
+      <div class="meta-list" style="padding:0;border-top:0;border-bottom:0">
+        <div class="meta-row"><span class="meta-key">地点</span><span class="meta-val">${esc(s.location.name)} · ${esc(s.location.region)}（${s.location.lat.toFixed(2)}°, ${s.location.lon.toFixed(2)}°）</span></div>
+        <div class="meta-row"><span class="meta-key">发布时间</span><span class="meta-val">${esc(formatUTC8(s.publishedAt))} (UTC+8)</span></div>
+        <div class="meta-row"><span class="meta-key">来源</span><span class="meta-val ${verified ? '' : 'is-warn'}">${esc(sourceLabel(s))} · ${verifyLabel(s)}</span></div>
+        <div class="meta-row"><span class="meta-key">原文链接</span>${linkHtml}</div>
+        <div class="meta-row"><span class="meta-key">较上一快照</span><span class="meta-val">${deltaPill(delta)}</span></div>
+      </div>
+      <div class="detail-section">
+        <div class="detail-section-head"><h3>直接关联</h3><span>${degreeOf(s.id)} 条 · 标签仅在选中时显示</span></div>
+        ${relatedRows(s, 'buttons')}
+      </div>
+      <div class="detail-section">
+        <div class="detail-section-head"><h3>权重构成</h3><span>综合 ${s.weight} / 100</span></div>
+        ${factorList(s)}
+      </div>
+      <div class="detail-actions">
+        <button type="button" class="btn btn-primary" data-action="open-brief" data-id="${esc(s.id)}">查看完整简报 ${ICONS.arrowRight}</button>
+        <button type="button" class="btn btn-secondary" data-action="open-detail" data-id="${esc(s.id)}">查看详情</button>
+      </div>`;
+  }
+
+  function bindGraph(root) {
+    const panel = $('#graph-panel', root);
+    if (panel) {
+      panel.addEventListener('click', (e) => {
+        const node = e.target.closest('[data-node-id]');
+        if (node) {
+          const id = node.dataset.nodeId;
+          const keyboard = e.detail === 0;
+          selectSignal(id, { focusSelector: keyboard ? `[data-node-id="${CSS.escape(id)}"]` : null });
+          return;
+        }
+        const picker = e.target.closest('[data-picker-id]');
+        if (picker) {
+          const id = picker.dataset.pickerId;
+          const keyboard = e.detail === 0;
+          selectSignal(id, { focusSelector: keyboard ? `[data-picker-id="${CSS.escape(id)}"]` : null });
+          return;
+        }
+        const filter = e.target.closest('[data-graph-filter]');
+        if (filter) setGraphFilter(filter.dataset.graphFilter);
+      });
+    }
+    const detail = $('#graph-detail', root);
+    if (detail) {
+      detail.addEventListener('click', (e) => {
+        const rel = e.target.closest('[data-select-id]');
+        if (rel) { selectSignal(rel.dataset.selectId); return; }
+        const act = e.target.closest('[data-action]');
+        if (act) handleAction(act.dataset.action, act.dataset.id);
+      });
+    }
+  }
+
+  function setGraphFilter(key) {
+    if (key !== 'all' && !DOMAIN_KEYS.includes(key)) return;
+    state.graphFilter = key;
+    const sel = selectedSignal();
+    if (key !== 'all' && sel && sel.domain !== key) {
+      const next = state.signals.find((x) => x.domain === key);
+      if (next) { state.selectedId = next.id; persistSelected(); }
+    }
+    renderGraph();
+  }
+
+  function layoutGraph() {
+    if (state.view !== 'graph' || state.status !== 'ready') return;
+    const stage = $('#graph-stage');
+    const svg = $('#graph-links');
+    const nodesWrap = $('#graph-nodes');
+    const labelsWrap = $('#graph-labels');
+    const pickerWrap = $('#graph-mobile-picker');
+    const statusEl = $('#graph-status');
+    if (!stage || !svg || !nodesWrap || !labelsWrap) return;
+    const W = stage.clientWidth;
+    if (!W) return;
+    const s = selectedSignal();
+    if (!s) return;
+    const mobile = window.innerWidth <= 760;
+    const selId = s.id;
+    const positions = new Map();
+    let H = 440;
+
+    if (!mobile) {
+      H = Math.round(W * (GRAPH.H / GRAPH.W));
+      stage.style.height = `${H}px`;
+      const scale = W / GRAPH.W;
+      state.signals.forEach((sig) => {
+        const b = GRAPH.base[sig.id] || { x: 500, y: 310, r: 60 };
+        positions.set(sig.id, { x: b.x * scale, y: b.y * scale, r: b.r * scale, tier: tierFor(b.r) });
+      });
+    } else {
+      H = 440;
+      stage.style.height = `${H}px`;
+      const centerR = W < 330 ? 60 : 68;
+      const neighborR = W < 330 ? 36 : 40;
+      const rx = Math.max(W * 0.34, centerR + neighborR + 6);
+      const ry = 142;
+      positions.set(selId, { x: W / 2, y: H / 2, r: centerR, tier: 'l' });
+      const neighbors = relatedOf(selId).map((r) => r.signal.id);
+      const n = neighbors.length;
+      neighbors.forEach((id, i) => {
+        const angle = -Math.PI / 2 + (i * 2 * Math.PI) / Math.max(1, n);
+        let x = W / 2 + Math.cos(angle) * rx;
+        let y = H / 2 + Math.sin(angle) * ry;
+        x = clamp(x, neighborR + 5, W - neighborR - 5);
+        y = clamp(y, neighborR + 5, H - neighborR - 5);
+        positions.set(id, { x, y, r: neighborR, tier: 's' });
+      });
+    }
+
+    stage.style.setProperty('--edge-accent', 'var(--dom)');
+    stage.classList.remove(...DOMAIN_KEYS.map((k) => `domain-${k}`));
+    stage.classList.add(`domain-${s.domain}`);
+
+    const visible = new Set(positions.keys());
+    const filter = state.graphFilter;
+    const edgeOpacity = { 1: 0.62, 2: 0.78, 3: 0.92 };
+
+    // Edges
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.setAttribute('width', W);
+    svg.setAttribute('height', H);
+    let edgeHtml = '';
+    let labelHtml = '';
+    state.edges.forEach((e) => {
+      if (!visible.has(e.a) || !visible.has(e.b)) return;
+      const A = positions.get(e.a), B = positions.get(e.b);
+      const incident = e.a === selId || e.b === selId;
+      const filtered = filter !== 'all' && (state.byId.get(e.a).domain !== filter || state.byId.get(e.b).domain !== filter);
+      let cls = `edge s${e.strength}`;
+      if (filtered) cls += ' is-filtered';
+      else if (incident) cls += ' is-active';
+      else cls += ' is-dim';
+      const style = incident ? `style="--edge-opacity:${edgeOpacity[e.strength] || 0.62}"` : '';
+      edgeHtml += `<line class="${cls}" x1="${A.x.toFixed(1)}" y1="${A.y.toFixed(1)}" x2="${B.x.toFixed(1)}" y2="${B.y.toFixed(1)}" ${style}></line>`;
+      if (incident && !filtered && !mobile) {
+        // Labels on desktop only: at the midpoint, nudged slightly off the line.
+        const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
+        const dx = B.x - A.x, dy = B.y - A.y;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len, ny = dx / len;
+        const lx = mx + nx * 9, ly = my + ny * 9;
+        labelHtml += `<span class="edge-label" style="left:${lx.toFixed(1)}px;top:${ly.toFixed(1)}px">${esc(e.label)}</span>`;
+      }
+    });
+    svg.innerHTML = edgeHtml;
+    labelsWrap.innerHTML = labelHtml;
+
+    // Nodes
+    let nodeHtml = '';
+    state.signals.forEach((sig) => {
+      const p = positions.get(sig.id);
+      if (!p) return;
+      const isSel = sig.id === selId;
+      const neighbor = !isSel && isNeighbor(selId, sig.id);
+      const filtered = filter !== 'all' && sig.domain !== filter;
+      let cls = `graph-node domain-${sig.domain} tier-${p.tier}`;
+      if (isSel) cls += ' is-selected';
+      else if (filtered) cls += ' is-filtered';
+      else if (!neighbor && !mobile) cls += ' is-dim';
+      if (neighbor) cls += ' is-neighbor';
+      const size = Math.round(p.r * 2);
+      nodeHtml += `<button type="button" class="${cls}" data-node-id="${esc(sig.id)}" aria-pressed="${isSel}" aria-label="${esc(sig.title)}，${esc(domainOf(sig).label)}，权重 ${sig.weight}${isSel ? '，已选中' : '，点击聚焦直接关联'}" style="left:${p.x.toFixed(1)}px;top:${p.y.toFixed(1)}px;width:${size}px;height:${size}px">
+        <span class="node-weight">${sig.weight}</span>
+        <span class="node-title">${esc(sig.shortTitle)}</span>
+      </button>`;
+    });
+    nodesWrap.innerHTML = nodeHtml;
+
+    // Mobile picker (all signals)
+    if (pickerWrap) {
+      pickerWrap.innerHTML = state.signals.map((sig) => {
+        const isSel = sig.id === selId;
+        return `<button type="button" class="picker-chip domain-${sig.domain}" data-picker-id="${esc(sig.id)}" aria-pressed="${isSel}"><span class="chip-dot"></span>${esc(sig.shortTitle)} <span class="picker-weight">${sig.weight}</span></button>`;
+      }).join('');
+    }
+
+    if (statusEl) {
+      const count = relatedOf(selId).length;
+      const filterLabel = filter === 'all' ? '' : ` · 已筛选 ${state.data.domains[filter].label}`;
+      statusEl.textContent = `已高亮「${s.shortTitle}」的 ${count} 条直接关联，其余节点淡化至 25%${filterLabel}`;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     BRIEF VIEW
+     ------------------------------------------------------------------------ */
+
+  function renderBrief() {
+    const root = $('#view-brief');
+    const s = selectedSignal();
+    if (!s) { root.innerHTML = statePage(state.status === 'empty' ? 'empty' : 'error'); bindStateActions(root); return; }
+    const meta = state.data.meta;
+    const stats = snapshotStats();
+    const counts = domainCounts();
+    const filter = state.briefFilter;
+    const isLight = state.briefTheme === 'light';
+    const focus = state.signals[0];
+    const list = state.signals.filter((x) => filter === 'all' || x.domain === filter);
+    const showHero = filter === 'all' && focus;
+    const cards = showHero ? list.filter((x) => x.id !== focus.id) : list;
+
+    const filterBtns = [`<button type="button" class="chip-btn" data-brief-filter="all" aria-pressed="${filter === 'all'}">全部 <span class="chip-count">${state.signals.length}</span></button>`]
+      .concat(DOMAIN_KEYS.map((k) => {
+        const d = state.data.domains[k];
+        return `<button type="button" class="chip-btn domain-${k}" data-brief-filter="${k}" aria-pressed="${filter === k}"><span class="chip-dot"></span>${esc(d.label)} <span class="chip-count">${counts[k]}</span></button>`;
+      })).join('');
+
+    let content = '';
+    if (showHero) {
+      content += renderBriefHero(focus);
+      if (cards.length) content += `<div class="brief-grid">${cards.map((x) => renderBriefCard(x)).join('')}</div>`;
+    } else if (cards.length) {
+      content = `<div class="brief-grid">${cards.map((x) => renderBriefCard(x)).join('')}</div>`;
+    } else {
+      content = `<section class="panel state-panel">
+        <span class="state-icon">${ICONS.empty}</span>
+        <h2 class="state-title">该领域暂无信号</h2>
+        <p class="state-text">当前筛选条件下没有可展示的简报卡片。切换分类或查看全部信号。</p>
+        <div class="state-actions"><button type="button" class="btn btn-primary" data-brief-filter="all">查看全部 ${state.signals.length} 条</button></div>
+      </section>`;
+    }
+
+    root.innerHTML = `
+      ${pageHead({
+        eyebrow: `DAILY INTELLIGENCE BRIEF / ISSUE 294 / ${meta.snapshotLabel}`,
+        title: '今日情报简报',
+        subtitle: '同一份 signals.json 驱动，按综合权重由高到低排列；焦点信号通栏展示，其余两列。领域色只用于色条与标签。',
+        sample: false,
+        right: `<div class="brief-actions">
+          <button type="button" class="btn btn-secondary" data-action="toggle-theme" aria-pressed="${isLight}">${isLight ? ICONS.moon : ICONS.sun}${isLight ? '深色阅读' : '浅色阅读'}</button>
+          <button type="button" class="btn btn-primary" data-action="export-brief">${ICONS.download}导出简报</button>
+        </div>`
+      })}
+      <div class="brief-toolbar">
+        <div class="brief-filters" role="group" aria-label="按领域筛选简报">${filterBtns}</div>
+        <div class="brief-summary">
+          <span>本轮 ${stats.signals} 条</span><span class="brief-summary-sep"></span>
+          <span>${stats.edges} 条关联</span><span class="brief-summary-sep"></span>
+          <span>${isLight ? '浅色阅读模式' : '深色阅读模式'}</span>
+        </div>
+      </div>
+      ${content}
+      <footer class="brief-foot">
+        <span class="brief-foot-note">${esc(dataNote())}</span>
+        <span>${esc(meta.scheduleNote || '每日 00:00 / 12:00 自动更新')} · ${allVerified() ? '来源已核验' : '来源待核验'}</span>
+      </footer>`;
+
+    bindBrief(root);
+  }
+
+  function rankOf(id) {
+    return state.signals.findIndex((x) => x.id === id) + 1;
+  }
+
+  function renderBriefHero(s) {
+    const d = domainOf(s);
+    const delta = deltaOf(s);
+    const selected = s.id === state.selectedId;
+    return `<article class="brief-hero domain-${s.domain}${selected ? ' is-selected' : ''}" data-brief-id="${esc(s.id)}" tabindex="0" role="button" aria-label="${esc(s.title)}，权重 ${s.weight}，点击查看详情">
+      <div class="hero-main">
+        <div class="hero-meta">
+          <span class="tag">${esc(d.label)} · ${esc(d.en)}</span>
+          <span class="hero-rank">${pad2(rankOf(s.id))}</span>
+          <span class="hero-time">${esc(s.time)} 发布 · 权重 ${s.weight}</span>
+        </div>
+        <h2 class="hero-title">${esc(s.title)}</h2>
+        <p class="hero-summary">${esc(s.summary)}</p>
+        <div class="hero-foot">
+          <span class="hero-meta-item">地点 <strong>${esc(s.location.name)} · ${esc(s.location.region)}</strong></span>
+          <span class="hero-meta-item">关联路径 <strong>${degreeOf(s.id)} 条</strong></span>
+          <span class="hero-meta-item">来源 <strong style="${s.source?.verified ? '' : 'color:var(--warn)'}">${esc(sourceLabel(s))}</strong></span>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div>
+          <div class="hero-weight-label">综合权重 · 较上一快照</div>
+          <div class="hero-weight-row"><span class="hero-weight">${s.weight}</span>${deltaPill(delta)}</div>
+        </div>
+        <div class="hero-side-stats">
+          <span>关联路径 <strong>${degreeOf(s.id)} 条</strong></span>
+          <span>发布时间 <strong>${esc(formatUTC8(s.publishedAt))} (UTC+8)</strong></span>
+          <span>来源核验 <strong style="${s.source?.verified ? '' : 'color:var(--warn)'}">${verifyLabel(s)}</strong></span>
+        </div>
+        <span class="hero-cta">查看详情 ${ICONS.arrowRight}</span>
+      </div>
+    </article>`;
+  }
+
+  function renderBriefCard(s) {
+    const d = domainOf(s);
+    const selected = s.id === state.selectedId;
+    return `<button type="button" class="brief-card domain-${s.domain}${selected ? ' is-selected' : ''}" data-brief-id="${esc(s.id)}" aria-label="${esc(s.title)}，权重 ${s.weight}，点击查看详情">
+      <span class="card-top">
+        <span class="tag">${esc(d.label)} · ${esc(d.en)}</span>
+        <span class="card-rank">${pad2(rankOf(s.id))}</span>
+        <span class="card-time">${esc(s.time)} 发布</span>
+      </span>
+      <span class="card-title">${esc(s.title)}</span>
+      <span class="card-summary">${esc(s.summary)}</span>
+      <span class="card-foot">
+        <span class="card-meta">
+          <span>${esc(s.location.name)} · ${esc(s.location.region)}</span>
+          <span>权重 <strong>${s.weight}</strong></span>
+          <span>关联 <strong>${degreeOf(s.id)}</strong> 条</span>
+          <span>来源 <strong style="${s.source?.verified ? '' : 'color:var(--warn)'}">${esc(sourceLabel(s))}</strong></span>
+        </span>
+        <span class="card-detail-link">查看详情 ${ICONS.arrowRight}</span>
+      </span>
+    </button>`;
+  }
+
+  function bindBrief(root) {
+    if (root.dataset.bound === '1') return;
+    root.dataset.bound = '1';
+    root.addEventListener('click', (e) => {
+      const act = e.target.closest('[data-action]');
+      if (act) {
+        handleAction(act.dataset.action, act.dataset.id);
+        return;
+      }
+      const filter = e.target.closest('[data-brief-filter]');
+      if (filter) {
+        state.briefFilter = filter.dataset.briefFilter;
+        renderBrief();
+        return;
+      }
+      const item = e.target.closest('[data-brief-id]');
+      if (item) openBriefItem(item.dataset.briefId);
+    });
+    root.addEventListener('keydown', (e) => {
+      const hero = e.target.closest('.brief-hero');
+      if (hero && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        openBriefItem(hero.dataset.briefId);
+      }
+    });
+  }
+
+  function openBriefItem(id) {
+    if (!state.byId.has(id)) return;
+    state.selectedId = id;
+    persistSelected();
+    renderBrief();
+    openDrawer(id);
+  }
+
+  function toggleBriefTheme() {
+    state.briefTheme = state.briefTheme === 'light' ? 'dark' : 'light';
+    try { localStorage.setItem(LS.briefTheme, state.briefTheme); } catch { /* noop */ }
+    syncBodyTheme();
+    renderBrief();
+    showToast(state.briefTheme === 'light' ? '已切换到浅色阅读模式' : '已切换到深色阅读模式');
+  }
+
+  /* ------------------------------------------------------------------------
+     Actions: detail / brief / theme / export
+     ------------------------------------------------------------------------ */
+
+  function handleAction(action, id) {
+    if (action === 'open-detail') {
+      if (id && state.byId.has(id)) { if (state.selectedId !== id) selectSignal(id); openDrawer(id); }
+      return;
+    }
+    if (action === 'open-brief') {
+      const targetId = id || state.selectedId;
+      if (targetId && state.byId.has(targetId)) { state.selectedId = targetId; persistSelected(); }
+      closeDrawer(false);
+      closeModal();
+      closeNotify();
+      setView('brief');
+      requestAnimationFrame(() => {
+        const el = document.querySelector(`[data-brief-id="${CSS.escape(targetId)}"]`);
+        if (el) {
+          el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          if (el.focus) el.focus({ preventScroll: true });
+        }
+      });
+      return;
+    }
+    if (action === 'toggle-theme') { toggleBriefTheme(); return; }
+    if (action === 'export-brief') { exportBrief(); return; }
+    if (action === 'close-modal') { closeModal(); return; }
+    if (action === 'close-drawer') { closeDrawer(); return; }
+    if (action === 'mark-read') { markNotificationsRead(); return; }
+  }
+
+  function exportBrief() {
+    const meta = state.data.meta;
+    const date = formatUTC8(meta.snapshot).slice(0, 10);
+    const lines = [];
+    lines.push(`# SIGNAL ATLAS · 今日情报简报`);
+    lines.push('');
+    lines.push(`- 快照：${meta.snapshotLabel}`);
+    lines.push(`- 下次更新：${formatUTC8(meta.nextUpdate)} (UTC+8)`);
+    lines.push(`- 数据状态：${meta.isSampleData ? '示例数据，上线前须逐条核实' : '新闻事实与来源已核验（2026-12-29）'}`);
+    lines.push(`- 信号：${state.signals.length} 条 · 关联路径：${state.edges.length} 条`);
+    lines.push('');
+    state.signals.forEach((s, i) => {
+      const d = domainOf(s);
+      const rel = relatedOf(s.id).map((r) => `${r.signal.shortTitle}（${r.label}，强度 ${r.strength}）`).join('；') || '无';
+      lines.push(`## ${pad2(i + 1)} · ${s.title}`);
+      lines.push('');
+      lines.push(`- 领域：${d.label} / ${d.en}`);
+      lines.push(`- 权重：${s.weight}（较上一快照 ${deltaOf(s) > 0 ? '+' : ''}${deltaOf(s)}）`);
+      lines.push(`- 发布时间：${formatUTC8(s.publishedAt)} (UTC+8)`);
+      lines.push(`- 地点：${s.location.name} · ${s.location.region}（${s.location.lat}, ${s.location.lon}）`);
+      lines.push(`- 来源：${sourceLabel(s)}${s.source?.verified ? '（已核验）' : '（待核实）'}`);
+      if (s.source?.articleTitle) lines.push(`- 原文标题：${s.source.articleTitle}`);
+      lines.push(`- 原文链接：${s.source?.url || '待补充'}`);
+      lines.push(`- 关联路径：${degreeOf(s.id)} 条 → ${rel}`);
+      lines.push('');
+      lines.push(s.summary);
+      lines.push('');
+    });
+    lines.push(`> ${dataNote()}`);
+    const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `signal-atlas-brief-${date}.md`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    showToast(`已导出 ${state.signals.length} 条信号为 Markdown 简报`);
+  }
+
+  /* ------------------------------------------------------------------------
+     Detail drawer
+     ------------------------------------------------------------------------ */
+
+  function openDrawer(id) {
+    if (!state.byId.has(id)) return;
+    if (!state.drawerId) state.lastFocus = document.activeElement;
+    state.drawerId = id;
+    state.selectedId = id;
+    persistSelected();
+    renderDrawer();
+    document.body.classList.add('no-scroll');
+    requestAnimationFrame(() => { const btn = $('#drawer-close'); if (btn) btn.focus(); });
+  }
+
+  function closeDrawer(restoreFocus = true) {
+    if (!state.drawerId) return;
+    state.drawerId = null;
+    $('#drawer-root').innerHTML = '';
+    if (!state.modal) document.body.classList.remove('no-scroll');
+    if (restoreFocus && state.lastFocus && document.contains(state.lastFocus)) {
+      try { state.lastFocus.focus({ preventScroll: true }); } catch { /* noop */ }
+    }
+  }
+
+  function renderDrawer() {
+    const s = state.byId.get(state.drawerId);
+    if (!s) { $('#drawer-root').innerHTML = ''; return; }
+    const d = domainOf(s);
+    const delta = deltaOf(s);
+    const verified = s.source?.verified;
+    const url = s.source?.url || '待补充';
+    const linkHtml = /^https?:\/\//i.test(url)
+      ? `<a class="meta-val is-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(url)} ${ICONS.external}</a>`
+      : `<span class="meta-val is-warn">${esc(url)}</span>`;
+    $('#drawer-root').innerHTML = `<div class="drawer-overlay" id="drawer-overlay">
+      <aside class="drawer domain-${s.domain}" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+        <div class="drawer-head">
+          <span class="drawer-eyebrow">SIGNAL DETAIL / 信号详情</span>
+          <button type="button" class="modal-close" id="drawer-close" aria-label="关闭详情">${ICONS.close}</button>
+        </div>
+        <div class="selected-top">
+          <span class="tag">${esc(d.label)} · ${esc(d.en)}</span>
+          ${weightInline(s.weight)}
+        </div>
+        <h2 class="drawer-title" id="drawer-title">${esc(s.title)}</h2>
+        <p class="drawer-summary">${esc(s.summary)}</p>
+        <div class="drawer-grid">
+          <div class="drawer-cell"><span>地点</span><strong>${esc(s.location.name)} · ${esc(s.location.region)}</strong></div>
+          <div class="drawer-cell"><span>经纬度</span><strong>${s.location.lat.toFixed(2)}°, ${s.location.lon.toFixed(2)}°</strong></div>
+          <div class="drawer-cell"><span>发布时间 (UTC+8)</span><strong>${esc(formatUTC8(s.publishedAt))}</strong></div>
+          <div class="drawer-cell"><span>较上一快照</span><strong>${delta > 0 ? '+' : ''}${delta} 分</strong></div>
+          <div class="drawer-cell"><span>关联路径</span><strong>${degreeOf(s.id)} 条</strong></div>
+          <div class="drawer-cell"><span>来源 / 状态</span><strong style="${verified ? '' : 'color:var(--warn)'}">${esc(sourceLabel(s))} / ${verified ? '已核验' : '待核实'}</strong></div>
+        </div>
+        <div class="drawer-section">
+          <h3>来源与链接</h3>
+          <div class="source-box${verified ? ' is-verified' : ''}">
+            <p><strong>${verified ? `来源已核验 · ${esc(sourceLabel(s))}` : '来源待补充、链接待补充，当前内容为示例数据。'}</strong></p>
+            ${s.source?.articleTitle ? `<p>原文标题：《${esc(s.source.articleTitle)}》</p>` : ''}
+            <p>发布时间：${esc(formatUTC8(s.publishedAt))} (UTC+8)　·　原文链接：${/^https?:\/\//i.test(url) ? `<a class="meta-val is-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">打开原文 ${ICONS.external}</a>` : esc(url)}</p>
+            <p>${verified ? `已于 ${esc(formatUTC8(state.data?.meta?.verifiedAt || state.data?.meta?.snapshot))} 核验；权重、关联与升降为编辑部判断。` : '上线前请逐条核实标题、数字、来源与链接，再关闭示例数据标记。'}</p>
+          </div>
+        </div>
+        <div class="drawer-section">
+          <h3>权重构成（综合 ${s.weight} / 100）</h3>
+          ${factorList(s)}
+        </div>
+        <div class="drawer-section">
+          <h3>直接关联（${degreeOf(s.id)} 条）</h3>
+          ${relatedRows(s, 'buttons')}
+        </div>
+        <div class="drawer-actions">
+          <button type="button" class="btn btn-primary" data-drawer-action="brief" data-id="${esc(s.id)}">在简报中查看 ${ICONS.arrowRight}</button>
+          <button type="button" class="btn btn-secondary" data-drawer-action="graph" data-id="${esc(s.id)}">在关系图谱中查看</button>
+          <button type="button" class="btn btn-secondary" data-drawer-action="map" data-id="${esc(s.id)}">在地图中定位</button>
+        </div>
+      </aside>
+    </div>`;
+
+    const overlay = $('#drawer-overlay');
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) { closeDrawer(); return; }
+      const close = e.target.closest('#drawer-close');
+      if (close) { closeDrawer(); return; }
+      const rel = e.target.closest('[data-select-id]');
+      if (rel) { selectSignal(rel.dataset.selectId); return; }
+      const act = e.target.closest('[data-drawer-action]');
+      if (act) {
+        const id = act.dataset.id;
+        const kind = act.dataset.drawerAction;
+        if (kind === 'brief') { handleAction('open-brief', id); return; }
+        if (kind === 'graph') { closeDrawer(false); setView('graph'); return; }
+        if (kind === 'map') {
+          closeDrawer(false);
+          setView('map');
+          if (window.innerWidth > 760) { state.pinnedMapCardId = id; updateMapPopover(); }
+          return;
+        }
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Search modal
+     ------------------------------------------------------------------------ */
+
+  function openSearch() {
+    state.lastFocus = document.activeElement;
+    state.modal = 'search';
+    state.searchQuery = '';
+    closeNotify();
+    renderModal();
+    document.body.classList.add('no-scroll');
+    requestAnimationFrame(() => { const input = $('#search-input'); if (input) input.focus(); });
+  }
+
+  function closeModal() {
+    if (!state.modal) return;
+    state.modal = null;
+    $('#modal-root').innerHTML = '';
+    if (!state.drawerId) document.body.classList.remove('no-scroll');
+    if (state.lastFocus && document.contains(state.lastFocus)) {
+      try { state.lastFocus.focus({ preventScroll: true }); } catch { /* noop */ }
+    }
+  }
+
+  function searchMatches(query) {
+    const q = query.trim().toLowerCase();
+    if (!q) return state.signals;
+    return state.signals.filter((s) => {
+      const hay = [s.title, s.shortTitle, s.summary, s.location.name, s.location.region, domainOf(s).label, domainOf(s).en, s.source?.name].join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+  }
+
+  function searchResultsHtml(query) {
+    const results = searchMatches(query);
+    if (!results.length) {
+      return `<div class="search-empty"><strong>没有找到匹配的信号</strong><span>试试“芯片”“欧盟”“红海”“文化”或地点名称。</span></div>`;
+    }
+    return `<div class="search-hint">${query.trim() ? `找到 ${results.length} 条匹配信号` : `共 ${results.length} 条信号 · 点击定位到态势地图并选中`}</div>` + results.map((s) => {
+      const d = domainOf(s);
+      return `<button type="button" class="search-result domain-${s.domain}" data-search-id="${esc(s.id)}">
+        <span class="search-result-dot"></span>
+        <span class="search-result-main">
+          <span class="search-result-title">${esc(s.title)}</span>
+          <span class="search-result-meta">${esc(d.label)} · ${esc(s.location.name)} · ${esc(s.time)} · 关联 ${degreeOf(s.id)} 条</span>
+        </span>
+        <span class="search-result-weight">${s.weight}</span>
+      </button>`;
+    }).join('');
+  }
+
+  function renderModal() {
+    if (state.modal !== 'search') { $('#modal-root').innerHTML = ''; return; }
+    $('#modal-root').innerHTML = `<div class="overlay" id="search-overlay">
+      <section class="modal" role="dialog" aria-modal="true" aria-label="搜索信号">
+        <div class="modal-head">
+          <div class="search-input-wrap">
+            ${ICONS.search}
+            <input class="search-input" id="search-input" type="search" placeholder="搜索标题、摘要、地点或领域…" autocomplete="off" aria-label="搜索信号" value="${esc(state.searchQuery)}">
+          </div>
+          <button type="button" class="modal-close" id="search-close" aria-label="关闭搜索">${ICONS.close}</button>
+        </div>
+        <div class="search-results" id="search-results">${searchResultsHtml(state.searchQuery)}</div>
+      </section>
+    </div>`;
+    const overlay = $('#search-overlay');
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) { closeModal(); return; }
+      if (e.target.closest('#search-close')) { closeModal(); return; }
+      const result = e.target.closest('[data-search-id]');
+      if (result) {
+        const id = result.dataset.searchId;
+        state.selectedId = id;
+        persistSelected();
+        closeModal();
+        setView('map');
+        if (window.innerWidth > 760) {
+          state.pinnedMapCardId = id;
+          updateMapPopover();
+        } else {
+          showToast(`已选中 ${state.byId.get(id).shortTitle}，详情见下方`);
+        }
+      }
+    });
+    const input = $('#search-input');
+    input.addEventListener('input', () => {
+      state.searchQuery = input.value;
+      $('#search-results').innerHTML = searchResultsHtml(state.searchQuery);
+    });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const first = $('[data-search-id]', $('#search-results'));
+        if (first) first.click();
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Notifications popover
+     ------------------------------------------------------------------------ */
+
+  function markNotificationsRead() {
+    state.notificationsRead = true;
+    try { localStorage.setItem(LS.notify, '1'); } catch { /* noop */ }
+    syncTopbar();
+    renderNotifyPopover();
+    showToast('已全部标为已读');
+  }
+
+  function toggleNotify(e) {
+    if (e) e.stopPropagation();
+    state.notifyOpen = !state.notifyOpen;
+    syncTopbar();
+    renderNotifyPopover();
+  }
+
+  function closeNotify() {
+    if (!state.notifyOpen) return;
+    state.notifyOpen = false;
+    syncTopbar();
+    renderNotifyPopover();
+  }
+
+  function renderNotifyPopover() {
+    const root = $('#popover-root');
+    if (!root) return;
+    if (!state.notifyOpen || state.status !== 'ready') { root.innerHTML = ''; return; }
+    const meta = state.data.meta;
+    const info = countdownInfo();
+    const stats = snapshotStats();
+    root.innerHTML = `<div class="notify-popover" id="notify-popover" role="dialog" aria-label="通知">
+      <div class="notify-head"><h3>通知</h3><button type="button" class="btn btn-ghost btn-sm" data-notify-action="read">全部标为已读</button></div>
+      <div class="notify-list">
+        <button type="button" class="notify-item" data-notify-action="open-brief">
+          <span class="notify-dot"></span>
+          <span class="notify-body"><span class="notify-title">${esc(meta.snapshotLabel)} 快照已生成</span><span class="notify-desc">本轮 ${stats.signals} 条信号 · ${stats.edges} 条关联 · ${meta.isSampleData ? '示例数据' : '已核验'}</span></span>
+        </button>
+        <button type="button" class="notify-item" data-notify-action="open-map">
+          <span class="notify-dot"></span>
+          <span class="notify-body"><span class="notify-title">下一轮更新 ${formatUTC8(meta.nextUpdate, false)} (UTC+8)</span><span class="notify-desc" data-notify-countdown>${info.done ? '等待下一轮快照' : `距下次更新 ${formatCountdown(info.remaining)}`}</span></span>
+        </button>
+        <button type="button" class="notify-item" data-notify-action="open-source">
+          <span class="notify-dot${allVerified() ? '' : ' is-warn'}"></span>
+          <span class="notify-body"><span class="notify-title">${allVerified() ? '来源与原文链接已核验' : '来源与链接待补充'}</span><span class="notify-desc">${allVerified() ? `${state.signals.length} 条信号均已附来源网站、原文标题与链接，点击可查看原文。` : `${state.signals.length} 条信号的来源字段均为“待补充”，上线前须逐条核实。`}</span></span>
+        </button>
+      </div>
+      <div class="notify-foot">${esc(dataNote())}</div>
+    </div>`;
+    root.querySelector('.notify-popover').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const btn = e.target.closest('[data-notify-action]');
+      if (!btn) return;
+      const act = btn.dataset.notifyAction;
+      if (act === 'read') { markNotificationsRead(); return; }
+      if (act === 'open-brief') { closeNotify(); handleAction('open-brief', state.selectedId); return; }
+      if (act === 'open-map') { closeNotify(); setView('map'); return; }
+      if (act === 'open-source') {
+        markNotificationsRead();
+        const first = state.signals[0];
+        closeNotify();
+        if (first) openDrawer(first.id);
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Toast / announce / countdown tick
+     ------------------------------------------------------------------------ */
+
+  function announce(msg) {
+    const el = $('#sr-live');
+    if (!el) return;
+    el.textContent = '';
+    setTimeout(() => { el.textContent = msg; }, 20);
+  }
+
+  function showToast(msg) {
+    const root = $('#toast-root');
+    if (!root) return;
+    clearTimeout(state.toastTimer);
+    root.innerHTML = `<div class="toast">${esc(msg)}</div>`;
+    state.toastTimer = setTimeout(() => {
+      const t = root.querySelector('.toast');
+      if (t) t.classList.add('is-out');
+      setTimeout(() => { if (root.querySelector('.toast.is-out')) root.innerHTML = ''; }, 220);
+    }, 2600);
+  }
+
+  function tickClock() {
+    if (state.status !== 'ready' || !state.data) return;
+    const info = countdownInfo();
+    const cd = $('[data-countdown]');
+    if (cd) cd.textContent = info.done ? '00:00:00' : formatCountdown(info.remaining);
+    const fill = $('[data-cycle-fill]');
+    if (fill) fill.style.width = `${Math.round(info.progress * 100)}%`;
+    const pct = $('[data-cycle-percent]');
+    if (pct) pct.textContent = `${Math.round(info.progress * 100)}%`;
+    const elapsed = $('[data-cycle-elapsed]');
+    if (elapsed) elapsed.textContent = `本轮已进行 ${elapsedLabel()}`;
+    const noteCd = $('#notify-popover [data-notify-countdown]');
+    if (noteCd) noteCd.textContent = info.done ? '等待下一轮快照' : `距下次更新 ${formatCountdown(info.remaining)}`;
+  }
+
+  /* ------------------------------------------------------------------------
+     Global render & events
+     ------------------------------------------------------------------------ */
+
+  function render() {
+    syncTopbar();
+    $$('.view').forEach((panel) => {
+      const active = panel.dataset.viewPanel === state.view;
+      panel.hidden = !active;
+    });
+    const root = $(`[data-view-panel="${state.view}"]`);
+    if (!root) return;
+    if (state.status === 'loading') { root.innerHTML = renderLoading(state.view); return; }
+    if (state.status === 'error') { root.innerHTML = statePage('error'); bindStateActions(root); return; }
+    if (state.status === 'empty') { root.innerHTML = statePage('empty'); bindStateActions(root); return; }
+    if (state.view === 'map') renderMap();
+    else if (state.view === 'graph') renderGraph();
+    else renderBrief();
+  }
+
+  function bindStateActions(root) {
+    $$('[data-state-action="retry"]', root).forEach((btn) => btn.addEventListener('click', retryLoad));
+  }
+
+  function bindGlobalEvents() {
+    $$('.nav-tab').forEach((btn) => {
+      btn.addEventListener('click', () => setView(btn.dataset.nav));
+    });
+    $('#brand-link').addEventListener('click', (e) => { e.preventDefault(); setView('map'); });
+    $('#search-btn').addEventListener('click', openSearch);
+    $('#notify-btn').addEventListener('click', toggleNotify);
+    document.addEventListener('click', (e) => {
+      if (state.notifyOpen && !e.target.closest('#notify-popover') && !e.target.closest('#notify-btn')) closeNotify();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (state.drawerId) { closeDrawer(); return; }
+        if (state.modal) { closeModal(); return; }
+        if (state.notifyOpen) { closeNotify(); return; }
+        if (state.pinnedMapCardId || state.hoveredMapId) {
+          state.pinnedMapCardId = null;
+          state.hoveredMapId = null;
+          updateMapPopover();
+        }
+      }
+    });
+    window.addEventListener('hashchange', () => {
+      const v = location.hash.replace('#', '');
+      if (['map', 'graph', 'brief'].includes(v) && v !== state.view) setView(v, { hash: false });
+    });
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (state.view === 'graph' && state.status === 'ready') layoutGraph();
+        if (state.view === 'map') updateMapPopover();
+      }, 120);
+    });
+    setInterval(tickClock, 1000);
+  }
+
+  function init() {
+    readStored();
+    const params = new URLSearchParams(location.search);
+    state.preview = params.get('preview');
+    if (params.get('theme') === 'light') state.briefTheme = 'light';
+    const hashView = location.hash.replace('#', '');
+    if (['map', 'graph', 'brief'].includes(hashView)) state.view = hashView;
+    syncBodyTheme();
+    bindGlobalEvents();
+    loadData();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();

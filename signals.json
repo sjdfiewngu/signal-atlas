@@ -1,0 +1,539 @@
+{
+  "meta": {
+    "brand": "SIGNAL ATLAS",
+    "title": "全球战略资讯地图",
+    "snapshot": "2026-12-29T16:00:00+08:00",
+    "snapshotLabel": "快照 16:00 (UTC+8)",
+    "nextUpdate": "2026-12-30T00:00:00+08:00",
+    "cadenceHours": 12,
+    "updateWindowLabel": "每日 00:00 / 12:00",
+    "scheduleNote": "每日 00:00 / 12:00 自动更新 · 当前为 16:00 加更快照",
+    "previousSnapshotLabel": "上一快照 12:00 (UTC+8)",
+    "isSampleData": false,
+    "verified": true,
+    "verifiedAt": "2026-12-29T16:55:00+08:00",
+    "dataNote": "新闻事实、摘要与数字来自所列来源网站，已于 2026-12-29 核验；权重、关联强度与较上一快照升降为 SIGNAL ATLAS 编辑部判断，不构成投资建议。"
+  },
+  "domains": {
+    "politics": {
+      "label": "政治",
+      "en": "POLITICS",
+      "color": "#FF6B4F",
+      "colorSoft": "#FF8C74"
+    },
+    "economy": {
+      "label": "经济",
+      "en": "ECONOMY",
+      "color": "#F5C451",
+      "colorSoft": "#F7CE6B"
+    },
+    "tech": {
+      "label": "科技",
+      "en": "TECHNOLOGY",
+      "color": "#53E0C2",
+      "colorSoft": "#6BE6CC"
+    },
+    "culture": {
+      "label": "文化",
+      "en": "CULTURE",
+      "color": "#B596FF",
+      "colorSoft": "#C1A6FF"
+    }
+  },
+  "signals": [
+    {
+      "id": "moore-threads",
+      "domain": "tech",
+      "title": "摩尔线程发布“庐山”工程，旗舰 GPU MTT S6000 亮相",
+      "shortTitle": "庐山GPU工程",
+      "summary": "12月29日，摩尔线程在北京举行 2026 MUSA 开发者大会，宣布全国产化“庐山”工程，覆盖芯片设计、晶圆制造、封测、模组、整机、超节点与智算集群。公司发布旗舰 GPU MTT S6000（AI 算力为上代 S5000 的 3 倍）、C256 超节点及夸娥十万卡集群方案（240 EFLOPS，稳定性预计超 95%）。",
+      "weight": 96,
+      "previousWeight": 88,
+      "time": "14:56",
+      "publishedAt": "2026-12-29T14:56:00+08:00",
+      "location": {
+        "name": "北京",
+        "region": "东亚",
+        "lat": 39.9042,
+        "lon": 116.4074,
+        "labelSide": "left"
+      },
+      "source": {
+        "name": "科创板日报",
+        "url": "https://www.chinastarmarket.cn/detail/2575576",
+        "verified": true,
+        "articleTitle": "摩尔线程官宣全国产化“庐山”工程 新一代GPU支撑“国芯训国模”落地"
+      },
+      "weightBreakdown": [
+        {
+          "label": "信源密度",
+          "score": 38,
+          "max": 40
+        },
+        {
+          "label": "政策影响",
+          "score": 34,
+          "max": 35
+        },
+        {
+          "label": "市场敏感度",
+          "score": 24,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "us-chip-act",
+          "strength": 3,
+          "label": "先进算力"
+        },
+        {
+          "id": "deepseek-huawei",
+          "strength": 3,
+          "label": "国产算力"
+        },
+        {
+          "id": "hollywood-boxoffice",
+          "strength": 1,
+          "label": "渲染与内容"
+        },
+        {
+          "id": "eu-ev-rules",
+          "strength": 1,
+          "label": "产业政策"
+        },
+        {
+          "id": "boj-minutes",
+          "strength": 1,
+          "label": "设备协同"
+        }
+      ]
+    },
+    {
+      "id": "us-chip-act",
+      "domain": "politics",
+      "title": "美《2026年出口管制现代化法案》将不经签署自动生效",
+      "shortTitle": "美芯片管制法案",
+      "summary": "美国参议院12月20日一致通过、众议院12月21日以331票赞成通过《2026年出口管制现代化法案》。特朗普12月27日表示不会签署但也不会阻止其生效，法案将不经总统签字自动生效。根据法案，英伟达更先进 Blackwell 系列对华出口受限，部分许可须提前15天向国会通报；管制还延伸至第三方转运与云端算力服务。",
+      "weight": 94,
+      "previousWeight": 90,
+      "time": "09:07",
+      "publishedAt": "2026-12-29T09:07:45+08:00",
+      "location": {
+        "name": "华盛顿",
+        "region": "北美",
+        "lat": 38.9072,
+        "lon": -77.0369,
+        "labelSide": "left"
+      },
+      "source": {
+        "name": "中国日报中文网",
+        "url": "https://ex.chinadaily.com.cn/exchange/partners/82/rss/channel/cn/columns/sz8srm/stories/WS6b3307f8e4b0e14252fd3c45.html",
+        "verified": true,
+        "articleTitle": "芯片法案背后藏着哪些博弈"
+      },
+      "weightBreakdown": [
+        {
+          "label": "信源密度",
+          "score": 36,
+          "max": 40
+        },
+        {
+          "label": "政策影响",
+          "score": 35,
+          "max": 35
+        },
+        {
+          "label": "市场敏感度",
+          "score": 23,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "moore-threads",
+          "strength": 3,
+          "label": "先进算力"
+        },
+        {
+          "id": "deepseek-huawei",
+          "strength": 3,
+          "label": "出口管制"
+        },
+        {
+          "id": "eu-ev-rules",
+          "strength": 2,
+          "label": "盟友协调"
+        },
+        {
+          "id": "india-sugar",
+          "strength": 1,
+          "label": "贸易环境"
+        }
+      ]
+    },
+    {
+      "id": "boj-minutes",
+      "domain": "economy",
+      "title": "日本央行纪要警示暂缓加息风险，日元逼近162关口",
+      "shortTitle": "日银纪要预警",
+      "summary": "日本央行12月会议意见摘要显示，多名政策委员提及日元走弱带来的通胀风险；一名委员指出，随着美联储和欧洲央行转向加息，日元面临贬值压力，并称“此次会议若暂缓加息，风险很大”。12月29日亚洲时段，美元兑日元报162.76附近。",
+      "weight": 91,
+      "previousWeight": 86,
+      "time": "07:53",
+      "publishedAt": "2026-12-29T07:53:18+08:00",
+      "location": {
+        "name": "东京",
+        "region": "东亚",
+        "lat": 35.6762,
+        "lon": 139.6503,
+        "labelSide": "right"
+      },
+      "source": {
+        "name": "新华财经 · 中国金融信息网",
+        "url": "https://www.cnfin.com/yw-lb/detail/20261229/4514997_1.html",
+        "verified": true,
+        "articleTitle": "国际金融市场早知道：12月29日"
+      },
+      "weightBreakdown": [
+        {
+          "label": "信源密度",
+          "score": 35,
+          "max": 40
+        },
+        {
+          "label": "政策影响",
+          "score": 33,
+          "max": 35
+        },
+        {
+          "label": "市场敏感度",
+          "score": 23,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "moore-threads",
+          "strength": 1,
+          "label": "设备协同"
+        },
+        {
+          "id": "india-sugar",
+          "strength": 2,
+          "label": "食品通胀"
+        },
+        {
+          "id": "eu-ev-rules",
+          "strength": 1,
+          "label": "贸易汇率"
+        }
+      ]
+    },
+    {
+      "id": "eu-ev-rules",
+      "domain": "politics",
+      "title": "欧盟电动汽车“欧洲制造”规则谈判破裂",
+      "shortTitle": "欧盟电车规则",
+      "summary": "欧盟成员国未能就《工业加速器法案》中的电动汽车“欧洲制造”规则达成一致，12月21日大使级讨论仅数分钟便告结束，谈判推迟至2027年。草案要求汽车零部件（不含电池）价值的70%须在欧盟或伙伴国生产，约70%在欧销售的电动汽车无法获得相关补贴。",
+      "weight": 87,
+      "previousWeight": 92,
+      "time": "15:37",
+      "publishedAt": "2026-12-29T15:37:00+08:00",
+      "location": {
+        "name": "布鲁塞尔",
+        "region": "欧洲",
+        "lat": 50.8503,
+        "lon": 4.3517,
+        "labelSide": "top"
+      },
+      "source": {
+        "name": "第一财经",
+        "url": "https://cacs.mofcom.gov.cn/article/flfwpt/jyjdy/cgal/202612/190160.html",
+        "verified": true,
+        "articleTitle": "讨论数分钟即散场，欧盟电动汽车“欧洲制造”规则谈判破裂"
+      },
+      "weightBreakdown": [
+        {
+          "label": "信源密度",
+          "score": 34,
+          "max": 40
+        },
+        {
+          "label": "政策影响",
+          "score": 32,
+          "max": 35
+        },
+        {
+          "label": "市场敏感度",
+          "score": 21,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "moore-threads",
+          "strength": 1,
+          "label": "产业政策"
+        },
+        {
+          "id": "us-chip-act",
+          "strength": 2,
+          "label": "盟友协调"
+        },
+        {
+          "id": "boj-minutes",
+          "strength": 1,
+          "label": "贸易汇率"
+        },
+        {
+          "id": "korea-china-culture",
+          "strength": 1,
+          "label": "市场准入"
+        },
+        {
+          "id": "india-sugar",
+          "strength": 1,
+          "label": "贸易规则"
+        }
+      ]
+    },
+    {
+      "id": "hollywood-boxoffice",
+      "domain": "culture",
+      "title": "《复仇者联盟5》蝉联北美周末票房，迪士尼全球票房破60亿美元",
+      "shortTitle": "北美圣诞档",
+      "summary": "《复仇者联盟5：毁灭之日》上映第二个周末北美票房约1.18亿美元，全球累计15.45亿美元；《勇敢者游戏：失控世界》开画约5600万美元。圣诞周末北美大盘预计2.752亿美元，为影史第二高；迪士尼2026年全球票房突破60亿美元，成为今年首家达此里程碑的制片厂。",
+      "weight": 84,
+      "previousWeight": 78,
+      "time": "12-28",
+      "publishedAt": "2026-12-28T06:45:35+00:00",
+      "location": {
+        "name": "洛杉矶",
+        "region": "北美",
+        "lat": 34.0522,
+        "lon": -118.2437,
+        "labelSide": "bottom"
+      },
+      "source": {
+        "name": "The Hollywood Reporter",
+        "url": "https://www.hollywoodreporter.com/dailyedition/28-12-2026/1236786330",
+        "verified": true,
+        "articleTitle": "‘Jumanji’ Devours Second-Best Franchise Opening With $56M as ‘Doomsday’ Hits $1.5B Globally"
+      },
+      "weightBreakdown": [
+        {
+          "label": "信源密度",
+          "score": 37,
+          "max": 40
+        },
+        {
+          "label": "政策影响",
+          "score": 23,
+          "max": 35
+        },
+        {
+          "label": "市场敏感度",
+          "score": 24,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "moore-threads",
+          "strength": 1,
+          "label": "渲染与内容"
+        },
+        {
+          "id": "korea-china-culture",
+          "strength": 2,
+          "label": "亚洲内容"
+        },
+        {
+          "id": "deepseek-huawei",
+          "strength": 1,
+          "label": "AI 叙事"
+        }
+      ]
+    },
+    {
+      "id": "deepseek-huawei",
+      "domain": "tech",
+      "title": "DeepSeek 等中国 AI 企业加速转向华为芯片训练与推理",
+      "shortTitle": "昇腾集结AI",
+      "summary": "《日经中文网》12月29日报道，DeepSeek 12月14日发布的 V4.1 Flash 改进版在训练环节同时使用英伟达与华为芯片，此前华为芯片仅用于推理；月之暗面 Kimi K3.2 Flash、MiniMax M4 也完成华为芯片推理适配。华为轮值董事长徐直军称 2026 年昇腾出货量已突破 100 万颗；受订单带动，中芯国际第三季度工厂开工率达 97%。",
+      "weight": 81,
+      "previousWeight": 74,
+      "time": "14:59",
+      "publishedAt": "2026-12-29T14:59:24+08:00",
+      "location": {
+        "name": "深圳",
+        "region": "华南",
+        "lat": 22.5431,
+        "lon": 114.0579,
+        "labelSide": "bottom"
+      },
+      "source": {
+        "name": "IT之家",
+        "url": "https://m.ithome.com/html/1049101.htm",
+        "verified": true,
+        "articleTitle": "日媒称中国 AI 向华为半导体集结：昇腾代工厂开工率达 97%，明年出货目标超 200 万颗"
+      },
+      "weightBreakdown": [
+        {
+          "label": "信源密度",
+          "score": 34,
+          "max": 40
+        },
+        {
+          "label": "政策影响",
+          "score": 26,
+          "max": 35
+        },
+        {
+          "label": "市场敏感度",
+          "score": 21,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "moore-threads",
+          "strength": 3,
+          "label": "国产算力"
+        },
+        {
+          "id": "us-chip-act",
+          "strength": 3,
+          "label": "出口管制"
+        },
+        {
+          "id": "hollywood-boxoffice",
+          "strength": 1,
+          "label": "AI 叙事"
+        },
+        {
+          "id": "korea-china-culture",
+          "strength": 1,
+          "label": "内容生态"
+        }
+      ]
+    },
+    {
+      "id": "korea-china-culture",
+      "domain": "culture",
+      "title": "韩国成立“韩中文化合作协调工作组”",
+      "shortTitle": "韩中文化工作组",
+      "summary": "韩国文化体育观光部12月29日成立“韩中文化合作协调工作组”并召开首次会议，由长官姜由桢任组长，电影、动漫、游戏、音乐、出版、旅游及经贸专家参与。借韩中自贸协定第二阶段谈判实质完成之机，韩方将讨论扩大文化内容与旅游企业进入中国市场的机会。",
+      "weight": 76,
+      "previousWeight": 79,
+      "time": "15:30",
+      "publishedAt": "2026-12-29T15:30:00+08:00",
+      "location": {
+        "name": "首尔",
+        "region": "东亚",
+        "lat": 37.5665,
+        "lon": 126.978,
+        "labelSide": "bottom"
+      },
+      "source": {
+        "name": "韩联社",
+        "url": "https://cn.yna.co.kr/view/ACK20261229002400881",
+        "verified": true,
+        "articleTitle": "韩国成立专门工作组推动韩中文化合作发展"
+      },
+      "weightBreakdown": [
+        {
+          "label": "信源密度",
+          "score": 35,
+          "max": 40
+        },
+        {
+          "label": "政策影响",
+          "score": 23,
+          "max": 35
+        },
+        {
+          "label": "市场敏感度",
+          "score": 18,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "eu-ev-rules",
+          "strength": 1,
+          "label": "市场准入"
+        },
+        {
+          "id": "hollywood-boxoffice",
+          "strength": 2,
+          "label": "亚洲内容"
+        },
+        {
+          "id": "deepseek-huawei",
+          "strength": 1,
+          "label": "内容生态"
+        }
+      ]
+    },
+    {
+      "id": "india-sugar",
+      "domain": "economy",
+      "title": "印度加速免税进口原糖，本季进口量或达300万吨",
+      "shortTitle": "印度糖进口",
+      "summary": "受国际糖价回落与国内减产推动，印度贸易商已在免税配额下采购70万至80万吨原糖，其中约40万吨到港；本榨季进口总量最高可能达300万吨。印度政府已将免税进口窗口延长至2027年7月，ISMA 预计2026/27榨季净产量同比下降约5%至2650万吨。",
+      "weight": 71,
+      "previousWeight": 68,
+      "time": "15:07",
+      "publishedAt": "2026-12-29T15:07:53+08:00",
+      "location": {
+        "name": "孟买",
+        "region": "南亚",
+        "lat": 19.076,
+        "lon": 72.8777,
+        "labelSide": "bottom"
+      },
+      "source": {
+        "name": "新浪财经 · 环球市场播报",
+        "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-29/doc-inkfurph9843342.shtml",
+        "verified": true,
+        "articleTitle": "印度糖厂加速免税进口原糖以弥补国内减产缺口"
+      },
+      "weightBreakdown": [
+        {
+          "label": "信源密度",
+          "score": 31,
+          "max": 40
+        },
+        {
+          "label": "政策影响",
+          "score": 20,
+          "max": 35
+        },
+        {
+          "label": "市场敏感度",
+          "score": 20,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "us-chip-act",
+          "strength": 1,
+          "label": "贸易环境"
+        },
+        {
+          "id": "boj-minutes",
+          "strength": 2,
+          "label": "食品通胀"
+        },
+        {
+          "id": "eu-ev-rules",
+          "strength": 1,
+          "label": "贸易规则"
+        }
+      ]
+    }
+  ]
+}
