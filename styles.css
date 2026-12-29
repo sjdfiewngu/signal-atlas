@@ -613,6 +613,28 @@ a.source-link:hover { border-color: color-mix(in srgb, var(--dom) 48%, var(--lin
 .map-marker.is-selected .marker-label {
   border-color: color-mix(in srgb, var(--dom) 55%, var(--line));
 }
+.marker-label.is-label-hidden { display: none; }
+.map-marker.is-clustered { display: none; }
+.marker-cluster {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+  background: var(--focus);
+  color: #07100e;
+  font-family: var(--font-num);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
 .marker-label.side-top { left: 50%; bottom: calc(100% + 1px); transform: translateX(-50%); }
 .marker-label.side-bottom { left: 50%; top: calc(100% + 1px); transform: translateX(-50%); }
 .marker-label.side-left { right: calc(100% + 1px); top: 50%; transform: translateY(-50%); }
@@ -868,6 +890,7 @@ a.source-link:hover { border-color: color-mix(in srgb, var(--dom) 48%, var(--lin
   max-width: 100%;
   overflow-wrap: anywhere;
   word-break: break-word;
+  text-wrap: balance;
 }
 .graph-node.tier-xl { padding: 12px; gap: 4px; }
 .graph-node.tier-xl .node-weight { font-size: 38px; }
@@ -1479,6 +1502,20 @@ body.brief-light .drawer-overlay { background: rgba(30, 36, 28, 0.42); }
   .hero-title { font-size: 25px; }
   .brief-grid { grid-template-columns: minmax(0, 1fr); }
   .skeleton-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (min-width: 761px) and (max-width: 1180px) {
+  .graph-node { padding: 4px; gap: 1px; }
+  .graph-node.tier-xl { padding: 8px; }
+  .graph-node.tier-xl .node-weight { font-size: 30px; }
+  .graph-node.tier-xl .node-title { font-size: 12px; line-height: 1.25; }
+  .graph-node.tier-l .node-weight { font-size: 24px; }
+  .graph-node.tier-l .node-title { font-size: 12px; line-height: 1.22; }
+  .graph-node.tier-m .node-weight { font-size: 19px; }
+  .graph-node.tier-m .node-title { font-size: 12px; line-height: 1.2; }
+  .graph-node.tier-s { padding: 3px; }
+  .graph-node.tier-s .node-weight { font-size: 16px; }
+  .graph-node.tier-s .node-title { font-size: 12px; line-height: 1.2; }
 }
 
 @media (max-width: 760px) {

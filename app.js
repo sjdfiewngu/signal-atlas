@@ -8,19 +8,7 @@
 
   const DOMAIN_KEYS = ['politics', 'economy', 'tech', 'culture'];
   const MAP = { W: 1140, H: 520, LON0: -170, LON1: 180, LAT0: 78, LAT1: -58, OX: 4, OY: 10, COLS: 64, ROWS: 33, HEX_W: 17.68, ROW_H: 15.3 };
-  const GRAPH = {
-    W: 1000, H: 620,
-    base: {
-      'moore-threads': { x: 500, y: 310, r: 118 },
-      'us-chip-act': { x: 230, y: 180, r: 98 },
-      'boj-minutes': { x: 760, y: 190, r: 92 },
-      'eu-ev-rules': { x: 205, y: 440, r: 82 },
-      'hollywood-boxoffice': { x: 895, y: 350, r: 74 },
-      'deepseek-huawei': { x: 720, y: 490, r: 78 },
-      'korea-china-culture': { x: 405, y: 535, r: 66 },
-      'india-sugar': { x: 900, y: 520, r: 58 }
-    }
-  };
+  const GRAPH = { W: 1000, H: 980, GAP: 12, R_MIN: 44, R_MAX: 84, INNER_RX: 250, INNER_RY: 290, OUTER_RX: 440, OUTER_RY: 420 };
   const LS = { selected: 'signal-atlas-selected', briefTheme: 'signal-atlas-brief-theme', notify: 'signal-atlas-notify-read' };
 
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -500,7 +488,7 @@
     const minW = Math.min(...state.signals.map((s) => s.weight));
     const maxW = Math.max(...state.signals.map((s) => s.weight));
     if (maxW === minW) return 16;
-    return 10 + ((weight - minW) / (maxW - minW)) * 12;
+    return 8 + ((weight - minW) / (maxW - minW)) * 10;
   }
 
   function markerLabelSide(signal) {
@@ -519,7 +507,7 @@
       const selected = sig.id === state.selectedId;
       const d = domainOf(sig);
       const side = markerLabelSide(sig);
-      return `<button type="button" class="map-marker domain-${sig.domain}${selected ? ' is-selected' : ''}" style="left:${p.xPct.toFixed(3)}%;top:${p.yPct.toFixed(3)}%;--dot:${markerSize(sig.weight).toFixed(1)}px;--wz:${Math.round(sig.weight / 10)}" data-map-marker="${esc(sig.id)}" aria-pressed="${selected}" aria-label="${esc(sig.title)}，${esc(d.label)}，权重 ${sig.weight}，${esc(sig.location.name)}。点击查看卡片并选中">
+      return `<button type="button" class="map-marker domain-${sig.domain}${selected ? ' is-selected' : ''}" style="left:${p.xPct.toFixed(3)}%;top:${p.yPct.toFixed(3)}%;--dot:${markerSize(sig.weight).toFixed(1)}px;--wz:${Math.round(sig.weight / 10)}" data-map-marker="${esc(sig.id)}" data-weight="${sig.weight}" data-px="${p.xPct.toFixed(3)}" data-py="${p.yPct.toFixed(3)}" aria-pressed="${selected}" aria-label="${esc(sig.title)}，${esc(d.label)}，权重 ${sig.weight}，${esc(sig.location.name)}。点击查看卡片并选中">
         <span class="marker-dot" aria-hidden="true"></span>
         <span class="marker-label side-${esc(side)}">${esc(sig.shortTitle)}</span>
       </button>`;
@@ -592,6 +580,116 @@
       if (scrollEl) scrollEl.scrollLeft = prevScroll;
     }
     if (state.pinnedMapCardId || state.hoveredMapId) updateMapPopover();
+    requestAnimationFrame(() => { relaxMapMarkers(); layoutMapLabels(); layoutMapClusters(); });
+  }
+
+  // Nudge dots apart when two cities project very close (e.g. Brussels / Paris) so both stay legible.
+  function relaxMapMarkers() {
+    const stage = $('#map-stage');
+    if (!stage) return;
+    const markers = $$('.map-marker', stage);
+    markers.forEach((m) => {
+      m.style.left = `${m.dataset.px}%`;
+      m.style.top = `${m.dataset.py}%`;
+    });
+    if (window.innerWidth <= 760) return;
+    const rect = stage.getBoundingClientRect();
+    if (!rect.width) return;
+    const W = rect.width, H = rect.height;
+    const items = markers.map((m) => {
+      const dot = parseFloat(getComputedStyle(m).getPropertyValue('--dot')) || 12;
+      const bx = (Number(m.dataset.px) / 100) * W;
+      const by = (Number(m.dataset.py) / 100) * H;
+      return { m, bx, by, x: bx, y: by, r: dot / 2 };
+    });
+    for (let iter = 0; iter < 80; iter += 1) {
+      for (let i = 0; i < items.length; i += 1) {
+        for (let j = i + 1; j < items.length; j += 1) {
+          const a = items[i], b = items[j];
+          let dx = b.x - a.x, dy = b.y - a.y;
+          let d = Math.hypot(dx, dy);
+          const minD = a.r + b.r + 4;
+          if (d >= minD) continue;
+          if (!d) { dx = 0.01; dy = 0.01; d = 0.014; }
+          const ux = dx / d, uy = dy / d, push = (minD - d) / 2;
+          a.x -= ux * push; a.y -= uy * push;
+          b.x += ux * push; b.y += uy * push;
+        }
+      }
+      items.forEach((it) => {
+        it.x += (it.bx - it.x) * 0.04;
+        it.y += (it.by - it.y) * 0.04;
+        it.x = clamp(it.x, it.r + 6, W - it.r - 6);
+        it.y = clamp(it.y, it.r + 6, H - it.r - 6);
+      });
+    }
+    items.forEach((it) => {
+      it.m.style.left = `${((it.x / W) * 100).toFixed(3)}%`;
+      it.m.style.top = `${((it.y / H) * 100).toFixed(3)}%`;
+    });
+  }
+
+  // Keep only non-overlapping short labels on desktop (selected + higher weights win);
+  // the full headline always stays available in the card, tooltip and aria-label.
+  function layoutMapLabels() {
+    const stage = $('#map-stage');
+    if (!stage) return;
+    const items = $$('.map-marker', stage).map((marker) => ({
+      marker,
+      label: $('.marker-label', marker),
+      selected: marker.classList.contains('is-selected'),
+      weight: Number(marker.dataset.weight) || 0
+    })).filter((x) => x.label);
+    if (!items.length) return;
+    items.forEach((x) => x.label.classList.remove('is-label-hidden'));
+    if (window.innerWidth <= 760) return;
+    const stageRect = stage.getBoundingClientRect();
+    const ordered = [...items].sort((a, b) => Number(b.selected) - Number(a.selected) || b.weight - a.weight);
+    const kept = [];
+    ordered.forEach((item) => {
+      const r = item.label.getBoundingClientRect();
+      if (!r.width) return;
+      const box = { l: r.left - 4, t: r.top - 4, r: r.right + 4, b: r.bottom + 4 };
+      const collide = kept.some((k) => box.l < k.r && box.r > k.l && box.t < k.b && box.b > k.t);
+      const outside = box.l < stageRect.left || box.r > stageRect.right || box.t < stageRect.top || box.b > stageRect.bottom;
+      if (!item.selected && (collide || outside)) item.label.classList.add('is-label-hidden');
+      else kept.push(box);
+    });
+  }
+
+  // On narrow screens, markers that would sit on top of each other collapse into the
+  // heaviest one with a "+N" badge; every signal stays selectable from the list below.
+  function layoutMapClusters() {
+    const stage = $('#map-stage');
+    if (!stage) return;
+    const markers = $$('.map-marker', stage);
+    markers.forEach((m) => {
+      m.classList.remove('is-clustered');
+      const old = $('.marker-cluster', m);
+      if (old) old.remove();
+    });
+    if (window.innerWidth > 760) return;
+    const items = markers.map((m) => {
+      const rect = m.getBoundingClientRect();
+      return {
+        m, x: rect.left + rect.width / 2, y: rect.top + rect.height / 2, r: rect.width / 2,
+        selected: m.classList.contains('is-selected'), weight: Number(m.dataset.weight) || 0, count: 0
+      };
+    }).sort((a, b) => Number(b.selected) - Number(a.selected) || b.weight - a.weight);
+    const kept = [];
+    items.forEach((item) => {
+      const hit = kept.find((k) => Math.hypot(k.x - item.x, k.y - item.y) < k.r + item.r + 1);
+      if (hit) { hit.count += 1; item.m.classList.add('is-clustered'); }
+      else kept.push(item);
+    });
+    kept.forEach((k) => {
+      if (!k.count) return;
+      const badge = document.createElement('span');
+      badge.className = 'marker-cluster';
+      badge.setAttribute('aria-hidden', 'true');
+      badge.textContent = `+${k.count}`;
+      k.m.appendChild(badge);
+    });
   }
 
   function renderSourceDirectory() {
@@ -830,15 +928,77 @@
     const ws = state.signals.map((s) => s.weight);
     const minW = Math.min(...ws);
     const maxW = Math.max(...ws);
-    if (maxW === minW) return 84;
-    return 60 + ((weight - minW) / (maxW - minW)) * 52;
+    if (maxW === minW) return (GRAPH.R_MIN + GRAPH.R_MAX) / 2;
+    return GRAPH.R_MIN + ((weight - minW) / (maxW - minW)) * (GRAPH.R_MAX - GRAPH.R_MIN);
   }
 
-  function tierFor(baseR) {
-    if (baseR >= 110) return 'xl';
-    if (baseR >= 90) return 'l';
-    if (baseR >= 72) return 'm';
+  function tierFor(r) {
+    if (r >= 80) return 'xl';
+    if (r >= 60) return 'l';
+    if (r >= 50) return 'm';
     return 's';
+  }
+
+  // Deterministic ring layout in base coordinates (1000×620), independent of signal ids:
+  // rank 1 at the centre, next 5 on the inner ring, the rest on the outer ring,
+  // then a short collision-relaxation pass keeps a clear gap between every pair of circles.
+  function graphLayoutBase() {
+    const nodes = state.signals.map((sg) => ({ id: sg.id, r: graphRadius(sg.weight) }));
+    const n = nodes.length;
+    const W = GRAPH.W, H = GRAPH.H, cx = W / 2, cy = H / 2, GAP = GRAPH.GAP;
+    const pos = new Map();
+    if (!n) return pos;
+    const targets = new Map();
+    const innerCount = Math.min(5, n - 1);
+    const outerCount = Math.max(0, n - 1 - innerCount);
+    nodes.forEach((node, i) => {
+      if (i === 0) { targets.set(node.id, { x: cx, y: cy }); return; }
+      if (i <= innerCount) {
+        const a = -Math.PI / 2 + ((i - 1) * 2 * Math.PI) / innerCount;
+        targets.set(node.id, { x: cx + Math.cos(a) * GRAPH.INNER_RX, y: cy + Math.sin(a) * GRAPH.INNER_RY });
+      } else {
+        const k = i - 1 - innerCount;
+        const a = -Math.PI / 2 + ((k + 0.5) * 2 * Math.PI) / outerCount;
+        targets.set(node.id, { x: cx + Math.cos(a) * GRAPH.OUTER_RX, y: cy + Math.sin(a) * GRAPH.OUTER_RY });
+      }
+    });
+    nodes.forEach((node) => {
+      const t = targets.get(node.id);
+      pos.set(node.id, {
+        x: clamp(t.x, node.r + 10, W - node.r - 10),
+        y: clamp(t.y, node.r + 10, H - node.r - 10),
+        r: node.r,
+        tier: tierFor(node.r)
+      });
+    });
+    for (let iter = 0; iter < 320; iter += 1) {
+      for (let i = 0; i < n; i += 1) {
+        for (let j = i + 1; j < n; j += 1) {
+          const A = nodes[i], B = nodes[j];
+          const a = pos.get(A.id), b = pos.get(B.id);
+          let dx = b.x - a.x, dy = b.y - a.y;
+          let d = Math.hypot(dx, dy);
+          const minD = A.r + B.r + GAP;
+          if (d >= minD) continue;
+          if (!d) { dx = 0.01; dy = 0.01; d = 0.014; }
+          const ux = dx / d, uy = dy / d, push = minD - d;
+          if (i === 0) { b.x += ux * push; b.y += uy * push; }
+          else {
+            a.x -= (ux * push) / 2; a.y -= (uy * push) / 2;
+            b.x += (ux * push) / 2; b.y += (uy * push) / 2;
+          }
+        }
+      }
+      nodes.forEach((node, i) => {
+        if (i === 0) return;
+        const p = pos.get(node.id), t = targets.get(node.id);
+        p.x += (t.x - p.x) * 0.025;
+        p.y += (t.y - p.y) * 0.025;
+        p.x = clamp(p.x, node.r + 10, W - node.r - 10);
+        p.y = clamp(p.y, node.r + 10, H - node.r - 10);
+      });
+    }
+    return pos;
   }
 
   function renderGraph() {
@@ -1001,10 +1161,11 @@
       H = Math.round(W * (GRAPH.H / GRAPH.W));
       stage.style.height = `${H}px`;
       const scale = W / GRAPH.W;
+      const base = graphLayoutBase();
       state.signals.forEach((sig) => {
-        const b = GRAPH.base[sig.id] || { x: 500, y: 310 };
-        const r = graphRadius(sig.weight);
-        positions.set(sig.id, { x: b.x * scale, y: b.y * scale, r: r * scale, tier: tierFor(r) });
+        const p = base.get(sig.id);
+        if (!p) return;
+        positions.set(sig.id, { x: p.x * scale, y: p.y * scale, r: p.r * scale, tier: p.tier });
       });
     } else {
       H = 440;
@@ -1747,7 +1908,7 @@
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
         if (state.view === 'graph' && state.status === 'ready') layoutGraph();
-        if (state.view === 'map') updateMapPopover();
+        if (state.view === 'map') { updateMapPopover(); relaxMapMarkers(); layoutMapLabels(); layoutMapClusters(); }
       }, 120);
     });
     bindFactorTips();

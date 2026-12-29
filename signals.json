@@ -2,16 +2,16 @@
   "meta": {
     "brand": "SIGNAL ATLAS",
     "title": "全球战略资讯地图",
-    "snapshot": "2026-12-29T16:00:00+08:00",
-    "snapshotLabel": "快照 16:00 (UTC+8)",
+    "snapshot": "2026-12-29T18:00:00+08:00",
+    "snapshotLabel": "快照 18:00 (UTC+8)",
     "nextUpdate": "2026-12-30T00:00:00+08:00",
     "cadenceHours": 12,
     "updateWindowLabel": "每日 00:00 / 12:00",
-    "scheduleNote": "每日 00:00 / 12:00 自动更新 · 当前为 16:00 加更快照",
+    "scheduleNote": "每日 00:00 / 12:00 自动更新 · 当前为 18:00 加更快照",
     "previousSnapshotLabel": "上一快照 12:00 (UTC+8)",
     "isSampleData": false,
     "verified": true,
-    "verifiedAt": "2026-12-29T16:55:00+08:00",
+    "verifiedAt": "2026-12-29T18:45:00+08:00",
     "dataNote": "新闻事实、摘要与数字来自所列来源网站，已于 2026-12-29 核验；权重 = 信源充分度（按来源属性算出）+ 政策影响 + 市场敏感度（后两项由编辑部按锚点评分），不构成投资建议。",
     "scoring": {
       "formula": "权重 = 信源充分度(/40) + 政策影响(/35) + 市场敏感度(/25)，满分 100",
@@ -276,6 +276,11 @@
           "id": "boj-minutes",
           "strength": 1,
           "label": "设备协同"
+        },
+        {
+          "id": "italy-ai-gigafactory",
+          "strength": 2,
+          "label": "算力基建"
         }
       ]
     },
@@ -348,6 +353,16 @@
           "id": "india-sugar",
           "strength": 1,
           "label": "贸易环境"
+        },
+        {
+          "id": "africa-yearbook",
+          "strength": 2,
+          "label": "关键矿产"
+        },
+        {
+          "id": "italy-ai-gigafactory",
+          "strength": 1,
+          "label": "算力主权"
         }
       ]
     },
@@ -415,6 +430,16 @@
           "id": "eu-ev-rules",
           "strength": 1,
           "label": "贸易汇率"
+        },
+        {
+          "id": "brazil-focus",
+          "strength": 1,
+          "label": "货币政策"
+        },
+        {
+          "id": "israel-protests",
+          "strength": 1,
+          "label": "避险情绪"
         }
       ]
     },
@@ -492,6 +517,11 @@
           "id": "india-sugar",
           "strength": 1,
           "label": "贸易规则"
+        },
+        {
+          "id": "uae-gdp-outlook",
+          "strength": 2,
+          "label": "能源成本"
         }
       ]
     },
@@ -559,6 +589,16 @@
           "id": "deepseek-huawei",
           "strength": 1,
           "label": "AI 叙事"
+        },
+        {
+          "id": "nollywood-bon",
+          "strength": 2,
+          "label": "流媒体发行"
+        },
+        {
+          "id": "paris-opera-strike",
+          "strength": 1,
+          "label": "假日文化消费"
         }
       ]
     },
@@ -631,6 +671,11 @@
           "id": "korea-china-culture",
           "strength": 1,
           "label": "内容生态"
+        },
+        {
+          "id": "totvs-ai-loan",
+          "strength": 1,
+          "label": "AI 应用"
         }
       ]
     },
@@ -698,6 +743,16 @@
           "id": "deepseek-huawei",
           "strength": 1,
           "label": "内容生态"
+        },
+        {
+          "id": "nollywood-bon",
+          "strength": 2,
+          "label": "内容产业"
+        },
+        {
+          "id": "paris-opera-strike",
+          "strength": 1,
+          "label": "文化产业"
         }
       ]
     },
@@ -765,6 +820,527 @@
           "id": "eu-ev-rules",
           "strength": 1,
           "label": "贸易规则"
+        },
+        {
+          "id": "africa-yearbook",
+          "strength": 1,
+          "label": "粮食与农业"
+        }
+      ]
+    },
+    {
+      "id": "africa-yearbook",
+      "domain": "politics",
+      "title": "新华社年终报道：非洲在动荡中承压，在变局中寻路",
+      "shortTitle": "非洲变局中寻路",
+      "summary": "新华社内罗毕12月29日电，2026年非洲面临非洲之角紧张、苏丹战事延宕、萨赫勒安全形势严峻、刚果（金）东部冲突反复、埃博拉疫情与超强厄尔尼诺叠加等多重压力。同时，非洲推进自主信用评级机制、调整关键矿产出口政策以把更多加工制造和价值增值环节留在本地；世界银行预计2026年撒哈拉以南非洲经济增长4.3%，高于全球经济增速预期。2027年尼日利亚、肯尼亚、安哥拉等国将举行大选。",
+      "weight": 69,
+      "previousWeight": 65,
+      "time": "16:21",
+      "publishedAt": "2026-12-29T16:21:00+08:00",
+      "location": {
+        "name": "内罗毕",
+        "region": "东非",
+        "lat": -1.2921,
+        "lon": 36.8219,
+        "labelSide": "bottom"
+      },
+      "source": {
+        "name": "新华网（人民网转载）",
+        "url": "https://world.people.com.cn/n1/2026/1229/c1002-40860010.html",
+        "verified": true,
+        "articleTitle": "年终报道丨非洲：在动荡中承压 在变局中寻路",
+        "evidence": {
+          "tier": "wire",
+          "material": "primary",
+          "granularity": "detailed",
+          "basis": "新华社通稿（记者应强，内罗毕），引用世界银行增长预测、海关总署出口数据与非盟主席表态。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 37,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 24,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 8,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "us-chip-act",
+          "strength": 2,
+          "label": "关键矿产"
+        },
+        {
+          "id": "india-sugar",
+          "strength": 1,
+          "label": "粮食与农业"
+        }
+      ]
+    },
+    {
+      "id": "nollywood-bon",
+      "domain": "culture",
+      "title": "《The Herd》获第18届 BON Awards 年度电影，Daniel Etim Effiong 最佳导演",
+      "shortTitle": "诺莱坞年度大奖",
+      "summary": "尼日利亚第18届 Best of Nollywood（BON）Awards 于12月28日在埃努古国际会议中心举行，并持续至29日凌晨。《The Herd》获年度电影，导演 Daniel Etim Effiong 获年度导演，该片共获3项奖；Bucci Franklin 凭《The Creek》获最佳男主，Scarlet Gomez 凭《Behind the Scenes》获最佳女主；《Love and New Notes》以9项提名领跑并获最佳编剧。本届共设26个奖项、144项提名。",
+      "weight": 66,
+      "previousWeight": 63,
+      "time": "12-29",
+      "publishedAt": "2026-12-29T07:00:00+08:00",
+      "location": {
+        "name": "埃努古",
+        "region": "西非",
+        "lat": 6.4584,
+        "lon": 7.5464,
+        "labelSide": "bottom"
+      },
+      "source": {
+        "name": "NollywoodCV",
+        "url": "https://nollywoodcv.com/blog/bon-awards-2026-winners-see-the-list-as-the-herd-bucci-franklin-and-scarlet-gomez-win-big-at-the-18th-best-of-nollywood-awards-in-enugu",
+        "verified": true,
+        "articleTitle": "BON Awards 2026 Winners: See the List as 'The Herd', Bucci Franklin and Scarlet Gomez Win Big at the 18th Best of Nollywood Awards in Enugu",
+        "evidence": {
+          "tier": "first-hand",
+          "material": "primary",
+          "granularity": "detailed",
+          "basis": "行业媒体 NollywoodCV 现场直播并汇总获奖名单，列出主办方公布的26个奖项与144项提名。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 40,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 12,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 14,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "hollywood-boxoffice",
+          "strength": 2,
+          "label": "流媒体发行"
+        },
+        {
+          "id": "korea-china-culture",
+          "strength": 2,
+          "label": "内容产业"
+        }
+      ]
+    },
+    {
+      "id": "brazil-focus",
+      "domain": "economy",
+      "title": "巴西央行《焦点调查》：2026 年通胀预期上调至 5.21%，GDP 增速预期下调至 1.67%",
+      "shortTitle": "巴西通胀预期",
+      "summary": "巴西央行12月28日发布今年最后一期《焦点调查》，金融市场将2026年通胀预期由5.20%上调至5.21%，GDP增速预期由1.69%下调至1.67%；2027年GDP、通胀、年底基准利率和汇率预期分别为0.60%、5.38%、12.75%和1美元兑5.55雷亚尔。央行12月9日将基准利率维持在13.75%，今明两年通胀预期均高于1.5%–4.5%的目标区间上限。",
+      "weight": 79,
+      "previousWeight": 81,
+      "time": "10:14",
+      "publishedAt": "2026-12-29T10:14:00+08:00",
+      "location": {
+        "name": "巴西利亚",
+        "region": "南美",
+        "lat": -15.7939,
+        "lon": -47.8828,
+        "labelSide": "top"
+      },
+      "source": {
+        "name": "新华财经 · 中国金融信息网",
+        "url": "https://m.cnfin.com/hg-lb/zixun/20261229/4515083_1.html",
+        "verified": true,
+        "articleTitle": "【环球财经】巴西金融市场上调今年通胀预期 下调经济增长预期",
+        "evidence": {
+          "tier": "original",
+          "material": "primary",
+          "granularity": "detailed",
+          "basis": "新华财经驻圣保罗记者原创报道，引用巴西央行《焦点调查》报告数据。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 35,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 24,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 20,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "boj-minutes",
+          "strength": 1,
+          "label": "货币政策"
+        },
+        {
+          "id": "totvs-ai-loan",
+          "strength": 2,
+          "label": "融资成本"
+        },
+        {
+          "id": "uae-gdp-outlook",
+          "strength": 1,
+          "label": "大宗商品"
+        }
+      ]
+    },
+    {
+      "id": "totvs-ai-loan",
+      "domain": "tech",
+      "title": "巴西软件商 Totvs 获 BNDES 3 亿雷亚尔信贷，开发 AI 智能体平台",
+      "shortTitle": "巴西AI信贷",
+      "summary": "巴西软件公司 Totvs 12月28日公告，董事会批准从巴西国家开发银行（BNDES）获得3亿雷亚尔（约5280万美元）信贷，用于“BNDES Mais Inovação”计划下的人工智能平台开发；平台将与其 ERP 和数字营销系统打通，在圣保罗和弗洛里亚诺波利斯落地。信贷期限120个月，利率为参考利率（TR）加年化2.70%，无需公司提供担保。",
+      "weight": 72,
+      "previousWeight": 67,
+      "time": "12-29",
+      "publishedAt": "2026-12-29T07:54:00+08:00",
+      "location": {
+        "name": "圣保罗",
+        "region": "南美",
+        "lat": -23.5505,
+        "lon": -46.6333,
+        "labelSide": "bottom"
+      },
+      "source": {
+        "name": "CNN Brasil",
+        "url": "https://www.cnnbrasil.com.br/economia/mercado/conselho-da-totvs-aprova-r-300-mi-em-contratacao-de-credito-com-bndes/",
+        "verified": true,
+        "articleTitle": "Conselho da Totvs aprova R$ 300 mi em contratação de crédito com BNDES",
+        "evidence": {
+          "tier": "original",
+          "material": "primary",
+          "granularity": "detailed",
+          "basis": "CNN Brasil 原创报道，依据 Totvs 公司公告/董事会决议披露的金额、期限与利率。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 35,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 21,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 16,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "brazil-focus",
+          "strength": 2,
+          "label": "融资成本"
+        },
+        {
+          "id": "deepseek-huawei",
+          "strength": 1,
+          "label": "AI 应用"
+        }
+      ]
+    },
+    {
+      "id": "uae-gdp-outlook",
+      "domain": "economy",
+      "title": "阿联酋央行：2027 年实际 GDP 预计增长 9.4%，石油产量回升带动",
+      "shortTitle": "阿联酋增长预测",
+      "summary": "据财联社12月29日报道，阿联酋中央银行预测2027年该国实际GDP增长9.4%，较2026年预计的1.3%明显加快；其中非石油GDP预计增长6.2%（2026年0.9%），油气GDP增长19%（2026年2.6%）。2026年三季度原油日均产量约380万桶，较上一季度增长44%，10月升至400万桶、同比增长19.3%。央行将2026年通胀预期由2.4%上调至4.9%，预计2027年回落至2.4%。",
+      "weight": 78,
+      "previousWeight": 72,
+      "time": "11:07",
+      "publishedAt": "2026-12-29T11:07:00+08:00",
+      "location": {
+        "name": "阿布扎比",
+        "region": "中东",
+        "lat": 24.4539,
+        "lon": 54.3773,
+        "labelSide": "right"
+      },
+      "source": {
+        "name": "中国能源新闻网（来源：财联社）",
+        "url": "https://www.cnenergynews.cn/article/4Uch34YnjUu",
+        "verified": true,
+        "articleTitle": "阿联酋央行：石油产量回升之下，2027年经济预计重拾增长势头",
+        "evidence": {
+          "tier": "repost",
+          "material": "primary",
+          "granularity": "detailed",
+          "basis": "中国能源新闻网转载财联社稿，引用阿联酋央行季度经济评估的产量、增速与通胀数据。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 33,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 27,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 18,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "eu-ev-rules",
+          "strength": 2,
+          "label": "能源成本"
+        },
+        {
+          "id": "brazil-focus",
+          "strength": 1,
+          "label": "大宗商品"
+        },
+        {
+          "id": "israel-protests",
+          "strength": 2,
+          "label": "地区局势"
+        },
+        {
+          "id": "italy-ai-gigafactory",
+          "strength": 1,
+          "label": "AI 投资"
+        }
+      ]
+    },
+    {
+      "id": "israel-protests",
+      "domain": "politics",
+      "title": "以色列新总理艾森科特强硬应对示威冲突，特拉维夫集会约百人被捕",
+      "shortTitle": "以色列示威",
+      "summary": "据美国有线电视新闻网报道，以色列新任总理艾森科特12月27日在内阁会议上表示，将对示威中的暴力和煽动行为采取“强硬手段”，并下令成立由副总理领导的跨部门工作组。此前以色列前总理内塔尼亚胡的支持者连续第三个周末举行示威，26日数千人在特拉维夫与警方冲突，警方称约100人被捕、31名警察受伤，急救组织称已救治120多人；近期示威活动中还出现针对阿拉伯裔居民的言行。",
+      "weight": 62,
+      "previousWeight": 66,
+      "time": "06:47",
+      "publishedAt": "2026-12-29T06:47:00+08:00",
+      "location": {
+        "name": "特拉维夫",
+        "region": "中东",
+        "lat": 32.0853,
+        "lon": 34.7818,
+        "labelSide": "left"
+      },
+      "source": {
+        "name": "凤凰网（转述 CNN）",
+        "url": "https://news.ifeng.com/c/8zDg2hAnopI",
+        "verified": true,
+        "articleTitle": "反以新政府示威趋向暴力事件，以新总理强硬表态",
+        "evidence": {
+          "tier": "secondhand",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "凤凰网转述 CNN 报道，引述以色列警方与急救组织披露的伤亡及被捕数据。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 25,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 23,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 14,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "uae-gdp-outlook",
+          "strength": 2,
+          "label": "地区局势"
+        },
+        {
+          "id": "boj-minutes",
+          "strength": 1,
+          "label": "避险情绪"
+        }
+      ]
+    },
+    {
+      "id": "italy-ai-gigafactory",
+      "domain": "tech",
+      "title": "TIM 放弃董事会审议，意大利欧盟 AI 超级工厂投标告急",
+      "shortTitle": "意大利AI工厂",
+      "summary": "路透社12月28日米兰/罗马电，意大利电信（TIM）放弃原定12月29日讨论欧盟支持的人工智能超级工厂投标的董事会议程，距12月30日提案截止仅一天。欧盟委员会计划建设最多7座 AI 超级工厂，意大利争取其中较大规模、最高可获10亿欧元欧盟支持。知情人士称，TIM 及其大股东意大利邮政担心资本开支过大、回报不清晰，并认为芯片采购与折旧风险偏高。",
+      "weight": 75,
+      "previousWeight": 79,
+      "time": "12-29",
+      "publishedAt": "2026-12-28T18:13:00+01:00",
+      "location": {
+        "name": "米兰",
+        "region": "欧洲",
+        "lat": 45.4642,
+        "lon": 9.19,
+        "labelSide": "right"
+      },
+      "source": {
+        "name": "Reuters（Euronext 转载）",
+        "url": "https://live.euronext.com/en/financial-news/tim-drops-board-review-italys-bid-eu-backed-ai-gigafactory-sources-say",
+        "verified": true,
+        "articleTitle": "TIM drops board review of Italy's bid for EU-backed AI gigafactory, sources say",
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "路透社原创报道（记者 Elvira Pollina、Giuseppe Fonte），依据两名知情人士与欧盟委员会招标安排。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 29,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 29,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 17,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "moore-threads",
+          "strength": 2,
+          "label": "算力基建"
+        },
+        {
+          "id": "us-chip-act",
+          "strength": 1,
+          "label": "算力主权"
+        },
+        {
+          "id": "uae-gdp-outlook",
+          "strength": 1,
+          "label": "AI 投资"
+        }
+      ]
+    },
+    {
+      "id": "paris-opera-strike",
+      "domain": "culture",
+      "title": "巴黎歌剧院罢工致圣诞档演出取消，罢工通知持续至 12 月 31 日",
+      "shortTitle": "巴黎歌剧院罢工",
+      "summary": "因员工自11月27日起罢工，巴黎歌剧院取消了12月24日、25日在加尼叶歌剧院与巴士底歌剧院安排的全部四场演出，包括《图兰朵》《仪式》《脉动》与《狄托的仁慈》。罢工通知覆盖至12月31日，剧院称薪资诉求在既有年度谈判框架下难以满足，线上刷卡购票将自动退款；加尼叶歌剧院将于2027年夏起闭馆五年修缮。",
+      "weight": 68,
+      "previousWeight": 70,
+      "time": "12-24",
+      "publishedAt": "2026-12-24T12:00:00+00:00",
+      "location": {
+        "name": "巴黎",
+        "region": "欧洲",
+        "lat": 48.8566,
+        "lon": 2.3522,
+        "labelSide": "left"
+      },
+      "source": {
+        "name": "Music Daily",
+        "url": "https://musicdaily.co.uk/news/paris-opera-cancels-all-four-christmas-eve-and-christmas-day-performances",
+        "verified": true,
+        "articleTitle": "Paris Opera Cancels All Four Christmas Eve and Christmas Day Performances",
+        "evidence": {
+          "tier": "original",
+          "material": "primary",
+          "granularity": "detailed",
+          "basis": "Music Daily 原创报道，依据巴黎歌剧院公布的取消安排与罢工通知期限。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 35,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 18,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 15,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "hollywood-boxoffice",
+          "strength": 1,
+          "label": "假日文化消费"
+        },
+        {
+          "id": "korea-china-culture",
+          "strength": 1,
+          "label": "文化产业"
         }
       ]
     }
