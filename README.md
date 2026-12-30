@@ -16,7 +16,7 @@
 `id` · `domain` · `title` / `shortTitle` · `summary` · `weight` / `previousWeight` / `weightBreakdown` · `time` / `publishedAt` · `location`（含经纬度） · `related`（关联 id、强度 1–3、关系标签） · `source`（来源网站 `name`、来源地区 `region`、原文语言 `lang`、原文标题 `articleTitle`、原文链接 `url`、核验状态、`evidence` 来源属性；英文来源另有 `originalSummary` 原文摘要与 `translated` 翻译标记）
 
 - 关联路径数由 `related` 自动计算，各视图一致。
-- 当前快照（2026-12-30 自动抓取）由 `scripts/crawl.mjs` 从 14 家媒体（中国大陆、中国香港、新加坡、美国、法国、英国等）的 RSS 抓取：4 领域 × 4 条，共 16 条，附原文链接；本轮 31 条关联路径由双向边表自动统计。`meta.autoCollected = true` 标记自动抓取，页面徽标显示「定时抓取」、来源状态显示「已收录」。
+- 当前快照（2026-12-30 自动抓取）由 `scripts/crawl.mjs` 从 15 家媒体（中国大陆、中国香港、新加坡、美国、法国、英国、印度 7 个地区）的 RSS 抓取：4 领域 × 4 条，共 16 条，附原文链接；本轮 31 条关联路径由双向边表自动统计。`meta.autoCollected = true` 标记自动抓取，页面徽标显示「定时抓取」、来源状态显示「已收录」。
 - 来源网站覆盖中国大陆（中国新闻网、IT之家、虎嗅、爱范儿、钛媒体、量子位、少数派、机核）、国际中文媒体（纽约时报中文网、BBC 中文、德国之声中文、法国国际广播电台中文）与英文媒体（BBC News、Financial Times、The Economist、Nature、NPR、CNBC、Bloomberg、TechCrunch、The Verge、Ars Technica、The Information、Rest of World、TIME、Variety、联合国新闻、ScienceDaily、Semafor、Axios、半岛电视台、France 24、德国之声、Euronews、The Japan Times、South China Morning Post、The Straits Times、CNA、The Hindu、Mint、The Globe and Mail、CBC News、ABC News (Australia)、RNZ）。完整清单见 `scripts/crawl.mjs` 的 `FEEDS`。
 - 英文来源的标题与摘要由机器翻译为中文，原文标题、原文摘要与原文链接保留在 `source` 中，详情抽屉可逐条对照；本轮 16 条中 8 条为英文来源（均已翻译），其余 8 条为中文来源。
 - 2026-12-29 18:00 的上一份快照（人工核验的 16 条）已归档到 `history.json`，可在「04 历史讯息」中按日期查看。
