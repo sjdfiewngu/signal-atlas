@@ -2,22 +2,23 @@
   "meta": {
     "brand": "SIGNAL ATLAS",
     "title": "全球战略资讯地图",
-    "snapshot": "2026-12-30T15:51:26+08:00",
-    "snapshotLabel": "快照 15:51 (UTC+8)",
+    "snapshot": "2026-12-30T15:55:51+08:00",
+    "snapshotLabel": "快照 15:55 (UTC+8)",
     "nextUpdate": "2026-12-31T08:00:00+08:00",
     "cadenceHours": 24,
     "updateWindowLabel": "每日 08:00 (UTC+8)",
-    "scheduleNote": "每日 08:00 (UTC+8) 自动抓取 · 最近运行 2026-12-30 15:51",
+    "scheduleNote": "每日 08:00 (UTC+8) 自动抓取 · 最近运行 2026-12-30 15:55",
     "previousSnapshotLabel": "上一快照 2026-12-29 18:00 (UTC+8)",
     "isSampleData": false,
     "verified": true,
-    "verifiedAt": "2026-12-30T15:51:26+08:00",
+    "verifiedAt": "2026-12-30T15:55:51+08:00",
     "autoCollected": true,
     "collectionMode": "rss",
     "sourceFeeds": [
       "中国新闻网",
       "South China Morning Post",
       "CNA",
+      "虎嗅",
       "Bloomberg",
       "France 24",
       "法国国际广播电台",
@@ -30,7 +31,7 @@
       "BBC News",
       "Semafor"
     ],
-    "sourceCount": 14,
+    "sourceCount": 15,
     "sourceRegions": [
       "中国大陆",
       "中国香港",
@@ -40,11 +41,9 @@
       "印度",
       "英国"
     ],
-    "translatedCount": 9,
-    "failedFeeds": [
-      "虎嗅"
-    ],
-    "dataNote": "本轮 16 条由 GitHub Actions 每日 08:00 (UTC+8) 从 14 家媒体（中国大陆、中国香港、新加坡、美国、法国等 7 个地区）的 RSS 自动抓取；其中 9 条英文来源的标题与摘要是机器翻译，原文标题、原文摘要与链接可在详情中核对；权重、关联与领域热度按既定锚点与规则自动估算，未逐条人工复核，不构成投资建议。",
+    "translatedCount": 8,
+    "failedFeeds": [],
+    "dataNote": "本轮 16 条由 GitHub Actions 每日 08:00 (UTC+8) 从 15 家媒体（中国大陆、中国香港、新加坡、美国、法国等 7 个地区）的 RSS 自动抓取；其中 8 条英文来源的标题与摘要是机器翻译，原文标题、原文摘要与链接可在详情中核对；权重、关联与领域热度按既定锚点与规则自动估算，未逐条人工复核，不构成投资建议。",
     "scoring": {
       "formula": "权重 = 信源充分度(/40) + 政策影响(/35) + 市场敏感度(/25)，满分 100",
       "note": "信源充分度由 source.evidence 按规则算出；政策影响与市场敏感度由抓取脚本按关键词规则自动估算（锚点不变），均为编辑部口径下的自动判断，不是来源网站的事实。",
@@ -297,12 +296,12 @@
           "label": "能源转型"
         },
         {
-          "id": "20261230-economy-2",
+          "id": "20261230-economy-3",
           "strength": 2,
           "label": "能源转型"
         },
         {
-          "id": "20261230-economy-3",
+          "id": "20261230-economy-4",
           "strength": 2,
           "label": "能源转型"
         },
@@ -371,12 +370,12 @@
           "label": "能源转型"
         },
         {
-          "id": "20261230-economy-2",
+          "id": "20261230-economy-3",
           "strength": 3,
           "label": "能源转型"
         },
         {
-          "id": "20261230-economy-3",
+          "id": "20261230-economy-4",
           "strength": 3,
           "label": "能源转型"
         },
@@ -393,13 +392,13 @@
       ]
     },
     {
-      "id": "20261230-economy-1",
+      "id": "20261230-economy-2",
       "domain": "economy",
       "title": "“人工智能 vs 人工智能”：随着金融安全威胁的增加，香港计划进行网络防御试验",
       "shortTitle": "人工智能",
       "summary": "香港金融管理局（金管局）计划明年测试使用人工智能工具来应对日益复杂的人工智能在线威胁，以加强金融部门在一系列网络安全事件中的防御能力。",
       "weight": 69,
-      "previousWeight": 80,
+      "previousWeight": 81,
       "time": "15:00",
       "publishedAt": "2026-12-30T15:00:08+08:00",
       "location": {
@@ -452,6 +451,11 @@
           "label": "智能算力"
         },
         {
+          "id": "20261230-economy-1",
+          "strength": 3,
+          "label": "智能算力"
+        },
+        {
           "id": "20261230-politics-3",
           "strength": 3,
           "label": "政策协同"
@@ -460,16 +464,11 @@
           "id": "20261230-politics-4",
           "strength": 3,
           "label": "智能算力"
-        },
-        {
-          "id": "20261230-tech-1",
-          "strength": 3,
-          "label": "智能算力"
         }
       ]
     },
     {
-      "id": "20261230-economy-2",
+      "id": "20261230-economy-3",
       "domain": "economy",
       "title": "1月至3月电费和燃气费上涨",
       "shortTitle": "电费燃气费",
@@ -523,14 +522,9 @@
       ],
       "related": [
         {
-          "id": "20261230-economy-3",
-          "strength": 3,
-          "label": "能源转型"
-        },
-        {
           "id": "20261230-economy-4",
           "strength": 3,
-          "label": "贸易往来"
+          "label": "能源转型"
         },
         {
           "id": "20261230-politics-1",
@@ -541,47 +535,50 @@
           "id": "20261230-politics-2",
           "strength": 2,
           "label": "能源转型"
+        },
+        {
+          "id": "20261230-culture-3",
+          "strength": 2,
+          "label": "国际联动"
         }
       ]
     },
     {
-      "id": "20261230-economy-4",
+      "id": "20261230-economy-1",
       "domain": "economy",
-      "title": "尽管有新的限制，中国仍将在 2026 年兑现美国大豆承诺",
-      "shortTitle": "美国大豆",
-      "summary": "尽管华盛顿扩大了芯片出口限制，导致全球最大两个经济体之间的关系紧张，但预计中国在本周购买了至少 10 批美国大豆后，将履行 2026 年的关键贸易承诺。",
-      "weight": 67,
-      "previousWeight": 78,
-      "time": "13:14",
-      "publishedAt": "2026-12-30T13:14:41+08:00",
+      "title": "华尔街：明年AI赢家要变",
+      "shortTitle": "华尔街",
+      "summary": "在连续多年重仓押注AI基础设施建设企业之后，不少华尔街投资人正准备在2027年打破原有的思维定式——他们中的一些人正将目光投向科技板块之外，积极寻找那些能够借助AI削减成本、提升生产率并增厚利润的实体企业。",
+      "weight": 66,
+      "previousWeight": 77,
+      "time": "14:45",
+      "publishedAt": "2026-12-30T14:45:30+08:00",
       "location": {
-        "name": "北京",
-        "region": "东亚",
-        "lat": 39.9042,
-        "lon": 116.4074,
-        "labelSide": "left"
+        "name": "纽约",
+        "region": "北美",
+        "lat": 40.7128,
+        "lon": -74.006,
+        "labelSide": "right"
       },
       "source": {
-        "name": "Bloomberg",
-        "region": "美国",
-        "lang": "en",
-        "url": "https://www.bloomberg.com/news/articles/2026-12-30/china-set-to-meet-us-soybean-pledge-in-2026-despite-new-curbs",
+        "name": "虎嗅",
+        "region": "中国大陆",
+        "lang": "zh",
+        "url": "https://www.huxiu.com/article/4918386.html",
         "verified": true,
-        "articleTitle": "China Set to Meet US Soybean Pledge in 2026 Despite New Curbs",
-        "originalSummary": "China is expected to fulfill a key 2026 trade pledge after buying at least 10 cargoes of US soybeans this week — even as Washington expands chip export curbs, straining ties between the world’s two largest economies.",
-        "translated": true,
+        "articleTitle": "华尔街：明年AI赢家要变",
         "evidence": {
-          "tier": "original",
+          "tier": "repost",
           "material": "secondary",
           "granularity": "detailed",
-          "basis": "Bloomberg·Politics RSS 自动抓取（2026-12-30 13:14 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+          "basis": "虎嗅 RSS 自动抓取（2026-12-30 14:45 发布），摘要取自 RSS 描述。"
         }
       },
       "weightBreakdown": [
         {
           "key": "source",
           "label": "信源充分度",
-          "score": 29,
+          "score": 27,
           "max": 40
         },
         {
@@ -593,7 +590,7 @@
         {
           "key": "market",
           "label": "市场敏感度",
-          "score": 17,
+          "score": 18,
           "max": 25
         }
       ],
@@ -601,21 +598,21 @@
         {
           "id": "20261230-economy-2",
           "strength": 3,
-          "label": "贸易往来"
+          "label": "智能算力"
         },
         {
-          "id": "20261230-politics-4",
+          "id": "20261230-tech-3",
           "strength": 3,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261230-tech-2",
+          "strength": 2,
           "label": "智能算力"
         },
         {
           "id": "20261230-tech-4",
-          "strength": 3,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261230-culture-3",
-          "strength": 3,
+          "strength": 2,
           "label": "智能算力"
         }
       ]
@@ -675,6 +672,11 @@
       ],
       "related": [
         {
+          "id": "20261230-economy-1",
+          "strength": 3,
+          "label": "智能算力"
+        },
+        {
           "id": "20261230-tech-1",
           "strength": 2,
           "label": "智能算力"
@@ -686,11 +688,6 @@
         },
         {
           "id": "20261230-tech-4",
-          "strength": 2,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261230-culture-3",
           "strength": 2,
           "label": "智能算力"
         }
@@ -766,7 +763,7 @@
           "label": "政策协同"
         },
         {
-          "id": "20261230-economy-1",
+          "id": "20261230-economy-2",
           "strength": 3,
           "label": "政策协同"
         }
@@ -830,17 +827,17 @@
           "label": "政策协同"
         },
         {
-          "id": "20261230-economy-1",
-          "strength": 3,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261230-economy-4",
+          "id": "20261230-economy-2",
           "strength": 3,
           "label": "智能算力"
         },
         {
           "id": "20261230-culture-2",
+          "strength": 3,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261230-culture-3",
           "strength": 3,
           "label": "智能算力"
         }
@@ -899,11 +896,6 @@
       ],
       "related": [
         {
-          "id": "20261230-economy-1",
-          "strength": 3,
-          "label": "智能算力"
-        },
-        {
           "id": "20261230-culture-2",
           "strength": 3,
           "label": "智能算力"
@@ -915,6 +907,11 @@
         },
         {
           "id": "20261230-tech-3",
+          "strength": 2,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261230-tech-4",
           "strength": 2,
           "label": "智能算力"
         }
@@ -988,14 +985,14 @@
           "label": "智能算力"
         },
         {
-          "id": "20261230-culture-3",
+          "id": "20261230-economy-1",
           "strength": 2,
           "label": "智能算力"
         }
       ]
     },
     {
-      "id": "20261230-economy-3",
+      "id": "20261230-economy-4",
       "domain": "economy",
       "title": "COP31为印度提供了制定全球气候议程的机会",
       "shortTitle": "印度全球气候议程",
@@ -1049,7 +1046,7 @@
       ],
       "related": [
         {
-          "id": "20261230-economy-2",
+          "id": "20261230-economy-3",
           "strength": 3,
           "label": "能源转型"
         },
@@ -1125,8 +1122,8 @@
       ],
       "related": [
         {
-          "id": "20261230-economy-4",
-          "strength": 3,
+          "id": "20261230-tech-1",
+          "strength": 2,
           "label": "智能算力"
         },
         {
@@ -1136,6 +1133,11 @@
         },
         {
           "id": "20261230-tech-3",
+          "strength": 2,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261230-economy-1",
           "strength": 2,
           "label": "智能算力"
         }
@@ -1258,7 +1260,7 @@
       ],
       "related": [
         {
-          "id": "20261230-economy-1",
+          "id": "20261230-economy-2",
           "strength": 3,
           "label": "智能算力"
         },
@@ -1405,7 +1407,7 @@
       ],
       "related": [
         {
-          "id": "20261230-economy-4",
+          "id": "20261230-politics-4",
           "strength": 3,
           "label": "智能算力"
         },
@@ -1415,14 +1417,9 @@
           "label": "国际联动"
         },
         {
-          "id": "20261230-tech-2",
+          "id": "20261230-economy-4",
           "strength": 2,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261230-tech-3",
-          "strength": 2,
-          "label": "智能算力"
+          "label": "国际联动"
         }
       ]
     }
