@@ -2,33 +2,33 @@
   "meta": {
     "brand": "SIGNAL ATLAS",
     "title": "全球战略资讯地图",
-    "snapshot": "2026-12-30T15:55:51+08:00",
-    "snapshotLabel": "快照 15:55 (UTC+8)",
+    "snapshot": "2026-12-30T15:58:57+08:00",
+    "snapshotLabel": "快照 15:58 (UTC+8)",
     "nextUpdate": "2026-12-31T08:00:00+08:00",
     "cadenceHours": 24,
     "updateWindowLabel": "每日 08:00 (UTC+8)",
-    "scheduleNote": "每日 08:00 (UTC+8) 自动抓取 · 最近运行 2026-12-30 15:55",
+    "scheduleNote": "每日 08:00 (UTC+8) 自动抓取 · 最近运行 2026-12-30 15:58",
     "previousSnapshotLabel": "上一快照 2026-12-29 18:00 (UTC+8)",
     "isSampleData": false,
     "verified": true,
-    "verifiedAt": "2026-12-30T15:55:51+08:00",
+    "verifiedAt": "2026-12-30T15:58:57+08:00",
     "autoCollected": true,
     "collectionMode": "rss",
     "sourceFeeds": [
       "中国新闻网",
       "South China Morning Post",
       "CNA",
+      "IT之家",
       "虎嗅",
       "Bloomberg",
       "France 24",
       "法国国际广播电台",
-      "IT之家",
       "钛媒体",
       "Mint",
       "Financial Times",
       "机核",
-      "少数派",
       "BBC News",
+      "少数派",
       "Semafor"
     ],
     "sourceCount": 15,
@@ -446,11 +446,6 @@
       ],
       "related": [
         {
-          "id": "20261230-culture-2",
-          "strength": 3,
-          "label": "智能算力"
-        },
-        {
           "id": "20261230-economy-1",
           "strength": 3,
           "label": "智能算力"
@@ -462,6 +457,11 @@
         },
         {
           "id": "20261230-politics-4",
+          "strength": 3,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261230-tech-1",
           "strength": 3,
           "label": "智能算力"
         }
@@ -537,9 +537,83 @@
           "label": "能源转型"
         },
         {
-          "id": "20261230-culture-3",
+          "id": "20261230-tech-4",
           "strength": 2,
-          "label": "国际联动"
+          "label": "贸易往来"
+        }
+      ]
+    },
+    {
+      "id": "20261230-tech-1",
+      "domain": "tech",
+      "title": "“AI 黑客”威胁日益严峻，曝印度央行下令要求各银行开展网络攻防演练",
+      "shortTitle": "印度央行",
+      "summary": "今天（30 日）下午，路透社援引三名直接知情人士消息称，印度央行将要求各银行模拟超过 24 种网络攻击和欺诈场景，检验自身防御能力。全球金融机构正面临黑客利用先进 AI 工具发动攻击的威胁。",
+      "weight": 66,
+      "previousWeight": 82,
+      "time": "15:45",
+      "publishedAt": "2026-12-30T15:45:37+08:00",
+      "location": {
+        "name": "新德里",
+        "region": "南亚",
+        "lat": 28.6139,
+        "lon": 77.209,
+        "labelSide": "right"
+      },
+      "source": {
+        "name": "IT之家",
+        "region": "中国大陆",
+        "lang": "zh",
+        "url": "https://www.ithome.com/1/049/805.htm",
+        "verified": true,
+        "articleTitle": "“AI 黑客”威胁日益严峻，曝印度央行下令要求各银行开展网络攻防演练",
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "IT之家 RSS 自动抓取（2026-12-30 15:45 发布），摘要取自 RSS 描述。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 29,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 21,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 16,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20261230-tech-3",
+          "strength": 3,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261230-politics-4",
+          "strength": 3,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261230-economy-1",
+          "strength": 3,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261230-economy-2",
+          "strength": 3,
+          "label": "智能算力"
         }
       ]
     },
@@ -601,17 +675,17 @@
           "label": "智能算力"
         },
         {
+          "id": "20261230-tech-1",
+          "strength": 3,
+          "label": "智能算力"
+        },
+        {
           "id": "20261230-tech-3",
           "strength": 3,
           "label": "智能算力"
         },
         {
           "id": "20261230-tech-2",
-          "strength": 2,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261230-tech-4",
           "strength": 2,
           "label": "智能算力"
         }
@@ -624,7 +698,7 @@
       "shortTitle": "华为人工智能",
       "summary": "华为技术有限公司2026年销售额达到1万亿元人民币（1500亿美元），再创新高，并致力于投资克服人工智能时代的供应瓶颈。",
       "weight": 66,
-      "previousWeight": 83,
+      "previousWeight": 82,
       "time": "12:03",
       "publishedAt": "2026-12-30T12:03:05+08:00",
       "location": {
@@ -672,13 +746,13 @@
       ],
       "related": [
         {
-          "id": "20261230-economy-1",
+          "id": "20261230-tech-1",
           "strength": 3,
           "label": "智能算力"
         },
         {
-          "id": "20261230-tech-1",
-          "strength": 2,
+          "id": "20261230-economy-1",
+          "strength": 3,
           "label": "智能算力"
         },
         {
@@ -766,6 +840,11 @@
           "id": "20261230-economy-2",
           "strength": 3,
           "label": "政策协同"
+        },
+        {
+          "id": "20261230-culture-4",
+          "strength": 2,
+          "label": "政策协同"
         }
       ]
     },
@@ -832,87 +911,13 @@
           "label": "智能算力"
         },
         {
-          "id": "20261230-culture-2",
+          "id": "20261230-tech-1",
           "strength": 3,
           "label": "智能算力"
         },
         {
           "id": "20261230-culture-3",
           "strength": 3,
-          "label": "智能算力"
-        }
-      ]
-    },
-    {
-      "id": "20261230-tech-1",
-      "domain": "tech",
-      "title": "16GB 内存就能跑：Unsloth 量化阿里 Qwen4 AI 大模型，单张 RTX 5090 每秒狂飙 450 词元",
-      "shortTitle": "阿里Qwen",
-      "summary": "科技媒体 Wccftech 昨日（12 月 29 日）发布博文，报道称 Unsloth 发布了新的 Dynamic v3.5（UD3.5）量化算法，并首发应用于 Qwen4-35B-A3B 的 GGUF 本地模型，16GB 内存设备也能本地跑通。",
-      "weight": 63,
-      "previousWeight": 80,
-      "time": "12:57",
-      "publishedAt": "2026-12-30T12:57:54+08:00",
-      "location": {
-        "name": "杭州",
-        "region": "华东",
-        "lat": 30.2741,
-        "lon": 120.1551,
-        "labelSide": "right"
-      },
-      "source": {
-        "name": "IT之家",
-        "region": "中国大陆",
-        "lang": "zh",
-        "url": "https://www.ithome.com/1/049/661.htm",
-        "verified": true,
-        "articleTitle": "16GB 内存就能跑：Unsloth 量化阿里 Qwen4 AI 大模型，单张 RTX 5090 每秒狂飙 450 词元",
-        "evidence": {
-          "tier": "original",
-          "material": "secondary",
-          "granularity": "detailed",
-          "basis": "IT之家 RSS 自动抓取（2026-12-30 12:57 发布），摘要取自 RSS 描述。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 29,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 20,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 14,
-          "max": 25
-        }
-      ],
-      "related": [
-        {
-          "id": "20261230-culture-2",
-          "strength": 3,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261230-tech-2",
-          "strength": 2,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261230-tech-3",
-          "strength": 2,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261230-tech-4",
-          "strength": 2,
           "label": "智能算力"
         }
       ]
@@ -970,11 +975,6 @@
       ],
       "related": [
         {
-          "id": "20261230-tech-1",
-          "strength": 2,
-          "label": "智能算力"
-        },
-        {
           "id": "20261230-tech-3",
           "strength": 2,
           "label": "智能算力"
@@ -986,6 +986,11 @@
         },
         {
           "id": "20261230-economy-1",
+          "strength": 2,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261230-culture-3",
           "strength": 2,
           "label": "智能算力"
         }
@@ -1074,7 +1079,7 @@
       "shortTitle": "Nvidia",
       "summary": "企业关系揭示了销售走私 Nvidia 芯片的公司如何建立合法的科技业务",
       "weight": 59,
-      "previousWeight": 75,
+      "previousWeight": 74,
       "time": "13:00",
       "publishedAt": "2026-12-30T13:00:04+08:00",
       "location": {
@@ -1122,11 +1127,6 @@
       ],
       "related": [
         {
-          "id": "20261230-tech-1",
-          "strength": 2,
-          "label": "智能算力"
-        },
-        {
           "id": "20261230-tech-2",
           "strength": 2,
           "label": "智能算力"
@@ -1137,7 +1137,12 @@
           "label": "智能算力"
         },
         {
-          "id": "20261230-economy-1",
+          "id": "20261230-economy-3",
+          "strength": 2,
+          "label": "贸易往来"
+        },
+        {
+          "id": "20261230-culture-3",
           "strength": 2,
           "label": "智能算力"
         }
@@ -1150,7 +1155,7 @@
       "shortTitle": "Steam",
       "summary": "据 Sensor Tower 旗下 Video Game Insights 的估算数据显示，截至12月20日，2026年 Steam 新作发行量首次突破3万款，达到约3.2万款。相比2025年全年增长约58%，平均每天有90多款新作上架。",
       "weight": 51,
-      "previousWeight": 77,
+      "previousWeight": 78,
       "time": "09:05",
       "publishedAt": "2026-12-30T09:05:00+08:00",
       "location": {
@@ -1196,93 +1201,14 @@
       ],
       "related": [
         {
-          "id": "20261230-culture-2",
-          "strength": 2,
-          "label": "技术落地"
-        },
-        {
           "id": "20261230-politics-1",
           "strength": 2,
           "label": "技术落地"
-        }
-      ]
-    },
-    {
-      "id": "20261230-culture-2",
-      "domain": "culture",
-      "title": "派早报：摩尔线程发布 MTT S180 显卡等多款新品、2027 年两新政策公布等",
-      "shortTitle": "发布政策",
-      "summary": "腾讯推出个人 AI 助手小元，腾势 Z 纯电跑车正式上市等。 查看全文",
-      "weight": 49,
-      "previousWeight": 75,
-      "time": "07:54",
-      "publishedAt": "2026-12-30T07:54:14+08:00",
-      "location": {
-        "name": "深圳",
-        "region": "华南",
-        "lat": 22.5431,
-        "lon": 114.0579,
-        "labelSide": "bottom"
-      },
-      "source": {
-        "name": "少数派",
-        "region": "中国大陆",
-        "lang": "zh",
-        "url": "https://sspai.com/post/121914",
-        "verified": true,
-        "articleTitle": "派早报：摩尔线程发布 MTT S180 显卡等多款新品、2027 年两新政策公布等",
-        "evidence": {
-          "tier": "original",
-          "material": "secondary",
-          "granularity": "partial",
-          "basis": "少数派 RSS 自动抓取（2026-12-30 07:54 发布），摘要取自 RSS 描述。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 25,
-          "max": 40
         },
         {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 16,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 8,
-          "max": 25
-        }
-      ],
-      "related": [
-        {
-          "id": "20261230-economy-2",
-          "strength": 3,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261230-politics-4",
-          "strength": 3,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261230-tech-1",
-          "strength": 3,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261230-culture-1",
-          "strength": 2,
-          "label": "技术落地"
-        },
-        {
-          "id": "20261230-culture-4",
-          "strength": 2,
-          "label": "政策协同"
+          "id": "20261230-culture-2",
+          "strength": 1,
+          "label": "内容生态"
         }
       ]
     },
@@ -1341,14 +1267,78 @@
       ],
       "related": [
         {
-          "id": "20261230-culture-2",
+          "id": "20261230-politics-2",
           "strength": 2,
           "label": "政策协同"
         },
         {
-          "id": "20261230-politics-2",
+          "id": "20261230-politics-3",
           "strength": 2,
           "label": "政策协同"
+        }
+      ]
+    },
+    {
+      "id": "20261230-culture-2",
+      "domain": "culture",
+      "title": "App+1 | TypingVE：用 Vim 或 Emacs 的方式全局移动光标",
+      "shortTitle": "TypingVE",
+      "summary": "你可以像 Vim 一样切换模式后操作操作光标，像 Emacs 一样直接使用组合键快速移动。 查看全文",
+      "weight": 47,
+      "previousWeight": 73,
+      "time": "10:13",
+      "publishedAt": "2026-12-30T10:13:39+08:00",
+      "location": {
+        "name": "深圳",
+        "region": "华南",
+        "lat": 22.5431,
+        "lon": 114.0579,
+        "labelSide": "bottom"
+      },
+      "source": {
+        "name": "少数派",
+        "region": "中国大陆",
+        "lang": "zh",
+        "url": "https://sspai.com/post/121562",
+        "verified": true,
+        "articleTitle": "App+1 | TypingVE：用 Vim 或 Emacs 的方式全局移动光标",
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "partial",
+          "basis": "少数派 RSS 自动抓取（2026-12-30 10:13 发布），摘要取自 RSS 描述。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 25,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 14,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 8,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20261230-culture-1",
+          "strength": 1,
+          "label": "内容生态"
+        },
+        {
+          "id": "20261230-culture-3",
+          "strength": 1,
+          "label": "内容生态"
         }
       ]
     },
@@ -1359,7 +1349,7 @@
       "shortTitle": "美国大学人工智能",
       "summary": "俄亥俄州立大学已转向“人工智能优先”教育，将技术嵌入到课程和课堂中，这可能是美国同类实验中规模最大的。",
       "weight": 47,
-      "previousWeight": 72,
+      "previousWeight": 73,
       "time": "06:25",
       "publishedAt": "2026-12-30T06:25:32+08:00",
       "location": {
@@ -1412,14 +1402,24 @@
           "label": "智能算力"
         },
         {
-          "id": "20261230-economy-3",
+          "id": "20261230-economy-4",
           "strength": 2,
           "label": "国际联动"
         },
         {
-          "id": "20261230-economy-4",
+          "id": "20261230-tech-2",
           "strength": 2,
-          "label": "国际联动"
+          "label": "智能算力"
+        },
+        {
+          "id": "20261230-tech-4",
+          "strength": 2,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261230-culture-2",
+          "strength": 1,
+          "label": "内容生态"
         }
       ]
     }
