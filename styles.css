@@ -1674,9 +1674,9 @@ a.hc-source:hover { text-decoration: underline; }
   .graph-node.tier-l .node-title { font-size: 12px; line-height: 1.22; }
   .graph-node.tier-m .node-weight { font-size: 19px; }
   .graph-node.tier-m .node-title { font-size: 12px; line-height: 1.2; }
-  .graph-node.tier-s .graph-node-visual { padding: 3px; }
-  .graph-node.tier-s .node-weight { font-size: 16px; }
-  .graph-node.tier-s .node-title { font-size: 12px; line-height: 1.2; }
+  .graph-node.tier-s .graph-node-visual { padding: 2px; gap: 0; }
+  .graph-node.tier-s .node-weight { font-size: 14px; }
+  .graph-node.tier-s .node-title { font-size: 12px; line-height: 1.1; }
 }
 
 @media (max-width: 760px) {
