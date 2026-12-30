@@ -2,36 +2,35 @@
   "meta": {
     "brand": "SIGNAL ATLAS",
     "title": "全球战略资讯地图",
-    "snapshot": "2026-12-30T15:49:44+08:00",
-    "snapshotLabel": "快照 15:49 (UTC+8)",
+    "snapshot": "2026-12-30T15:51:26+08:00",
+    "snapshotLabel": "快照 15:51 (UTC+8)",
     "nextUpdate": "2026-12-31T08:00:00+08:00",
     "cadenceHours": 24,
     "updateWindowLabel": "每日 08:00 (UTC+8)",
-    "scheduleNote": "每日 08:00 (UTC+8) 自动抓取 · 最近运行 2026-12-30 15:49",
+    "scheduleNote": "每日 08:00 (UTC+8) 自动抓取 · 最近运行 2026-12-30 15:51",
     "previousSnapshotLabel": "上一快照 2026-12-29 18:00 (UTC+8)",
     "isSampleData": false,
     "verified": true,
-    "verifiedAt": "2026-12-30T15:49:44+08:00",
+    "verifiedAt": "2026-12-30T15:51:26+08:00",
     "autoCollected": true,
     "collectionMode": "rss",
     "sourceFeeds": [
       "中国新闻网",
       "South China Morning Post",
       "CNA",
-      "IT之家",
-      "虎嗅",
       "Bloomberg",
       "France 24",
       "法国国际广播电台",
+      "IT之家",
       "钛媒体",
       "Mint",
       "Financial Times",
       "机核",
-      "BBC News",
       "少数派",
+      "BBC News",
       "Semafor"
     ],
-    "sourceCount": 15,
+    "sourceCount": 14,
     "sourceRegions": [
       "中国大陆",
       "中国香港",
@@ -41,9 +40,11 @@
       "印度",
       "英国"
     ],
-    "translatedCount": 8,
-    "failedFeeds": [],
-    "dataNote": "本轮 16 条由 GitHub Actions 每日 08:00 (UTC+8) 从 15 家媒体（中国大陆、中国香港、新加坡、美国、法国等 7 个地区）的 RSS 自动抓取；其中 8 条英文来源的标题与摘要是机器翻译，原文标题、原文摘要与链接可在详情中核对；权重、关联与领域热度按既定锚点与规则自动估算，未逐条人工复核，不构成投资建议。",
+    "translatedCount": 9,
+    "failedFeeds": [
+      "虎嗅"
+    ],
+    "dataNote": "本轮 16 条由 GitHub Actions 每日 08:00 (UTC+8) 从 14 家媒体（中国大陆、中国香港、新加坡、美国、法国等 7 个地区）的 RSS 自动抓取；其中 9 条英文来源的标题与摘要是机器翻译，原文标题、原文摘要与链接可在详情中核对；权重、关联与领域热度按既定锚点与规则自动估算，未逐条人工复核，不构成投资建议。",
     "scoring": {
       "formula": "权重 = 信源充分度(/40) + 政策影响(/35) + 市场敏感度(/25)，满分 100",
       "note": "信源充分度由 source.evidence 按规则算出；政策影响与市场敏感度由抓取脚本按关键词规则自动估算（锚点不变），均为编辑部口径下的自动判断，不是来源网站的事实。",
@@ -296,12 +297,12 @@
           "label": "能源转型"
         },
         {
-          "id": "20261230-economy-3",
+          "id": "20261230-economy-2",
           "strength": 2,
           "label": "能源转型"
         },
         {
-          "id": "20261230-economy-4",
+          "id": "20261230-economy-3",
           "strength": 2,
           "label": "能源转型"
         },
@@ -370,12 +371,12 @@
           "label": "能源转型"
         },
         {
-          "id": "20261230-economy-3",
+          "id": "20261230-economy-2",
           "strength": 3,
           "label": "能源转型"
         },
         {
-          "id": "20261230-economy-4",
+          "id": "20261230-economy-3",
           "strength": 3,
           "label": "能源转型"
         },
@@ -392,13 +393,13 @@
       ]
     },
     {
-      "id": "20261230-economy-2",
+      "id": "20261230-economy-1",
       "domain": "economy",
       "title": "“人工智能 vs 人工智能”：随着金融安全威胁的增加，香港计划进行网络防御试验",
       "shortTitle": "人工智能",
       "summary": "香港金融管理局（金管局）计划明年测试使用人工智能工具来应对日益复杂的人工智能在线威胁，以加强金融部门在一系列网络安全事件中的防御能力。",
       "weight": 69,
-      "previousWeight": 81,
+      "previousWeight": 80,
       "time": "15:00",
       "publishedAt": "2026-12-30T15:00:08+08:00",
       "location": {
@@ -446,7 +447,7 @@
       ],
       "related": [
         {
-          "id": "20261230-economy-1",
+          "id": "20261230-culture-2",
           "strength": 3,
           "label": "智能算力"
         },
@@ -468,7 +469,7 @@
       ]
     },
     {
-      "id": "20261230-economy-3",
+      "id": "20261230-economy-2",
       "domain": "economy",
       "title": "1月至3月电费和燃气费上涨",
       "shortTitle": "电费燃气费",
@@ -522,9 +523,14 @@
       ],
       "related": [
         {
-          "id": "20261230-economy-4",
+          "id": "20261230-economy-3",
           "strength": 3,
           "label": "能源转型"
+        },
+        {
+          "id": "20261230-economy-4",
+          "strength": 3,
+          "label": "贸易往来"
         },
         {
           "id": "20261230-politics-1",
@@ -535,43 +541,40 @@
           "id": "20261230-politics-2",
           "strength": 2,
           "label": "能源转型"
-        },
-        {
-          "id": "20261230-tech-4",
-          "strength": 2,
-          "label": "贸易往来"
         }
       ]
     },
     {
-      "id": "20261230-tech-1",
-      "domain": "tech",
-      "title": "“AI 黑客”威胁日益严峻，曝印度央行下令要求各银行开展网络攻防演练",
-      "shortTitle": "AI印度央行",
-      "summary": "今天（30 日）下午，路透社援引三名直接知情人士消息称，印度央行将要求各银行模拟超过 24 种网络攻击和欺诈场景，检验自身防御能力。全球金融机构正面临黑客利用先进 AI 工具发动攻击的威胁。",
-      "weight": 66,
-      "previousWeight": 82,
-      "time": "15:45",
-      "publishedAt": "2026-12-30T15:45:37+08:00",
+      "id": "20261230-economy-4",
+      "domain": "economy",
+      "title": "尽管有新的限制，中国仍将在 2026 年兑现美国大豆承诺",
+      "shortTitle": "美国大豆",
+      "summary": "尽管华盛顿扩大了芯片出口限制，导致全球最大两个经济体之间的关系紧张，但预计中国在本周购买了至少 10 批美国大豆后，将履行 2026 年的关键贸易承诺。",
+      "weight": 67,
+      "previousWeight": 78,
+      "time": "13:14",
+      "publishedAt": "2026-12-30T13:14:41+08:00",
       "location": {
-        "name": "新德里",
-        "region": "南亚",
-        "lat": 28.6139,
-        "lon": 77.209,
-        "labelSide": "right"
+        "name": "北京",
+        "region": "东亚",
+        "lat": 39.9042,
+        "lon": 116.4074,
+        "labelSide": "left"
       },
       "source": {
-        "name": "IT之家",
-        "region": "中国大陆",
-        "lang": "zh",
-        "url": "https://www.ithome.com/1/049/805.htm",
+        "name": "Bloomberg",
+        "region": "美国",
+        "lang": "en",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-30/china-set-to-meet-us-soybean-pledge-in-2026-despite-new-curbs",
         "verified": true,
-        "articleTitle": "“AI 黑客”威胁日益严峻，曝印度央行下令要求各银行开展网络攻防演练",
+        "articleTitle": "China Set to Meet US Soybean Pledge in 2026 Despite New Curbs",
+        "originalSummary": "China is expected to fulfill a key 2026 trade pledge after buying at least 10 cargoes of US soybeans this week — even as Washington expands chip export curbs, straining ties between the world’s two largest economies.",
+        "translated": true,
         "evidence": {
           "tier": "original",
           "material": "secondary",
           "granularity": "detailed",
-          "basis": "IT之家 RSS 自动抓取（2026-12-30 15:45 发布），摘要取自 RSS 描述。"
+          "basis": "Bloomberg·Politics RSS 自动抓取（2026-12-30 13:14 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
         }
       },
       "weightBreakdown": [
@@ -590,15 +593,15 @@
         {
           "key": "market",
           "label": "市场敏感度",
-          "score": 16,
+          "score": 17,
           "max": 25
         }
       ],
       "related": [
         {
-          "id": "20261230-tech-3",
+          "id": "20261230-economy-2",
           "strength": 3,
-          "label": "智能算力"
+          "label": "贸易往来"
         },
         {
           "id": "20261230-politics-4",
@@ -606,87 +609,13 @@
           "label": "智能算力"
         },
         {
-          "id": "20261230-economy-1",
+          "id": "20261230-tech-4",
           "strength": 3,
           "label": "智能算力"
         },
         {
-          "id": "20261230-economy-2",
+          "id": "20261230-culture-3",
           "strength": 3,
-          "label": "智能算力"
-        }
-      ]
-    },
-    {
-      "id": "20261230-economy-1",
-      "domain": "economy",
-      "title": "华尔街：明年AI赢家要变",
-      "shortTitle": "华尔街AI",
-      "summary": "在连续多年重仓押注AI基础设施建设企业之后，不少华尔街投资人正准备在2027年打破原有的思维定式——他们中的一些人正将目光投向科技板块之外，积极寻找那些能够借助AI削减成本、提升生产率并增厚利润的实体企业。",
-      "weight": 66,
-      "previousWeight": 77,
-      "time": "14:45",
-      "publishedAt": "2026-12-30T14:45:30+08:00",
-      "location": {
-        "name": "纽约",
-        "region": "北美",
-        "lat": 40.7128,
-        "lon": -74.006,
-        "labelSide": "right"
-      },
-      "source": {
-        "name": "虎嗅",
-        "region": "中国大陆",
-        "lang": "zh",
-        "url": "https://www.huxiu.com/article/4918386.html",
-        "verified": true,
-        "articleTitle": "华尔街：明年AI赢家要变",
-        "evidence": {
-          "tier": "repost",
-          "material": "secondary",
-          "granularity": "detailed",
-          "basis": "虎嗅 RSS 自动抓取（2026-12-30 14:45 发布），摘要取自 RSS 描述。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 27,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 21,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 18,
-          "max": 25
-        }
-      ],
-      "related": [
-        {
-          "id": "20261230-economy-2",
-          "strength": 3,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261230-tech-1",
-          "strength": 3,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261230-tech-3",
-          "strength": 3,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261230-tech-2",
-          "strength": 2,
           "label": "智能算力"
         }
       ]
@@ -698,7 +627,7 @@
       "shortTitle": "华为人工智能",
       "summary": "华为技术有限公司2026年销售额达到1万亿元人民币（1500亿美元），再创新高，并致力于投资克服人工智能时代的供应瓶颈。",
       "weight": 66,
-      "previousWeight": 82,
+      "previousWeight": 83,
       "time": "12:03",
       "publishedAt": "2026-12-30T12:03:05+08:00",
       "location": {
@@ -747,12 +676,7 @@
       "related": [
         {
           "id": "20261230-tech-1",
-          "strength": 3,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261230-economy-1",
-          "strength": 3,
+          "strength": 2,
           "label": "智能算力"
         },
         {
@@ -762,6 +686,11 @@
         },
         {
           "id": "20261230-tech-4",
+          "strength": 2,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261230-culture-3",
           "strength": 2,
           "label": "智能算力"
         }
@@ -837,13 +766,8 @@
           "label": "政策协同"
         },
         {
-          "id": "20261230-economy-2",
+          "id": "20261230-economy-1",
           "strength": 3,
-          "label": "政策协同"
-        },
-        {
-          "id": "20261230-culture-4",
-          "strength": 2,
           "label": "政策协同"
         }
       ]
@@ -852,7 +776,7 @@
       "id": "20261230-politics-4",
       "domain": "politics",
       "title": "美国民主党拟加强AI监管 马斯克等五大科技巨头掌门人将出席国会听证会",
-      "shortTitle": "美国AI监管",
+      "shortTitle": "美国监管马斯克",
       "summary": "美国一名国会议员宣布，脸书母公司Meta首席执行官扎克伯格、人工智能公司Anthropic首席执行官达里奥、OpenAI首席执行官奥尔特曼、SpaceX首席执行官埃隆·马斯克，以及谷歌母公司Alphabet首席执行官皮查伊，将于明年2月9日出席美国国会听证会，讨论人工智能（AI）监管问题。",
       "weight": 63,
       "previousWeight": 70,
@@ -906,18 +830,92 @@
           "label": "政策协同"
         },
         {
-          "id": "20261230-economy-2",
+          "id": "20261230-economy-1",
           "strength": 3,
           "label": "智能算力"
         },
         {
-          "id": "20261230-tech-1",
+          "id": "20261230-economy-4",
           "strength": 3,
           "label": "智能算力"
         },
         {
-          "id": "20261230-culture-3",
+          "id": "20261230-culture-2",
           "strength": 3,
+          "label": "智能算力"
+        }
+      ]
+    },
+    {
+      "id": "20261230-tech-1",
+      "domain": "tech",
+      "title": "16GB 内存就能跑：Unsloth 量化阿里 Qwen4 AI 大模型，单张 RTX 5090 每秒狂飙 450 词元",
+      "shortTitle": "阿里Qwen",
+      "summary": "科技媒体 Wccftech 昨日（12 月 29 日）发布博文，报道称 Unsloth 发布了新的 Dynamic v3.5（UD3.5）量化算法，并首发应用于 Qwen4-35B-A3B 的 GGUF 本地模型，16GB 内存设备也能本地跑通。",
+      "weight": 63,
+      "previousWeight": 80,
+      "time": "12:57",
+      "publishedAt": "2026-12-30T12:57:54+08:00",
+      "location": {
+        "name": "杭州",
+        "region": "华东",
+        "lat": 30.2741,
+        "lon": 120.1551,
+        "labelSide": "right"
+      },
+      "source": {
+        "name": "IT之家",
+        "region": "中国大陆",
+        "lang": "zh",
+        "url": "https://www.ithome.com/1/049/661.htm",
+        "verified": true,
+        "articleTitle": "16GB 内存就能跑：Unsloth 量化阿里 Qwen4 AI 大模型，单张 RTX 5090 每秒狂飙 450 词元",
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "IT之家 RSS 自动抓取（2026-12-30 12:57 发布），摘要取自 RSS 描述。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 29,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 20,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 14,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20261230-economy-1",
+          "strength": 3,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261230-culture-2",
+          "strength": 3,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261230-tech-2",
+          "strength": 2,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261230-tech-3",
+          "strength": 2,
           "label": "智能算力"
         }
       ]
@@ -926,7 +924,7 @@
       "id": "20261230-tech-2",
       "domain": "tech",
       "title": "近万篇论文中被筛出明确疑点125篇，涉及89所高校，AI开始反查教授了",
-      "shortTitle": "论文高校AI",
+      "shortTitle": "论文高校",
       "summary": "从Blacklight检查随机数序列，到耿同学利用数据文件中的细节提出质疑，再到杨柒将筛查方法迁移到人文社科，AI正在改变学术成果接受检验的方式。",
       "weight": 63,
       "previousWeight": 79,
@@ -975,17 +973,17 @@
       ],
       "related": [
         {
+          "id": "20261230-tech-1",
+          "strength": 2,
+          "label": "智能算力"
+        },
+        {
           "id": "20261230-tech-3",
           "strength": 2,
           "label": "智能算力"
         },
         {
           "id": "20261230-tech-4",
-          "strength": 2,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261230-economy-1",
           "strength": 2,
           "label": "智能算力"
         },
@@ -997,7 +995,7 @@
       ]
     },
     {
-      "id": "20261230-economy-4",
+      "id": "20261230-economy-3",
       "domain": "economy",
       "title": "COP31为印度提供了制定全球气候议程的机会",
       "shortTitle": "印度全球气候议程",
@@ -1051,7 +1049,7 @@
       ],
       "related": [
         {
-          "id": "20261230-economy-3",
+          "id": "20261230-economy-2",
           "strength": 3,
           "label": "能源转型"
         },
@@ -1079,7 +1077,7 @@
       "shortTitle": "Nvidia",
       "summary": "企业关系揭示了销售走私 Nvidia 芯片的公司如何建立合法的科技业务",
       "weight": 59,
-      "previousWeight": 74,
+      "previousWeight": 75,
       "time": "13:00",
       "publishedAt": "2026-12-30T13:00:04+08:00",
       "location": {
@@ -1127,22 +1125,17 @@
       ],
       "related": [
         {
+          "id": "20261230-economy-4",
+          "strength": 3,
+          "label": "智能算力"
+        },
+        {
           "id": "20261230-tech-2",
           "strength": 2,
           "label": "智能算力"
         },
         {
           "id": "20261230-tech-3",
-          "strength": 2,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261230-economy-3",
-          "strength": 2,
-          "label": "贸易往来"
-        },
-        {
-          "id": "20261230-culture-3",
           "strength": 2,
           "label": "智能算力"
         }
@@ -1155,7 +1148,7 @@
       "shortTitle": "Steam",
       "summary": "据 Sensor Tower 旗下 Video Game Insights 的估算数据显示，截至12月20日，2026年 Steam 新作发行量首次突破3万款，达到约3.2万款。相比2025年全年增长约58%，平均每天有90多款新作上架。",
       "weight": 51,
-      "previousWeight": 78,
+      "previousWeight": 77,
       "time": "09:05",
       "publishedAt": "2026-12-30T09:05:00+08:00",
       "location": {
@@ -1201,14 +1194,93 @@
       ],
       "related": [
         {
-          "id": "20261230-politics-1",
+          "id": "20261230-culture-2",
           "strength": 2,
           "label": "技术落地"
         },
         {
-          "id": "20261230-culture-2",
-          "strength": 1,
-          "label": "内容生态"
+          "id": "20261230-politics-1",
+          "strength": 2,
+          "label": "技术落地"
+        }
+      ]
+    },
+    {
+      "id": "20261230-culture-2",
+      "domain": "culture",
+      "title": "派早报：摩尔线程发布 MTT S180 显卡等多款新品、2027 年两新政策公布等",
+      "shortTitle": "发布政策",
+      "summary": "腾讯推出个人 AI 助手小元，腾势 Z 纯电跑车正式上市等。 查看全文",
+      "weight": 49,
+      "previousWeight": 75,
+      "time": "07:54",
+      "publishedAt": "2026-12-30T07:54:14+08:00",
+      "location": {
+        "name": "深圳",
+        "region": "华南",
+        "lat": 22.5431,
+        "lon": 114.0579,
+        "labelSide": "bottom"
+      },
+      "source": {
+        "name": "少数派",
+        "region": "中国大陆",
+        "lang": "zh",
+        "url": "https://sspai.com/post/121914",
+        "verified": true,
+        "articleTitle": "派早报：摩尔线程发布 MTT S180 显卡等多款新品、2027 年两新政策公布等",
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "partial",
+          "basis": "少数派 RSS 自动抓取（2026-12-30 07:54 发布），摘要取自 RSS 描述。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 25,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 16,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 8,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20261230-economy-1",
+          "strength": 3,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261230-politics-4",
+          "strength": 3,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261230-tech-1",
+          "strength": 3,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261230-culture-1",
+          "strength": 2,
+          "label": "技术落地"
+        },
+        {
+          "id": "20261230-culture-4",
+          "strength": 2,
+          "label": "政策协同"
         }
       ]
     },
@@ -1267,78 +1339,14 @@
       ],
       "related": [
         {
+          "id": "20261230-culture-2",
+          "strength": 2,
+          "label": "政策协同"
+        },
+        {
           "id": "20261230-politics-2",
           "strength": 2,
           "label": "政策协同"
-        },
-        {
-          "id": "20261230-politics-3",
-          "strength": 2,
-          "label": "政策协同"
-        }
-      ]
-    },
-    {
-      "id": "20261230-culture-2",
-      "domain": "culture",
-      "title": "App+1 | TypingVE：用 Vim 或 Emacs 的方式全局移动光标",
-      "shortTitle": "App+1|Ty",
-      "summary": "你可以像 Vim 一样切换模式后操作操作光标，像 Emacs 一样直接使用组合键快速移动。 查看全文",
-      "weight": 47,
-      "previousWeight": 73,
-      "time": "10:13",
-      "publishedAt": "2026-12-30T10:13:39+08:00",
-      "location": {
-        "name": "深圳",
-        "region": "华南",
-        "lat": 22.5431,
-        "lon": 114.0579,
-        "labelSide": "bottom"
-      },
-      "source": {
-        "name": "少数派",
-        "region": "中国大陆",
-        "lang": "zh",
-        "url": "https://sspai.com/post/121562",
-        "verified": true,
-        "articleTitle": "App+1 | TypingVE：用 Vim 或 Emacs 的方式全局移动光标",
-        "evidence": {
-          "tier": "original",
-          "material": "secondary",
-          "granularity": "partial",
-          "basis": "少数派 RSS 自动抓取（2026-12-30 10:13 发布），摘要取自 RSS 描述。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 25,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 14,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 8,
-          "max": 25
-        }
-      ],
-      "related": [
-        {
-          "id": "20261230-culture-1",
-          "strength": 1,
-          "label": "内容生态"
-        },
-        {
-          "id": "20261230-culture-3",
-          "strength": 1,
-          "label": "内容生态"
         }
       ]
     },
@@ -1349,7 +1357,7 @@
       "shortTitle": "美国大学人工智能",
       "summary": "俄亥俄州立大学已转向“人工智能优先”教育，将技术嵌入到课程和课堂中，这可能是美国同类实验中规模最大的。",
       "weight": 47,
-      "previousWeight": 73,
+      "previousWeight": 72,
       "time": "06:25",
       "publishedAt": "2026-12-30T06:25:32+08:00",
       "location": {
@@ -1397,12 +1405,12 @@
       ],
       "related": [
         {
-          "id": "20261230-politics-4",
+          "id": "20261230-economy-4",
           "strength": 3,
           "label": "智能算力"
         },
         {
-          "id": "20261230-economy-4",
+          "id": "20261230-economy-3",
           "strength": 2,
           "label": "国际联动"
         },
@@ -1412,14 +1420,9 @@
           "label": "智能算力"
         },
         {
-          "id": "20261230-tech-4",
+          "id": "20261230-tech-3",
           "strength": 2,
           "label": "智能算力"
-        },
-        {
-          "id": "20261230-culture-2",
-          "strength": 1,
-          "label": "内容生态"
         }
       ]
     }
