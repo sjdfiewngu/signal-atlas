@@ -2,48 +2,48 @@
   "meta": {
     "brand": "SIGNAL ATLAS",
     "title": "全球战略资讯地图",
-    "snapshot": "2026-12-30T15:47:01+08:00",
-    "snapshotLabel": "快照 15:47 (UTC+8)",
+    "snapshot": "2026-12-30T15:48:38+08:00",
+    "snapshotLabel": "快照 15:48 (UTC+8)",
     "nextUpdate": "2026-12-31T08:00:00+08:00",
     "cadenceHours": 24,
     "updateWindowLabel": "每日 08:00 (UTC+8)",
-    "scheduleNote": "每日 08:00 (UTC+8) 自动抓取 · 最近运行 2026-12-30 15:47",
+    "scheduleNote": "每日 08:00 (UTC+8) 自动抓取 · 最近运行 2026-12-30 15:48",
     "previousSnapshotLabel": "上一快照 2026-12-29 18:00 (UTC+8)",
     "isSampleData": false,
     "verified": true,
-    "verifiedAt": "2026-12-30T15:47:01+08:00",
+    "verifiedAt": "2026-12-30T15:48:38+08:00",
     "autoCollected": true,
     "collectionMode": "rss",
     "sourceFeeds": [
       "中国新闻网",
       "South China Morning Post",
       "CNA",
-      "虎嗅",
       "Bloomberg",
+      "虎嗅",
       "France 24",
       "法国国际广播电台",
       "IT之家",
       "钛媒体",
-      "Mint",
       "Financial Times",
       "机核",
-      "少数派",
       "BBC News",
+      "少数派",
       "Semafor"
     ],
-    "sourceCount": 15,
+    "sourceCount": 14,
     "sourceRegions": [
       "中国大陆",
       "中国香港",
       "新加坡",
       "美国",
       "法国",
-      "印度",
       "英国"
     ],
     "translatedCount": 8,
-    "failedFeeds": [],
-    "dataNote": "本轮 16 条由 GitHub Actions 每日 08:00 (UTC+8) 从 15 家媒体（中国大陆、中国香港、新加坡、美国、法国等 7 个地区）的 RSS 自动抓取；其中 8 条英文来源的标题与摘要是机器翻译，原文标题、原文摘要与链接可在详情中核对；权重、关联与领域热度按既定锚点与规则自动估算，未逐条人工复核，不构成投资建议。",
+    "failedFeeds": [
+      "Euronews"
+    ],
+    "dataNote": "本轮 16 条由 GitHub Actions 每日 08:00 (UTC+8) 从 14 家媒体（中国大陆、中国香港、新加坡、美国、法国等 6 个地区）的 RSS 自动抓取；其中 8 条英文来源的标题与摘要是机器翻译，原文标题、原文摘要与链接可在详情中核对；权重、关联与领域热度按既定锚点与规则自动估算，未逐条人工复核，不构成投资建议。",
     "scoring": {
       "formula": "权重 = 信源充分度(/40) + 政策影响(/35) + 市场敏感度(/25)，满分 100",
       "note": "信源充分度由 source.evidence 按规则算出；政策影响与市场敏感度由抓取脚本按关键词规则自动估算（锚点不变），均为编辑部口径下的自动判断，不是来源网站的事实。",
@@ -296,11 +296,6 @@
           "label": "能源转型"
         },
         {
-          "id": "20261230-politics-4",
-          "strength": 2,
-          "label": "政策协同"
-        },
-        {
           "id": "20261230-economy-3",
           "strength": 2,
           "label": "能源转型"
@@ -375,11 +370,6 @@
           "label": "能源转型"
         },
         {
-          "id": "20261230-economy-4",
-          "strength": 3,
-          "label": "能源转型"
-        },
-        {
           "id": "20261230-politics-2",
           "strength": 2,
           "label": "能源转型"
@@ -398,7 +388,7 @@
       "shortTitle": "人工智能",
       "summary": "香港金融管理局（金管局）计划明年测试使用人工智能工具来应对日益复杂的人工智能在线威胁，以加强金融部门在一系列网络安全事件中的防御能力。",
       "weight": 69,
-      "previousWeight": 81,
+      "previousWeight": 79,
       "time": "15:00",
       "publishedAt": "2026-12-30T15:00:08+08:00",
       "location": {
@@ -464,11 +454,6 @@
           "id": "20261230-tech-1",
           "strength": 3,
           "label": "智能算力"
-        },
-        {
-          "id": "20261230-culture-4",
-          "strength": 2,
-          "label": "政策协同"
         }
       ]
     },
@@ -479,7 +464,7 @@
       "shortTitle": "电费燃气费",
       "summary": "能源市场管理局表示，由于中东地缘政治发展的不确定性，全球燃料价格可能会继续波动。",
       "weight": 68,
-      "previousWeight": 79,
+      "previousWeight": 78,
       "time": "12:32",
       "publishedAt": "2026-12-30T12:32:00+08:00",
       "location": {
@@ -529,7 +514,7 @@
         {
           "id": "20261230-economy-4",
           "strength": 3,
-          "label": "能源转型"
+          "label": "贸易往来"
         },
         {
           "id": "20261230-politics-1",
@@ -549,13 +534,89 @@
       ]
     },
     {
+      "id": "20261230-economy-4",
+      "domain": "economy",
+      "title": "尽管有新的限制，中国仍将在 2026 年兑现美国大豆承诺",
+      "shortTitle": "美国大豆",
+      "summary": "尽管华盛顿扩大了芯片出口限制，导致全球最大两个经济体之间的关系紧张，但预计中国在本周购买了至少 10 批美国大豆后，将履行 2026 年的关键贸易承诺。",
+      "weight": 67,
+      "previousWeight": 77,
+      "time": "13:14",
+      "publishedAt": "2026-12-30T13:14:41+08:00",
+      "location": {
+        "name": "北京",
+        "region": "东亚",
+        "lat": 39.9042,
+        "lon": 116.4074,
+        "labelSide": "left"
+      },
+      "source": {
+        "name": "Bloomberg",
+        "region": "美国",
+        "lang": "en",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-30/china-set-to-meet-us-soybean-pledge-in-2026-despite-new-curbs",
+        "verified": true,
+        "articleTitle": "China Set to Meet US Soybean Pledge in 2026 Despite New Curbs",
+        "originalSummary": "China is expected to fulfill a key 2026 trade pledge after buying at least 10 cargoes of US soybeans this week — even as Washington expands chip export curbs, straining ties between the world’s two largest economies.",
+        "translated": true,
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "Bloomberg·Politics RSS 自动抓取（2026-12-30 13:14 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 29,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 21,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 17,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20261230-economy-3",
+          "strength": 3,
+          "label": "贸易往来"
+        },
+        {
+          "id": "20261230-politics-4",
+          "strength": 3,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261230-tech-4",
+          "strength": 3,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261230-culture-3",
+          "strength": 3,
+          "label": "智能算力"
+        }
+      ]
+    },
+    {
       "id": "20261230-economy-1",
       "domain": "economy",
       "title": "华尔街：明年AI赢家要变",
       "shortTitle": "华尔街AI",
       "summary": "在连续多年重仓押注AI基础设施建设企业之后，不少华尔街投资人正准备在2027年打破原有的思维定式——他们中的一些人正将目光投向科技板块之外，积极寻找那些能够借助AI削减成本、提升生产率并增厚利润的实体企业。",
       "weight": 66,
-      "previousWeight": 77,
+      "previousWeight": 75,
       "time": "14:45",
       "publishedAt": "2026-12-30T14:45:30+08:00",
       "location": {
@@ -616,7 +677,7 @@
           "label": "智能算力"
         },
         {
-          "id": "20261230-tech-4",
+          "id": "20261230-culture-3",
           "strength": 2,
           "label": "智能算力"
         }
@@ -702,7 +763,7 @@
       "id": "20261230-politics-3",
       "domain": "politics",
       "title": "具有里程碑意义的欧盟反森林砍伐法生效",
-      "shortTitle": "具有里程碑意义的",
+      "shortTitle": "欧盟反森林砍伐",
       "summary": "一项具有里程碑意义的欧盟法律禁止销售在森林砍伐的土地上种植的几种商品，该法律在拖延了几年之后于周三生效。该立法于 2023 年通过，被绿色团体誉为保护自然和应对气候变化斗争的突破。",
       "weight": 65,
       "previousWeight": 73,
@@ -842,51 +903,51 @@
           "label": "智能算力"
         },
         {
+          "id": "20261230-economy-4",
+          "strength": 3,
+          "label": "智能算力"
+        },
+        {
           "id": "20261230-culture-3",
           "strength": 3,
           "label": "智能算力"
         },
         {
-          "id": "20261230-politics-2",
+          "id": "20261230-culture-4",
           "strength": 2,
           "label": "政策协同"
-        },
-        {
-          "id": "20261230-culture-2",
-          "strength": 2,
-          "label": "智能算力"
         }
       ]
     },
     {
       "id": "20261230-tech-1",
       "domain": "tech",
-      "title": "国内首个“真实场景开箱即用”的具身模型：小米发布 Xiaomi-Robotics-2，汽车产线连续打工 20 小时，还能自己叠衣服",
-      "shortTitle": "具身模型",
-      "summary": "小米官方今日官宣发布 国内首个“真实场景开箱即用”的具身模型 Xiaomi-Robotics-2。 Xiaomi-Robotics-2 宣称在开放场景开箱即用、复杂新任务低成本适配以及真实场景长时间自主作业三个方面实现了重要突破。",
+      "title": "16GB 内存就能跑：Unsloth 量化阿里 Qwen4 AI 大模型，单张 RTX 5090 每秒狂飙 450 词元",
+      "shortTitle": "阿里Qwen",
+      "summary": "科技媒体 Wccftech 昨日（12 月 29 日）发布博文，报道称 Unsloth 发布了新的 Dynamic v3.5（UD3.5）量化算法，并首发应用于 Qwen4-35B-A3B 的 GGUF 本地模型，16GB 内存设备也能本地跑通。",
       "weight": 63,
       "previousWeight": 80,
-      "time": "14:18",
-      "publishedAt": "2026-12-30T14:18:54+08:00",
+      "time": "12:57",
+      "publishedAt": "2026-12-30T12:57:54+08:00",
       "location": {
-        "name": "北京",
-        "region": "东亚",
-        "lat": 39.9042,
-        "lon": 116.4074,
-        "labelSide": "left"
+        "name": "杭州",
+        "region": "华东",
+        "lat": 30.2741,
+        "lon": 120.1551,
+        "labelSide": "right"
       },
       "source": {
         "name": "IT之家",
         "region": "中国大陆",
         "lang": "zh",
-        "url": "https://www.ithome.com/1/049/685.htm",
+        "url": "https://www.ithome.com/1/049/661.htm",
         "verified": true,
-        "articleTitle": "国内首个“真实场景开箱即用”的具身模型：小米发布 Xiaomi-Robotics-2，汽车产线连续打工 20 小时，还能自己叠衣服",
+        "articleTitle": "16GB 内存就能跑：Unsloth 量化阿里 Qwen4 AI 大模型，单张 RTX 5090 每秒狂飙 450 词元",
         "evidence": {
           "tier": "original",
           "material": "secondary",
           "granularity": "detailed",
-          "basis": "IT之家 RSS 自动抓取（2026-12-30 14:18 发布），摘要取自 RSS 描述。"
+          "basis": "IT之家 RSS 自动抓取（2026-12-30 12:57 发布），摘要取自 RSS 描述。"
         }
       },
       "weightBreakdown": [
@@ -1007,77 +1068,6 @@
       ]
     },
     {
-      "id": "20261230-economy-4",
-      "domain": "economy",
-      "title": "COP31为印度提供了制定全球气候议程的机会",
-      "shortTitle": "印度全球气候议程",
-      "summary": "专家表示，印度有机会围绕气候正义、公平的能源转型和弹性发展途径制定全球气候议程",
-      "weight": 61,
-      "previousWeight": 72,
-      "time": "10:00",
-      "publishedAt": "2026-12-30T10:00:19+08:00",
-      "location": {
-        "name": "新德里",
-        "region": "南亚",
-        "lat": 28.6139,
-        "lon": 77.209,
-        "labelSide": "right"
-      },
-      "source": {
-        "name": "Mint",
-        "region": "印度",
-        "lang": "en",
-        "url": "https://www.livemint.com/news/cop31-offers-india-a-chance-to-shape-global-climate-agenda-11796625866803.html",
-        "verified": true,
-        "articleTitle": "COP31 offers India a chance to shape global climate agenda",
-        "originalSummary": "Experts say India has an opportunity to shape the global climate agenda around climate justice, equitable energy transitions, and pathways to resilient development",
-        "translated": true,
-        "evidence": {
-          "tier": "original",
-          "material": "secondary",
-          "granularity": "partial",
-          "basis": "Mint RSS 自动抓取（2026-12-30 10:00 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 25,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 21,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 15,
-          "max": 25
-        }
-      ],
-      "related": [
-        {
-          "id": "20261230-economy-3",
-          "strength": 3,
-          "label": "能源转型"
-        },
-        {
-          "id": "20261230-politics-1",
-          "strength": 3,
-          "label": "能源转型"
-        },
-        {
-          "id": "20261230-culture-3",
-          "strength": 2,
-          "label": "国际联动"
-        }
-      ]
-    },
-    {
       "id": "20261230-tech-4",
       "domain": "tech",
       "title": "中国的非法 Nvidia 芯片贸易如何与其人工智能产业交叉",
@@ -1132,6 +1122,11 @@
       ],
       "related": [
         {
+          "id": "20261230-economy-4",
+          "strength": 3,
+          "label": "智能算力"
+        },
+        {
           "id": "20261230-tech-1",
           "strength": 2,
           "label": "智能算力"
@@ -1145,11 +1140,6 @@
           "id": "20261230-tech-3",
           "strength": 2,
           "label": "智能算力"
-        },
-        {
-          "id": "20261230-economy-1",
-          "strength": 2,
-          "label": "智能算力"
         }
       ]
     },
@@ -1157,10 +1147,10 @@
       "id": "20261230-culture-1",
       "domain": "culture",
       "title": "2026年Steam新作首次突破3万款，约为去年的1.6倍",
-      "shortTitle": "Steam新作首",
+      "shortTitle": "Steam",
       "summary": "据 Sensor Tower 旗下 Video Game Insights 的估算数据显示，截至12月20日，2026年 Steam 新作发行量首次突破3万款，达到约3.2万款。相比2025年全年增长约58%，平均每天有90多款新作上架。",
       "weight": 51,
-      "previousWeight": 77,
+      "previousWeight": 78,
       "time": "09:05",
       "publishedAt": "2026-12-30T09:05:00+08:00",
       "location": {
@@ -1214,70 +1204,11 @@
           "id": "20261230-politics-3",
           "strength": 2,
           "label": "技术落地"
-        }
-      ]
-    },
-    {
-      "id": "20261230-culture-2",
-      "domain": "culture",
-      "title": "社区速递 172｜徕卡 Q2 Monochrom、国行 Apple 智能与派友 AI 账单",
-      "shortTitle": "社区速递172｜",
-      "summary": "除了首页时间流和侧栏的精选展位，少数派Matrix社区还有很多优秀内容因条件所限无法得到有效曝光，因此我们决定重启Matrix周报，并在此基础上添加更多社区内容、作者投稿新玩意呈现给大家。上周社区速递 ... 查看全文",
-      "weight": 51,
-      "previousWeight": 76,
-      "time": "17:03",
-      "publishedAt": "2026-12-29T17:03:00+08:00",
-      "location": {
-        "name": "深圳",
-        "region": "华南",
-        "lat": 22.5431,
-        "lon": 114.0579,
-        "labelSide": "bottom"
-      },
-      "source": {
-        "name": "少数派",
-        "region": "中国大陆",
-        "lang": "zh",
-        "url": "https://sspai.com/post/121846",
-        "verified": true,
-        "articleTitle": "社区速递 172｜徕卡 Q2 Monochrom、国行 Apple 智能与派友 AI 账单",
-        "evidence": {
-          "tier": "original",
-          "material": "secondary",
-          "granularity": "detailed",
-          "basis": "少数派 RSS 自动抓取（2026-12-29 17:03 发布），摘要取自 RSS 描述。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 29,
-          "max": 40
         },
         {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 14,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 8,
-          "max": 25
-        }
-      ],
-      "related": [
-        {
-          "id": "20261230-culture-3",
-          "strength": 2,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261230-politics-4",
-          "strength": 2,
-          "label": "智能算力"
+          "id": "20261230-culture-2",
+          "strength": 1,
+          "label": "内容生态"
         }
       ]
     },
@@ -1288,7 +1219,7 @@
       "shortTitle": "BBC威尔士",
       "summary": "调查将评估 Cymru 电台节目的削减是否符合威尔士语言标准。",
       "weight": 49,
-      "previousWeight": 74,
+      "previousWeight": 75,
       "time": "19:00",
       "publishedAt": "2026-12-29T19:00:35+08:00",
       "location": {
@@ -1341,9 +1272,73 @@
           "label": "政策协同"
         },
         {
-          "id": "20261230-economy-2",
+          "id": "20261230-politics-4",
           "strength": 2,
           "label": "政策协同"
+        }
+      ]
+    },
+    {
+      "id": "20261230-culture-2",
+      "domain": "culture",
+      "title": "《明日公园·少数派播客》特辑已经上线，欢迎订阅",
+      "shortTitle": "明日公园少数派播",
+      "summary": "少数派《明日公园》播客特辑目前已经在各主流平台上线，在播客平台搜索「明日公园」即可订阅收听。 查看全文",
+      "weight": 47,
+      "previousWeight": 73,
+      "time": "13:51",
+      "publishedAt": "2026-12-30T13:51:14+08:00",
+      "location": {
+        "name": "深圳",
+        "region": "华南",
+        "lat": 22.5431,
+        "lon": 114.0579,
+        "labelSide": "bottom"
+      },
+      "source": {
+        "name": "少数派",
+        "region": "中国大陆",
+        "lang": "zh",
+        "url": "https://sspai.com/post/121876",
+        "verified": true,
+        "articleTitle": "《明日公园·少数派播客》特辑已经上线，欢迎订阅",
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "partial",
+          "basis": "少数派 RSS 自动抓取（2026-12-30 13:51 发布），摘要取自 RSS 描述。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 25,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 14,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 8,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20261230-culture-1",
+          "strength": 1,
+          "label": "内容生态"
+        },
+        {
+          "id": "20261230-culture-3",
+          "strength": 1,
+          "label": "内容生态"
         }
       ]
     },
@@ -1354,7 +1349,7 @@
       "shortTitle": "美国大学人工智能",
       "summary": "俄亥俄州立大学已转向“人工智能优先”教育，将技术嵌入到课程和课堂中，这可能是美国同类实验中规模最大的。",
       "weight": 47,
-      "previousWeight": 72,
+      "previousWeight": 73,
       "time": "06:25",
       "publishedAt": "2026-12-30T06:25:32+08:00",
       "location": {
@@ -1407,7 +1402,12 @@
           "label": "智能算力"
         },
         {
-          "id": "20261230-culture-2",
+          "id": "20261230-economy-4",
+          "strength": 3,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261230-economy-1",
           "strength": 2,
           "label": "智能算力"
         },
@@ -1417,9 +1417,9 @@
           "label": "国际联动"
         },
         {
-          "id": "20261230-economy-4",
-          "strength": 2,
-          "label": "国际联动"
+          "id": "20261230-culture-2",
+          "strength": 1,
+          "label": "内容生态"
         }
       ]
     }
