@@ -45,6 +45,8 @@ const FEEDS = [
   { key: 'ifanr', label: '爱范儿', source: '爱范儿', region: '中国大陆', lang: 'zh', url: 'https://www.ifanr.com/feed', domain: 'tech', tier: 'original' },
   { key: 'tmtpost', label: '钛媒体', source: '钛媒体', region: '中国大陆', lang: 'zh', url: 'https://www.tmtpost.com/rss.xml', domain: 'tech', tier: 'original' },
   { key: 'qbitai', label: '量子位', source: '量子位', region: '中国大陆', lang: 'zh', url: 'https://www.qbitai.com/feed', domain: 'tech', tier: 'original' },
+  { key: 'sspai', label: '少数派', source: '少数派', region: '中国大陆', lang: 'zh', url: 'https://sspai.com/feed', domain: 'culture', tier: 'original' },
+  { key: 'gcores', label: '机核', source: '机核', region: '中国大陆', lang: 'zh', url: 'https://www.gcores.com/rss', domain: 'culture', tier: 'original' },
   { key: 'huxiu', label: '虎嗅', source: '虎嗅', region: '中国大陆', lang: 'zh', url: 'https://www.huxiu.com/rss/0.xml', domain: 'economy', tier: 'repost' },
 
   /* ---------------- 国际中文媒体 ---------------- */
@@ -91,7 +93,6 @@ const FEEDS = [
   { key: 'dw-business', label: 'DW·Business', source: '德国之声', region: '德国', lang: 'en', url: 'https://rss.dw.com/rdf/rss-en-bus', domain: 'economy', tier: 'original' },
   { key: 'dw-culture', label: 'DW·Culture', source: '德国之声', region: '德国', lang: 'en', url: 'https://rss.dw.com/rdf/rss-en-cul', domain: 'culture', tier: 'original' },
   { key: 'euronews', label: 'Euronews', source: 'Euronews', region: '法国', lang: 'en', url: 'https://www.euronews.com/rss?level=theme&name=news', domain: 'politics', tier: 'original' },
-  { key: 'nikkei', label: 'Nikkei Asia', source: 'Nikkei Asia', region: '日本', lang: 'en', url: 'https://asia.nikkei.com/rss/feed/nar', domain: 'economy', tier: 'original' },
   { key: 'japantimes', label: 'The Japan Times', source: 'The Japan Times', region: '日本', lang: 'en', url: 'https://www.japantimes.co.jp/feed/', domain: 'politics', tier: 'original' },
   { key: 'scmp-china', label: 'SCMP·China', source: 'South China Morning Post', region: '中国香港', lang: 'en', url: 'https://www.scmp.com/rss/4/feed', domain: 'politics', tier: 'original' },
   { key: 'scmp-economy', label: 'SCMP·Economy', source: 'South China Morning Post', region: '中国香港', lang: 'en', url: 'https://www.scmp.com/rss/92/feed', domain: 'economy', tier: 'original' },
@@ -108,7 +109,7 @@ const FEEDS = [
 
 // 未识别到具体地点时的兜底城市（按媒体总部所在地）
 const HOME_BY_SOURCE = {
-  '中国新闻网': '北京', 'IT之家': '北京', '虎嗅': '北京', '爱范儿': '广州', '钛媒体': '北京', '量子位': '北京',
+  '中国新闻网': '北京', 'IT之家': '北京', '虎嗅': '北京', '爱范儿': '广州', '钛媒体': '北京', '量子位': '北京', '少数派': '深圳', '机核': '北京',
   '纽约时报中文网': '纽约', 'BBC 中文': '伦敦', '德国之声': '柏林', '法国国际广播电台': '巴黎',
   'BBC News': '伦敦', 'Financial Times': '伦敦', 'The Economist': '伦敦', 'Nature': '伦敦',
   'NPR': '华盛顿', 'CNBC': '纽约', 'Bloomberg': '纽约', 'TechCrunch': '旧金山', 'The Verge': '纽约', 'Ars Technica': '旧金山',
@@ -242,15 +243,28 @@ function parseFeed(xml, feed) {
   return items;
 }
 
-async function fetchFeed(feed) {
+async function fetchFeedOnce(feed) {
   const res = await fetch(feed.url, {
-    headers: { 'User-Agent': UA, Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*' },
+    headers: { 'User-Agent': UA, Accept: '*/*' },
     signal: AbortSignal.timeout(20000)
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const items = parseFeed(await res.text(), feed);
   if (!items.length) throw new Error('未解析到条目');
   return items;
+}
+
+async function fetchFeed(feed) {
+  let lastErr;
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      return await fetchFeedOnce(feed);
+    } catch (err) {
+      lastErr = err;
+      if (attempt === 0) await new Promise((r) => setTimeout(r, 1200));
+    }
+  }
+  throw lastErr;
 }
 
 /* ------------------------------------------------------------------ */
@@ -296,7 +310,8 @@ const SOFT_WORDS_EN = [
   'meghan', 'star wars', 'marvel', 'spoiler', 'recap', 'stream it or skip it',
   'ratings', 'finale', 'episode', 'episodes', 'apologizes', 'apologises', 'apology', 'feud', 'wedding', 'engaged', 'pregnant',
   'avengers', 'actor', 'actress', 'fans', 'petition', 'sequel', 'prequel', 'premiere', 'remake', 'reboot', 'cameo', 'sitcom', 'soap opera', 'influencer',
-  'slams', 'blasts', 'mom', 'mother', 'wife', 'husband', 'girlfriend', 'boyfriend', 'divorce', 'check out', 'masterpiece', 'masterpieces', 'reality star'
+  'slams', 'blasts', 'mom', 'mother', 'wife', 'husband', 'girlfriend', 'boyfriend', 'divorce', 'check out', 'masterpiece', 'masterpieces', 'reality star',
+  'dancers', 'costumes', 'parade', 'carnival', 'hundreds', 'crowds', 'folk festival', 'bearskin', 'festivalgoers'
 ];
 
 const CULTURE_STRONG = ['博物馆', '文物', '考古', '非遗', '古琴', '电影院', '电影', '票房', '春晚', '分会场', '展览', '艺术', '音乐', '文学', '图书', '游戏', '动漫', '剧集', '演出', '文旅', '旅游', '遗产', '修复', '玉器', '书画', '戏曲', '民俗', '老字号'];
