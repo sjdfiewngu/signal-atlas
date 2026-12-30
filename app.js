@@ -8,6 +8,19 @@
 
   const DOMAIN_KEYS = ['politics', 'economy', 'tech', 'culture'];
   const MAP = { W: 1140, H: 520, LON0: -170, LON1: 180, LAT0: 78, LAT1: -58, OX: 4, OY: 10, COLS: 64, ROWS: 33, HEX_W: 17.68, ROW_H: 15.3 };
+  // Hover ripple on the hex map. Distances are in SVG user units (viewBox 1140×520).
+  const RIPPLE = {
+    RADIUS: 138,          // how far the wave travels from the hovered hex
+    WAVELENGTH: 82,       // crest-to-crest distance
+    PERIOD: 1.45,         // seconds per wave cycle
+    DECAY: 1.9,           // amplitude e-fold while the pointer stays on the same hex
+    RELEASE_DECAY: 0.2,   // quick damp when the pointer leaves the map
+    SCALE: 0.16,          // max scale gain at a crest
+    PUSH: 3.8,            // max outward displacement at a crest
+    GLOW: 0.46,           // max highlight opacity at a crest
+    MIN_AMP: 0.012,       // stop the loop once the wave has faded below this
+    HIT: 13               // pointer-to-hex-centre hit radius
+  };
   const GRAPH = { W: 1000, H: 980, GAP: 12, R_MIN: 44, R_MAX: 84, INNER_RX: 250, INNER_RY: 290, OUTER_RX: 440, OUTER_RY: 420 };
   const LS = { selected: 'signal-atlas-selected', briefTheme: 'signal-atlas-brief-theme', notify: 'signal-atlas-notify-read' };
 
@@ -522,7 +535,7 @@
       ${pageHead({
         eyebrow: `GLOBAL SIGNAL MAP / ${meta.snapshotLabel} / ${meta.isSampleData ? 'SAMPLE DATA' : 'VERIFIED SOURCES'}`,
         title: '全球战略态势',
-        subtitle: `按经纬度投影的 ${state.signals.length} 个信号点位；默认只高亮当前选中，悬停或点击点位展开卡片，右栏同步显示详情。`,
+        subtitle: `按经纬度投影的 ${state.signals.length} 个信号点位；移动鼠标可触发六边形水波，悬停或点击点位展开卡片，右栏同步显示详情。`,
         right: statsBlock([
           { value: pad2(stats.signals), label: '本轮信号', accent: true },
           { value: pad2(stats.domains), label: '覆盖领域' },
@@ -537,12 +550,12 @@
               <h2>全球信号分布</h2>
               <span class="snapshot-chip">${esc(meta.snapshotLabel)}</span>
             </div>
-            <span class="panel-hint">点位大小随权重变化 · 悬停或点击展开卡片</span>
+            <span class="panel-hint">移动鼠标触发六边形水波 · 点位大小随权重变化</span>
           </div>
           <div class="map-scroll" id="map-scroll">
             <div class="map-scroll-inner">
               <div class="map-stage" id="map-stage">
-                <img class="hex-map" src="assets/hex-world.svg" alt="六边形像素风世界地图" draggable="false">
+                <div class="hex-map" id="hex-map" aria-hidden="true"></div>
                 <div class="map-markers" id="map-markers">${markers}</div>
                 <div class="map-popover" id="map-popover" hidden></div>
               </div>
@@ -575,12 +588,170 @@
       </div>`;
 
     bindMap(root);
+    mountHexMap(root);
     if (keepScroll) {
       const scrollEl = $('#map-scroll', root);
       if (scrollEl) scrollEl.scrollLeft = prevScroll;
     }
     if (state.pinnedMapCardId || state.hoveredMapId) updateMapPopover();
     requestAnimationFrame(() => { relaxMapMarkers(); layoutMapLabels(); layoutMapClusters(); });
+  }
+
+  /* ------------------------------------------------------------------------
+     HEX MAP RIPPLE
+     Each hexagon is its own <g class="hex-cell"> in assets/hex-world.svg, so it can be
+     scaled / nudged independently. Hovering a hex starts a radial wave: sin(ωt − kd)
+     travels outward from the pointer, the envelope fades with distance, and the
+     amplitude decays exponentially the longer the pointer rests on the same hex.
+     ------------------------------------------------------------------------ */
+
+  let hexSvgCache = '';
+  let hexSvgRequest = null;
+  let mapMountToken = 0;
+  const ripple = {
+    cells: [], active: new Set(), raf: 0,
+    cx: 0, cy: 0, t0: 0, amp0: 0, decay: RIPPLE.DECAY,
+    hoverEl: null, stage: null
+  };
+
+  function loadHexSvg() {
+    if (hexSvgCache) return Promise.resolve(hexSvgCache);
+    if (!hexSvgRequest) {
+      hexSvgRequest = fetch('assets/hex-world.svg')
+        .then((r) => (r.ok ? r.text() : ''))
+        .then((t) => { hexSvgCache = t; return t; })
+        .catch(() => '');
+    }
+    return hexSvgRequest;
+  }
+
+  function mountHexMap(root) {
+    stopHexRipple();
+    const host = $('#hex-map', root);
+    if (!host) return;
+    const token = ++mapMountToken;
+    loadHexSvg().then((svg) => {
+      if (!svg || token !== mapMountToken) return;
+      const target = $('#hex-map', root);
+      if (!target || !target.isConnected) return;
+      target.innerHTML = svg;
+      initHexRipple(target);
+    });
+  }
+
+  function resetHexCell(cell) {
+    cell.el.removeAttribute('transform');
+    if (cell.glow) cell.glow.style.opacity = '';
+  }
+
+  function stopHexRipple() {
+    if (ripple.raf) cancelAnimationFrame(ripple.raf);
+    ripple.raf = 0;
+    ripple.active.forEach(resetHexCell);
+    ripple.active = new Set();
+    ripple.cells = [];
+    ripple.hoverEl = null;
+    ripple.amp0 = 0;
+    ripple.stage = null;
+  }
+
+  function initHexRipple(host) {
+    const stage = host.closest('.map-stage') || $('#map-stage');
+    const svg = $('svg', host);
+    if (!stage || !svg) return;
+    ripple.cells = $$('.hex-cell', svg).map((el) => ({
+      el,
+      glow: $('.hex-glow', el),
+      x: Number(el.dataset.x) || 0,
+      y: Number(el.dataset.y) || 0
+    }));
+    ripple.stage = stage;
+    if (!ripple.cells.length) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const pointFromEvent = (e) => {
+      const rect = stage.getBoundingClientRect();
+      if (!rect.width || !rect.height) return null;
+      return {
+        x: ((e.clientX - rect.left) / rect.width) * MAP.W,
+        y: ((e.clientY - rect.top) / rect.height) * MAP.H
+      };
+    };
+    const nearestCell = (x, y) => {
+      let best = null, bestD = RIPPLE.HIT;
+      for (const cell of ripple.cells) {
+        const d = Math.hypot(cell.x - x, cell.y - y);
+        if (d < bestD) { bestD = d; best = cell; }
+      }
+      return best;
+    };
+    const onPointer = (e) => {
+      if (e.target.closest && e.target.closest('#map-popover')) { releaseHexRipple(performance.now()); return; }
+      const p = pointFromEvent(e);
+      if (!p) return;
+      const cell = nearestCell(p.x, p.y);
+      if (!cell) { releaseHexRipple(performance.now()); return; }
+      if (ripple.hoverEl !== cell.el) startHexRipple(cell, performance.now());
+    };
+    const onLeave = () => releaseHexRipple(performance.now());
+    stage.addEventListener('pointermove', onPointer);
+    stage.addEventListener('pointerdown', onPointer);
+    stage.addEventListener('pointerup', (e) => { if (e.pointerType === 'touch') onLeave(); });
+    stage.addEventListener('pointercancel', onLeave);
+    stage.addEventListener('pointerleave', onLeave);
+  }
+
+  function startHexRipple(cell, now) {
+    ripple.hoverEl = cell.el;
+    ripple.cx = cell.x;
+    ripple.cy = cell.y;
+    ripple.t0 = now;
+    ripple.amp0 = 1;
+    ripple.decay = RIPPLE.DECAY;
+    if (!ripple.raf) ripple.raf = requestAnimationFrame(rippleFrame);
+  }
+
+  function releaseHexRipple(now) {
+    if (!ripple.hoverEl) return;
+    const t = Math.max(0, (now - ripple.t0) / 1000);
+    ripple.amp0 *= Math.exp(-t / ripple.decay);
+    ripple.t0 = now;
+    ripple.decay = RIPPLE.RELEASE_DECAY;
+    ripple.hoverEl = null;
+  }
+
+  function rippleFrame(now) {
+    ripple.raf = 0;
+    if (!ripple.cells.length) return;
+    const t = Math.max(0, (now - ripple.t0) / 1000);
+    const amp = ripple.amp0 * Math.exp(-t / ripple.decay);
+    if (amp < RIPPLE.MIN_AMP) {
+      ripple.active.forEach(resetHexCell);
+      ripple.active = new Set();
+      ripple.amp0 = 0;
+      return;
+    }
+    const omega = (Math.PI * 2) / RIPPLE.PERIOD;
+    const k = (Math.PI * 2) / RIPPLE.WAVELENGTH;
+    const next = new Set();
+    for (const cell of ripple.cells) {
+      const dx = cell.x - ripple.cx, dy = cell.y - ripple.cy;
+      const d = Math.hypot(dx, dy);
+      if (d > RIPPLE.RADIUS) continue;
+      const env = 0.5 * (1 + Math.cos((Math.PI * d) / RIPPLE.RADIUS));
+      const w = Math.sin(omega * t - k * d) * env * amp;
+      if (Math.abs(w) < 0.0012) continue;
+      const scale = 1 + RIPPLE.SCALE * w;
+      const push = d > 0.001 ? (RIPPLE.PUSH * w) / d : 0;
+      const tx = dx * push, ty = dy * push;
+      cell.el.setAttribute('transform',
+        `translate(${tx.toFixed(2)} ${ty.toFixed(2)}) translate(${cell.x} ${cell.y}) scale(${scale.toFixed(4)}) translate(${-cell.x} ${-cell.y})`);
+      if (cell.glow) cell.glow.style.opacity = w > 0 ? (w * RIPPLE.GLOW).toFixed(3) : '';
+      next.add(cell);
+    }
+    for (const cell of ripple.active) if (!next.has(cell)) resetHexCell(cell);
+    ripple.active = next;
+    ripple.raf = requestAnimationFrame(rippleFrame);
   }
 
   // Nudge dots apart when two cities project very close (e.g. Brussels / Paris) so both stay legible.
