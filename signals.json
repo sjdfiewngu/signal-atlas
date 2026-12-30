@@ -2,49 +2,48 @@
   "meta": {
     "brand": "SIGNAL ATLAS",
     "title": "全球战略资讯地图",
-    "snapshot": "2026-12-30T15:44:10+08:00",
-    "snapshotLabel": "快照 15:44 (UTC+8)",
+    "snapshot": "2026-12-30T15:47:01+08:00",
+    "snapshotLabel": "快照 15:47 (UTC+8)",
     "nextUpdate": "2026-12-31T08:00:00+08:00",
     "cadenceHours": 24,
     "updateWindowLabel": "每日 08:00 (UTC+8)",
-    "scheduleNote": "每日 08:00 (UTC+8) 自动抓取 · 最近运行 2026-12-30 15:44",
+    "scheduleNote": "每日 08:00 (UTC+8) 自动抓取 · 最近运行 2026-12-30 15:47",
     "previousSnapshotLabel": "上一快照 2026-12-29 18:00 (UTC+8)",
     "isSampleData": false,
     "verified": true,
-    "verifiedAt": "2026-12-30T15:44:10+08:00",
+    "verifiedAt": "2026-12-30T15:47:01+08:00",
     "autoCollected": true,
     "collectionMode": "rss",
     "sourceFeeds": [
       "中国新闻网",
       "South China Morning Post",
-      "Bloomberg",
       "CNA",
       "虎嗅",
+      "Bloomberg",
+      "France 24",
       "法国国际广播电台",
       "IT之家",
       "钛媒体",
       "Mint",
       "Financial Times",
-      "TIME",
+      "机核",
+      "少数派",
       "BBC News",
-      "Semafor",
-      "Euronews"
+      "Semafor"
     ],
-    "sourceCount": 14,
+    "sourceCount": 15,
     "sourceRegions": [
       "中国大陆",
       "中国香港",
-      "美国",
       "新加坡",
+      "美国",
       "法国",
       "印度",
       "英国"
     ],
-    "translatedCount": 10,
-    "failedFeeds": [
-      "Nikkei Asia"
-    ],
-    "dataNote": "本轮 16 条由 GitHub Actions 每日 08:00 (UTC+8) 从 14 家媒体（中国大陆、中国香港、美国、新加坡、法国等 7 个地区）的 RSS 自动抓取；其中 10 条英文来源的标题与摘要是机器翻译，原文标题、原文摘要与链接可在详情中核对；权重、关联与领域热度按既定锚点与规则自动估算，未逐条人工复核，不构成投资建议。",
+    "translatedCount": 8,
+    "failedFeeds": [],
+    "dataNote": "本轮 16 条由 GitHub Actions 每日 08:00 (UTC+8) 从 15 家媒体（中国大陆、中国香港、新加坡、美国、法国等 7 个地区）的 RSS 自动抓取；其中 8 条英文来源的标题与摘要是机器翻译，原文标题、原文摘要与链接可在详情中核对；权重、关联与领域热度按既定锚点与规则自动估算，未逐条人工复核，不构成投资建议。",
     "scoring": {
       "formula": "权重 = 信源充分度(/40) + 政策影响(/35) + 市场敏感度(/25)，满分 100",
       "note": "信源充分度由 source.evidence 按规则算出；政策影响与市场敏感度由抓取脚本按关键词规则自动估算（锚点不变），均为编辑部口径下的自动判断，不是来源网站的事实。",
@@ -241,7 +240,7 @@
       "shortTitle": "抽水蓄能",
       "summary": "国家能源局近日印发《关于进一步推动抽水蓄能高质量发展的指导意见》，明确抽水蓄能长时发展定位，提出到2030年全国抽水蓄能装机规模达到1.6亿千瓦左右，一批储能时长8小时以上、具有跨日或周以上调节能力的项目启动实施。",
       "weight": 75,
-      "previousWeight": 82,
+      "previousWeight": 83,
       "time": "12:11",
       "publishedAt": "2026-12-30T12:11:12+08:00",
       "location": {
@@ -287,12 +286,17 @@
       ],
       "related": [
         {
+          "id": "20261230-politics-3",
+          "strength": 3,
+          "label": "能源转型"
+        },
+        {
           "id": "20261230-politics-1",
           "strength": 2,
           "label": "能源转型"
         },
         {
-          "id": "20261230-politics-3",
+          "id": "20261230-politics-4",
           "strength": 2,
           "label": "政策协同"
         },
@@ -302,12 +306,7 @@
           "label": "能源转型"
         },
         {
-          "id": "20261230-economy-4",
-          "strength": 2,
-          "label": "能源转型"
-        },
-        {
-          "id": "20261230-culture-3",
+          "id": "20261230-culture-4",
           "strength": 2,
           "label": "政策协同"
         }
@@ -320,7 +319,7 @@
       "shortTitle": "全球厄尔尼诺",
       "summary": "由中国社科院生态文明研究所和中国气象局国家气候中心联合编写的《应对气候变化报告(2026)》29日在北京发布。《报告》 指出，受全球气候变暖叠加超强厄尔尼诺影响，当前极端气候事件频发，全球气候治理面临系统性挑战。",
       "weight": 70,
-      "previousWeight": 77,
+      "previousWeight": 78,
       "time": "13:51",
       "publishedAt": "2026-12-30T13:51:51+08:00",
       "location": {
@@ -366,6 +365,11 @@
       ],
       "related": [
         {
+          "id": "20261230-politics-3",
+          "strength": 3,
+          "label": "能源转型"
+        },
+        {
           "id": "20261230-economy-3",
           "strength": 3,
           "label": "能源转型"
@@ -381,9 +385,9 @@
           "label": "能源转型"
         },
         {
-          "id": "20261230-politics-3",
+          "id": "20261230-culture-1",
           "strength": 2,
-          "label": "国际联动"
+          "label": "技术落地"
         }
       ]
     },
@@ -449,6 +453,11 @@
         {
           "id": "20261230-politics-3",
           "strength": 3,
+          "label": "政策协同"
+        },
+        {
+          "id": "20261230-politics-4",
+          "strength": 3,
           "label": "智能算力"
         },
         {
@@ -457,90 +466,9 @@
           "label": "智能算力"
         },
         {
-          "id": "20261230-tech-3",
-          "strength": 3,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261230-culture-2",
+          "id": "20261230-culture-4",
           "strength": 2,
-          "label": "文化消费"
-        }
-      ]
-    },
-    {
-      "id": "20261230-politics-4",
-      "domain": "politics",
-      "title": "芝加哥通过最后一刻的预算协议规避了关闭的威胁",
-      "shortTitle": "芝加哥预算",
-      "summary": "芝加哥立法者通过了约 174 亿美元的 2027 年预算，避开了即将到来的政府关门，并通过提高税收来消除巨额赤字。",
-      "weight": 68,
-      "previousWeight": 75,
-      "time": "04:43",
-      "publishedAt": "2026-12-30T04:43:21+08:00",
-      "location": {
-        "name": "纽约",
-        "region": "北美",
-        "lat": 40.7128,
-        "lon": -74.006,
-        "labelSide": "right"
-      },
-      "source": {
-        "name": "Bloomberg",
-        "region": "美国",
-        "lang": "en",
-        "url": "https://www.bloomberg.com/news/articles/2026-12-29/chicago-dodges-threat-of-shutdown-with-a-last-minute-budget-deal",
-        "verified": true,
-        "articleTitle": "Chicago Dodges Threat of Shutdown With a Last-Minute Budget Deal",
-        "originalSummary": "Chicago’s lawmakers passed a roughly $17.4 billion budget for 2027, sidestepping an imminent shutdown and closing a massive deficit with a patchwork of higher taxes.",
-        "translated": true,
-        "evidence": {
-          "tier": "original",
-          "material": "secondary",
-          "granularity": "detailed",
-          "basis": "Bloomberg·Politics RSS 自动抓取（2026-12-30 04:43 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 29,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 26,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 13,
-          "max": 25
-        }
-      ],
-      "related": [
-        {
-          "id": "20261230-economy-1",
-          "strength": 2,
-          "label": "宏观政策"
-        },
-        {
-          "id": "20261230-economy-3",
-          "strength": 2,
-          "label": "国际联动"
-        },
-        {
-          "id": "20261230-economy-4",
-          "strength": 2,
-          "label": "国际联动"
-        },
-        {
-          "id": "20261230-culture-1",
-          "strength": 2,
-          "label": "国际联动"
+          "label": "政策协同"
         }
       ]
     },
@@ -614,7 +542,7 @@
           "label": "能源转型"
         },
         {
-          "id": "20261230-politics-4",
+          "id": "20261230-culture-3",
           "strength": 2,
           "label": "国际联动"
         }
@@ -683,12 +611,12 @@
           "label": "智能算力"
         },
         {
-          "id": "20261230-politics-4",
+          "id": "20261230-tech-2",
           "strength": 2,
-          "label": "宏观政策"
+          "label": "智能算力"
         },
         {
-          "id": "20261230-tech-2",
+          "id": "20261230-tech-4",
           "strength": 2,
           "label": "智能算力"
         }
@@ -754,11 +682,6 @@
           "label": "智能算力"
         },
         {
-          "id": "20261230-economy-2",
-          "strength": 3,
-          "label": "智能算力"
-        },
-        {
           "id": "20261230-tech-1",
           "strength": 2,
           "label": "智能算力"
@@ -767,11 +690,97 @@
           "id": "20261230-tech-2",
           "strength": 2,
           "label": "智能算力"
+        },
+        {
+          "id": "20261230-tech-4",
+          "strength": 2,
+          "label": "智能算力"
         }
       ]
     },
     {
       "id": "20261230-politics-3",
+      "domain": "politics",
+      "title": "具有里程碑意义的欧盟反森林砍伐法生效",
+      "shortTitle": "具有里程碑意义的",
+      "summary": "一项具有里程碑意义的欧盟法律禁止销售在森林砍伐的土地上种植的几种商品，该法律在拖延了几年之后于周三生效。该立法于 2023 年通过，被绿色团体誉为保护自然和应对气候变化斗争的突破。",
+      "weight": 65,
+      "previousWeight": 73,
+      "time": "15:43",
+      "publishedAt": "2026-12-30T15:43:40+08:00",
+      "location": {
+        "name": "布鲁塞尔",
+        "region": "欧洲",
+        "lat": 50.8503,
+        "lon": 4.3517,
+        "labelSide": "top"
+      },
+      "source": {
+        "name": "France 24",
+        "region": "法国",
+        "lang": "en",
+        "url": "https://www.france24.com/en/europe/20261230-landmark-eu-anti-deforestation-law-takes-effect",
+        "verified": true,
+        "articleTitle": "Landmark EU anti-deforestation law takes effect",
+        "originalSummary": "A landmark EU law banning the sale of several goods cultivated on deforested lands came into force Wednesday after several years of delay. Adopted in 2023, the legislation has been hailed by green groups as a breakthrough in the fight to protect nature and combat climate change.",
+        "translated": true,
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "France 24 RSS 自动抓取（2026-12-30 15:43 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 29,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 25,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 11,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20261230-politics-1",
+          "strength": 3,
+          "label": "能源转型"
+        },
+        {
+          "id": "20261230-politics-2",
+          "strength": 3,
+          "label": "能源转型"
+        },
+        {
+          "id": "20261230-politics-4",
+          "strength": 3,
+          "label": "政策协同"
+        },
+        {
+          "id": "20261230-economy-2",
+          "strength": 3,
+          "label": "政策协同"
+        },
+        {
+          "id": "20261230-culture-1",
+          "strength": 2,
+          "label": "技术落地"
+        }
+      ]
+    },
+    {
+      "id": "20261230-politics-4",
       "domain": "politics",
       "title": "美国民主党拟加强AI监管 马斯克等五大科技巨头掌门人将出席国会听证会",
       "shortTitle": "美国AI监管",
@@ -823,19 +832,19 @@
       ],
       "related": [
         {
+          "id": "20261230-politics-3",
+          "strength": 3,
+          "label": "政策协同"
+        },
+        {
           "id": "20261230-economy-2",
           "strength": 3,
           "label": "智能算力"
         },
         {
-          "id": "20261230-culture-1",
+          "id": "20261230-culture-3",
           "strength": 3,
           "label": "智能算力"
-        },
-        {
-          "id": "20261230-politics-1",
-          "strength": 2,
-          "label": "国际联动"
         },
         {
           "id": "20261230-politics-2",
@@ -843,9 +852,9 @@
           "label": "政策协同"
         },
         {
-          "id": "20261230-culture-3",
+          "id": "20261230-culture-2",
           "strength": 2,
-          "label": "政策协同"
+          "label": "智能算力"
         }
       ]
     },
@@ -1062,12 +1071,7 @@
           "label": "能源转型"
         },
         {
-          "id": "20261230-politics-2",
-          "strength": 2,
-          "label": "能源转型"
-        },
-        {
-          "id": "20261230-politics-4",
+          "id": "20261230-culture-3",
           "strength": 2,
           "label": "国际联动"
         }
@@ -1138,48 +1142,46 @@
           "label": "智能算力"
         },
         {
-          "id": "20261230-culture-1",
+          "id": "20261230-tech-3",
           "strength": 2,
           "label": "智能算力"
         },
         {
-          "id": "20261230-culture-4",
+          "id": "20261230-economy-1",
           "strength": 2,
           "label": "智能算力"
         }
       ]
     },
     {
-      "id": "20261230-culture-4",
+      "id": "20261230-culture-1",
       "domain": "culture",
-      "title": "人工智能时代大学必须教给学生什么",
-      "shortTitle": "人工智能",
-      "summary": "“麻省理工学院和斯坦福大学等领先大学正在敦促各个领域的教师重新考虑他们的课程设计和学生学习的目标，”L. Rafael Reif 写道。",
+      "title": "2026年Steam新作首次突破3万款，约为去年的1.6倍",
+      "shortTitle": "Steam新作首",
+      "summary": "据 Sensor Tower 旗下 Video Game Insights 的估算数据显示，截至12月20日，2026年 Steam 新作发行量首次突破3万款，达到约3.2万款。相比2025年全年增长约58%，平均每天有90多款新作上架。",
       "weight": 51,
-      "previousWeight": 78,
-      "time": "02:51",
-      "publishedAt": "2026-12-30T02:51:55+08:00",
+      "previousWeight": 77,
+      "time": "09:05",
+      "publishedAt": "2026-12-30T09:05:00+08:00",
       "location": {
-        "name": "纽约",
-        "region": "北美",
-        "lat": 40.7128,
-        "lon": -74.006,
-        "labelSide": "right"
+        "name": "北京",
+        "region": "东亚",
+        "lat": 39.9042,
+        "lon": 116.4074,
+        "labelSide": "left"
       },
       "source": {
-        "name": "TIME",
-        "region": "美国",
-        "lang": "en",
-        "url": "https://time.com/article/2026/12/29/what-universities-must-teach-students-in-the-ai-era/",
+        "name": "机核",
+        "region": "中国大陆",
+        "lang": "zh",
+        "url": "https://www.gcores.com/articles/224155",
         "verified": true,
-        "articleTitle": "What Universities Must Teach Students in the AI Era",
-        "originalSummary": "“Leading universities such as MIT and Stanford are urging faculty in every field to rethink their course designs and goals for student learning,” writes L. Rafael Reif.",
-        "translated": true,
+        "articleTitle": "2026年Steam新作首次突破3万款，约为去年的1.6倍",
         "evidence": {
           "tier": "original",
           "material": "secondary",
           "granularity": "detailed",
-          "basis": "TIME RSS 自动抓取（2026-12-30 02:51 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+          "basis": "机核 RSS 自动抓取（2026-12-30 09:05 发布），摘要取自 RSS 描述。"
         }
       },
       "weightBreakdown": [
@@ -1204,25 +1206,89 @@
       ],
       "related": [
         {
-          "id": "20261230-culture-1",
+          "id": "20261230-politics-1",
+          "strength": 2,
+          "label": "技术落地"
+        },
+        {
+          "id": "20261230-politics-3",
+          "strength": 2,
+          "label": "技术落地"
+        }
+      ]
+    },
+    {
+      "id": "20261230-culture-2",
+      "domain": "culture",
+      "title": "社区速递 172｜徕卡 Q2 Monochrom、国行 Apple 智能与派友 AI 账单",
+      "shortTitle": "社区速递172｜",
+      "summary": "除了首页时间流和侧栏的精选展位，少数派Matrix社区还有很多优秀内容因条件所限无法得到有效曝光，因此我们决定重启Matrix周报，并在此基础上添加更多社区内容、作者投稿新玩意呈现给大家。上周社区速递 ... 查看全文",
+      "weight": 51,
+      "previousWeight": 76,
+      "time": "17:03",
+      "publishedAt": "2026-12-29T17:03:00+08:00",
+      "location": {
+        "name": "深圳",
+        "region": "华南",
+        "lat": 22.5431,
+        "lon": 114.0579,
+        "labelSide": "bottom"
+      },
+      "source": {
+        "name": "少数派",
+        "region": "中国大陆",
+        "lang": "zh",
+        "url": "https://sspai.com/post/121846",
+        "verified": true,
+        "articleTitle": "社区速递 172｜徕卡 Q2 Monochrom、国行 Apple 智能与派友 AI 账单",
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "少数派 RSS 自动抓取（2026-12-29 17:03 发布），摘要取自 RSS 描述。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 29,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 14,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 8,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20261230-culture-3",
           "strength": 2,
           "label": "智能算力"
         },
         {
-          "id": "20261230-tech-4",
+          "id": "20261230-politics-4",
           "strength": 2,
           "label": "智能算力"
         }
       ]
     },
     {
-      "id": "20261230-culture-3",
+      "id": "20261230-culture-4",
       "domain": "culture",
       "title": "BBC 因声称削减 900 万英镑可能违反威尔士语言标准而面临调查",
       "shortTitle": "BBC威尔士",
       "summary": "调查将评估 Cymru 电台节目的削减是否符合威尔士语言标准。",
       "weight": 49,
-      "previousWeight": 75,
+      "previousWeight": 74,
       "time": "19:00",
       "publishedAt": "2026-12-29T19:00:35+08:00",
       "location": {
@@ -1275,20 +1341,20 @@
           "label": "政策协同"
         },
         {
-          "id": "20261230-politics-3",
+          "id": "20261230-economy-2",
           "strength": 2,
           "label": "政策协同"
         }
       ]
     },
     {
-      "id": "20261230-culture-1",
+      "id": "20261230-culture-3",
       "domain": "culture",
       "title": "美国大学推动“人工智能优先”教育",
       "shortTitle": "美国大学人工智能",
       "summary": "俄亥俄州立大学已转向“人工智能优先”教育，将技术嵌入到课程和课堂中，这可能是美国同类实验中规模最大的。",
       "weight": 47,
-      "previousWeight": 73,
+      "previousWeight": 72,
       "time": "06:25",
       "publishedAt": "2026-12-30T06:25:32+08:00",
       "location": {
@@ -1336,95 +1402,24 @@
       ],
       "related": [
         {
-          "id": "20261230-politics-3",
+          "id": "20261230-politics-4",
           "strength": 3,
           "label": "智能算力"
         },
         {
-          "id": "20261230-culture-4",
+          "id": "20261230-culture-2",
           "strength": 2,
           "label": "智能算力"
         },
         {
-          "id": "20261230-politics-4",
+          "id": "20261230-economy-3",
           "strength": 2,
           "label": "国际联动"
         },
         {
-          "id": "20261230-tech-4",
+          "id": "20261230-economy-4",
           "strength": 2,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261230-culture-2",
-          "strength": 1,
-          "label": "内容生态"
-        }
-      ]
-    },
-    {
-      "id": "20261230-culture-2",
-      "domain": "culture",
-      "title": "数百人穿着真正的熊皮在罗马尼亚数百年历史的舞熊节上跳舞",
-      "shortTitle": "数百人穿着真正的",
-      "summary": "穿着真熊皮的舞者在罗马尼亚东北部游行，这是一种古老的仪式，人们相信这种仪式可以驱除邪恶，为新年带来好运。",
-      "weight": 47,
-      "previousWeight": 73,
-      "time": "05:01",
-      "publishedAt": "2026-12-30T05:01:34+08:00",
-      "location": {
-        "name": "罗马",
-        "region": "欧洲",
-        "lat": 41.9028,
-        "lon": 12.4964,
-        "labelSide": "bottom"
-      },
-      "source": {
-        "name": "Euronews",
-        "region": "法国",
-        "lang": "en",
-        "url": "https://www.euronews.com/video/2026/12/29/hundreds-dance-in-real-bearskins-at-romanias-centuries-old-dancing-bears-festival",
-        "verified": true,
-        "articleTitle": "Hundreds dance in real bearskins at Romania's centuries-old Dancing Bears Festival",
-        "originalSummary": "Dancers in real bearskins parade through northeastern Romania in an ancient ritual believed to drive away evil and bring good luck for the new year.",
-        "translated": true,
-        "evidence": {
-          "tier": "original",
-          "material": "secondary",
-          "granularity": "partial",
-          "basis": "Euronews RSS 自动抓取（2026-12-30 05:01 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 25,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 14,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 8,
-          "max": 25
-        }
-      ],
-      "related": [
-        {
-          "id": "20261230-economy-2",
-          "strength": 2,
-          "label": "文化消费"
-        },
-        {
-          "id": "20261230-culture-1",
-          "strength": 1,
-          "label": "内容生态"
+          "label": "国际联动"
         }
       ]
     }
