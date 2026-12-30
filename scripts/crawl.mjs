@@ -42,6 +42,9 @@ const FEEDS = [
   { key: 'cn-edu', label: '中国新闻网·教育', source: '中国新闻网', region: '中国大陆', lang: 'zh', url: 'https://www.chinanews.com.cn/rss/edu.xml', domain: 'culture', tier: 'wire' },
   { key: 'cn-health', label: '中国新闻网·健康', source: '中国新闻网', region: '中国大陆', lang: 'zh', url: 'https://www.chinanews.com.cn/rss/health.xml', domain: 'culture', tier: 'wire' },
   { key: 'ithome', label: 'IT之家', source: 'IT之家', region: '中国大陆', lang: 'zh', url: 'https://www.ithome.com/rss/', domain: 'tech', tier: 'original' },
+  { key: 'ifanr', label: '爱范儿', source: '爱范儿', region: '中国大陆', lang: 'zh', url: 'https://www.ifanr.com/feed', domain: 'tech', tier: 'original' },
+  { key: 'tmtpost', label: '钛媒体', source: '钛媒体', region: '中国大陆', lang: 'zh', url: 'https://www.tmtpost.com/rss.xml', domain: 'tech', tier: 'original' },
+  { key: 'qbitai', label: '量子位', source: '量子位', region: '中国大陆', lang: 'zh', url: 'https://www.qbitai.com/feed', domain: 'tech', tier: 'original' },
   { key: 'huxiu', label: '虎嗅', source: '虎嗅', region: '中国大陆', lang: 'zh', url: 'https://www.huxiu.com/rss/0.xml', domain: 'economy', tier: 'repost' },
 
   /* ---------------- 国际中文媒体 ---------------- */
@@ -105,7 +108,7 @@ const FEEDS = [
 
 // 未识别到具体地点时的兜底城市（按媒体总部所在地）
 const HOME_BY_SOURCE = {
-  '中国新闻网': '北京', 'IT之家': '北京', '虎嗅': '北京',
+  '中国新闻网': '北京', 'IT之家': '北京', '虎嗅': '北京', '爱范儿': '广州', '钛媒体': '北京', '量子位': '北京',
   '纽约时报中文网': '纽约', 'BBC 中文': '伦敦', '德国之声': '柏林', '法国国际广播电台': '巴黎',
   'BBC News': '伦敦', 'Financial Times': '伦敦', 'The Economist': '伦敦', 'Nature': '伦敦',
   'NPR': '华盛顿', 'CNBC': '纽约', 'Bloomberg': '纽约', 'TechCrunch': '旧金山', 'The Verge': '纽约', 'Ars Technica': '旧金山',
@@ -220,8 +223,8 @@ function pickLink(block) {
 
 function parseFeed(xml, feed) {
   const blocks = [
-    ...[...xml.matchAll(/<item[^>]*>([\s\S]*?)<\/item>/gi)].map((m) => m[1]),
-    ...[...xml.matchAll(/<entry[^>]*>([\s\S]*?)<\/entry>/gi)].map((m) => m[1])
+    ...[...xml.matchAll(/<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/gi)].map((m) => m[1]),
+    ...[...xml.matchAll(/<entry(?:\s[^>]*)?>([\s\S]*?)<\/entry>/gi)].map((m) => m[1])
   ];
   const items = [];
   for (const block of blocks) {
@@ -364,8 +367,9 @@ function classify(item) {
   if (feedDomain === 'economy') {
     return hits.tech >= 2 && hits.tech > hits.economy ? 'tech' : 'economy';
   }
-  // 时政/国际源：遇到明确的科技或财经议题时改归到对应领域
+  // 时政/国际源：遇到明确的文化、科技或财经议题时改归到对应领域
   if (hits.politics === 0) {
+    if (hits.culture >= 2 && hits.culture >= hits.tech && hits.culture >= hits.economy) return 'culture';
     if (hits.tech >= 1 && hits.tech >= hits.economy) return 'tech';
     if (hits.economy >= 2) return 'economy';
   }
@@ -468,7 +472,8 @@ const SHORT_PRIMARY = [
   '丰田', '本田', '大众', '宝马', '奔驰', '西门子', '空客', '波音', '阿斯麦', 'ASML', '汇丰', '瑞银', '雀巢', '壳牌', '沙特阿美', '摩根大通', '高盛', '贝莱德', '巴菲特',
   '英伟达', '台积电', '特斯拉', '苹果', '谷歌', '微软', '亚马逊', '三星', '索尼', '任天堂', '英特尔', '高通', '博通', '软银', '甲骨文', '星链',
   'AI', 'CPI', 'PCE', 'PMI', 'GDP', 'IPO', 'AI芯片', '人形机器人', '具身智能', '大模型', '智能体', 'Robotaxi', '自动驾驶', '新能源车', '电动车', '光伏', '储能', '核电', '稀土', '芯片',
-  '电费', '燃气费', '水费', '电价', '气价', '油费', '大豆', '农产品', '威尔士', '语言', 'BBC', 'Nvidia', '网络防御', '网络安全', '数据中心', '云计算', '人工智能'
+  '电费', '燃气费', '水费', '电价', '气价', '油费', '大豆', '农产品', '威尔士', '语言', 'BBC', 'Nvidia', '网络防御', '网络安全', '数据中心', '云计算', '人工智能',
+  '气候议程', '气候大会', '气候目标', '气候承诺', '减排目标', '碳排放', '碳关税', '绿色转型', '能源转型', '数字税', '科技巨头', '反垄断', '数据安全'
 ];
 const SHORT_SECONDARY = [
   '发布', '启动', '落地', '突破', '研发', '量产', '报告', '数据', '预测', '项目', '清单', '资金', '规模', '装机', '订单', '增速', '增长', '降速',
