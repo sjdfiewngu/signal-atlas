@@ -709,22 +709,6 @@ a.source-link:hover { border-color: color-mix(in srgb, var(--dom) 48%, var(--lin
 .weight-inline-value { font-family: var(--font-num); font-size: 26px; font-weight: 700; line-height: 1; color: var(--text); font-variant-numeric: tabular-nums; }
 .selected-title { font-size: 23px; line-height: 1.34; font-weight: 700; color: var(--text); letter-spacing: -0.005em; }
 .selected-summary { font-size: 14px; line-height: 1.68; color: var(--text-2); }
-.delta-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  height: 24px;
-  padding: 0 8px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
-  font-family: var(--font-num);
-  white-space: nowrap;
-}
-.delta-pill.is-up { color: var(--focus); background: color-mix(in srgb, var(--focus) 12%, transparent); }
-.delta-pill.is-down { color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, transparent); }
-.delta-pill.is-flat { color: var(--text-3); background: var(--panel-2); }
-
 .meta-list { display: flex; flex-direction: column; gap: 7px; padding: 12px 0; border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
 .meta-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; font-size: 12.5px; line-height: 1.5; }
 .meta-key { color: var(--text-3); flex: none; }

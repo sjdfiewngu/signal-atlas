@@ -363,12 +363,6 @@
     return `<div class="stats">${items.map((it, i) => `${i ? '' : ''}<div class="stat"><span class="stat-value${it.accent ? ' is-accent' : ''}">${esc(it.value)}</span><span class="stat-label">${esc(it.label)}</span></div>`).join('')}</div>`;
   }
 
-  function deltaPill(delta) {
-    const cls = delta > 0 ? 'is-up' : delta < 0 ? 'is-down' : 'is-flat';
-    const ic = delta > 0 ? ICONS.arrowUp : delta < 0 ? ICONS.arrowDown : '';
-    return `<span class="delta-pill ${cls}" title="较上一快照 ${esc(state.data?.meta?.previousSnapshotLabel || '')}">${ic}${delta > 0 ? '+' : ''}${delta}</span>`;
-  }
-
   function tagHtml(signal, extra = '') {
     const d = domainOf(signal);
     return `<span class="tag ${extra}">${esc(d.label)} · ${esc(d.en)}</span>`;
@@ -920,7 +914,6 @@
 
   function renderMapSelectedCard(s) {
     const d = domainOf(s);
-    const delta = deltaOf(s);
     return `<article class="panel selected-card domain-${s.domain}" id="map-selected-card">
       <div class="selected-top">
         <span class="tag">${esc(d.label)} · ${esc(d.en)}</span>
@@ -931,7 +924,6 @@
       <div class="meta-list">${sourceMetaRows(s)}</div>
       <div class="related-inline">
         <span>关联路径 <strong>${degreeOf(s.id)}</strong> 条</span>
-        ${deltaPill(delta)}
       </div>
       <div class="selected-actions">
         <button type="button" class="btn btn-primary" data-action="open-brief" data-id="${esc(s.id)}">查看完整简报 ${ICONS.arrowRight}</button>
@@ -1260,7 +1252,6 @@
 
   function renderGraphDetail(s) {
     const d = domainOf(s);
-    const delta = deltaOf(s);
     const verified = s.source?.verified;
     const url = s.source?.url || '待补充';
     const linkHtml = /^https?:\/\//i.test(url)
@@ -1279,7 +1270,6 @@
         <div class="meta-row"><span class="meta-key">发布时间</span><span class="meta-val">${esc(formatUTC8(s.publishedAt))} (UTC+8)</span></div>
         <div class="meta-row"><span class="meta-key">来源</span><span class="meta-val ${verified ? '' : 'is-warn'}">${esc(sourceLabel(s))} · ${verifyLabel(s)}</span></div>
         <div class="meta-row"><span class="meta-key">原文链接</span>${linkHtml}</div>
-        <div class="meta-row"><span class="meta-key">较上一快照</span><span class="meta-val">${deltaPill(delta)}</span></div>
       </div>
       <div class="detail-section">
         <div class="detail-section-head"><h3>直接关联</h3><span>${degreeOf(s.id)} 条 · 标签仅在选中时显示</span></div>
@@ -1903,7 +1893,6 @@
 
   function renderBriefHero(s) {
     const d = domainOf(s);
-    const delta = deltaOf(s);
     const selected = s.id === state.selectedId;
     return `<article class="brief-hero domain-${s.domain}${selected ? ' is-selected' : ''}" data-brief-id="${esc(s.id)}" tabindex="0" role="button" aria-label="${esc(s.title)}，权重 ${s.weight}，点击查看详情">
       <div class="hero-main">
@@ -1922,8 +1911,8 @@
       </div>
       <div class="hero-side">
         <div>
-          <div class="hero-weight-label">综合权重 · 较上一快照</div>
-          <div class="hero-weight-row"><span class="hero-weight">${s.weight}</span>${deltaPill(delta)}</div>
+          <div class="hero-weight-label">综合权重</div>
+          <div class="hero-weight-row"><span class="hero-weight">${s.weight}</span></div>
         </div>
         <div class="hero-side-stats">
           <span>关联路径 <strong>${degreeOf(s.id)} 条</strong></span>
@@ -2050,7 +2039,7 @@
       lines.push(`## ${pad2(i + 1)} · ${s.title}`);
       lines.push('');
       lines.push(`- 领域：${d.label} / ${d.en}`);
-      lines.push(`- 权重：${s.weight}（较上一快照 ${deltaOf(s) > 0 ? '+' : ''}${deltaOf(s)}）`);
+      lines.push(`- 权重：${s.weight} / 100`);
       lines.push(`- 权重构成：${(s.weightBreakdown || []).map((f) => `${f.label} ${f.score}/${f.max}`).join(' · ')}`);
       if (s._sourceParts) lines.push(`- 信源评估：${s._sourceParts.map((x) => `${x.label}·${x.anchorLabel} +${x.points}`).join('；')}`);
       lines.push(`- 发布时间：${formatUTC8(s.publishedAt)} (UTC+8)`);
@@ -2106,7 +2095,6 @@
     const s = state.byId.get(state.drawerId);
     if (!s) { $('#drawer-root').innerHTML = ''; return; }
     const d = domainOf(s);
-    const delta = deltaOf(s);
     const verified = s.source?.verified;
     const url = s.source?.url || '待补充';
     const linkHtml = /^https?:\/\//i.test(url)
@@ -2128,7 +2116,7 @@
           <div class="drawer-cell"><span>地点</span><strong>${esc(s.location.name)} · ${esc(s.location.region)}</strong></div>
           <div class="drawer-cell"><span>经纬度</span><strong>${s.location.lat.toFixed(2)}°, ${s.location.lon.toFixed(2)}°</strong></div>
           <div class="drawer-cell"><span>发布时间 (UTC+8)</span><strong>${esc(formatUTC8(s.publishedAt))}</strong></div>
-          <div class="drawer-cell"><span>较上一快照</span><strong>${delta > 0 ? '+' : ''}${delta} 分</strong></div>
+          <div class="drawer-cell"><span>综合权重</span><strong>${s.weight} / 100</strong></div>
           <div class="drawer-cell"><span>关联路径</span><strong>${degreeOf(s.id)} 条</strong></div>
           <div class="drawer-cell"><span>来源 / 状态</span><strong style="${verified ? '' : 'color:var(--warn)'}">${esc(sourceLabel(s))} / ${verifyLabel(s)}</strong></div>
         </div>
@@ -2141,7 +2129,7 @@
             ${s.source?.region ? `<p>来源地区：${esc(s.source.region)}　·　原文语言：${s.source.lang === 'en' ? `英文${s.source.translated ? '（标题与摘要为机器翻译，以原文为准）' : '（未取得机器翻译，保留英文）'}` : '中文'}</p>` : ''}
             <p>发布时间：${esc(formatUTC8(s.publishedAt))} (UTC+8)　·　原文链接：${/^https?:\/\//i.test(url) ? `<a class="meta-val is-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">打开原文 ${ICONS.external}</a>` : esc(url)}</p>
             ${s._sourceParts ? `<p>来源评估：${esc(evidenceSummary(s))}</p>` : ''}
-            <p>${verified ? (state.data?.meta?.autoCollected ? `由每日定时任务于 ${esc(formatUTC8(state.data?.meta?.verifiedAt || state.data?.meta?.snapshot))} (UTC+8) 抓取自来源 RSS；信源充分度按来源属性算分，政策影响、市场敏感度由规则按锚点自动估算，关联与升降为自动判断。` : `已于 ${esc(formatUTC8(state.data?.meta?.verifiedAt || state.data?.meta?.snapshot))} 核验；信源充分度按来源属性算分，政策影响、市场敏感度按锚点由编辑部评分，关联与升降为编辑部判断。`) : '上线前请逐条核实标题、数字、来源与链接，再关闭示例数据标记。'}</p>
+            <p>${verified ? (state.data?.meta?.autoCollected ? `由每日定时任务于 ${esc(formatUTC8(state.data?.meta?.verifiedAt || state.data?.meta?.snapshot))} (UTC+8) 抓取自来源 RSS；信源充分度按来源属性算分，政策影响、市场敏感度由规则按锚点自动估算，关联与领域热度升降为自动判断。` : `已于 ${esc(formatUTC8(state.data?.meta?.verifiedAt || state.data?.meta?.snapshot))} 核验；信源充分度按来源属性算分，政策影响、市场敏感度按锚点由编辑部评分，关联与领域热度升降为编辑部判断。`) : '上线前请逐条核实标题、数字、来源与链接，再关闭示例数据标记。'}</p>
           </div>
         </div>
         <div class="drawer-section">
