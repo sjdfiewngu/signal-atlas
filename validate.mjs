@@ -69,6 +69,13 @@ for (const s of data.signals) {
     if (res.total > (dimByKey.source?.max ?? 0)) fail(`${s.id}: 信源充分度超过满分`);
   }
   if (!s.source?.evidence?.basis) fail(`${s.id}: 缺少来源评估依据 basis`);
+  if (s.source?.lang && !['zh', 'en'].includes(s.source.lang)) fail(`${s.id}: 来源语言 ${s.source.lang} 不在 zh/en 内`);
+  if (!s.source?.region) fail(`${s.id}: 缺少来源地区 region`);
+  if (s.source?.lang === 'en') {
+    if (!s.source.articleTitle) fail(`${s.id}: 英文来源缺少原文标题`);
+    if (s.source.translated && !/[\u4e00-\u9fff]/.test(s.title)) fail(`${s.id}: 标记为已翻译但标题不含中文`);
+    if (s.source.translated && !s.source.originalSummary) fail(`${s.id}: 英文来源缺少原文摘要 originalSummary`);
+  }
   if (String(s.shortTitle || '').length > 8) fail(`${s.id}: 短标题超过 8 字`);
   if (!s.source?.url?.startsWith('https://') || !s.source?.verified) fail(`${s.id}: 来源链接缺失或未核验`);
 }
@@ -122,7 +129,11 @@ if (existsSync(historyPath)) {
 }
 
 // 输出摘要
-console.log(`信号 ${data.signals.length} 条 · 关联 ${seen.size} 条 · 维度 ${dims.length} 个 · 历史归档 ${historyDays} 天`);
+const sourceNames = [...new Set(data.signals.map((s) => s.source?.name).filter(Boolean))];
+const regions = [...new Set(data.signals.map((s) => s.source?.region).filter(Boolean))];
+const translated = data.signals.filter((s) => s.source?.lang === 'en' && s.source.translated).length;
+const enCount = data.signals.filter((s) => s.source?.lang === 'en').length;
+console.log(`信号 ${data.signals.length} 条 · 来源 ${sourceNames.length} 家 / ${regions.length} 个地区（英文 ${enCount} 条，已译 ${translated} 条） · 关联 ${seen.size} 条 · 维度 ${dims.length} 个 · 历史归档 ${historyDays} 天`);
 console.log('维度占比:', dims.map((d) => `${d.label} ${d.max}`).join(' / '), '=', weightMax);
 console.table(sorted.map((s, i) => ({
   '#': i + 1,

@@ -897,7 +897,7 @@
     return `<section class="panel source-dir" aria-label="本轮来源网站">
       <div class="section-card-head">
         <h3>本轮来源网站</h3>
-        <span>${allVerified() ? `全部 ${state.signals.length} 条${meta.autoCollected ? '来自 RSS' : '已核验'} · 点击打开原文` : '部分来源待补充'}</span>
+        <span>${allVerified() ? `${new Set(state.signals.map((s) => sourceLabel(s))).size} 家媒体 · ${state.signals.length} 条${meta.autoCollected ? '来自 RSS' : '已核验'} · 点击打开原文` : '部分来源待补充'}</span>
       </div>
       <div class="source-grid">
         ${state.signals.map((s) => {
@@ -906,7 +906,7 @@
           const inner = `<span class="source-dot"></span>
             <span class="source-link-main">
               <strong>${esc(sourceLabel(s))}</strong>
-              <span>${esc(d.label)} · ${esc(s.shortTitle)} · ${esc(s.time)}</span>
+              <span>${esc(d.label)} · ${esc(s.shortTitle)} · ${s.source?.region ? `${esc(s.source.region)} · ` : ''}${esc(s.time)}</span>
             </span>
             ${/^https?:\/\//i.test(url) ? ICONS.external : ''}`;
           return /^https?:\/\//i.test(url)
@@ -2055,8 +2055,9 @@
       if (s._sourceParts) lines.push(`- 信源评估：${s._sourceParts.map((x) => `${x.label}·${x.anchorLabel} +${x.points}`).join('；')}`);
       lines.push(`- 发布时间：${formatUTC8(s.publishedAt)} (UTC+8)`);
       lines.push(`- 地点：${s.location.name} · ${s.location.region}（${s.location.lat}, ${s.location.lon}）`);
-      lines.push(`- 来源：${sourceLabel(s)}${s.source?.verified ? (meta.autoCollected ? '（已收录）' : '（已核验）') : '（待核实）'}`);
+      lines.push(`- 来源：${sourceLabel(s)}${s.source?.region ? `（${s.source.region}）` : ''}${s.source?.verified ? (meta.autoCollected ? '（已收录）' : '（已核验）') : '（待核实）'}`);
       if (s.source?.articleTitle) lines.push(`- 原文标题：${s.source.articleTitle}`);
+      if (s.source?.lang === 'en') lines.push(`- 原文语言：英文${s.source.translated ? '（标题与摘要为机器翻译，以原文为准）' : '（未取得机器翻译）'}`);
       lines.push(`- 原文链接：${s.source?.url || '待补充'}`);
       lines.push(`- 关联路径：${degreeOf(s.id)} 条 → ${rel}`);
       lines.push('');
@@ -2136,6 +2137,8 @@
           <div class="source-box${verified ? ' is-verified' : ''}">
             <p><strong>${verified ? `${state.data?.meta?.autoCollected ? '来源已收录' : '来源已核验'} · ${esc(sourceLabel(s))}` : '来源待补充、链接待补充，当前内容为示例数据。'}</strong></p>
             ${s.source?.articleTitle ? `<p>原文标题：《${esc(s.source.articleTitle)}》</p>` : ''}
+            ${s.source?.originalSummary ? `<p>原文摘要：${esc(s.source.originalSummary)}</p>` : ''}
+            ${s.source?.region ? `<p>来源地区：${esc(s.source.region)}　·　原文语言：${s.source.lang === 'en' ? `英文${s.source.translated ? '（标题与摘要为机器翻译，以原文为准）' : '（未取得机器翻译，保留英文）'}` : '中文'}</p>` : ''}
             <p>发布时间：${esc(formatUTC8(s.publishedAt))} (UTC+8)　·　原文链接：${/^https?:\/\//i.test(url) ? `<a class="meta-val is-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">打开原文 ${ICONS.external}</a>` : esc(url)}</p>
             ${s._sourceParts ? `<p>来源评估：${esc(evidenceSummary(s))}</p>` : ''}
             <p>${verified ? (state.data?.meta?.autoCollected ? `由每日定时任务于 ${esc(formatUTC8(state.data?.meta?.verifiedAt || state.data?.meta?.snapshot))} (UTC+8) 抓取自来源 RSS；信源充分度按来源属性算分，政策影响、市场敏感度由规则按锚点自动估算，关联与升降为自动判断。` : `已于 ${esc(formatUTC8(state.data?.meta?.verifiedAt || state.data?.meta?.snapshot))} 核验；信源充分度按来源属性算分，政策影响、市场敏感度按锚点由编辑部评分，关联与升降为编辑部判断。`) : '上线前请逐条核实标题、数字、来源与链接，再关闭示例数据标记。'}</p>

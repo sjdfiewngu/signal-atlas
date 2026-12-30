@@ -6,11 +6,13 @@
 //   node scripts/crawl.mjs --dry-run  # 只打印候选与结果，不写文件
 //
 // 流程：
-//   1. 拉取配置好的 RSS 源，保留近 30 小时内的条目
+//   1. 拉取配置好的 RSS 源（中国大陆 + 国际中文 + 英文媒体），保留近 30 小时内的条目
 //   2. 过滤非战略类/敏感类条目，按关键词归类到 政治 / 经济 / 科技 / 文化
-//   3. 每个领域选 4 条（共 16 条），按 meta.scoring 锚点计算权重
-//   4. 按主题关键词自动生成双向关联边
-//   5. 把上一份 signals.json 归档进 history.json，再写入新快照
+//   3. 每个领域选 4 条（共 16 条）：同领域不重复同一 RSS 源、单一媒体全站最多 2 条、
+//      每领域中国大陆来源最多 2 条，保证来源多样性
+//   4. 英文条目把标题与摘要机器翻译为中文（保留英文原文标题与摘要）
+//   5. 按 meta.scoring 锚点计算权重，按主题关键词自动生成双向关联边
+//   6. 把上一份 signals.json 归档进 history.json，再写入新快照
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -28,17 +30,92 @@ const TZ_MS = 8 * 3600 * 1000; // UTC+8
 const WINDOW_HOURS = 30;
 const PER_DOMAIN = 4;
 const DOMAINS = ['politics', 'economy', 'tech', 'culture'];
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36';
 
+// tier 取值对应 meta.scoring 的来源层级锚点：first-hand / wire / original / repost / secondhand
 const FEEDS = [
-  { key: 'cn-china', label: '中国新闻网·时政', source: '中国新闻网', url: 'https://www.chinanews.com.cn/rss/china.xml', domain: 'politics', tier: 'wire' },
-  { key: 'cn-world', label: '中国新闻网·国际', source: '中国新闻网', url: 'https://www.chinanews.com.cn/rss/world.xml', domain: 'politics', tier: 'wire' },
-  { key: 'cn-finance', label: '中国新闻网·财经', source: '中国新闻网', url: 'https://www.chinanews.com.cn/rss/finance.xml', domain: 'economy', tier: 'wire' },
-  { key: 'cn-culture', label: '中国新闻网·文化', source: '中国新闻网', url: 'https://www.chinanews.com.cn/rss/culture.xml', domain: 'culture', tier: 'wire' },
-  { key: 'cn-edu', label: '中国新闻网·教育', source: '中国新闻网', url: 'https://www.chinanews.com.cn/rss/edu.xml', domain: 'culture', tier: 'wire' },
-  { key: 'cn-health', label: '中国新闻网·健康', source: '中国新闻网', url: 'https://www.chinanews.com.cn/rss/health.xml', domain: 'culture', tier: 'wire' },
-  { key: 'ithome', label: 'IT之家', source: 'IT之家', url: 'https://www.ithome.com/rss/', domain: 'tech', tier: 'original' },
-  { key: 'huxiu', label: '虎嗅', source: '虎嗅', url: 'https://www.huxiu.com/rss/0.xml', domain: 'economy', tier: 'repost' }
+  /* ---------------- 中国大陆 ---------------- */
+  { key: 'cn-china', label: '中国新闻网·时政', source: '中国新闻网', region: '中国大陆', lang: 'zh', url: 'https://www.chinanews.com.cn/rss/china.xml', domain: 'politics', tier: 'wire' },
+  { key: 'cn-world', label: '中国新闻网·国际', source: '中国新闻网', region: '中国大陆', lang: 'zh', url: 'https://www.chinanews.com.cn/rss/world.xml', domain: 'politics', tier: 'wire' },
+  { key: 'cn-finance', label: '中国新闻网·财经', source: '中国新闻网', region: '中国大陆', lang: 'zh', url: 'https://www.chinanews.com.cn/rss/finance.xml', domain: 'economy', tier: 'wire' },
+  { key: 'cn-culture', label: '中国新闻网·文化', source: '中国新闻网', region: '中国大陆', lang: 'zh', url: 'https://www.chinanews.com.cn/rss/culture.xml', domain: 'culture', tier: 'wire' },
+  { key: 'cn-edu', label: '中国新闻网·教育', source: '中国新闻网', region: '中国大陆', lang: 'zh', url: 'https://www.chinanews.com.cn/rss/edu.xml', domain: 'culture', tier: 'wire' },
+  { key: 'cn-health', label: '中国新闻网·健康', source: '中国新闻网', region: '中国大陆', lang: 'zh', url: 'https://www.chinanews.com.cn/rss/health.xml', domain: 'culture', tier: 'wire' },
+  { key: 'ithome', label: 'IT之家', source: 'IT之家', region: '中国大陆', lang: 'zh', url: 'https://www.ithome.com/rss/', domain: 'tech', tier: 'original' },
+  { key: 'huxiu', label: '虎嗅', source: '虎嗅', region: '中国大陆', lang: 'zh', url: 'https://www.huxiu.com/rss/0.xml', domain: 'economy', tier: 'repost' },
+
+  /* ---------------- 国际中文媒体 ---------------- */
+  { key: 'nytcn', label: '纽约时报中文网', source: '纽约时报中文网', region: '美国', lang: 'zh', url: 'https://cn.nytimes.com/rss/', domain: 'politics', tier: 'original' },
+  { key: 'bbccn', label: 'BBC 中文', source: 'BBC 中文', region: '英国', lang: 'zh', url: 'https://feeds.bbci.co.uk/zhongwen/simp/rss.xml', domain: 'politics', tier: 'original' },
+  { key: 'dwcn', label: '德国之声·中文', source: '德国之声', region: '德国', lang: 'zh', url: 'https://rss.dw.com/rdf/rss-chi-all', domain: 'politics', tier: 'original' },
+  { key: 'rficn', label: '法国国际广播电台·中文', source: '法国国际广播电台', region: '法国', lang: 'zh', url: 'https://www.rfi.fr/cn/rss', domain: 'politics', tier: 'original' },
+
+  /* ---------------- 英国 ---------------- */
+  { key: 'bbc-world', label: 'BBC News·World', source: 'BBC News', region: '英国', lang: 'en', url: 'https://feeds.bbci.co.uk/news/world/rss.xml', domain: 'politics', tier: 'original' },
+  { key: 'bbc-business', label: 'BBC News·Business', source: 'BBC News', region: '英国', lang: 'en', url: 'https://feeds.bbci.co.uk/news/business/rss.xml', domain: 'economy', tier: 'original' },
+  { key: 'bbc-tech', label: 'BBC News·Technology', source: 'BBC News', region: '英国', lang: 'en', url: 'https://feeds.bbci.co.uk/news/technology/rss.xml', domain: 'tech', tier: 'original' },
+  { key: 'bbc-culture', label: 'BBC News·Culture', source: 'BBC News', region: '英国', lang: 'en', url: 'https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml', domain: 'culture', tier: 'original' },
+  { key: 'ft', label: 'Financial Times', source: 'Financial Times', region: '英国', lang: 'en', url: 'https://www.ft.com/rss/home', domain: 'economy', tier: 'original' },
+  { key: 'economist', label: 'The Economist·Business', source: 'The Economist', region: '英国', lang: 'en', url: 'https://www.economist.com/business/rss.xml', domain: 'economy', tier: 'original' },
+  { key: 'nature', label: 'Nature', source: 'Nature', region: '英国', lang: 'en', url: 'https://www.nature.com/nature.rss', domain: 'tech', tier: 'original' },
+
+  /* ---------------- 美国 ---------------- */
+  { key: 'npr-world', label: 'NPR·World', source: 'NPR', region: '美国', lang: 'en', url: 'https://feeds.npr.org/1004/rss.xml', domain: 'politics', tier: 'original' },
+  { key: 'npr-business', label: 'NPR·Business', source: 'NPR', region: '美国', lang: 'en', url: 'https://feeds.npr.org/1006/rss.xml', domain: 'economy', tier: 'original' },
+  { key: 'npr-tech', label: 'NPR·Technology', source: 'NPR', region: '美国', lang: 'en', url: 'https://feeds.npr.org/1019/rss.xml', domain: 'tech', tier: 'original' },
+  { key: 'npr-arts', label: 'NPR·Arts', source: 'NPR', region: '美国', lang: 'en', url: 'https://feeds.npr.org/1008/rss.xml', domain: 'culture', tier: 'original' },
+  { key: 'cnbc-world', label: 'CNBC·World', source: 'CNBC', region: '美国', lang: 'en', url: 'https://www.cnbc.com/id/100727362/device/rss/rss.html', domain: 'economy', tier: 'original' },
+  { key: 'cnbc-tech', label: 'CNBC·Tech', source: 'CNBC', region: '美国', lang: 'en', url: 'https://www.cnbc.com/id/19854910/device/rss/rss.html', domain: 'tech', tier: 'original' },
+  { key: 'bloomberg-markets', label: 'Bloomberg·Markets', source: 'Bloomberg', region: '美国', lang: 'en', url: 'https://feeds.bloomberg.com/markets/news.rss', domain: 'economy', tier: 'original' },
+  { key: 'bloomberg-tech', label: 'Bloomberg·Technology', source: 'Bloomberg', region: '美国', lang: 'en', url: 'https://feeds.bloomberg.com/technology/news.rss', domain: 'tech', tier: 'original' },
+  { key: 'bloomberg-politics', label: 'Bloomberg·Politics', source: 'Bloomberg', region: '美国', lang: 'en', url: 'https://feeds.bloomberg.com/politics/news.rss', domain: 'politics', tier: 'original' },
+  { key: 'techcrunch', label: 'TechCrunch', source: 'TechCrunch', region: '美国', lang: 'en', url: 'https://techcrunch.com/feed/', domain: 'tech', tier: 'original' },
+  { key: 'theverge', label: 'The Verge', source: 'The Verge', region: '美国', lang: 'en', url: 'https://www.theverge.com/rss/index.xml', domain: 'tech', tier: 'original' },
+  { key: 'ars', label: 'Ars Technica', source: 'Ars Technica', region: '美国', lang: 'en', url: 'https://feeds.arstechnica.com/arstechnica/index', domain: 'tech', tier: 'original' },
+  { key: 'theinformation', label: 'The Information', source: 'The Information', region: '美国', lang: 'en', url: 'https://www.theinformation.com/feed', domain: 'tech', tier: 'original' },
+  { key: 'restofworld', label: 'Rest of World', source: 'Rest of World', region: '美国', lang: 'en', url: 'https://restofworld.org/feed/latest/', domain: 'tech', tier: 'original' },
+  { key: 'time', label: 'TIME', source: 'TIME', region: '美国', lang: 'en', url: 'https://time.com/feed/', domain: 'culture', tier: 'original' },
+  { key: 'variety', label: 'Variety', source: 'Variety', region: '美国', lang: 'en', url: 'https://variety.com/feed/', domain: 'culture', tier: 'original' },
+  { key: 'unnews', label: 'UN News', source: '联合国新闻', region: '美国', lang: 'en', url: 'https://news.un.org/feed/subscribe/en/news/all/rss.xml', domain: 'politics', tier: 'first-hand' },
+  { key: 'sciencedaily', label: 'ScienceDaily', source: 'ScienceDaily', region: '美国', lang: 'en', url: 'https://www.sciencedaily.com/rss/top/science.xml', domain: 'tech', tier: 'repost' },
+  { key: 'semafor', label: 'Semafor', source: 'Semafor', region: '美国', lang: 'en', url: 'https://www.semafor.com/rss.xml', domain: 'politics', tier: 'original' },
+  { key: 'axios', label: 'Axios', source: 'Axios', region: '美国', lang: 'en', url: 'https://api.axios.com/feed/', domain: 'politics', tier: 'original' },
+
+  /* ---------------- 欧洲 / 中东 / 亚太 / 其他 ---------------- */
+  { key: 'aljazeera', label: 'Al Jazeera', source: '半岛电视台', region: '卡塔尔', lang: 'en', url: 'https://www.aljazeera.com/xml/rss/all.xml', domain: 'politics', tier: 'original' },
+  { key: 'france24', label: 'France 24', source: 'France 24', region: '法国', lang: 'en', url: 'https://www.france24.com/en/rss', domain: 'politics', tier: 'original' },
+  { key: 'dw-world', label: 'DW·World', source: '德国之声', region: '德国', lang: 'en', url: 'https://rss.dw.com/rdf/rss-en-world', domain: 'politics', tier: 'original' },
+  { key: 'dw-business', label: 'DW·Business', source: '德国之声', region: '德国', lang: 'en', url: 'https://rss.dw.com/rdf/rss-en-bus', domain: 'economy', tier: 'original' },
+  { key: 'dw-culture', label: 'DW·Culture', source: '德国之声', region: '德国', lang: 'en', url: 'https://rss.dw.com/rdf/rss-en-cul', domain: 'culture', tier: 'original' },
+  { key: 'euronews', label: 'Euronews', source: 'Euronews', region: '法国', lang: 'en', url: 'https://www.euronews.com/rss?level=theme&name=news', domain: 'politics', tier: 'original' },
+  { key: 'nikkei', label: 'Nikkei Asia', source: 'Nikkei Asia', region: '日本', lang: 'en', url: 'https://asia.nikkei.com/rss/feed/nar', domain: 'economy', tier: 'original' },
+  { key: 'japantimes', label: 'The Japan Times', source: 'The Japan Times', region: '日本', lang: 'en', url: 'https://www.japantimes.co.jp/feed/', domain: 'politics', tier: 'original' },
+  { key: 'scmp-china', label: 'SCMP·China', source: 'South China Morning Post', region: '中国香港', lang: 'en', url: 'https://www.scmp.com/rss/4/feed', domain: 'politics', tier: 'original' },
+  { key: 'scmp-economy', label: 'SCMP·Economy', source: 'South China Morning Post', region: '中国香港', lang: 'en', url: 'https://www.scmp.com/rss/92/feed', domain: 'economy', tier: 'original' },
+  { key: 'scmp-tech', label: 'SCMP·Tech', source: 'South China Morning Post', region: '中国香港', lang: 'en', url: 'https://www.scmp.com/rss/36/feed', domain: 'tech', tier: 'original' },
+  { key: 'straitstimes', label: 'The Straits Times·World', source: 'The Straits Times', region: '新加坡', lang: 'en', url: 'https://www.straitstimes.com/news/world/rss.xml', domain: 'politics', tier: 'original' },
+  { key: 'cna', label: 'CNA', source: 'CNA', region: '新加坡', lang: 'en', url: 'https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml', domain: 'politics', tier: 'original' },
+  { key: 'thehindu', label: 'The Hindu·International', source: 'The Hindu', region: '印度', lang: 'en', url: 'https://www.thehindu.com/news/international/feeder/default.rss', domain: 'politics', tier: 'original' },
+  { key: 'mint', label: 'Mint', source: 'Mint', region: '印度', lang: 'en', url: 'https://www.livemint.com/rss/news', domain: 'economy', tier: 'original' },
+  { key: 'globemail', label: 'The Globe and Mail·World', source: 'The Globe and Mail', region: '加拿大', lang: 'en', url: 'https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/world/?outputType=xml', domain: 'politics', tier: 'original' },
+  { key: 'cbcworld', label: 'CBC News·World', source: 'CBC News', region: '加拿大', lang: 'en', url: 'https://www.cbc.ca/webfeed/rss/rss-world', domain: 'politics', tier: 'original' },
+  { key: 'abcau', label: 'ABC News·Australia', source: 'ABC News (Australia)', region: '澳大利亚', lang: 'en', url: 'https://www.abc.net.au/news/feed/45924/rss.xml', domain: 'politics', tier: 'original' },
+  { key: 'rnz', label: 'RNZ·World', source: 'RNZ', region: '新西兰', lang: 'en', url: 'https://www.rnz.co.nz/rss/world.xml', domain: 'politics', tier: 'original' }
 ];
+
+// 未识别到具体地点时的兜底城市（按媒体总部所在地）
+const HOME_BY_SOURCE = {
+  '中国新闻网': '北京', 'IT之家': '北京', '虎嗅': '北京',
+  '纽约时报中文网': '纽约', 'BBC 中文': '伦敦', '德国之声': '柏林', '法国国际广播电台': '巴黎',
+  'BBC News': '伦敦', 'Financial Times': '伦敦', 'The Economist': '伦敦', 'Nature': '伦敦',
+  'NPR': '华盛顿', 'CNBC': '纽约', 'Bloomberg': '纽约', 'TechCrunch': '旧金山', 'The Verge': '纽约', 'Ars Technica': '旧金山',
+  'The Information': '旧金山', 'Rest of World': '纽约', 'TIME': '纽约', 'Variety': '洛杉矶', '联合国新闻': '纽约',
+  'ScienceDaily': '纽约', 'Semafor': '纽约', 'Axios': '华盛顿',
+  '半岛电视台': '多哈', 'France 24': '巴黎', 'Euronews': '巴黎',
+  'Nikkei Asia': '东京', 'The Japan Times': '东京', 'South China Morning Post': '香港', 'The Straits Times': '新加坡', 'CNA': '新加坡',
+  'The Hindu': '新德里', 'Mint': '新德里', 'The Globe and Mail': '多伦多', 'CBC News': '多伦多', 'ABC News (Australia)': '悉尼', 'RNZ': '惠灵顿'
+};
+FEEDS.forEach((f) => { f.home = HOME_BY_SOURCE[f.source] || '北京'; });
 
 /* ------------------------------------------------------------------ */
 /* 文本工具                                                            */
@@ -97,8 +174,32 @@ function truncateAtSentence(text, max) {
   return slice.slice(0, max - 1).replace(/[，,、；;：:\s]+$/, '') + '…';
 }
 
+function truncateAtSentenceEn(text, max) {
+  if (text.length <= max) return text;
+  const slice = text.slice(0, max);
+  const cut = Math.max(slice.lastIndexOf('. '), slice.lastIndexOf('! '), slice.lastIndexOf('? '));
+  if (cut >= max * 0.5) return slice.slice(0, cut + 1).trim();
+  const sp = slice.lastIndexOf(' ');
+  return (sp > max * 0.6 ? slice.slice(0, sp) : slice).replace(/[,;:\s]+$/, '') + '…';
+}
+
 /* ------------------------------------------------------------------ */
-/* RSS 解析                                                            */
+/* 英文关键词匹配                                                      */
+/* ------------------------------------------------------------------ */
+
+function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+function isAcronym(w) { return w.length <= 5 && w === w.toUpperCase() && /[A-Z]/.test(w); }
+function wordRe(w) { return new RegExp(`\\b${escapeRe(w)}\\b`, isAcronym(w) ? '' : 'i'); }
+const RE_CACHE = new Map();
+function reFor(w) {
+  if (!RE_CACHE.has(w)) RE_CACHE.set(w, wordRe(w));
+  return RE_CACHE.get(w);
+}
+function enHits(text, words) { return words.filter((w) => reFor(w).test(text)); }
+function enCount(text, words) { return enHits(text, words).length; }
+
+/* ------------------------------------------------------------------ */
+/* RSS / Atom 解析                                                     */
 /* ------------------------------------------------------------------ */
 
 function pickTag(block, tag) {
@@ -106,28 +207,45 @@ function pickTag(block, tag) {
   return m ? m[1] : '';
 }
 
-async function fetchFeed(feed) {
-  const res = await fetch(feed.url, {
-    headers: {
-      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36',
-      Accept: 'application/rss+xml, application/xml, text/xml, */*'
-    },
-    signal: AbortSignal.timeout(20000)
-  });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const xml = await res.text();
-  const blocks = [...xml.matchAll(/<item[^>]*>([\s\S]*?)<\/item>/gi)].map((m) => m[1]);
+function pickLink(block) {
+  let link = cleanText(pickTag(block, 'link'));
+  if (link && /^https?:\/\//i.test(link)) return link;
+  const hrefs = [...block.matchAll(/<link\b[^>]*>/gi)].map((m) => m[0]);
+  const alt = hrefs.find((tag) => /rel=["']alternate["']/i.test(tag) && /href=/i.test(tag))
+    || hrefs.find((tag) => /href=/i.test(tag) && !/rel=["'](self|enclosure|replies)["']/i.test(tag));
+  if (!alt) return '';
+  const href = alt.match(/href=["']([^"']+)["']/i);
+  return href ? decodeEntities(href[1]).trim() : '';
+}
+
+function parseFeed(xml, feed) {
+  const blocks = [
+    ...[...xml.matchAll(/<item[^>]*>([\s\S]*?)<\/item>/gi)].map((m) => m[1]),
+    ...[...xml.matchAll(/<entry[^>]*>([\s\S]*?)<\/entry>/gi)].map((m) => m[1])
+  ];
   const items = [];
   for (const block of blocks) {
     const title = cleanText(pickTag(block, 'title'));
-    let link = cleanText(pickTag(block, 'link'));
-    if (link && !/^https?:\/\//i.test(link)) link = '';
-    const rawDate = cleanText(pickTag(block, 'pubDate')) || cleanText(pickTag(block, 'published')) || cleanText(pickTag(block, 'updated'));
+    const link = pickLink(block);
+    const rawDate = cleanText(pickTag(block, 'pubDate')) || cleanText(pickTag(block, 'published'))
+      || cleanText(pickTag(block, 'updated')) || cleanText(pickTag(block, 'dc:date'))
+      || cleanText(pickTag(block, 'date')) || cleanText(pickTag(block, 'issued'));
     const date = new Date(rawDate);
     if (!title || !link || Number.isNaN(date.getTime())) continue;
-    const desc = cleanText(pickTag(block, 'description') || pickTag(block, 'summary'));
+    const desc = cleanText(pickTag(block, 'description') || pickTag(block, 'summary') || pickTag(block, 'content') || pickTag(block, 'content:encoded'));
     items.push({ feed, title, link, date, desc });
   }
+  return items;
+}
+
+async function fetchFeed(feed) {
+  const res = await fetch(feed.url, {
+    headers: { 'User-Agent': UA, Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*' },
+    signal: AbortSignal.timeout(20000)
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const items = parseFeed(await res.text(), feed);
+  if (!items.length) throw new Error('未解析到条目');
   return items;
 }
 
@@ -147,13 +265,43 @@ const BLOCK_WORDS = [
   '警惕', '千万别', '误区', '越睡越累', '血管堵不堵', '黄金睡眠', '这三个特征', '这6个', '这3个'
 ];
 
+const BLOCK_WORDS_EN = [
+  'killed', 'killing', 'kills', 'kill', 'dead', 'death', 'deaths', 'dies', 'died', 'murder', 'shooting', 'shooter',
+  'stabbing', 'attack', 'attacked', 'attacks', 'war', 'wars', 'missile', 'missiles', 'airstrike', 'airstrikes', 'invasion',
+  'protest', 'protests', 'protesters', 'riot', 'riots', 'unrest', 'coup', 'terror', 'terrorist', 'terrorism', 'hostage', 'hostages',
+  'crash', 'crashes', 'accident', 'earthquake', 'flood', 'floods', 'wildfire', 'wildfires', 'hurricane', 'typhoon',
+  'crime', 'criminal', 'arrested', 'arrest', 'jailed', 'jail', 'sentenced', 'prison', 'drug', 'drugs', 'trafficking',
+  'abuse', 'rape', 'suicide', 'missing', 'wounded', 'injured', 'casualties', 'victims', 'funeral', 'obituary',
+  'bomb', 'bombing', 'explosion', 'explosions', 'massacre', 'genocide',
+  'taiwan', 'south china sea', 'ukraine', 'ukrainian', 'russia', 'russian', 'gaza', 'israel', 'israeli', 'iran', 'iranian',
+  'north korea', 'pyongyang', 'hamas', 'hezbollah', 'houthi', 'houthis', 'sanctions', 'sanction', 'embassy',
+  'military', 'troops', 'weapons', 'weapon', 'refugee', 'refugees', 'asylum'
+];
+
 const SOFT_WORDS = [
   '明星', '八卦', '恋情', '绯闻', '穿搭', '美妆', '星座', '段子', '搞笑', '萌宠', '网红', '探店', '食谱', '养生', '运势', '壁纸', '头像',
   '空调', '冰箱', '洗衣机', '电视', '机箱', '鼠标', '键盘', '耳机', '手表', '手环', '路由器', '新品', '开售', '预售', '首销', '众筹',
   '到手价', '元起', '售价', '优惠', '促销', '降价', '限时', '券后', '折合', '补贴后', '逼疯', '对轰', '吐槽', '离谱', '笑死', '绝了', '真香', '翻车'
 ];
 
+const SOFT_WORDS_EN = [
+  'celebrity', 'celebrities', 'gossip', 'dating', 'romance', 'fashion', 'beauty', 'makeup', 'horoscope', 'recipe', 'recipes',
+  'wellness', 'weight loss', 'best deals', 'deal of the day', 'discount', 'discounts', 'unboxing', 'hands-on', 'review', 'reviews',
+  'gift guide', 'black friday', 'cyber monday', 'how to', 'tips', 'in pictures', 'photos', 'quiz', 'crossword', 'puzzle',
+  'podcast', 'newsletter', 'live updates', 'live blog', 'watch', 'trailer', 'teaser', 'red carpet', 'kardashian', 'royal family',
+  'meghan', 'star wars', 'marvel', 'spoiler', 'recap', 'stream it or skip it',
+  'ratings', 'finale', 'episode', 'episodes', 'apologizes', 'apologises', 'apology', 'feud', 'wedding', 'engaged', 'pregnant'
+];
+
 const CULTURE_STRONG = ['博物馆', '文物', '考古', '非遗', '古琴', '电影院', '电影', '票房', '春晚', '分会场', '展览', '艺术', '音乐', '文学', '图书', '游戏', '动漫', '剧集', '演出', '文旅', '旅游', '遗产', '修复', '玉器', '书画', '戏曲', '民俗', '老字号'];
+
+const CULTURE_STRONG_EN = [
+  'museum', 'museums', 'heritage', 'archaeology', 'archaeologists', 'excavation', 'art', 'arts', 'artist', 'artists',
+  'exhibition', 'exhibitions', 'gallery', 'film', 'films', 'cinema', 'box office', 'movie', 'movies', 'festival', 'festivals',
+  'music', 'album', 'albums', 'concert', 'concerts', 'theatre', 'theater', 'literature', 'book', 'books', 'novel', 'novels',
+  'author', 'poetry', 'dance', 'opera', 'gaming', 'video game', 'video games', 'anime', 'manga', 'streaming', 'netflix',
+  'series', 'television', 'culture', 'cultural', 'unesco', 'relic', 'relics', 'dynasty', 'ancient'
+];
 
 const STRATEGIC_WORDS = [
   '政策', '规划', '方案', '意见', '办法', '条例', '法案', '改革', '监管', '标准', '战略', '试点', '示范区',
@@ -165,6 +313,22 @@ const STRATEGIC_WORDS = [
   '文化', '电影', '票房', '演出', '展览', '博物馆', '文物', '考古', '非遗', '文旅', '游戏', '动漫', '春晚', '教育', '高校', '科研'
 ];
 
+const STRATEGIC_WORDS_EN = [
+  'policy', 'policies', 'regulation', 'regulations', 'regulator', 'regulators', 'rule', 'rules', 'law', 'laws', 'bill', 'legislation',
+  'reform', 'reforms', 'strategy', 'strategic', 'plan', 'plans', 'agreement', 'agreements', 'deal', 'deals', 'treaty', 'summit',
+  'framework', 'standard', 'standards', 'launch', 'launches', 'launched', 'unveils', 'unveiled', 'announces', 'announced',
+  'report', 'reports', 'data', 'forecast', 'forecasts', 'investment', 'investments', 'funding', 'raises', 'raised', 'acquisition',
+  'merger', 'ipo', 'earnings', 'revenue', 'profit', 'profits', 'tariff', 'tariffs', 'export', 'exports', 'import', 'imports',
+  'trade', 'central bank', 'interest rate', 'interest rates', 'rate cut', 'rate hike', 'inflation', 'gdp', 'economy', 'economic',
+  'budget', 'tax', 'taxes', 'spending', 'AI', 'artificial intelligence', 'chip', 'chips', 'semiconductor', 'semiconductors',
+  'model', 'models', 'robot', 'robots', 'robotics', 'satellite', 'satellites', 'space', 'rocket', 'rockets', 'quantum', '6G', '5G',
+  'energy', 'oil', 'crude', 'gas', 'power', 'solar', 'wind', 'battery', 'batteries', 'storage', 'renewable', 'renewables', 'green',
+  'carbon', 'climate', 'warming', 'emissions', 'museum', 'museums', 'film', 'films', 'box office', 'streaming', 'gaming', 'festival',
+  'exhibition', 'heritage', 'archaeology', 'archaeologists', 'university', 'universities', 'research', 'study', 'scientists',
+  'discovery', 'breakthrough', 'largest', 'record', 'growth', 'slowdown', 'cuts', 'hike', 'approves', 'approved', 'approval',
+  'bans', 'ban', 'probe', 'investigation', 'fine', 'fines', 'lawsuit'
+];
+
 const DOMAIN_KEYWORDS = {
   tech: ['人工智能', 'AI', '大模型', '模型', '芯片', '半导体', '算力', '机器人', '具身', '卫星', '航天', 'SpaceX', '火箭', '量子', '6G', '5G', '手机', '操作系统', '自动驾驶', '数据中心', '算法', '光刻', 'GPU', '科技', '研发', '专利', '试验'],
   economy: ['央行', '利率', '降息', '加息', '通胀', '汇率', 'GDP', '关税', '贸易', '出口', '进口', '消费', '投资', '融资', '财政', '税收', '营收', '利润', '股价', '市值', '楼市', '房地产', '制造业', '工业', '能源', '石油', '油价', '黄金', '价格', '涨价', '物流', '港口', '电商', '平台经济', '设备更新', '以旧换新', '信贷', '贷款'],
@@ -172,17 +336,27 @@ const DOMAIN_KEYWORDS = {
   politics: ['政策', '规划', '法案', '条例', '意见', '办法', '通知', '改革', '监管', '标准', '方案', '战略', '国务院', '外交部', '商务部', '发改委', '财政部', '工信部', '教育部', '国家', '欧盟', '议会', '白宫', '政府', '部长', '主席', '总理', '联合国', '峰会', '会谈', '协议', '合作', '签署', '选举', '发布会']
 };
 
-function isBlocked(text) {
+const DOMAIN_KEYWORDS_EN = {
+  tech: ['AI', 'artificial intelligence', 'chip', 'chips', 'semiconductor', 'semiconductors', 'nvidia', 'openai', 'anthropic', 'google', 'alphabet', 'microsoft', 'apple', 'meta', 'tesla', 'robot', 'robots', 'robotics', 'satellite', 'satellites', 'spacex', 'rocket', 'rockets', 'quantum', '6G', '5G', 'cloud', 'data center', 'data centers', 'data centre', 'data centres', 'algorithm', 'algorithms', 'model', 'models', 'startup', 'startups', 'software', 'hardware', 'cyber', 'technology', 'tech', 'lunar', 'moon', 'mars', 'nasa', 'battery', 'batteries', 'autonomous', 'self-driving', 'GPU', 'computing', 'internet', 'app', 'apps', 'smartphone'],
+  economy: ['central bank', 'federal reserve', 'the fed', 'fed', 'ecb', 'bank of japan', 'bank of england', 'interest rate', 'interest rates', 'rate cut', 'rate hike', 'inflation', 'gdp', 'tariff', 'tariffs', 'trade', 'exports', 'imports', 'export', 'import', 'economy', 'economic', 'budget', 'tax', 'taxes', 'fiscal', 'monetary', 'stocks', 'shares', 'markets', 'market', 'earnings', 'revenue', 'profit', 'profits', 'ipo', 'merger', 'acquisition', 'investment', 'investments', 'investors', 'funding', 'oil', 'crude', 'gold', 'prices', 'price', 'manufacturing', 'retail', 'sales', 'consumer', 'consumers', 'bank', 'banks', 'bond', 'bonds', 'yield', 'yields', 'currency', 'yuan', 'dollar', 'euro', 'yen', 'growth', 'slowdown', 'recession'],
+  culture: ['film', 'films', 'movie', 'movies', 'box office', 'cinema', 'museum', 'museums', 'art', 'arts', 'artist', 'artists', 'exhibition', 'exhibitions', 'music', 'album', 'concert', 'festival', 'festivals', 'book', 'books', 'literature', 'author', 'novel', 'theatre', 'theater', 'gaming', 'game', 'games', 'streaming', 'netflix', 'series', 'tv', 'television', 'heritage', 'archaeology', 'archaeologists', 'ancient', 'culture', 'cultural', 'university', 'universities', 'education', 'students', 'school', 'schools', 'research', 'scientists', 'study', 'science', 'health', 'medicine', 'disease', 'hospital', 'doctors', 'nobel'],
+  politics: ['policy', 'policies', 'government', 'governments', 'minister', 'ministers', 'president', 'prime minister', 'parliament', 'congress', 'senate', 'election', 'elections', 'vote', 'votes', 'law', 'laws', 'bill', 'legislation', 'regulation', 'regulations', 'regulator', 'reform', 'reforms', 'summit', 'agreement', 'agreements', 'deal', 'deals', 'treaty', 'talks', 'meeting', 'white house', 'eu', 'european union', 'commission', 'council', 'court', 'supreme court', 'ruling', 'party', 'coalition', 'cabinet', 'diplomat', 'diplomats', 'diplomacy', 'foreign ministry', 'spokesperson', 'united nations', 'imf', 'world bank', 'oecd', 'cop', 'climate summit', 'lawmakers', 'lawmaker', 'administration', 'capitol', 'kremlin', 'governor']
+};
+
+function isBlocked(text, lang) {
+  if (lang === 'en') return enHits(text, BLOCK_WORDS_EN).length > 0;
   return BLOCK_WORDS.some((w) => text.includes(w));
 }
 
 function classify(item) {
   const text = `${item.title} ${item.desc}`;
+  const feedDomain = item.feed.domain;
   const hits = {};
   for (const key of Object.keys(DOMAIN_KEYWORDS)) {
-    hits[key] = DOMAIN_KEYWORDS[key].filter((w) => text.includes(w)).length;
+    hits[key] = item.feed.lang === 'en'
+      ? enCount(text, DOMAIN_KEYWORDS_EN[key])
+      : DOMAIN_KEYWORDS[key].filter((w) => text.includes(w)).length;
   }
-  const feedDomain = item.feed.domain;
   if (feedDomain === 'tech' || feedDomain === 'culture') return feedDomain;
   if (feedDomain === 'economy') {
     return hits.tech >= 2 && hits.tech > hits.economy ? 'tech' : 'economy';
@@ -207,6 +381,16 @@ function bigrams(s) {
   return set;
 }
 
+const STOP_EN = new Set(['the', 'a', 'an', 'of', 'to', 'in', 'on', 'for', 'and', 'or', 'at', 'by', 'with', 'from', 'as', 'is', 'are', 'was', 'were', 'be', 'been', 'its', 'it', 'this', 'that', 'after', 'over', 'into', 'amid', 'says', 'say', 'said', 'new', 'will', 'has', 'have', 'had', 'not', 'but', 'than', 'then', 'up', 'down', 'out', 'off', 'about', 'more', 'most', 'can', 'could', 'would', 'should', 'may', 'might', 'their', 'his', 'her', 'they', 'we', 'you', 'he', 'she', 'our', 'your', 'who', 'what', 'when', 'where', 'why', 'how', 'all', 'any', 'some', 'no', 'so', 'if', 'us', 'now', 'first', 'one', 'two', 'three']);
+
+function fingerprint(title, lang) {
+  if (lang === 'en') {
+    const words = title.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter((w) => w.length > 2 && !STOP_EN.has(w));
+    return new Set(words);
+  }
+  return bigrams(normalizeTitle(title));
+}
+
 function jaccard(a, b) {
   if (!a.size || !b.size) return 0;
   let inter = 0;
@@ -217,6 +401,21 @@ function jaccard(a, b) {
 function candidateScore(c, now) {
   const ageH = Math.max(0, (now - c.date) / 3600000);
   let score = ageH <= 6 ? 10 : ageH <= 12 ? 7 : ageH <= 24 ? 4 : 1;
+  const tierBonus = { wire: 4, 'first-hand': 4, original: 3, repost: 2 }[c.feed.tier] || 0;
+  if (c.lang === 'en') {
+    const len = c.desc.length;
+    score += len >= 160 ? 8 : len >= 110 ? 6 : len >= 70 ? 4 : len >= 40 ? 2 : 0;
+    const titleHits = enHits(c.title, STRATEGIC_WORDS_EN).length;
+    const bodyHits = enHits(c.desc, STRATEGIC_WORDS_EN).length;
+    score += Math.min(12, titleHits * 3) + Math.min(4, bodyHits);
+    if (c.domain === 'culture') score += Math.min(10, enHits(c.title, CULTURE_STRONG_EN).length * 3);
+    score += tierBonus;
+    score -= enHits(c.title, SOFT_WORDS_EN).length * 6;
+    if (/\?$/.test(c.title) || /\b(live|in pictures|photos|quiz|podcast|newsletter|what we know|how to|explained|review|best of)\b/i.test(c.title)) score -= 5;
+    if (c.title.length < 22) score -= 6;
+    if (c.title.length > 110) score -= 3;
+    return score;
+  }
   const len = c.desc.length;
   score += len >= 90 ? 8 : len >= 60 ? 6 : len >= 40 ? 4 : len >= 28 ? 2 : 0;
   const titleHits = STRATEGIC_WORDS.filter((w) => c.title.includes(w)).length;
@@ -226,7 +425,7 @@ function candidateScore(c, now) {
     const cultureHits = CULTURE_STRONG.filter((w) => c.title.includes(w)).length;
     score += Math.min(10, cultureHits * 3);
   }
-  score += { wire: 4, original: 3, repost: 2 }[c.feed.tier] || 0;
+  score += tierBonus;
   score -= SOFT_WORDS.filter((w) => c.title.includes(w)).length * 6;
   if (/[？?]$/.test(c.title) || /盘点|一览|速览|组图|图集|视频丨|直播|十大/.test(c.title)) score -= 5;
   if (c.title.length < 8) score -= 6;
@@ -242,11 +441,36 @@ const SHORT_PRIMARY = [
   '高校', '教育', '央行', '利率', '降息', '加息', '通胀', '汇率', '关税', '贸易', '出口', '进口', '财政', '消费', '投资', '融资',
   '能源', '石油', '光伏', '风电', '储能', '电力', '欧盟', '美国', '日本', '韩国', '东南亚', '中东', '非洲', '印度', '巴西', '英国', '德国', '法国',
   '峰会', '法案', '政策', '规划', '监管', '标准', '改革', '试点', '卫星', '航天', '火箭', '可回收火箭', '量子', '自动驾驶', '新能源', '汽车', '国补',
-  '港口', '物流', '电商', '楼市', '股市', '黄金', '油价', '粮食', '农业', '医药', '医院', '健康', '科研', '科技新闻', '英伟达', 'Anthropic'
+  '港口', '物流', '电商', '楼市', '股市', '黄金', '油价', '粮食', '农业', '医药', '医院', '健康', '科研', '科技新闻', '英伟达', 'Anthropic',
+  /* 国际报道常用词 */
+  '美联储', '欧洲央行', '日本央行', '英国央行', '特朗普', '白宫', '国会', '参议院', '众议院', '最高法院', '北约', '联合国',
+  '世界银行', '国际货币基金组织', '世贸组织', '欧佩克', '七国集团', '二十国集团', '金砖', '上合', '出口管制', '实体清单',
+  '反垄断', '补贴', '预算', '减税', '大选', '选举', '议会', '总统', '总理', '首相', '外长', '财长', '外交', '国防',
+  '加拿大', '澳大利亚', '新西兰', '新加坡', '印尼', '越南', '泰国', '马来西亚', '菲律宾', '沙特', '阿联酋', '卡塔尔',
+  '土耳其', '埃及', '南非', '阿根廷', '墨西哥', '意大利', '西班牙', '荷兰', '瑞士', '瑞典', '挪威', '波兰', '比利时', '欧洲', '拉美', '全球', '国际',
+  '苹果', '谷歌', '微软', '亚马逊', '特斯拉', 'Meta', 'OpenAI', '台积电', '三星', '索尼', '任天堂', '英特尔', 'AMD', '高通', '马斯克', '星链', '软银',
+  '腾讯', '华为', '比亚迪', 'DeepSeek', '芯片法案', '人工智能', '比特币', '加密货币', '稳定币', '数字欧元', '天然气', '原油', '电动车', '电池', '核电',
+  '氢能', '碳排', '气候大会', '奥运会', '世界杯', '电影节', '流媒体', '游戏', '动漫', '图书', '文学', '大学', '学生', '论文', '医学', '疾病',
+  '拍卖', '艺术', '音乐', '剧集', '综艺', '遗产', '文旅', '航空', '航运', '港口', '关税战', '贸易协议', '非农', '就业', '薪资', '财报', '营收', '利润',
+  '股价', '市值', '上市', '并购', '重组', '裁员', '招聘', '制造业', '工业', '零售', '消费', '信贷', '贷款', '债券', '收益率', '汇率', '美元', '欧元', '日元', '人民币',
+  '黄金', '铜价', '粮价', '房价', '销量', '订单', '产能', '产量', '装机', '发电', '电网', '储能', '氢能', '核聚变', '探月', '登月', '火星', '空间站', '商业航天',
+  /* 英文报道机翻后常见主体 */
+  'SpaceX', 'OpenAI芯片', 'OpenAI', 'ChatGPT', 'Claude', 'Gemini', 'Grok', 'Netflix', '迪士尼', 'TikTok', 'YouTube', 'Instagram', 'Facebook', 'WhatsApp',
+  '华尔街', '奢侈品', '图书馆', '基金会', '收视率', '流媒体', '尼日利亚', '哈瓦那', '肯尼亚', '埃塞俄比亚', '津巴布韦', '委内瑞拉', '哥伦比亚', '秘鲁', '智利',
+  '多伦多', '温哥华', '蒙特利尔', '芝加哥', '休斯敦', '波士顿', '迈阿密', '亚特兰大', '达拉斯', '西雅图', '旧金山', '洛杉矶', '纽约', '华盛顿',
+  '慕尼黑', '法兰克福', '汉堡', '米兰', '巴塞罗那', '马赛', '里昂', '曼彻斯特', '爱丁堡', '都柏林', '里斯本', '雅典', '布拉格', '布达佩斯', '苏黎世', '鹿特丹', '海牙',
+  '大阪', '京都', '名古屋', '横滨', '釜山', '孟买', '班加罗尔', '海得拉巴', '卡拉奇', '达卡', '迪拜', '阿布扎比', '利雅得', '多哈', '德黑兰', '伊斯坦布尔', '开罗', '拉各斯', '内罗毕', '约翰内斯堡',
+  '悉尼', '墨尔本', '堪培拉', '惠灵顿', '雅加达', '马尼拉', '河内', '曼谷', '吉隆坡', '金边', '仰光', '科伦坡', '伊斯兰堡',
+  '马斯克', '鲍威尔', '拉加德', '库克', '扎克伯格', '黄仁勋', '奥特曼', '莫迪', '马克龙', '拜登', '哈里斯', '石破茂', '斯塔默', '朔尔茨', '梅洛尼',
+  '丰田', '本田', '大众', '宝马', '奔驰', '西门子', '空客', '波音', '阿斯麦', 'ASML', '汇丰', '瑞银', '雀巢', '壳牌', '沙特阿美', '摩根大通', '高盛', '贝莱德', '巴菲特',
+  '英伟达', '台积电', '特斯拉', '苹果', '谷歌', '微软', '亚马逊', '三星', '索尼', '任天堂', '英特尔', '高通', '博通', '软银', '甲骨文', '星链',
+  'AI', 'CPI', 'PCE', 'PMI', 'GDP', 'IPO', 'AI芯片', '人形机器人', '具身智能', '大模型', '智能体', 'Robotaxi', '自动驾驶', '新能源车', '电动车', '光伏', '储能', '核电', '稀土', '芯片'
 ];
 const SHORT_SECONDARY = [
   '发布', '启动', '落地', '突破', '研发', '量产', '报告', '数据', '预测', '项目', '清单', '资金', '规模', '装机', '订单', '增速', '增长', '降速',
-  '价格', '成本', '营收', '利润', '技术', '系统', '平台', '模型', '产业', '企业', '市场', '全球', '国际', '合作', '协议', '修复', '重建', '挑战', '霸主'
+  '价格', '成本', '营收', '利润', '技术', '系统', '平台', '模型', '产业', '企业', '市场', '全球', '国际', '合作', '协议', '修复', '重建', '挑战', '霸主',
+  '宣布', '拟', '计划', '考虑', '批准', '通过', '推出', '警告', '呼吁', '要求', '限制', '禁止', '调查', '处罚', '起诉', '裁决', '新规', '新法',
+  '草案', '目标', '上调', '下调', '维持', '扩大', '削减', '提高', '降低', '签署', '谈判', '会谈', '加征', '豁免', '延长', '暂停', '重启', '加速'
 ];
 
 function makeShortTitle(title) {
@@ -261,20 +485,29 @@ function makeShortTitle(title) {
     }
     return hits;
   };
-  const primary = collect(SHORT_PRIMARY).sort((a, b) => b.term.length - a.term.length || a.idx - b.idx);
+  const dedupe = (hits) => {
+    const out = [];
+    for (const h of hits.sort((a, b) => a.idx - b.idx || b.term.length - a.term.length)) {
+      if (out.some((u) => u.term.includes(h.term) || h.term.includes(u.term) || (h.idx < u.idx + u.term.length && u.idx < h.idx + h.term.length))) continue;
+      out.push(h);
+    }
+    return out;
+  };
+  const primary = dedupe(collect(SHORT_PRIMARY));
+  const longest = [...primary].sort((a, b) => b.term.length - a.term.length || a.idx - b.idx)[0];
+  if (longest && longest.term.length >= 6) return longest.term.slice(0, 8);
   const picked = [];
   let len = 0;
   for (const m of primary) {
-    if (picked.some((u) => u.term.includes(m.term) || m.term.includes(u.term))) continue;
     if (len + m.term.length > 8) continue;
     picked.push(m); len += m.term.length;
-    if (len >= 4) break;
+    if (len >= 5) break;
   }
   if (len < 4) {
-    const secondary = collect(SHORT_SECONDARY).sort((a, b) => b.term.length - a.term.length || a.idx - b.idx);
+    const secondary = dedupe(collect(SHORT_SECONDARY));
     for (const m of secondary) {
       if (len + m.term.length > 8) continue;
-      if (picked.some((u) => u.term.includes(m.term) || m.term.includes(u.term))) continue;
+      if (picked.some((u) => u.term.includes(m.term) || m.term.includes(u.term) || (m.idx < u.idx + u.term.length && u.idx < m.idx + m.term.length))) continue;
       picked.push(m); len += m.term.length;
       if (len >= 4) break;
     }
@@ -285,6 +518,50 @@ function makeShortTitle(title) {
   let fallback = cleaned.replace(/[“”"'《》【】（）()：:，,。.！!？?、；;·\s]/g, '');
   fallback = fallback.replace(/^20\d\d年?/, '').replace(/^\d+年/, '');
   return fallback.slice(0, 8) || title.slice(0, 8);
+}
+
+// 英文条目在翻译失败时的短标题兜底（中文关键词映射）
+const SHORT_EN_MAP = [
+  [/\b(fed|federal reserve|powell)\b/i, '美联储'], [/\b(ecb|european central bank)\b/i, '欧洲央行'], [/\b(bank of japan|boj)\b/i, '日本央行'],
+  [/\b(bank of england|boe)\b/i, '英国央行'], [/\b(rate cut|cuts? rates|rate cuts|lower rates)\b/i, '降息'], [/\b(rate hike|hikes? rates|raise rates)\b/i, '加息'],
+  [/\b(inflation)\b/i, '通胀'], [/\b(tariffs?|trade war)\b/i, '关税'], [/\b(nvidia)\b/i, '英伟达'], [/\b(openai)\b/i, 'OpenAI'],
+  [/\b(anthropic)\b/i, 'Anthropic'], [/\b(apple)\b/i, '苹果'], [/\b(google|alphabet)\b/i, '谷歌'], [/\b(microsoft)\b/i, '微软'],
+  [/\b(tesla)\b/i, '特斯拉'], [/\b(amazon)\b/i, '亚马逊'], [/\b(meta)\b/i, 'Meta'], [/\b(tsmc)\b/i, '台积电'], [/\b(samsung)\b/i, '三星'],
+  [/\b(softbank)\b/i, '软银'], [/\b(trump)\b/i, '特朗普'], [/\b(eu|european union)\b/i, '欧盟'], [/\b(nato)\b/i, '北约'],
+  [/\b(united nations|un)\b/i, '联合国'], [/\b(china|chinese|beijing)\b/i, '中国'], [/\b(japan|japanese|tokyo)\b/i, '日本'],
+  [/\b(india|indian)\b/i, '印度'], [/\b(south korea|korea|seoul)\b/i, '韩国'], [/\b(uk|britain|british|london)\b/i, '英国'],
+  [/\b(germany|german|berlin)\b/i, '德国'], [/\b(france|french|paris)\b/i, '法国'], [/\b(canada|canadian)\b/i, '加拿大'],
+  [/\b(australia|australian)\b/i, '澳大利亚'], [/\b(saudi|riyadh)\b/i, '沙特'], [/\b(uae|dubai|abu dhabi)\b/i, '阿联酋'],
+  [/\b(qatar|doha)\b/i, '卡塔尔'], [/\b(ai|artificial intelligence)\b/, '人工智能'], [/\b(chips?|semiconductors?)\b/i, '芯片'],
+  [/\b(data cent(er|re)s?|cloud)\b/i, '数据中心'], [/\b(robots?|robotics)\b/i, '机器人'], [/\b(satellites?|rockets?|spacex|nasa|moon|mars|lunar)\b/i, '航天'],
+  [/\b(quantum)\b/i, '量子'], [/\b(oil|crude|opec)\b/i, '原油'], [/\b(gold)\b/i, '黄金'], [/\b(bitcoin|crypto|stablecoins?)\b/i, '加密'],
+  [/\b(batter(?:y|ies)|evs?|electric vehicles?)\b/i, '电池'], [/\b(solar|wind power|renewables?)\b/i, '新能源'], [/\b(climate|cop\d*|emissions)\b/i, '气候'],
+  [/\b(museums?|heritage|archaeolog\w*)\b/i, '博物馆'], [/\b(box office|films?|movies?|cinema|hollywood)\b/i, '电影'],
+  [/\b(streaming|netflix|disney)\b/i, '流媒体'], [/\b(music|albums?|concerts?|festivals?)\b/i, '音乐'], [/\b(gaming|video games?|esports)\b/i, '游戏'],
+  [/\b(universit\w*|education|students?|schools?)\b/i, '教育'], [/\b(research|stud(y|ies)|scientists?|science)\b/i, '科研'],
+  [/\b(health|medicine|disease|hospitals?)\b/i, '健康'], [/\b(elections?|votes?|polls?)\b/i, '选举'], [/\b(parliament|congress|senate)\b/i, '议会'],
+  [/\b(regulation|regulators?|rules?)\b/i, '监管'], [/\b(laws?|bills?|legislation)\b/i, '法案'], [/\b(earnings|revenue|profits?)\b/i, '财报'],
+  [/\b(ipo|listing)\b/i, '上市'], [/\b(merger|acquisition|takeover)\b/i, '并购'], [/\b(energy|power|electricity)\b/i, '能源'],
+  [/\b(space|asteroid|orbit)\b/i, '太空'], [/\b(economy|economic|gdp)\b/i, '经济'], [/\b(trade|exports?|imports?)\b/i, '贸易'], [/\b(policy|policies)\b/i, '政策']
+];
+
+function makeShortTitleEn(title) {
+  const hits = [];
+  for (const [re, term] of SHORT_EN_MAP) {
+    const m = re.exec(title);
+    if (m) hits.push({ term, idx: m.index, len: m[0].length });
+  }
+  hits.sort((a, b) => a.idx - b.idx || b.len - a.len);
+  const picked = [];
+  let len = 0;
+  for (const h of hits) {
+    if (len + h.term.length > 8) continue;
+    picked.push(h.term); len += h.term.length;
+    if (len >= 5) break;
+  }
+  if (len >= 3) return picked.join('').slice(0, 8);
+  const words = title.replace(/[^A-Za-z0-9\s]/g, ' ').split(/\s+/).filter((w) => w.length > 2 && !STOP_EN.has(w.toLowerCase()));
+  return (words.slice(0, 2).join(' ') || title).slice(0, 8);
 }
 
 function cleanSummary(desc, title) {
@@ -303,12 +580,81 @@ function cleanSummary(desc, title) {
   return truncateAtSentence(t, 150);
 }
 
+function cleanSummaryEn(desc) {
+  let t = cleanText(desc);
+  if (!t) return '';
+  t = t.replace(/^(The post|This article|This story)[^.]{0,140}\.(?:\s|$)/i, '');
+  t = t.replace(/^\s*(By|Written by|Reporting by|Edited by)\s+[^.|]{2,70}[.|]\s*/i, '');
+  t = t.replace(/^\s*(Updated|Published|Posted)\b[^.]{0,50}\.\s*/i, '');
+  t = t.replace(/\s*(Continue reading|Read more|Read the full story|Read more at|The post .* appeared first on .*)$/i, '');
+  t = t.replace(/\s*\[…\]\s*/g, ' ').replace(/\s+/g, ' ').trim();
+  return truncateAtSentenceEn(t, 420);
+}
+
+/* ------------------------------------------------------------------ */
+/* 机器翻译（英文 → 中文）                                             */
+/* ------------------------------------------------------------------ */
+
+async function translateGoogle(text) {
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-CN&dt=t&q=${encodeURIComponent(text)}`;
+  const res = await fetch(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(9000) });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const data = await res.json();
+  if (!Array.isArray(data) || !Array.isArray(data[0])) throw new Error('返回格式异常');
+  return data[0].map((seg) => (Array.isArray(seg) ? seg[0] : '')).join('');
+}
+
+async function translateMyMemory(text) {
+  const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text.slice(0, 480))}&langpair=en|zh-CN`;
+  const res = await fetch(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(12000) });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const data = await res.json();
+  const out = data?.responseData?.translatedText;
+  if (!out || /MYMEMORY WARNING|QUERY LENGTH LIMIT|INVALID/i.test(out)) throw new Error('返回格式异常');
+  return out;
+}
+
+function looksTranslated(src, out) {
+  if (!out) return false;
+  const cjk = (out.match(/[\u4e00-\u9fff]/g) || []).length;
+  if (cjk < Math.min(4, Math.max(2, Math.round(src.length * 0.04)))) return false;
+  if (out.trim().toLowerCase() === src.trim().toLowerCase()) return false;
+  return true;
+}
+
+async function translateToZh(text) {
+  if (!text) return null;
+  for (const fn of [translateGoogle, translateMyMemory]) {
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      try {
+        const out = cleanText(await fn(text));
+        if (looksTranslated(text, out)) return out;
+      } catch (err) { /* 换下一个通道重试 */ }
+    }
+  }
+  return null;
+}
+
+async function mapLimit(items, limit, fn) {
+  const out = new Array(items.length);
+  let idx = 0;
+  const workers = Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (idx < items.length) {
+      const i = idx;
+      idx += 1;
+      out[i] = await fn(items[i], i);
+    }
+  });
+  await Promise.all(workers);
+  return out;
+}
+
 /* ------------------------------------------------------------------ */
 /* 地点识别                                                            */
 /* ------------------------------------------------------------------ */
 
 const PLACES = [
-  { keys: ['北京'], name: '北京', region: '东亚', lat: 39.9042, lon: 116.4074, labelSide: 'left' },
+  { keys: ['北京', '中国', '全国', '我国', '中方', '字节跳动'], name: '北京', region: '东亚', lat: 39.9042, lon: 116.4074, labelSide: 'left' },
   { keys: ['上海', '万国数据'], name: '上海', region: '东亚', lat: 31.2304, lon: 121.4737, labelSide: 'right' },
   { keys: ['广州', '广东'], name: '广州', region: '华南', lat: 23.1291, lon: 113.2644, labelSide: 'bottom' },
   { keys: ['深圳', '华为', '腾讯', '比亚迪'], name: '深圳', region: '华南', lat: 22.5431, lon: 114.0579, labelSide: 'bottom' },
@@ -337,55 +683,155 @@ const PLACES = [
   { keys: ['石家庄', '河北'], name: '石家庄', region: '华北', lat: 38.0428, lon: 114.5149, labelSide: 'left' },
   { keys: ['南昌', '江西'], name: '南昌', region: '华东', lat: 28.682, lon: 115.8579, labelSide: 'left' },
   { keys: ['海南', '海口'], name: '海口', region: '华南', lat: 20.044, lon: 110.1999, labelSide: 'bottom' },
-  { keys: ['香港'], name: '香港', region: '东亚', lat: 22.3193, lon: 114.1694, labelSide: 'bottom' },
+  { keys: ['中国香港', '香港', '港交所'], name: '香港', region: '东亚', lat: 22.3193, lon: 114.1694, labelSide: 'bottom' },
   { keys: ['澳门'], name: '澳门', region: '东亚', lat: 22.1987, lon: 113.5439, labelSide: 'bottom' },
-  { keys: ['华盛顿', '美国', '白宫', '美联储'], name: '华盛顿', region: '北美', lat: 38.9072, lon: -77.0369, labelSide: 'left' },
-  { keys: ['纽约', '华尔街'], name: '纽约', region: '北美', lat: 40.7128, lon: -74.006, labelSide: 'right' },
+  { keys: ['新竹', '台积电'], name: '新竹', region: '中国台湾', lat: 24.8138, lon: 120.9675, labelSide: 'bottom' },
+  { keys: ['华盛顿', '美国', '白宫', '美联储', '国会山', '美国国会', '国际货币基金组织', 'IMF', '世界银行', '美股'], name: '华盛顿', region: '北美', lat: 38.9072, lon: -77.0369, labelSide: 'left' },
+  { keys: ['纽约', '华尔街', '联合国'], name: '纽约', region: '北美', lat: 40.7128, lon: -74.006, labelSide: 'right' },
   { keys: ['洛杉矶', '好莱坞'], name: '洛杉矶', region: '北美', lat: 34.0522, lon: -118.2437, labelSide: 'bottom' },
-  { keys: ['旧金山', '硅谷', '英伟达', '谷歌', 'Meta', 'OpenAI', '甲骨文', '博通', '苹果'], name: '旧金山', region: '北美', lat: 37.7749, lon: -122.4194, labelSide: 'left' },
+  { keys: ['旧金山', '硅谷', '英伟达', '谷歌', 'Meta', 'OpenAI', '甲骨文', '博通', '苹果', '特斯拉', '马斯克', 'SpaceX', '星链', 'Anthropic', '英特尔', 'AMD', '高通'], name: '旧金山', region: '北美', lat: 37.7749, lon: -122.4194, labelSide: 'left' },
   { keys: ['西雅图', '微软', '亚马逊'], name: '西雅图', region: '北美', lat: 47.6062, lon: -122.3321, labelSide: 'left' },
-  { keys: ['伦敦', '英国'], name: '伦敦', region: '欧洲', lat: 51.5074, lon: -0.1278, labelSide: 'left' },
-  { keys: ['布鲁塞尔', '欧盟', '欧洲议会'], name: '布鲁塞尔', region: '欧洲', lat: 50.8503, lon: 4.3517, labelSide: 'top' },
-  { keys: ['巴黎', '法国'], name: '巴黎', region: '欧洲', lat: 48.8566, lon: 2.3522, labelSide: 'left' },
-  { keys: ['柏林', '德国'], name: '柏林', region: '欧洲', lat: 52.52, lon: 13.405, labelSide: 'right' },
-  { keys: ['东京', '日本'], name: '东京', region: '东亚', lat: 35.6762, lon: 139.6503, labelSide: 'right' },
-  { keys: ['首尔', '韩国'], name: '首尔', region: '东亚', lat: 37.5665, lon: 126.978, labelSide: 'bottom' },
+  { keys: ['渥太华', '加拿大', '多伦多'], name: '渥太华', region: '北美', lat: 45.4215, lon: -75.6972, labelSide: 'left' },
+  { keys: ['墨西哥城', '墨西哥'], name: '墨西哥城', region: '北美', lat: 19.4326, lon: -99.1332, labelSide: 'left' },
+  { keys: ['伦敦', '英国', '汇丰', 'Arm', 'ARM'], name: '伦敦', region: '欧洲', lat: 51.5074, lon: -0.1278, labelSide: 'left' },
+  { keys: ['布鲁塞尔', '欧盟', '欧洲议会', '欧洲委员会', '北约'], name: '布鲁塞尔', region: '欧洲', lat: 50.8503, lon: 4.3517, labelSide: 'top' },
+  { keys: ['巴黎', '法国', '空客', '空中客车'], name: '巴黎', region: '欧洲', lat: 48.8566, lon: 2.3522, labelSide: 'left' },
+  { keys: ['柏林', '德国', '大众', '宝马', '奔驰', '西门子'], name: '柏林', region: '欧洲', lat: 52.52, lon: 13.405, labelSide: 'right' },
+  { keys: ['罗马', '意大利'], name: '罗马', region: '欧洲', lat: 41.9028, lon: 12.4964, labelSide: 'bottom' },
+  { keys: ['马德里', '西班牙'], name: '马德里', region: '欧洲', lat: 40.4168, lon: -3.7038, labelSide: 'left' },
+  { keys: ['阿姆斯特丹', '荷兰', '阿斯麦', 'ASML'], name: '阿姆斯特丹', region: '欧洲', lat: 52.3676, lon: 4.9041, labelSide: 'top' },
+  { keys: ['日内瓦', '瑞士', '世贸组织', 'WTO', '瑞银', '雀巢'], name: '日内瓦', region: '欧洲', lat: 46.2044, lon: 6.1432, labelSide: 'left' },
+  { keys: ['维也纳', '奥地利', '欧佩克', 'OPEC'], name: '维也纳', region: '欧洲', lat: 48.2082, lon: 16.3738, labelSide: 'right' },
+  { keys: ['斯德哥尔摩', '瑞典'], name: '斯德哥尔摩', region: '欧洲', lat: 59.3293, lon: 18.0686, labelSide: 'right' },
+  { keys: ['奥斯陆', '挪威'], name: '奥斯陆', region: '欧洲', lat: 59.9139, lon: 10.7522, labelSide: 'left' },
+  { keys: ['哥本哈根', '丹麦'], name: '哥本哈根', region: '欧洲', lat: 55.6761, lon: 12.5683, labelSide: 'top' },
+  { keys: ['赫尔辛基', '芬兰'], name: '赫尔辛基', region: '欧洲', lat: 60.1699, lon: 24.9384, labelSide: 'right' },
+  { keys: ['华沙', '波兰'], name: '华沙', region: '欧洲', lat: 52.2297, lon: 21.0122, labelSide: 'right' },
+  { keys: ['莫斯科', '俄罗斯'], name: '莫斯科', region: '欧洲', lat: 55.7558, lon: 37.6173, labelSide: 'right' },
+  { keys: ['伊斯坦布尔', '土耳其', '安卡拉'], name: '伊斯坦布尔', region: '中东', lat: 41.0082, lon: 28.9784, labelSide: 'top' },
+  { keys: ['东京', '日本', '索尼', '任天堂', '丰田', '软银'], name: '东京', region: '东亚', lat: 35.6762, lon: 139.6503, labelSide: 'right' },
+  { keys: ['首尔', '韩国', '三星', '现代'], name: '首尔', region: '东亚', lat: 37.5665, lon: 126.978, labelSide: 'bottom' },
   { keys: ['新加坡'], name: '新加坡', region: '东南亚', lat: 1.3521, lon: 103.8198, labelSide: 'right' },
   { keys: ['曼谷', '泰国'], name: '曼谷', region: '东南亚', lat: 13.7563, lon: 100.5018, labelSide: 'bottom' },
   { keys: ['雅加达', '印尼', '印度尼西亚'], name: '雅加达', region: '东南亚', lat: -6.2088, lon: 106.8456, labelSide: 'bottom' },
   { keys: ['吉隆坡', '马来西亚'], name: '吉隆坡', region: '东南亚', lat: 3.139, lon: 101.6869, labelSide: 'bottom' },
-  { keys: ['新德里', '印度'], name: '新德里', region: '南亚', lat: 28.6139, lon: 77.209, labelSide: 'right' },
-  { keys: ['莫斯科', '俄罗斯'], name: '莫斯科', region: '欧洲', lat: 55.7558, lon: 37.6173, labelSide: 'right' },
+  { keys: ['马尼拉', '菲律宾'], name: '马尼拉', region: '东南亚', lat: 14.5995, lon: 120.9842, labelSide: 'right' },
+  { keys: ['河内', '越南'], name: '河内', region: '东南亚', lat: 21.0278, lon: 105.8342, labelSide: 'left' },
+  { keys: ['新德里', '印度', '孟买', '班加罗尔'], name: '新德里', region: '南亚', lat: 28.6139, lon: 77.209, labelSide: 'right' },
+  { keys: ['卡拉奇', '巴基斯坦'], name: '卡拉奇', region: '南亚', lat: 24.8607, lon: 67.0011, labelSide: 'left' },
+  { keys: ['达卡', '孟加拉国'], name: '达卡', region: '南亚', lat: 23.8103, lon: 90.4125, labelSide: 'right' },
   { keys: ['开罗', '埃及'], name: '开罗', region: '中东', lat: 30.0444, lon: 31.2357, labelSide: 'right' },
   { keys: ['阿布扎比', '阿联酋'], name: '阿布扎比', region: '中东', lat: 24.4539, lon: 54.3773, labelSide: 'right' },
+  { keys: ['迪拜'], name: '迪拜', region: '中东', lat: 25.2048, lon: 55.2708, labelSide: 'right' },
   { keys: ['利雅得', '沙特'], name: '利雅得', region: '中东', lat: 24.7136, lon: 46.6753, labelSide: 'right' },
+  { keys: ['多哈', '卡塔尔'], name: '多哈', region: '中东', lat: 25.2854, lon: 51.531, labelSide: 'right' },
+  { keys: ['德黑兰', '伊朗'], name: '德黑兰', region: '中东', lat: 35.6892, lon: 51.389, labelSide: 'right' },
   { keys: ['内罗毕', '肯尼亚'], name: '内罗毕', region: '东非', lat: -1.2921, lon: 36.8219, labelSide: 'bottom' },
+  { keys: ['拉各斯', '尼日利亚'], name: '拉各斯', region: '西非', lat: 6.5244, lon: 3.3792, labelSide: 'bottom' },
+  { keys: ['亚的斯亚贝巴', '埃塞俄比亚'], name: '亚的斯亚贝巴', region: '东非', lat: 9.03, lon: 38.74, labelSide: 'right' },
   { keys: ['约翰内斯堡', '南非'], name: '约翰内斯堡', region: '南非', lat: -26.2041, lon: 28.0473, labelSide: 'bottom' },
   { keys: ['巴西利亚', '巴西'], name: '巴西利亚', region: '南美', lat: -15.7939, lon: -47.8828, labelSide: 'top' },
   { keys: ['圣保罗'], name: '圣保罗', region: '南美', lat: -23.5505, lon: -46.6333, labelSide: 'bottom' },
-  { keys: ['墨西哥城', '墨西哥'], name: '墨西哥城', region: '北美', lat: 19.4326, lon: -99.1332, labelSide: 'left' },
-  { keys: ['悉尼', '澳大利亚'], name: '悉尼', region: '大洋洲', lat: -33.8688, lon: 151.2093, labelSide: 'right' }
+  { keys: ['布宜诺斯艾利斯', '阿根廷'], name: '布宜诺斯艾利斯', region: '南美', lat: -34.6037, lon: -58.3816, labelSide: 'bottom' },
+  { keys: ['圣地亚哥', '智利'], name: '圣地亚哥', region: '南美', lat: -33.4489, lon: -70.6693, labelSide: 'left' },
+  { keys: ['利马', '秘鲁'], name: '利马', region: '南美', lat: -12.0464, lon: -77.0428, labelSide: 'left' },
+  { keys: ['悉尼', '澳大利亚'], name: '悉尼', region: '大洋洲', lat: -33.8688, lon: 151.2093, labelSide: 'right' },
+  { keys: ['墨尔本'], name: '墨尔本', region: '大洋洲', lat: -37.8136, lon: 144.9631, labelSide: 'bottom' },
+  { keys: ['堪培拉'], name: '堪培拉', region: '大洋洲', lat: -35.2809, lon: 149.13, labelSide: 'right' },
+  { keys: ['惠灵顿', '新西兰'], name: '惠灵顿', region: '大洋洲', lat: -41.2866, lon: 174.7756, labelSide: 'right' }
 ];
 
-function detectLocation(title, summary) {
-  // 标题里的地点优先于摘要；同一层级按出现位置、再按关键词长度取更具体的一个。
-  const scan = (text) => {
-    let best = null;
-    let bestIdx = Infinity;
-    let bestLen = 0;
-    if (!text) return null;
-    for (const place of PLACES) {
-      for (const key of place.keys) {
-        const idx = text.indexOf(key);
-        if (idx < 0) continue;
-        if (idx < bestIdx || (idx === bestIdx && key.length > bestLen)) {
-          best = place; bestIdx = idx; bestLen = key.length;
-        }
+const EN_PLACES = [
+  { name: '北京', keys: ['beijing', 'china', 'chinese'] },
+  { name: '上海', keys: ['shanghai'] },
+  { name: '深圳', keys: ['shenzhen', 'huawei', 'tencent', 'byd'] },
+  { name: '杭州', keys: ['hangzhou', 'alibaba', 'deepseek'] },
+  { name: '香港', keys: ['hong kong', 'hkex'] },
+  { name: '新竹', keys: ['taipei', 'tsmc', 'hsinchu'] },
+  { name: '东京', keys: ['tokyo', 'japan', 'japanese', 'sony', 'nintendo', 'toyota', 'softbank', 'nikkei'] },
+  { name: '首尔', keys: ['seoul', 'south korea', 'korean', 'samsung', 'hyundai'] },
+  { name: '新加坡', keys: ['singapore'] },
+  { name: '曼谷', keys: ['bangkok', 'thailand', 'thai'] },
+  { name: '雅加达', keys: ['jakarta', 'indonesia', 'indonesian'] },
+  { name: '吉隆坡', keys: ['kuala lumpur', 'malaysia'] },
+  { name: '马尼拉', keys: ['manila', 'philippines'] },
+  { name: '河内', keys: ['hanoi', 'vietnam', 'vietnamese'] },
+  { name: '新德里', keys: ['new delhi', 'india', 'indian', 'mumbai', 'bengaluru'] },
+  { name: '莫斯科', keys: ['moscow', 'russia', 'russian'] },
+  { name: '伊斯坦布尔', keys: ['istanbul', 'turkey', 'turkish', 'ankara'] },
+  { name: '德黑兰', keys: ['tehran', 'iran', 'iranian'] },
+  { name: '利雅得', keys: ['riyadh', 'saudi'] },
+  { name: '多哈', keys: ['doha', 'qatar'] },
+  { name: '迪拜', keys: ['dubai', 'abu dhabi', 'uae', 'emirates'] },
+  { name: '开罗', keys: ['cairo', 'egypt'] },
+  { name: '内罗毕', keys: ['nairobi', 'kenya'] },
+  { name: '拉各斯', keys: ['lagos', 'nigeria'] },
+  { name: '约翰内斯堡', keys: ['johannesburg', 'south africa'] },
+  { name: '伦敦', keys: ['london', 'britain', 'british', 'uk', 'england', 'bank of england', 'ftse'] },
+  { name: '布鲁塞尔', keys: ['brussels', 'eu', 'european union', 'european commission', 'nato'] },
+  { name: '巴黎', keys: ['paris', 'france', 'french', 'france 24'] },
+  { name: '柏林', keys: ['berlin', 'germany', 'german', 'frankfurt'] },
+  { name: '罗马', keys: ['rome', 'italy', 'italian'] },
+  { name: '马德里', keys: ['madrid', 'spain', 'spanish'] },
+  { name: '阿姆斯特丹', keys: ['amsterdam', 'netherlands', 'dutch', 'asml'] },
+  { name: '日内瓦', keys: ['geneva', 'switzerland', 'swiss', 'wto', 'wef'] },
+  { name: '维也纳', keys: ['vienna', 'austria', 'opec'] },
+  { name: '斯德哥尔摩', keys: ['stockholm', 'sweden', 'swedish'] },
+  { name: '华沙', keys: ['warsaw', 'poland', 'polish'] },
+  { name: '渥太华', keys: ['ottawa', 'canada', 'canadian', 'toronto'] },
+  { name: '华盛顿', keys: ['washington', 'white house', 'united states', 'u.s', 'US', 'america', 'american', 'federal reserve', 'fed', 'imf', 'world bank', 'congress', 'senate'] },
+  { name: '纽约', keys: ['new york', 'wall street', 'united nations', 'nasdaq', 'nyse'] },
+  { name: '旧金山', keys: ['san francisco', 'silicon valley', 'nvidia', 'openai', 'anthropic', 'google', 'alphabet', 'apple', 'meta', 'tesla', 'elon musk', 'spacex', 'intel', 'amd', 'qualcomm', 'broadcom', 'oracle'] },
+  { name: '洛杉矶', keys: ['los angeles', 'hollywood'] },
+  { name: '西雅图', keys: ['seattle', 'microsoft', 'amazon'] },
+  { name: '墨西哥城', keys: ['mexico city', 'mexico', 'mexican'] },
+  { name: '巴西利亚', keys: ['brasilia', 'brazil', 'brazilian'] },
+  { name: '圣保罗', keys: ['sao paulo', 'são paulo'] },
+  { name: '布宜诺斯艾利斯', keys: ['buenos aires', 'argentina'] },
+  { name: '悉尼', keys: ['sydney', 'australia', 'australian', 'canberra'] },
+  { name: '墨尔本', keys: ['melbourne'] },
+  { name: '惠灵顿', keys: ['wellington', 'new zealand'] }
+];
+
+function scanZh(text) {
+  let best = null;
+  let bestIdx = Infinity;
+  let bestLen = 0;
+  if (!text) return null;
+  for (const place of PLACES) {
+    for (const key of place.keys) {
+      const idx = text.indexOf(key);
+      if (idx < 0) continue;
+      if (idx < bestIdx || (idx === bestIdx && key.length > bestLen)) {
+        best = place; bestIdx = idx; bestLen = key.length;
       }
     }
-    return best;
-  };
-  const hit = scan(title) || scan(summary) || PLACES[0];
+  }
+  return best;
+}
+
+function scanEn(text) {
+  if (!text) return null;
+  const lower = text.toLowerCase();
+  let bestName = null;
+  let bestIdx = Infinity;
+  let bestLen = 0;
+  for (const entry of EN_PLACES) {
+    for (const key of entry.keys) {
+      const re = new RegExp(`\\b${escapeRe(key.toLowerCase())}\\b`, 'i');
+      const m = re.exec(lower);
+      if (!m) continue;
+      if (m.index < bestIdx || (m.index === bestIdx && key.length > bestLen)) {
+        bestName = entry.name; bestIdx = m.index; bestLen = key.length;
+      }
+    }
+  }
+  return bestName ? PLACES.find((p) => p.name === bestName) || null : null;
+}
+
+function detectLocation(title, summary, enText, home) {
+  // 中文标题里的地点优先于中文摘要，再退到英文原文（未翻译或翻译丢失地名时兜底），最后回落到媒体总部所在城市
+  const hit = scanZh(title) || scanZh(summary) || scanEn(enText) || PLACES.find((p) => p.name === home) || PLACES[0];
   return { name: hit.name, region: hit.region, lat: hit.lat, lon: hit.lon, labelSide: hit.labelSide };
 }
 
@@ -409,18 +855,31 @@ const POLICY_STRONG = ['政策', '规划', '法案', '条例', '意见', '办法
 const POLICY_ORG = ['国务院', '发改委', '财政部', '商务部', '工信部', '教育部', '国家', '央行', '欧盟', '议会', '白宫', '政府', '部长', '联合国', '峰会'];
 const MARKET_WORDS = ['央行', '利率', '降息', '加息', '通胀', '汇率', '关税', '出口', '进口', '消费', '投资', '融资', '财政', '营收', '利润', '股价', '市值', '楼市', '价格', '涨价', '油价', '黄金', '订单', '销量', '产能', '产值', '贷款', '信贷', '贴息', '资金', '项目', '设备更新', '以旧换新'];
 
-function scorePolicy(text, domain) {
+const POLICY_STRONG_EN = ['policy', 'policies', 'regulation', 'regulations', 'regulator', 'rule', 'rules', 'law', 'laws', 'bill', 'legislation', 'reform', 'reforms', 'strategy', 'strategic', 'plan', 'plans', 'agreement', 'agreements', 'deal', 'deals', 'treaty', 'summit', 'framework', 'standard', 'standards', 'budget', 'tax', 'taxes', 'tariff', 'tariffs', 'ban', 'bans', 'approves', 'approved', 'approval', 'executive order', 'mandate'];
+const POLICY_ORG_EN = ['white house', 'congress', 'senate', 'parliament', 'european commission', 'european union', 'EU', 'federal reserve', 'fed', 'ecb', 'bank of japan', 'bank of england', 'united nations', 'imf', 'world bank', 'oecd', 'government', 'ministry', 'minister', 'commission', 'council', 'supreme court', 'regulator'];
+const MARKET_WORDS_EN = ['central bank', 'federal reserve', 'fed', 'ecb', 'interest rate', 'interest rates', 'rate cut', 'rate hike', 'inflation', 'tariff', 'tariffs', 'exports', 'imports', 'export', 'import', 'consumer', 'consumption', 'investment', 'investments', 'fiscal', 'revenue', 'profit', 'profits', 'earnings', 'stocks', 'shares', 'market', 'markets', 'prices', 'price', 'oil', 'crude', 'gold', 'orders', 'sales', 'output', 'loans', 'credit', 'budget', 'spending', 'yuan', 'dollar', 'euro', 'yen', 'yields', 'bonds'];
+
+function scorePolicy(text, domain, lang) {
   const base = { politics: 21, economy: 21, tech: 20, culture: 14 }[domain] ?? 18;
   let hits = 0;
-  for (const w of POLICY_STRONG) if (text.includes(w)) hits += 1;
-  for (const w of POLICY_ORG) if (text.includes(w)) hits += 0.6;
+  if (lang === 'en') {
+    hits += enCount(text, POLICY_STRONG_EN);
+    hits += enCount(text, POLICY_ORG_EN) * 0.6;
+  } else {
+    for (const w of POLICY_STRONG) if (text.includes(w)) hits += 1;
+    for (const w of POLICY_ORG) if (text.includes(w)) hits += 0.6;
+  }
   return Math.max(8, Math.min(34, Math.round(base + Math.min(11, hits * 1.7))));
 }
 
-function scoreMarket(text, domain) {
+function scoreMarket(text, domain, lang) {
   const base = { politics: 11, economy: 15, tech: 14, culture: 8 }[domain] ?? 10;
   let hits = 0;
-  for (const w of MARKET_WORDS) if (text.includes(w)) hits += 1;
+  if (lang === 'en') {
+    hits = enCount(text, MARKET_WORDS_EN);
+  } else {
+    for (const w of MARKET_WORDS) if (text.includes(w)) hits += 1;
+  }
   return Math.max(6, Math.min(24, Math.round(base + Math.min(10, hits * 1.5))));
 }
 
@@ -429,14 +888,14 @@ function scoreMarket(text, domain) {
 /* ------------------------------------------------------------------ */
 
 const TOPICS = [
-  { key: 'ai', label: '智能算力', words: ['人工智能', 'AI', '大模型', '模型', '算力', '芯片', '半导体', 'GPU', '机器人', '具身', '算法', '数据中心', '量子'] },
-  { key: 'trade', label: '贸易往来', words: ['关税', '贸易', '出口', '进口', '跨境', '供应链', '物流', '港口', '自贸', '通关', '反倾销'] },
-  { key: 'macro', label: '宏观政策', words: ['央行', '利率', '降息', '加息', '通胀', '汇率', 'GDP', '财政', '税收', '消费', '投资', '融资', '信贷', '贷款', '货币'] },
-  { key: 'energy', label: '能源转型', words: ['能源', '石油', '油价', '天然气', '电力', '光伏', '风电', '储能', '抽水蓄能', '绿色', '碳', '气候', '变暖'] },
-  { key: 'policy', label: '政策协同', words: ['政策', '规划', '法案', '条例', '意见', '办法', '监管', '标准', '改革', '战略', '方案', '国务院', '发改委', '商务部'] },
-  { key: 'culture', label: '文化消费', words: ['文化', '电影', '票房', '音乐', '演出', '展览', '博物馆', '文物', '考古', '非遗', '旅游', '文旅', '游戏', '动漫', '剧集', '春晚', '艺术', '文学'] },
-  { key: 'apply', label: '技术落地', words: ['发布', '首发', '量产', '上市', '落地', '应用', '突破', '研发', '专利', '试验', '示范'] },
-  { key: 'intl', label: '国际联动', words: ['美国', '欧盟', '日本', '韩国', '欧洲', '东南亚', '非洲', '拉美', '中东', '全球', '海外', '国际', '联合国', '峰会', '合作', '协议'] }
+  { key: 'ai', label: '智能算力', words: ['人工智能', 'AI', '大模型', '模型', '算力', '芯片', '半导体', 'GPU', '机器人', '具身', '算法', '数据中心', '量子'], wordsEn: ['artificial intelligence', 'AI', 'large language model', 'LLM', 'model', 'models', 'chip', 'chips', 'semiconductor', 'semiconductors', 'GPU', 'nvidia', 'openai', 'anthropic', 'robot', 'robots', 'robotics', 'algorithm', 'data center', 'data centers', 'data centre', 'data centres', 'quantum', 'computing'] },
+  { key: 'trade', label: '贸易往来', words: ['关税', '贸易', '出口', '进口', '跨境', '供应链', '物流', '港口', '自贸', '通关', '反倾销'], wordsEn: ['tariff', 'tariffs', 'trade', 'exports', 'imports', 'export', 'import', 'supply chain', 'supply chains', 'shipping', 'port', 'logistics', 'free trade', 'anti-dumping', 'customs', 'wto'] },
+  { key: 'macro', label: '宏观政策', words: ['央行', '利率', '降息', '加息', '通胀', '汇率', 'GDP', '财政', '税收', '消费', '投资', '融资', '信贷', '贷款', '货币'], wordsEn: ['central bank', 'federal reserve', 'fed', 'ecb', 'bank of japan', 'interest rate', 'interest rates', 'rate cut', 'rate hike', 'inflation', 'GDP', 'fiscal', 'tax', 'taxes', 'consumer', 'consumption', 'investment', 'lending', 'loan', 'loans', 'monetary', 'budget'] },
+  { key: 'energy', label: '能源转型', words: ['能源', '石油', '油价', '天然气', '电力', '光伏', '风电', '储能', '抽水蓄能', '绿色', '碳', '气候', '变暖'], wordsEn: ['energy', 'oil', 'crude', 'gas', 'natural gas', 'power', 'solar', 'wind', 'battery', 'batteries', 'storage', 'renewable', 'renewables', 'green', 'carbon', 'climate', 'warming', 'emissions', 'hydrogen', 'nuclear'] },
+  { key: 'policy', label: '政策协同', words: ['政策', '规划', '法案', '条例', '意见', '办法', '监管', '标准', '改革', '战略', '方案', '国务院', '发改委', '商务部'], wordsEn: ['policy', 'policies', 'regulation', 'regulations', 'regulator', 'bill', 'law', 'laws', 'rule', 'rules', 'standard', 'standards', 'reform', 'strategy', 'plan', 'plans', 'white house', 'congress', 'senate', 'parliament', 'commission', 'ministry', 'government', 'summit', 'treaty'] },
+  { key: 'culture', label: '文化消费', words: ['文化', '电影', '票房', '音乐', '演出', '展览', '博物馆', '文物', '考古', '非遗', '旅游', '文旅', '游戏', '动漫', '剧集', '春晚', '艺术', '文学'], wordsEn: ['culture', 'cultural', 'film', 'films', 'movie', 'movies', 'cinema', 'box office', 'music', 'concert', 'album', 'festival', 'exhibition', 'museum', 'museums', 'heritage', 'archaeology', 'tourism', 'game', 'gaming', 'anime', 'series', 'streaming', 'art', 'arts', 'literature', 'books', 'theatre', 'theater'] },
+  { key: 'apply', label: '技术落地', words: ['发布', '首发', '量产', '上市', '落地', '应用', '突破', '研发', '专利', '试验', '示范'], wordsEn: ['launch', 'launches', 'unveils', 'announces', 'rolls out', 'deploys', 'approves', 'approval', 'breakthrough', 'develops', 'develop', 'patent', 'pilot', 'trial', 'trials', 'commercial'] },
+  { key: 'intl', label: '国际联动', words: ['美国', '欧盟', '日本', '韩国', '欧洲', '东南亚', '非洲', '拉美', '中东', '全球', '海外', '国际', '联合国', '峰会', '合作', '协议'], wordsEn: ['united states', 'US', 'america', 'european union', 'EU', 'japan', 'south korea', 'korea', 'europe', 'southeast asia', 'asean', 'africa', 'latin america', 'middle east', 'global', 'international', 'united nations', 'summit', 'cooperation', 'agreement', 'treaty', 'G20', 'G7', 'brics'] }
 ];
 
 const DOMAIN_FALLBACK_LABEL = { politics: '政策关联', economy: '市场联动', tech: '技术演进', culture: '内容生态' };
@@ -444,8 +903,13 @@ const DOMAIN_FALLBACK_LABEL = { politics: '政策关联', economy: '市场联动
 function buildRelations(signals) {
   const topics = signals.map((s) => {
     const text = `${s.title} ${s.summary}`;
+    const enText = s.source?.lang === 'en' ? `${s.source?.articleTitle || ''} ${s.source?.originalSummary || ''}` : '';
     const set = new Set();
-    for (const topic of TOPICS) if (topic.words.some((w) => text.includes(w))) set.add(topic.key);
+    for (const topic of TOPICS) {
+      const zhHit = topic.words.some((w) => text.includes(w));
+      const enHit = enText ? topic.wordsEn.some((w) => reFor(w).test(enText)) : false;
+      if (zhHit || enHit) set.add(topic.key);
+    }
     return set;
   });
   const pairInfo = (i, j) => {
@@ -502,6 +966,44 @@ function buildRelations(signals) {
 }
 
 /* ------------------------------------------------------------------ */
+/* 多样性选稿                                                          */
+/* ------------------------------------------------------------------ */
+
+function pickByDomain(candidates) {
+  const pickedByDomain = {};
+  const sourceCount = new Map(); // 单一媒体全站已入选条数
+  const passes = [
+    { maxFeed: 1, maxMainland: 2, maxSource: 2 },
+    { maxFeed: 2, maxMainland: 3, maxSource: 3 },
+    { maxFeed: 99, maxMainland: 99, maxSource: 99 }
+  ];
+  for (const domain of DOMAINS) {
+    const pool = candidates.filter((c) => c.domain === domain).sort((a, b) => b.score - a.score || b.date - a.date);
+    const chosen = [];
+    const feedCount = new Map();
+    const mainlandCount = () => chosen.filter((c) => c.feed.region === '中国大陆').length;
+    for (const pass of passes) {
+      for (const c of pool) {
+        if (chosen.length >= PER_DOMAIN) break;
+        if (chosen.includes(c)) continue;
+        if ((feedCount.get(c.feed.key) || 0) >= pass.maxFeed) continue;
+        if (c.feed.region === '中国大陆' && mainlandCount() >= pass.maxMainland) continue;
+        if ((sourceCount.get(c.feed.source) || 0) >= pass.maxSource) continue;
+        chosen.push(c);
+        feedCount.set(c.feed.key, (feedCount.get(c.feed.key) || 0) + 1);
+      }
+      if (chosen.length >= PER_DOMAIN) break;
+    }
+    if (chosen.length < PER_DOMAIN) {
+      throw new Error(`领域 ${domain} 仅找到 ${chosen.length} 条可用资讯（需要 ${PER_DOMAIN} 条），中止写入`);
+    }
+    chosen.forEach((c) => sourceCount.set(c.feed.source, (sourceCount.get(c.feed.source) || 0) + 1));
+    pickedByDomain[domain] = chosen;
+  }
+  return pickedByDomain;
+}
+
+/* ------------------------------------------------------------------ */
 /* 主流程                                                              */
 /* ------------------------------------------------------------------ */
 
@@ -524,19 +1026,20 @@ async function main() {
   const scoring = current.meta?.scoring;
   if (!scoring) throw new Error('signals.json 缺少 meta.scoring，无法计算权重');
 
-  console.log(`开始抓取 · ${isoUTC8(now)}`);
+  console.log(`开始抓取 · ${isoUTC8(now)} · ${FEEDS.length} 个 RSS 源`);
   const results = await Promise.allSettled(FEEDS.map((feed) => fetchFeed(feed)));
   const failedFeeds = [];
   const raw = [];
   results.forEach((r, idx) => {
     if (r.status === 'fulfilled') {
-      console.log(`  ${FEEDS[idx].label}: ${r.value.length} 条`);
+      if (VERBOSE) console.log(`  ${FEEDS[idx].label}: ${r.value.length} 条`);
       raw.push(...r.value);
     } else {
       failedFeeds.push(FEEDS[idx].label);
       console.warn(`  ${FEEDS[idx].label}: 抓取失败（${r.reason?.message || r.reason}）`);
     }
   });
+  console.log(`抓取完成：${FEEDS.length - failedFeeds.length}/${FEEDS.length} 个源可用，共 ${raw.length} 条原始条目`);
 
   // 时间窗口 + 内容过滤
   const windowMs = WINDOW_HOURS * 3600000;
@@ -544,74 +1047,73 @@ async function main() {
     const age = now - it.date;
     if (age > windowMs || age < -10 * 60000) return false;
     const text = `${it.title} ${it.desc}`;
-    if (isBlocked(text)) return false;
-    if (it.desc.length < 24) return false;
+    if (isBlocked(text, it.feed.lang)) return false;
+    if (it.desc.length < (it.feed.lang === 'en' ? 40 : 24)) return false;
     return true;
   });
 
-  // 历史/当前已出现过的标题，避免重复收录
-  const knownTitles = [];
-  const addKnown = (list) => (list || []).forEach((s) => { if (s?.title) knownTitles.push(normalizeTitle(s.title)); });
+  // 历史/当前已出现过的标题，避免重复收录（中英文分别按字二元组 / 词集合比对）
+  const knownFps = [];
+  const addKnown = (list) => (list || []).forEach((s) => {
+    if (s?.title) knownFps.push({ lang: s.source?.lang || 'zh', fp: fingerprint(s.title, s.source?.lang || 'zh') });
+  });
   // 同一天强制重抓时不排除当天旧稿，只排除更早的历史快照，保证 --force 结果可复现
   if (!currentIsToday) addKnown(current.signals);
   history.days.forEach((d) => { if (d.date !== today.dateKey) addKnown(d.signals); });
-  const knownBigrams = knownTitles.map(bigrams);
 
   // 去重 + 分类 + 打分
   const candidates = [];
   const seenLinks = new Set();
   for (const it of filtered) {
+    const lang = it.feed.lang;
     const linkKey = it.link.replace(/\?.*$/, '');
     if (seenLinks.has(linkKey)) continue;
-    const norm = normalizeTitle(it.title);
-    if (norm.length < 6) continue;
-    const bg = bigrams(norm);
-    if (knownBigrams.some((k) => jaccard(k, bg) >= 0.58)) continue;
-    if (candidates.some((c) => jaccard(c.bigrams, bg) >= 0.58)) continue;
+    const norm = lang === 'zh' ? normalizeTitle(it.title) : it.title.trim().toLowerCase();
+    if (lang === 'zh' && norm.length < 6) continue;
+    if (lang === 'en' && norm.length < 16) continue;
+    const fp = fingerprint(it.title, lang);
+    const limit = lang === 'en' ? 0.6 : 0.58;
+    if (knownFps.some((k) => k.lang === lang && jaccard(k.fp, fp) >= limit)) continue;
+    if (candidates.some((c) => c.lang === lang && jaccard(c.fp, fp) >= limit)) continue;
     seenLinks.add(linkKey);
     const domain = classify(it);
     const item = {
       ...it,
+      lang,
       link: it.link.replace(/[?&]f=rss$/i, ''),
       domain,
       desc: cleanText(it.desc),
-      bigrams: bg
+      fp
     };
     item.score = candidateScore(item, now);
     candidates.push(item);
   }
+  console.log(`去重与过滤后候选：${candidates.length} 条`);
 
-  // 每个领域按分数挑选，先限制单一来源最多 3 条，再用无上限补齐
-  const pickedByDomain = {};
   if (VERBOSE) {
     for (const domain of DOMAINS) {
-      console.log(`\n[${domain}] 候选前 10：`);
-      candidates.filter((c) => c.domain === domain).sort((a, b) => b.score - a.score).slice(0, 10)
-        .forEach((c) => console.log(`  ${String(c.score).padStart(3)} | ${c.feed.label} | ${c.title.slice(0, 40)} | desc ${c.desc.length}`));
+      console.log(`\n[${domain}] 候选前 12：`);
+      candidates.filter((c) => c.domain === domain).sort((a, b) => b.score - a.score).slice(0, 12)
+        .forEach((c) => console.log(`  ${String(c.score).padStart(3)} | ${c.lang} | ${c.feed.label} | ${c.title.slice(0, 48)} | desc ${c.desc.length}`));
     }
   }
-  for (const domain of DOMAINS) {
-    const pool = candidates.filter((c) => c.domain === domain).sort((a, b) => b.score - a.score || a.date - b.date);
-    const chosen = [];
-    const perFeed = new Map();
-    for (const c of pool) {
-      if (chosen.length >= PER_DOMAIN) break;
-      const n = perFeed.get(c.feed.key) || 0;
-      if (n >= 3) continue;
-      chosen.push(c);
-      perFeed.set(c.feed.key, n + 1);
-    }
-    if (chosen.length < PER_DOMAIN) {
-      for (const c of pool) {
-        if (chosen.length >= PER_DOMAIN) break;
-        if (!chosen.includes(c)) chosen.push(c);
-      }
-    }
-    if (chosen.length < PER_DOMAIN) {
-      throw new Error(`领域 ${domain} 仅找到 ${chosen.length} 条可用资讯（需要 ${PER_DOMAIN} 条），中止写入`);
-    }
-    pickedByDomain[domain] = chosen;
-  }
+
+  // 每个领域选 4 条：同领域不重复同一 RSS 源、单一媒体全站最多 2 条、中国大陆来源每领域最多 2 条
+  const pickedByDomain = pickByDomain(candidates);
+
+  // 英文条目：标题与摘要机器翻译为中文（保留英文原文）
+  const pickedAll = DOMAINS.flatMap((d) => pickedByDomain[d]);
+  const enItems = pickedAll.filter((c) => c.lang === 'en');
+  console.log(`\n英文条目 ${enItems.length} 条，开始机器翻译…`);
+  await mapLimit(enItems, 4, async (c) => {
+    c.rawSummary = cleanSummaryEn(c.desc);
+    const [tTitle, tSummary] = await Promise.all([translateToZh(c.title), translateToZh(c.rawSummary || c.title)]);
+    c.zhTitle = tTitle;
+    c.zhSummary = tSummary;
+    if (VERBOSE) console.log(`  ${tTitle ? '译' : '未译'} | ${c.feed.label} | ${(tTitle || c.title).slice(0, 36)}`);
+  });
+  const translatedCount = enItems.filter((c) => c.zhTitle).length;
+  console.log(`翻译完成：${translatedCount}/${enItems.length} 条英文标题译为中文`);
 
   // 组装 16 条信号
   const compactDate = today.dateKey.replace(/-/g, '');
@@ -619,37 +1121,61 @@ async function main() {
   for (const domain of DOMAINS) {
     pickedByDomain[domain].forEach((c, idx) => {
       const p = tzParts(c.date);
-      const granularity = c.desc.length >= 55 ? 'detailed' : 'partial';
-      const evidence = { tier: c.feed.tier, material: c.feed.tier === 'wire' ? 'primary' : 'secondary', granularity };
+      const lang = c.lang;
+      let title = c.title;
+      let summary;
+      let translated = false;
+      let enSummary = '';
+      if (lang === 'en') {
+        enSummary = c.rawSummary || cleanSummaryEn(c.desc);
+        translated = !!c.zhTitle;
+        title = c.zhTitle || c.title;
+        summary = c.zhSummary ? truncateAtSentence(c.zhSummary, 150) : truncateAtSentenceEn(enSummary || c.title, 220);
+      } else {
+        summary = cleanSummary(c.desc, c.title);
+      }
+      const granularity = lang === 'en'
+        ? (c.zhSummary
+          ? (c.zhSummary.length >= 55 ? 'detailed' : c.zhSummary.length >= 30 ? 'partial' : 'qualitative')
+          : (enSummary.length >= 160 ? 'detailed' : enSummary.length >= 70 ? 'partial' : 'qualitative'))
+        : (c.desc.length >= 55 ? 'detailed' : 'partial');
+      const tier = c.feed.tier;
+      const evidence = { tier, material: (tier === 'wire' || tier === 'first-hand') ? 'primary' : 'secondary', granularity };
       const sourceScore = sourceScoreFromEvidence(evidence, scoring);
       if (sourceScore === null) throw new Error(`无法按 evidence 计算信源充分度：${c.title}`);
-      const text = `${c.title} ${c.desc}`;
-      const policy = scorePolicy(text, domain);
-      const market = scoreMarket(text, domain);
+      const textZh = `${title} ${summary}`;
+      const textEn = lang === 'en' ? `${c.title} ${c.desc}` : '';
+      const policy = scorePolicy(textEn || textZh, domain, lang);
+      const market = scoreMarket(textEn || textZh, domain, lang);
       const weight = sourceScore + policy + market;
       const id = `${compactDate}-${domain}-${idx + 1}`;
-      const summary = cleanSummary(c.desc, c.title);
+      let shortTitle = lang === 'en' ? (c.zhTitle ? makeShortTitle(c.zhTitle) : makeShortTitleEn(c.title)) : makeShortTitle(c.title);
+      if (shortTitle.length > 8) shortTitle = shortTitle.slice(0, 8);
+      const enText = lang === 'en' ? `${c.title} ${c.desc}` : '';
       signals.push({
         id,
         domain,
-        title: c.title,
-        shortTitle: makeShortTitle(c.title),
+        title,
+        shortTitle,
         summary,
         weight,
         previousWeight: weight,
         time: p.time,
         publishedAt: isoUTC8(c.date),
-        location: detectLocation(c.title, summary),
+        location: detectLocation(title, summary, enText, c.feed.home),
         source: {
           name: c.feed.source,
+          region: c.feed.region,
+          lang,
           url: c.link,
           verified: true,
           articleTitle: c.title,
+          ...(lang === 'en' ? { originalSummary: enSummary || truncateAtSentenceEn(c.desc, 220), translated } : {}),
           evidence: {
             tier: evidence.tier,
             material: evidence.material,
             granularity: evidence.granularity,
-            basis: `${c.feed.label} RSS 自动抓取（${p.dateKey} ${p.time} 发布），摘要取自 RSS 描述。`
+            basis: `${c.feed.label} RSS 自动抓取（${p.dateKey} ${p.time} 发布），摘要取自 RSS 描述${lang === 'en' ? (translated ? '；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要' : '；未取得机器翻译，保留英文原文') : ''}。`
           }
         },
         weightBreakdown: [
@@ -708,7 +1234,11 @@ async function main() {
   const next = new Date(Date.UTC(today.y, today.m - 1, today.d, 0, 0, 0));
   const nextRun = next.getTime() <= now.getTime() ? new Date(next.getTime() + 24 * 3600000) : next;
 
-  const prevMeta = current.meta || {};
+  const sourceNames = [...new Set(signals.map((s) => s.source.name))];
+  const sourceRegions = [...new Set(signals.map((s) => s.source.region))];
+  const translatedTotal = signals.filter((s) => s.source.translated).length;
+  const regionText = sourceRegions.length > 5 ? `${sourceRegions.slice(0, 5).join('、')}等 ${sourceRegions.length} 个地区` : sourceRegions.join('、');
+  const currentMeta = current.meta || {};
   const meta = {
     brand: 'SIGNAL ATLAS',
     title: '全球战略资讯地图',
@@ -724,9 +1254,12 @@ async function main() {
     verifiedAt: isoUTC8(now),
     autoCollected: true,
     collectionMode: 'rss',
-    sourceFeeds: [...new Set(signals.map((s) => s.source.name))],
+    sourceFeeds: sourceNames,
+    sourceCount: sourceNames.length,
+    sourceRegions,
+    translatedCount: translatedTotal,
     failedFeeds,
-    dataNote: `本轮 ${signals.length} 条由 GitHub Actions 每日 08:00 (UTC+8) 从 ${[...new Set(signals.map((s) => s.source.name))].join('、')} 的 RSS 自动抓取，摘要与标题取自来源报道；权重、关联与领域热度按既定锚点与规则自动估算，未逐条人工复核，不构成投资建议。`,
+    dataNote: `本轮 ${signals.length} 条由 GitHub Actions 每日 08:00 (UTC+8) 从 ${sourceNames.length} 家媒体（${regionText}）的 RSS 自动抓取；${translatedTotal ? `其中 ${translatedTotal} 条英文来源的标题与摘要是机器翻译，原文标题、原文摘要与链接可在详情中核对；` : ''}权重、关联与领域热度按既定锚点与规则自动估算，未逐条人工复核，不构成投资建议。`,
     scoring: {
       ...scoring,
       note: '信源充分度由 source.evidence 按规则算出；政策影响与市场敏感度由抓取脚本按关键词规则自动估算（锚点不变），均为编辑部口径下的自动判断，不是来源网站的事实。'
@@ -743,10 +1276,11 @@ async function main() {
 
   console.log('\n本轮入选：');
   for (const s of signals) {
-    console.log(`  [${s.domain.padEnd(8)}] ${String(s.weight).padStart(2)} | ${s.shortTitle} | ${s.title.slice(0, 34)} | ${s.source.name} ${s.time}`);
+    console.log(`  [${s.domain.padEnd(8)}] ${String(s.weight).padStart(2)} | ${s.shortTitle} | ${s.source.name}（${s.source.region}${s.source.lang === 'en' ? (s.source.translated ? '·译' : '·未译') : ''}） | ${s.title.slice(0, 34)} | ${s.location.name} ${s.time}`);
     if (VERBOSE) console.log(`      summary: ${s.summary}`);
   }
-  console.log(`\n关联边：${signals.reduce((n, s) => n + s.related.length, 0) / 2} 条；历史归档天数：${history.days.length}`);
+  console.log(`\n来源：${sourceNames.length} 家 / ${sourceRegions.length} 个地区；关联边：${signals.reduce((n, s) => n + s.related.length, 0) / 2} 条；历史归档天数：${history.days.length}`);
+  if (failedFeeds.length) console.log(`失败源（${failedFeeds.length}）：${failedFeeds.join('、')}`);
 
   if (DRY) {
     console.log('\n--dry-run：未写入文件');
