@@ -2,16 +2,16 @@
   "meta": {
     "brand": "SIGNAL ATLAS",
     "title": "全球战略资讯地图",
-    "snapshot": "2026-12-30T15:36:41+08:00",
-    "snapshotLabel": "快照 15:36 (UTC+8)",
+    "snapshot": "2026-12-30T15:40:33+08:00",
+    "snapshotLabel": "快照 15:40 (UTC+8)",
     "nextUpdate": "2026-12-31T08:00:00+08:00",
     "cadenceHours": 24,
     "updateWindowLabel": "每日 08:00 (UTC+8)",
-    "scheduleNote": "每日 08:00 (UTC+8) 自动抓取 · 最近运行 2026-12-30 15:36",
+    "scheduleNote": "每日 08:00 (UTC+8) 自动抓取 · 最近运行 2026-12-30 15:40",
     "previousSnapshotLabel": "上一快照 2026-12-29 18:00 (UTC+8)",
     "isSampleData": false,
     "verified": true,
-    "verifiedAt": "2026-12-30T15:36:41+08:00",
+    "verifiedAt": "2026-12-30T15:40:33+08:00",
     "autoCollected": true,
     "collectionMode": "rss",
     "sourceFeeds": [
@@ -19,13 +19,13 @@
       "South China Morning Post",
       "Bloomberg",
       "CNA",
-      "The Information",
+      "虎嗅",
       "法国国际广播电台",
       "IT之家",
       "Mint",
       "Financial Times",
-      "TIME",
       "Variety",
+      "TIME",
       "BBC News",
       "NPR"
     ],
@@ -39,12 +39,11 @@
       "印度",
       "英国"
     ],
-    "translatedCount": 12,
+    "translatedCount": 10,
     "failedFeeds": [
-      "虎嗅",
       "Nikkei Asia"
     ],
-    "dataNote": "本轮 16 条由 GitHub Actions 每日 08:00 (UTC+8) 从 13 家媒体（中国大陆、中国香港、美国、新加坡、法国等 7 个地区）的 RSS 自动抓取；其中 12 条英文来源的标题与摘要是机器翻译，原文标题、原文摘要与链接可在详情中核对；权重、关联与领域热度按既定锚点与规则自动估算，未逐条人工复核，不构成投资建议。",
+    "dataNote": "本轮 16 条由 GitHub Actions 每日 08:00 (UTC+8) 从 13 家媒体（中国大陆、中国香港、美国、新加坡、法国等 7 个地区）的 RSS 自动抓取；其中 10 条英文来源的标题与摘要是机器翻译，原文标题、原文摘要与链接可在详情中核对；权重、关联与领域热度按既定锚点与规则自动估算，未逐条人工复核，不构成投资建议。",
     "scoring": {
       "formula": "权重 = 信源充分度(/40) + 政策影响(/35) + 市场敏感度(/25)，满分 100",
       "note": "信源充分度由 source.evidence 按规则算出；政策影响与市场敏感度由抓取脚本按关键词规则自动估算（锚点不变），均为编辑部口径下的自动判断，不是来源网站的事实。",
@@ -238,7 +237,7 @@
       "id": "20261230-politics-2",
       "domain": "politics",
       "title": "到2030年我国抽水蓄能装机规模将达到1.6亿千瓦左右",
-      "shortTitle": "抽水蓄能装机",
+      "shortTitle": "抽水蓄能",
       "summary": "国家能源局近日印发《关于进一步推动抽水蓄能高质量发展的指导意见》，明确抽水蓄能长时发展定位，提出到2030年全国抽水蓄能装机规模达到1.6亿千瓦左右，一批储能时长8小时以上、具有跨日或周以上调节能力的项目启动实施。",
       "weight": 75,
       "previousWeight": 82,
@@ -292,17 +291,17 @@
           "label": "能源转型"
         },
         {
-          "id": "20261230-economy-1",
+          "id": "20261230-politics-3",
           "strength": 2,
           "label": "政策协同"
         },
         {
-          "id": "20261230-economy-2",
+          "id": "20261230-economy-3",
           "strength": 2,
           "label": "能源转型"
         },
         {
-          "id": "20261230-economy-3",
+          "id": "20261230-economy-4",
           "strength": 2,
           "label": "能源转型"
         },
@@ -366,12 +365,12 @@
       ],
       "related": [
         {
-          "id": "20261230-economy-2",
+          "id": "20261230-economy-3",
           "strength": 3,
           "label": "能源转型"
         },
         {
-          "id": "20261230-economy-3",
+          "id": "20261230-economy-4",
           "strength": 3,
           "label": "能源转型"
         },
@@ -393,13 +392,13 @@
       ]
     },
     {
-      "id": "20261230-economy-1",
+      "id": "20261230-economy-2",
       "domain": "economy",
       "title": "“人工智能 vs 人工智能”：随着金融安全威胁的增加，香港计划进行网络防御试验",
       "shortTitle": "人工智能",
       "summary": "香港金融管理局（金管局）计划明年测试使用人工智能工具来应对日益复杂的人工智能在线威胁，以加强金融部门在一系列网络安全事件中的防御能力。",
       "weight": 69,
-      "previousWeight": 80,
+      "previousWeight": 81,
       "time": "15:00",
       "publishedAt": "2026-12-30T15:00:08+08:00",
       "location": {
@@ -447,6 +446,11 @@
       ],
       "related": [
         {
+          "id": "20261230-economy-1",
+          "strength": 3,
+          "label": "智能算力"
+        },
+        {
           "id": "20261230-politics-3",
           "strength": 3,
           "label": "智能算力"
@@ -459,17 +463,7 @@
         {
           "id": "20261230-tech-3",
           "strength": 3,
-          "label": "政策协同"
-        },
-        {
-          "id": "20261230-politics-2",
-          "strength": 2,
-          "label": "政策协同"
-        },
-        {
-          "id": "20261230-culture-3",
-          "strength": 2,
-          "label": "文化消费"
+          "label": "智能算力"
         }
       ]
     },
@@ -528,8 +522,8 @@
       ],
       "related": [
         {
-          "id": "20261230-tech-4",
-          "strength": 3,
+          "id": "20261230-economy-1",
+          "strength": 2,
           "label": "宏观政策"
         },
         {
@@ -538,17 +532,22 @@
           "label": "国际联动"
         },
         {
-          "id": "20261230-culture-4",
+          "id": "20261230-economy-4",
+          "strength": 2,
+          "label": "国际联动"
+        },
+        {
+          "id": "20261230-culture-3",
           "strength": 2,
           "label": "国际联动"
         }
       ]
     },
     {
-      "id": "20261230-economy-2",
+      "id": "20261230-economy-3",
       "domain": "economy",
       "title": "1月至3月电费和燃气费上涨",
-      "shortTitle": "1月至3月电费和",
+      "shortTitle": "电费燃气费",
       "summary": "能源市场管理局表示，由于中东地缘政治发展的不确定性，全球燃料价格可能会继续波动。",
       "weight": 68,
       "previousWeight": 79,
@@ -599,14 +598,9 @@
       ],
       "related": [
         {
-          "id": "20261230-economy-3",
-          "strength": 3,
-          "label": "能源转型"
-        },
-        {
           "id": "20261230-economy-4",
           "strength": 3,
-          "label": "贸易往来"
+          "label": "能源转型"
         },
         {
           "id": "20261230-politics-1",
@@ -617,47 +611,50 @@
           "id": "20261230-politics-2",
           "strength": 2,
           "label": "能源转型"
+        },
+        {
+          "id": "20261230-politics-4",
+          "strength": 2,
+          "label": "国际联动"
         }
       ]
     },
     {
-      "id": "20261230-economy-4",
+      "id": "20261230-economy-1",
       "domain": "economy",
-      "title": "尽管有新的限制，中国仍将在 2026 年兑现美国大豆承诺",
-      "shortTitle": "限制美国",
-      "summary": "尽管华盛顿扩大了芯片出口限制，导致全球最大两个经济体之间的关系紧张，但预计中国在本周购买了至少 10 批美国大豆后，将履行 2026 年的关键贸易承诺。",
-      "weight": 67,
-      "previousWeight": 78,
-      "time": "13:14",
-      "publishedAt": "2026-12-30T13:14:41+08:00",
+      "title": "华尔街：明年AI赢家要变",
+      "shortTitle": "华尔街AI",
+      "summary": "在连续多年重仓押注AI基础设施建设企业之后，不少华尔街投资人正准备在2027年打破原有的思维定式——他们中的一些人正将目光投向科技板块之外，积极寻找那些能够借助AI削减成本、提升生产率并增厚利润的实体企业。",
+      "weight": 66,
+      "previousWeight": 77,
+      "time": "14:45",
+      "publishedAt": "2026-12-30T14:45:30+08:00",
       "location": {
-        "name": "北京",
-        "region": "东亚",
-        "lat": 39.9042,
-        "lon": 116.4074,
-        "labelSide": "left"
+        "name": "纽约",
+        "region": "北美",
+        "lat": 40.7128,
+        "lon": -74.006,
+        "labelSide": "right"
       },
       "source": {
-        "name": "Bloomberg",
-        "region": "美国",
-        "lang": "en",
-        "url": "https://www.bloomberg.com/news/articles/2026-12-30/china-set-to-meet-us-soybean-pledge-in-2026-despite-new-curbs",
+        "name": "虎嗅",
+        "region": "中国大陆",
+        "lang": "zh",
+        "url": "https://www.huxiu.com/article/4918386.html",
         "verified": true,
-        "articleTitle": "China Set to Meet US Soybean Pledge in 2026 Despite New Curbs",
-        "originalSummary": "China is expected to fulfill a key 2026 trade pledge after buying at least 10 cargoes of US soybeans this week — even as Washington expands chip export curbs, straining ties between the world’s two largest economies.",
-        "translated": true,
+        "articleTitle": "华尔街：明年AI赢家要变",
         "evidence": {
-          "tier": "original",
+          "tier": "repost",
           "material": "secondary",
           "granularity": "detailed",
-          "basis": "Bloomberg·Politics RSS 自动抓取（2026-12-30 13:14 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+          "basis": "虎嗅 RSS 自动抓取（2026-12-30 14:45 发布），摘要取自 RSS 描述。"
         }
       },
       "weightBreakdown": [
         {
           "key": "source",
           "label": "信源充分度",
-          "score": 29,
+          "score": 27,
           "max": 40
         },
         {
@@ -669,29 +666,29 @@
         {
           "key": "market",
           "label": "市场敏感度",
-          "score": 17,
+          "score": 18,
           "max": 25
         }
       ],
       "related": [
         {
-          "id": "20261230-tech-4",
-          "strength": 3,
-          "label": "智能算力"
-        },
-        {
           "id": "20261230-economy-2",
           "strength": 3,
-          "label": "贸易往来"
+          "label": "智能算力"
         },
         {
-          "id": "20261230-politics-3",
+          "id": "20261230-tech-3",
           "strength": 3,
           "label": "智能算力"
+        },
+        {
+          "id": "20261230-politics-4",
+          "strength": 2,
+          "label": "宏观政策"
         },
         {
           "id": "20261230-tech-2",
-          "strength": 3,
+          "strength": 2,
           "label": "智能算力"
         }
       ]
@@ -699,84 +696,13 @@
     {
       "id": "20261230-tech-3",
       "domain": "tech",
-      "title": "SpaceX 寻求 FCC 批准 605 颗卫星月球网络",
-      "shortTitle": "SpaceX",
-      "summary": "SpaceX 已请求联邦通信委员会批准发射和运营 Lunarlink，这是一个由 605 颗卫星组成的网络，旨在充当所谓的“月球表面的通信骨干网”。根据 12 月 28 日的申请，288 颗卫星将围绕...",
+      "title": "华为公布销售记录和巨大的人工智能芯片需求",
+      "shortTitle": "华为人工智能",
+      "summary": "华为技术有限公司2026年销售额达到1万亿元人民币（1500亿美元），再创新高，并致力于投资克服人工智能时代的供应瓶颈。",
       "weight": 66,
-      "previousWeight": 82,
-      "time": "10:27",
-      "publishedAt": "2026-12-30T10:27:13+08:00",
-      "location": {
-        "name": "旧金山",
-        "region": "北美",
-        "lat": 37.7749,
-        "lon": -122.4194,
-        "labelSide": "left"
-      },
-      "source": {
-        "name": "The Information",
-        "region": "美国",
-        "lang": "en",
-        "url": "https://www.theinformation.com/briefings/spacex-seeks-fcc-approval-605-satellite-moon-network",
-        "verified": true,
-        "articleTitle": "SpaceX Seeks FCC Approval for 605-Satellite Moon Network",
-        "originalSummary": "SpaceX has asked the Federal Communications Commission for permission to launch and operate Lunarlink, a network of 605 satellites meant to serve as what it called the “communications backbone for the lunar surface.” According to the Dec. 28 application , 288 of the satellites would circle the ...",
-        "translated": true,
-        "evidence": {
-          "tier": "original",
-          "material": "secondary",
-          "granularity": "detailed",
-          "basis": "The Information RSS 自动抓取（2026-12-30 10:27 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 29,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 23,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 14,
-          "max": 25
-        }
-      ],
-      "related": [
-        {
-          "id": "20261230-economy-1",
-          "strength": 3,
-          "label": "政策协同"
-        },
-        {
-          "id": "20261230-tech-1",
-          "strength": 2,
-          "label": "技术落地"
-        },
-        {
-          "id": "20261230-culture-1",
-          "strength": 2,
-          "label": "政策协同"
-        }
-      ]
-    },
-    {
-      "id": "20261230-tech-4",
-      "domain": "tech",
-      "title": "华为在年度信中誓言明年将大力投资人工智能计算基础设施",
-      "shortTitle": "华为投资人工智能",
-      "summary": "华为技术公司今年的收入创下了创纪录的 1 万亿元人民币（1500 亿美元），并誓言明年将大力投资人工智能计算基础设施，同时应对全球供应链风险加剧。",
-      "weight": 66,
-      "previousWeight": 82,
-      "time": "11:30",
-      "publishedAt": "2026-12-30T11:30:22+08:00",
+      "previousWeight": 83,
+      "time": "12:03",
+      "publishedAt": "2026-12-30T12:03:05+08:00",
       "location": {
         "name": "深圳",
         "region": "华南",
@@ -785,19 +711,19 @@
         "labelSide": "bottom"
       },
       "source": {
-        "name": "South China Morning Post",
-        "region": "中国香港",
+        "name": "Bloomberg",
+        "region": "美国",
         "lang": "en",
-        "url": "https://www.scmp.com/tech/article/3379754/annual-letter-huawei-vows-bet-big-ai-computing-infrastructure-next-year",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-30/huawei-touts-sales-record-and-massive-ai-chip-demand",
         "verified": true,
-        "articleTitle": "In annual letter, Huawei vows to bet big on AI computing infrastructure next year",
-        "originalSummary": "Fresh off hitting a record 1 trillion yuan (US$150 billion) in revenue this year, Huawei Technologies has vowed to bet big on AI computing infrastructure next year while bracing for intensifying global supply chain risks.",
+        "articleTitle": "Huawei Touts Sales Record and Massive AI Chip Demand",
+        "originalSummary": "Huawei Technologies Co. reached a new high with 1 trillion yuan ($150 billion) in sales in 2026 and committed to investing to overcome supply bottlenecks in the AI era.",
         "translated": true,
         "evidence": {
           "tier": "original",
           "material": "secondary",
           "granularity": "detailed",
-          "basis": "SCMP·Tech RSS 自动抓取（2026-12-30 11:30 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+          "basis": "Bloomberg·Technology RSS 自动抓取（2026-12-30 12:03 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
         }
       },
       "weightBreakdown": [
@@ -822,24 +748,24 @@
       ],
       "related": [
         {
-          "id": "20261230-economy-4",
+          "id": "20261230-economy-1",
           "strength": 3,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261230-economy-2",
+          "strength": 3,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261230-tech-1",
+          "strength": 2,
           "label": "智能算力"
         },
         {
           "id": "20261230-tech-2",
-          "strength": 3,
+          "strength": 2,
           "label": "智能算力"
-        },
-        {
-          "id": "20261230-politics-3",
-          "strength": 3,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261230-politics-4",
-          "strength": 3,
-          "label": "宏观政策"
         }
       ]
     },
@@ -896,24 +822,29 @@
       ],
       "related": [
         {
-          "id": "20261230-economy-1",
+          "id": "20261230-economy-2",
           "strength": 3,
           "label": "智能算力"
         },
         {
-          "id": "20261230-economy-4",
+          "id": "20261230-culture-3",
           "strength": 3,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261230-tech-4",
-          "strength": 3,
-          "label": "智能算力"
+          "label": "政策协同"
         },
         {
           "id": "20261230-politics-1",
           "strength": 2,
           "label": "国际联动"
+        },
+        {
+          "id": "20261230-politics-2",
+          "strength": 2,
+          "label": "政策协同"
+        },
+        {
+          "id": "20261230-culture-2",
+          "strength": 2,
+          "label": "智能算力"
         }
       ]
     },
@@ -921,10 +852,10 @@
       "id": "20261230-tech-1",
       "domain": "tech",
       "title": "国内首个“真实场景开箱即用”的具身模型：小米发布 Xiaomi-Robotics-2，汽车产线连续打工 20 小时，还能自己叠衣服",
-      "shortTitle": "具身模型小米",
+      "shortTitle": "具身模型",
       "summary": "小米官方今日官宣发布 国内首个“真实场景开箱即用”的具身模型 Xiaomi-Robotics-2。 Xiaomi-Robotics-2 宣称在开放场景开箱即用、复杂新任务低成本适配以及真实场景长时间自主作业三个方面实现了重要突破。",
       "weight": 63,
-      "previousWeight": 79,
+      "previousWeight": 80,
       "time": "14:18",
       "publishedAt": "2026-12-30T14:18:54+08:00",
       "location": {
@@ -970,7 +901,7 @@
       ],
       "related": [
         {
-          "id": "20261230-economy-1",
+          "id": "20261230-economy-2",
           "strength": 3,
           "label": "智能算力"
         },
@@ -982,17 +913,17 @@
         {
           "id": "20261230-tech-3",
           "strength": 2,
-          "label": "技术落地"
+          "label": "智能算力"
         },
         {
-          "id": "20261230-culture-2",
+          "id": "20261230-tech-4",
           "strength": 2,
           "label": "智能算力"
         }
       ]
     },
     {
-      "id": "20261230-economy-3",
+      "id": "20261230-economy-4",
       "domain": "economy",
       "title": "COP31为印度提供了制定全球气候议程的机会",
       "shortTitle": "印度全球",
@@ -1046,7 +977,7 @@
       ],
       "related": [
         {
-          "id": "20261230-economy-2",
+          "id": "20261230-economy-3",
           "strength": 3,
           "label": "能源转型"
         },
@@ -1070,11 +1001,85 @@
     {
       "id": "20261230-tech-2",
       "domain": "tech",
+      "title": "Coding Agent 跨界杀疯了：OpenAI 华人研究员用一行代码攻克灵巧手转笔难题",
+      "shortTitle": "OpenAI",
+      "summary": "“Code是人工智能最早的形式，而人工智能也终将回归到Code。” 这是OpenAI华人研究工程师翁家翌（Jiayi Weng）在几天前的长文《Beating Neural Nets with Code》开篇写下的一句话。",
+      "weight": 61,
+      "previousWeight": 78,
+      "time": "13:55",
+      "publishedAt": "2026-12-30T13:55:31+08:00",
+      "location": {
+        "name": "旧金山",
+        "region": "北美",
+        "lat": 37.7749,
+        "lon": -122.4194,
+        "labelSide": "left"
+      },
+      "source": {
+        "name": "虎嗅",
+        "region": "中国大陆",
+        "lang": "zh",
+        "url": "https://www.huxiu.com/article/4918366.html",
+        "verified": true,
+        "articleTitle": "Coding Agent 跨界杀疯了：OpenAI 华人研究员用一行代码攻克灵巧手转笔难题",
+        "evidence": {
+          "tier": "repost",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "虎嗅 RSS 自动抓取（2026-12-30 13:55 发布），摘要取自 RSS 描述。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 27,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 20,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 14,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20261230-tech-1",
+          "strength": 2,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261230-tech-3",
+          "strength": 2,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261230-tech-4",
+          "strength": 2,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261230-economy-1",
+          "strength": 2,
+          "label": "智能算力"
+        }
+      ]
+    },
+    {
+      "id": "20261230-tech-4",
+      "domain": "tech",
       "title": "中国的非法 Nvidia 芯片贸易如何与其人工智能产业交叉",
-      "shortTitle": "芯片贸易人工智能",
+      "shortTitle": "Nvidia",
       "summary": "企业关系揭示了销售走私 Nvidia 芯片的公司如何建立合法的科技业务",
       "weight": 59,
-      "previousWeight": 74,
+      "previousWeight": 76,
       "time": "13:00",
       "publishedAt": "2026-12-30T13:00:04+08:00",
       "location": {
@@ -1122,17 +1127,12 @@
       ],
       "related": [
         {
-          "id": "20261230-tech-4",
-          "strength": 3,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261230-economy-4",
-          "strength": 3,
-          "label": "智能算力"
-        },
-        {
           "id": "20261230-tech-1",
+          "strength": 2,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261230-tech-2",
           "strength": 2,
           "label": "智能算力"
         },
@@ -1144,13 +1144,89 @@
       ]
     },
     {
+      "id": "20261230-culture-3",
+      "domain": "culture",
+      "title": "法官裁定特朗普媒体的服务提供“优先”访问总统真相社交帖子的服务可能违反宪法",
+      "shortTitle": "特朗普媒体",
+      "summary": "一名联邦法官周二裁定，特朗普媒体与科技集团出售“实时”访问 Truth Social 帖子（包括唐纳德·特朗普总统的消息）的服务可能违反美国宪法第一修正案和第五修正案。 8 月，TMTG 推出了一项服务，价格高达每月 10 万美元，旨在提供“即时、经过验证的",
+      "weight": 53,
+      "previousWeight": 78,
+      "time": "05:14",
+      "publishedAt": "2026-12-30T05:14:20+08:00",
+      "location": {
+        "name": "华盛顿",
+        "region": "北美",
+        "lat": 38.9072,
+        "lon": -77.0369,
+        "labelSide": "left"
+      },
+      "source": {
+        "name": "Variety",
+        "region": "美国",
+        "lang": "en",
+        "url": "https://variety.com/2026/digital/news/judge-rules-trump-media-preferential-truth-social-posts-unconstitutional-1236985660/",
+        "verified": true,
+        "articleTitle": "Judge Rules Trump Media’s Service Offering ‘Preferential’ Access to President’s Truth Social Posts Is Likely Unconstitutional",
+        "originalSummary": "Trump Media & Technology Group’s service selling “real-time” access to posts on Truth Social — including messages by President Donald Trump — likely violates the First and Fifth Amendments to the U.S. Constitution, a federal judge ruled Tuesday. In August, TMTG launched a service, priced at up to $100,000 per month, to provide “immediate, verified",
+        "translated": true,
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "Variety RSS 自动抓取（2026-12-30 05:14 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 29,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 16,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 8,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20261230-politics-3",
+          "strength": 3,
+          "label": "政策协同"
+        },
+        {
+          "id": "20261230-culture-1",
+          "strength": 2,
+          "label": "政策协同"
+        },
+        {
+          "id": "20261230-culture-4",
+          "strength": 2,
+          "label": "国际联动"
+        },
+        {
+          "id": "20261230-politics-4",
+          "strength": 2,
+          "label": "国际联动"
+        }
+      ]
+    },
+    {
       "id": "20261230-culture-2",
       "domain": "culture",
       "title": "人工智能时代大学必须教给学生什么",
-      "shortTitle": "人工智能大学",
+      "shortTitle": "人工智能",
       "summary": "“麻省理工学院和斯坦福大学等领先大学正在敦促各个领域的教师重新考虑他们的课程设计和学生学习的目标，”L. Rafael Reif 写道。",
       "weight": 51,
-      "previousWeight": 77,
+      "previousWeight": 76,
       "time": "02:51",
       "publishedAt": "2026-12-30T02:51:55+08:00",
       "location": {
@@ -1198,80 +1274,14 @@
       ],
       "related": [
         {
-          "id": "20261230-tech-1",
+          "id": "20261230-tech-4",
           "strength": 2,
           "label": "智能算力"
         },
         {
-          "id": "20261230-tech-2",
+          "id": "20261230-politics-3",
           "strength": 2,
           "label": "智能算力"
-        }
-      ]
-    },
-    {
-      "id": "20261230-culture-3",
-      "domain": "culture",
-      "title": "出演《复仇者联盟：世界末日》的原版毁灭博士演员敦促粉丝签署请愿书，呼吁上映 1994 年被搁置的《神奇四侠》电影",
-      "shortTitle": "签署电影",
-      "summary": "在小罗伯特·唐尼之​​前，有约瑟夫·卡尔普——最初的维克多·冯·杜姆。只是他饰演的超级反派从未正式登上大银幕，因为他主演的 1994 年未上映电影《神奇四侠》被搁置。 30 多年后的现在，卡尔普正在请愿，要求",
-      "weight": 51,
-      "previousWeight": 76,
-      "time": "08:35",
-      "publishedAt": "2026-12-30T08:35:17+08:00",
-      "location": {
-        "name": "洛杉矶",
-        "region": "北美",
-        "lat": 34.0522,
-        "lon": -118.2437,
-        "labelSide": "bottom"
-      },
-      "source": {
-        "name": "Variety",
-        "region": "美国",
-        "lang": "en",
-        "url": "https://variety.com/2026/film/news/doctor-doom-avengers-doomsday-release-fantastic-four-movie-1236985846/",
-        "verified": true,
-        "articleTitle": "Original Doctor Doom Actor Who Appears in ‘Avengers: Doomsday’ Urges Fans to Sign Petition Calling for the Release of 1994’s Shelved ‘Fantastic Four’ Movie",
-        "originalSummary": "Before there was Robert Downey Jr., there was Joseph Culp — the original Victor Von Doom. Only his portrayal of the supervillain never officially made it to the big screen, since “The Fantastic Four,” the unreleased 1994 film in which he starred, was shelved. Now, more than 30 years later, Culp is petitioning for the",
-        "translated": true,
-        "evidence": {
-          "tier": "original",
-          "material": "secondary",
-          "granularity": "detailed",
-          "basis": "Variety RSS 自动抓取（2026-12-30 08:35 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 29,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 14,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 8,
-          "max": 25
-        }
-      ],
-      "related": [
-        {
-          "id": "20261230-economy-1",
-          "strength": 2,
-          "label": "文化消费"
-        },
-        {
-          "id": "20261230-culture-1",
-          "strength": 1,
-          "label": "内容生态"
         }
       ]
     },
@@ -1279,7 +1289,7 @@
       "id": "20261230-culture-1",
       "domain": "culture",
       "title": "BBC 因声称削减 900 万英镑可能违反威尔士语言标准而面临调查",
-      "shortTitle": "削减标准",
+      "shortTitle": "BBC威尔士",
       "summary": "调查将评估 Cymru 电台节目的削减是否符合威尔士语言标准。",
       "weight": 49,
       "previousWeight": 74,
@@ -1330,7 +1340,7 @@
       ],
       "related": [
         {
-          "id": "20261230-tech-3",
+          "id": "20261230-culture-3",
           "strength": 2,
           "label": "政策协同"
         },
@@ -1338,11 +1348,6 @@
           "id": "20261230-politics-2",
           "strength": 2,
           "label": "政策协同"
-        },
-        {
-          "id": "20261230-culture-3",
-          "strength": 1,
-          "label": "内容生态"
         }
       ]
     },
@@ -1350,10 +1355,10 @@
       "id": "20261230-culture-4",
       "domain": "culture",
       "title": "尼日利亚内容创作者正在颠覆非洲的刻板印象",
-      "shortTitle": "尼日利亚非洲",
+      "shortTitle": "尼日利亚",
       "summary": "一位尼日利亚内容创作者正在将有关非洲的无知问题变成病毒式喜剧，用敏锐的智慧和讽刺来揭露非洲大陆最持久的误解。",
       "weight": 47,
-      "previousWeight": 72,
+      "previousWeight": 71,
       "time": "05:43",
       "publishedAt": "2026-12-30T05:43:00+08:00",
       "location": {
@@ -1401,7 +1406,7 @@
       ],
       "related": [
         {
-          "id": "20261230-politics-4",
+          "id": "20261230-culture-3",
           "strength": 2,
           "label": "国际联动"
         },
