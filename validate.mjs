@@ -1,6 +1,6 @@
 // 校验 signals.json 的自洽性：评分公式、权重合计、关联对称、排序与字段完整。
 // 用法：node validate.mjs
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 
 const data = JSON.parse(readFileSync(new URL('./signals.json', import.meta.url), 'utf8'));
 const errors = [];
@@ -96,8 +96,33 @@ const sorted = [...data.signals].sort((a, b) => b.weight - a.weight
   || bdScore(b, 'market') - bdScore(a, 'market'));
 function bdScore(s, k) { return (s.weightBreakdown || []).find((f) => f.key === k)?.score ?? 0; }
 
+// 4) history.json 归档结构（存在时校验）
+const historyPath = new URL('./history.json', import.meta.url);
+let historyDays = 0;
+if (existsSync(historyPath)) {
+  const history = JSON.parse(readFileSync(historyPath, 'utf8'));
+  const days = Array.isArray(history.days) ? history.days : [];
+  historyDays = days.length;
+  const seenDates = new Set();
+  const currentDate = data.meta?.snapshot ? new Date(data.meta.snapshot).getTime() + 8 * 3600000 : null;
+  const currentKey = currentDate ? new Date(currentDate).toISOString().slice(0, 10) : null;
+  for (const day of days) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day.date || '')) fail(`history: 日期格式不正确 ${day.date}`);
+    if (seenDates.has(day.date)) fail(`history: 日期重复 ${day.date}`);
+    seenDates.add(day.date);
+    if (day.date === currentKey) fail(`history: 不应包含与当前快照同日的归档 ${day.date}`);
+    if (!Array.isArray(day.signals) || !day.signals.length) fail(`history: ${day.date} 缺少信号列表`);
+    for (const s of day.signals || []) {
+      if (!s.id || !s.domain || !s.title || !s.source?.url?.startsWith('https://')) fail(`history: ${day.date} 存在字段不完整的信号 ${s.id || s.title}`);
+    }
+  }
+  const sorted = [...days].sort((a, b) => b.date.localeCompare(a.date));
+  if (days.some((d, i) => d.date !== sorted[i].date)) fail('history: days 未按日期倒序');
+  if (history.meta && history.meta.days !== undefined && history.meta.days !== days.length) fail('history: meta.days 与 days 数量不一致');
+}
+
 // 输出摘要
-console.log(`信号 ${data.signals.length} 条 · 关联 ${seen.size} 条 · 维度 ${dims.length} 个`);
+console.log(`信号 ${data.signals.length} 条 · 关联 ${seen.size} 条 · 维度 ${dims.length} 个 · 历史归档 ${historyDays} 天`);
 console.log('维度占比:', dims.map((d) => `${d.label} ${d.max}`).join(' / '), '=', weightMax);
 console.table(sorted.map((s, i) => ({
   '#': i + 1,

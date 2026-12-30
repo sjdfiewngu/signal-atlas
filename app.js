@@ -44,7 +44,9 @@
     empty: '<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M4 10h16M9 14h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
     retry: '<svg class="icon icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10a6 6 0 10-1.8 4.3M16 4.5V10h-5.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     external: '<svg class="icon icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M11 4h5v5M16 4l-7 7M8 5H5a1 1 0 00-1 1v9a1 1 0 001 1h9a1 1 0 001-1v-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    info: '<svg class="icon icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.6"/><path d="M10 9v4M10 6.3h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'
+    info: '<svg class="icon icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.6"/><path d="M10 9v4M10 6.3h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    chevronLeft: '<svg class="icon icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 5L7.5 10l5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    chevronRight: '<svg class="icon icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 5l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
 
   const state = {
@@ -70,7 +72,10 @@
     popoverTimer: null,
     toastTimer: null,
     lastFocus: null,
-    searchQuery: ''
+    searchQuery: '',
+    history: { meta: {}, days: [] },
+    historyDate: null,
+    historyMonth: null
   };
 
   /* ------------------------------------------------------------------------
@@ -121,10 +126,16 @@
       s.weight = (s.weightBreakdown || []).reduce((n, f) => n + (Number(f.score) || 0), 0);
     });
   }
+  function dateKeyUTC8(input) {
+    const d = input instanceof Date ? input : new Date(input);
+    if (Number.isNaN(d.getTime())) return '';
+    const t = new Date(d.getTime() + 8 * 3600 * 1000);
+    return `${t.getUTCFullYear()}-${pad2(t.getUTCMonth() + 1)}-${pad2(t.getUTCDate())}`;
+  }
   function dataNote() { return state.data?.meta?.dataNote || state.data?.meta?.sampleNotice || ''; }
   function allVerified() { return state.signals.length > 0 && state.signals.every((s) => s.source?.verified); }
   function sourceLabel(signal) { return signal.source?.name || '待补充'; }
-  function verifyLabel(signal) { return signal.source?.verified ? '已核验' : '待核实'; }
+  function verifyLabel(signal) { return signal.source?.verified ? (state.data?.meta?.autoCollected ? '已收录' : '已核验') : '待核实'; }
   function selectedSignal() { return state.byId.get(state.selectedId) || state.signals[0] || null; }
   function domainOf(signal) { return state.data.domains[signal.domain]; }
   function degreeOf(id) { return state.degree.get(id) || 0; }
@@ -184,7 +195,7 @@
      Data loading & hydration
      ------------------------------------------------------------------------ */
 
-  function hydrate(data) {
+  function hydrate(data, history = null) {
     if (!data || !Array.isArray(data.signals) || !data.domains) throw new Error('signals.json 结构不正确');
     state.data = data;
     applyScoring(data);
@@ -217,6 +228,15 @@
     state.error = null;
     if (state.pinnedMapCardId && !state.byId.has(state.pinnedMapCardId)) state.pinnedMapCardId = null;
     if (state.drawerId && !state.byId.has(state.drawerId)) state.drawerId = null;
+    const rawDays = Array.isArray(history?.days) ? history.days : [];
+    state.history = {
+      meta: history?.meta || {},
+      days: rawDays
+        .filter((d) => d && /^\d{4}-\d{2}-\d{2}$/.test(d.date) && Array.isArray(d.signals))
+        .map((d) => ({ ...d, signals: [...d.signals].sort((a, b) => (b.weight || 0) - (a.weight || 0)) }))
+        .sort((a, b) => b.date.localeCompare(a.date))
+    };
+    if (state.historyDate && !historyDays().some((d) => d.date === state.historyDate)) state.historyDate = null;
   }
 
   async function loadData() {
@@ -236,11 +256,18 @@
     }
     try {
       await new Promise((resolve) => setTimeout(resolve, 280));
-      const res = await fetch('signals.json', { cache: 'no-store' });
+      const [res, histRes] = await Promise.all([
+        fetch('signals.json', { cache: 'no-store' }),
+        fetch('history.json', { cache: 'no-store' }).catch(() => null)
+      ]);
       if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}`.trim());
       const data = await res.json();
+      let history = null;
+      if (histRes && histRes.ok) {
+        try { history = await histRes.json(); } catch { history = null; }
+      }
       if (preview === 'empty') data.signals = [];
-      hydrate(data);
+      hydrate(data, history);
     } catch (err) {
       state.status = 'error';
       state.error = err && err.message ? err.message : '网络或文件读取错误';
@@ -275,7 +302,7 @@
   }
 
   function setView(view, opts = {}) {
-    if (!['map', 'graph', 'brief'].includes(view)) return;
+    if (!['map', 'graph', 'brief', 'history'].includes(view)) return;
     if (state.view !== view) {
       state.hoveredMapId = null;
       state.pinnedMapCardId = null;
@@ -293,7 +320,7 @@
   }
 
   function viewLabel(view) {
-    return { map: '态势地图', graph: '关系图谱', brief: '情报简报' }[view] || view;
+    return { map: '态势地图', graph: '关系图谱', brief: '情报简报', history: '历史讯息' }[view] || view;
   }
 
   function selectSignal(id, opts = {}) {
@@ -324,7 +351,7 @@
           <div class="title-row">
             <h1>${esc(title)}</h1>
             ${sample && state.data?.meta?.isSampleData ? '<span class="sample-badge" title="示例数据，上线前须逐条核实">示例数据</span>' : ''}
-          ${sample && !state.data?.meta?.isSampleData && state.data?.meta?.verified ? '<span class="sample-badge is-verified" title="新闻事实、摘要与来源链接已核验">来源已核验</span>' : ''}
+          ${sample && !state.data?.meta?.isSampleData && state.data?.meta?.verified ? `<span class="sample-badge is-verified" title="${state.data.meta.autoCollected ? '每日 08:00 (UTC+8) 自动抓取自官方 RSS' : '新闻事实、摘要与来源链接已核验'}">${state.data.meta.autoCollected ? '定时抓取' : '来源已核验'}</span>` : ''}
           </div>
           <p class="subtitle">${esc(subtitle)}</p>
         </div>
@@ -444,7 +471,7 @@
       : `<span class="meta-val is-warn">${esc(url)}</span>`;
     return `
       <div class="meta-row"><span class="meta-key">发布时间</span><span class="meta-val">${esc(formatUTC8(signal.publishedAt))} (UTC+8)</span></div>
-      <div class="meta-row"><span class="meta-key">来源</span><span class="meta-val ${verified ? '' : 'is-warn'}">${esc(sourceName)} · ${verified ? '已核验' : '待核实'}</span></div>
+      <div class="meta-row"><span class="meta-key">来源</span><span class="meta-val ${verified ? '' : 'is-warn'}">${esc(sourceName)} · ${verifyLabel(signal)}</span></div>
       <div class="meta-row"><span class="meta-key">原文链接</span>${linkHtml}</div>`;
   }
 
@@ -453,13 +480,15 @@
      ------------------------------------------------------------------------ */
 
   function renderLoading(view) {
-    const labels = { map: ['GLOBAL SIGNAL MAP', '全球战略态势'], graph: ['RELATION GRAPH', '信号关系图谱'], brief: ['DAILY INTELLIGENCE BRIEF', '今日情报简报'] }[view];
+    const labels = { map: ['GLOBAL SIGNAL MAP', '全球战略态势'], graph: ['RELATION GRAPH', '信号关系图谱'], brief: ['DAILY INTELLIGENCE BRIEF', '今日情报简报'], history: ['ARCHIVE / 历史讯息', '历史讯息'] }[view];
     const body = view === 'brief'
       ? `<div class="skeleton skeleton-panel" style="height:220px"></div><div class="skeleton-grid">${Array.from({ length: 4 }).map(() => '<div class="skeleton skeleton-card"></div>').join('')}</div>`
-      : `<div class="loading-layout"><div class="skeleton skeleton-panel"></div><div class="skeleton" style="height:420px;border-radius:22px"></div></div>`;
+      : view === 'history'
+        ? `<div class="skeleton skeleton-panel" style="height:430px"></div><div class="skeleton-grid">${Array.from({ length: 4 }).map(() => '<div class="skeleton skeleton-card"></div>').join('')}</div>`
+        : `<div class="loading-layout"><div class="skeleton skeleton-panel"></div><div class="skeleton" style="height:420px;border-radius:22px"></div></div>`;
     return `<div class="loading-wrap">
       <header class="page-head"><div class="page-head-main"><div class="eyebrow">${labels[0]}</div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-sub" style="margin-top:12px"></div></div></header>
-      <div class="loading-note"><span class="spinner" aria-hidden="true"></span><span>正在读取 signals.json，构建三页共享数据…</span></div>
+      <div class="loading-note"><span class="spinner" aria-hidden="true"></span><span>正在读取 signals.json 与 history.json，构建四个页面…</span></div>
       ${body}
     </div>`;
   }
@@ -479,7 +508,7 @@
     return `<section class="panel state-panel">
       <span class="state-icon">${ICONS.empty}</span>
       <h1 class="state-title">暂无信号数据</h1>
-      <p class="state-text"><code>signals.json</code> 中的 <code>signals</code> 目前为空。添加信号后重新加载，三个页面会自动同步。</p>
+      <p class="state-text"><code>signals.json</code> 中的 <code>signals</code> 目前为空。添加信号后重新加载，四个页面会自动同步。</p>
       <div class="state-actions">
         <button class="btn btn-primary" type="button" data-state-action="retry">${ICONS.retry}重新加载</button>
         <a class="btn btn-secondary" href="signals.json" target="_blank" rel="noopener">查看数据文件 ${ICONS.external}</a>
@@ -564,9 +593,9 @@
           <div class="map-foot">
             <div class="legend">${legend}<span class="legend-item" style="color:var(--text-3)">等距圆柱投影 · 经度 -170° 至 180°</span></div>
             <div class="map-foot-right">
-              <span>聚合 ${state.signals.length} 条${meta.isSampleData ? '示例' : '已核验'}信号</span>
+              <span>聚合 ${state.signals.length} 条${meta.isSampleData ? '示例' : meta.autoCollected ? '定时抓取' : '已核验'}信号</span>
               <span class="map-foot-sep"></span>
-              <span class="foot-optional">${allVerified() ? '来源均已核验' : '来源待核验'}</span>
+              <span class="foot-optional">${allVerified() ? (meta.autoCollected ? '来源为官方 RSS' : '来源均已核验') : '来源待核验'}</span>
             </div>
           </div>
         </section>
@@ -580,7 +609,7 @@
         </div>
 
         <aside class="map-rail" aria-label="当前选中信号与领域热度">
-          <div class="rail-head"><span>当前选中 / SELECTED</span><span>与三页共享</span></div>
+          <div class="rail-head"><span>当前选中 / SELECTED</span><span>跨页共享</span></div>
           ${renderMapSelectedCard(s)}
           ${renderDomainDeltaCard()}
           ${renderUpdateCard()}
@@ -868,7 +897,7 @@
     return `<section class="panel source-dir" aria-label="本轮来源网站">
       <div class="section-card-head">
         <h3>本轮来源网站</h3>
-        <span>${allVerified() ? `全部 ${state.signals.length} 条已核验 · 点击打开原文` : '部分来源待补充'}</span>
+        <span>${allVerified() ? `全部 ${state.signals.length} 条${meta.autoCollected ? '来自 RSS' : '已核验'} · 点击打开原文` : '部分来源待补充'}</span>
       </div>
       <div class="source-grid">
         ${state.signals.map((s) => {
@@ -885,7 +914,7 @@
             : `<span class="source-link domain-${s.domain}">${inner}</span>`;
         }).join('')}
       </div>
-      <p class="source-dir-note">${esc(meta.verifiedAt ? `来源核验时间：${formatUTC8(meta.verifiedAt)} (UTC+8)。原文标题、发布时间与完整链接可在「查看详情」中复核。` : '来源与链接核验中。')}</p>
+      <p class="source-dir-note">${esc(meta.verifiedAt ? `${meta.autoCollected ? '最近抓取' : '来源核验'}时间：${formatUTC8(meta.verifiedAt)} (UTC+8)。原文标题、发布时间与完整链接可在「查看详情」中复核。` : '来源与链接核验中。')}</p>
     </section>`;
   }
 
@@ -1609,6 +1638,199 @@
   }
 
   /* ------------------------------------------------------------------------
+     HISTORY VIEW (04 · 历史讯息)
+     ------------------------------------------------------------------------ */
+
+  function todayKeyUTC8() { return dateKeyUTC8(new Date()); }
+
+  function weekdayCN(dateKey) {
+    const [y, m, d] = dateKey.split('-').map(Number);
+    const wd = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+    return ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][wd];
+  }
+
+  // Archived days from history.json + the live snapshot (marked as current) merged by date.
+  function historyDays() {
+    const map = new Map();
+    (state.history?.days || []).forEach((day) => {
+      if (!day || !day.date) return;
+      map.set(day.date, { ...day, signals: [...(day.signals || [])].sort((a, b) => (b.weight || 0) - (a.weight || 0)) });
+    });
+    const meta = state.data?.meta;
+    if (meta?.snapshot && state.signals.length) {
+      const date = dateKeyUTC8(meta.snapshot);
+      if (date) map.set(date, { date, snapshot: meta.snapshot, snapshotLabel: meta.snapshotLabel, current: true, signals: state.signals });
+    }
+    return [...map.values()].sort((a, b) => b.date.localeCompare(a.date));
+  }
+
+  function renderHistoryCard(sig, index) {
+    const d = state.data.domains[sig.domain] || { label: sig.domain, en: '' };
+    const url = sig.source?.url || '';
+    const link = /^https?:\/\//i.test(url)
+      ? `<a class="hc-source" href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="打开原文：${esc(sig.source?.articleTitle || sig.title)}">${esc(sourceLabel(sig))} ${ICONS.external}</a>`
+      : `<span class="hc-source">${esc(sourceLabel(sig))}</span>`;
+    const loc = sig.location ? `${sig.location.name} · ${sig.location.region}` : '';
+    const related = Array.isArray(sig.related) ? sig.related.length : 0;
+    return `<article class="history-card domain-${esc(sig.domain)}" aria-label="${esc(sig.title)}">
+      <div class="hc-top">
+        <span class="tag">${esc(d.label)} · ${esc(d.en || '')}</span>
+        <span class="hc-index">${pad2(index + 1)}</span>
+        <span class="hc-weight">权重 <strong>${sig.weight}</strong></span>
+      </div>
+      <h3 class="hc-title">${esc(sig.title)}</h3>
+      <p class="hc-summary">${esc(sig.summary)}</p>
+      <div class="hc-foot">
+        <span class="hc-meta">${esc(sig.time || '')} · ${esc(loc)} · 关联 ${related} 条</span>
+        ${link}
+      </div>
+    </article>`;
+  }
+
+  function renderHistory() {
+    stopGraphFloat();
+    const root = $('#view-history');
+    const s = selectedSignal();
+    if (!s) { root.innerHTML = statePage(state.status === 'empty' ? 'empty' : 'error'); bindStateActions(root); return; }
+    const meta = state.data.meta;
+    const days = historyDays();
+    const dayMap = new Map(days.map((d) => [d.date, d]));
+    const latest = days[0] || null;
+    if (!state.historyDate || !/^\d{4}-\d{2}-\d{2}$/.test(state.historyDate)) state.historyDate = latest ? latest.date : null;
+    const today = todayKeyUTC8();
+    const latestMonth = latest ? latest.date.slice(0, 7) : today.slice(0, 7);
+    const defaultMonth = latestMonth;
+    if (!state.historyMonth || !/^\d{4}-\d{2}$/.test(state.historyMonth)) state.historyMonth = defaultMonth;
+    const [cy, cm] = state.historyMonth.split('-').map(Number);
+    const maxMonth = today.slice(0, 7);
+    const selectedDay = state.historyDate ? dayMap.get(state.historyDate) : null;
+    const totalSignals = days.reduce((n, d) => n + d.signals.length, 0);
+
+    // Calendar grid (Monday first)
+    const firstDow = (new Date(Date.UTC(cy, cm - 1, 1)).getUTCDay() + 6) % 7;
+    const daysInMonth = new Date(Date.UTC(cy, cm, 0)).getUTCDate();
+    const cells = [];
+    for (let i = 0; i < firstDow; i += 1) cells.push('<span class="cal-day is-blank" aria-hidden="true"></span>');
+    for (let d = 1; d <= daysInMonth; d += 1) {
+      const date = `${cy}-${pad2(cm)}-${pad2(d)}`;
+      const info = dayMap.get(date);
+      const future = date > today;
+      const isToday = date === today;
+      const selected = date === state.historyDate;
+      const doms = info ? [...new Set(info.signals.map((x) => x.domain))] : [];
+      const aria = `${cy}年${cm}月${d}日，${info ? `${info.signals.length} 条历史快讯` : '暂无快讯'}${isToday ? '，今天' : ''}`;
+      cells.push(`<button type="button" class="cal-day${info ? ' has-data' : ''}${selected ? ' is-selected' : ''}${isToday ? ' is-today' : ''}${future ? ' is-future' : ''}" data-history-date="${date}" ${future ? 'disabled' : ''} aria-pressed="${selected}" aria-label="${esc(aria)}" title="${esc(aria)}">
+        <span class="cal-day-num">${d}</span>
+        ${info ? `<span class="cal-day-count">${info.signals.length}</span><span class="cal-day-dots">${doms.map((k) => `<i class="domain-${esc(k)}"></i>`).join('')}</span>` : ''}
+      </button>`);
+    }
+    while (cells.length % 7) cells.push('<span class="cal-day is-blank" aria-hidden="true"></span>');
+
+    let dayHtml = '';
+    if (selectedDay) {
+      const totalWeight = selectedDay.signals.reduce((n, x) => n + (x.weight || 0), 0);
+      const edgeSet = new Set();
+      selectedDay.signals.forEach((x) => (x.related || []).forEach((r) => edgeSet.add([x.id, r.id].sort().join('|'))));
+      dayHtml = `
+        <div class="history-day-head">
+          <div class="history-day-title">
+            <h2>${esc(selectedDay.date)} <span>${weekdayCN(selectedDay.date)}</span></h2>
+            <div class="history-day-tags">
+              ${selectedDay.current ? '<span class="history-badge is-current">当前快照</span>' : '<span class="history-badge">历史归档</span>'}
+              <span class="history-day-meta">${selectedDay.signals.length} 条快讯 · 权重合计 ${totalWeight} · 关联 ${edgeSet.size} 条</span>
+            </div>
+          </div>
+          <span class="history-day-snapshot">${esc(selectedDay.snapshotLabel || '')}</span>
+        </div>
+        <div class="history-grid">${selectedDay.signals.map((sig, i) => renderHistoryCard(sig, i)).join('')}</div>`;
+    } else {
+      dayHtml = `<section class="panel state-panel history-empty">
+        <span class="state-icon">${ICONS.empty}</span>
+        <h2 class="state-title">${state.historyDate ? `${esc(state.historyDate)} 暂无历史快讯` : '暂无历史讯息'}</h2>
+        <p class="state-text">选择日历中带圆点的日期查看当天的历史资讯卡片；历史快讯每日 08:00 (UTC+8) 自动归档。</p>
+        ${latest ? `<div class="state-actions"><button type="button" class="btn btn-primary" data-history-latest>查看最近一天（${esc(latest.date)}）</button></div>` : ''}
+      </section>`;
+    }
+
+    root.innerHTML = `
+      ${pageHead({
+        eyebrow: `ARCHIVE / 历史讯息 / ${meta.updateWindowLabel || '每日 08:00 (UTC+8)'}`,
+        title: '历史讯息',
+        subtitle: '每日 08:00 (UTC+8) 定时抓取新快照，上一份快照自动归档；点击日历中的任意日期，下方即显示当天的历史资讯卡片。',
+        right: statsBlock([
+          { value: pad2(days.length), label: '归档天数', accent: true },
+          { value: pad2(totalSignals), label: '累计快讯' },
+          { value: '24h', label: '抓取周期' }
+        ])
+      })}
+      <div class="history-layout">
+        <section class="panel history-cal" aria-label="历史快讯日历">
+          <div class="cal-head">
+            <div class="cal-title">
+              <h2>${cy} 年 ${pad2(cm)} 月</h2>
+              <span class="snapshot-chip">${esc(meta.snapshotLabel || '')}</span>
+            </div>
+            <div class="cal-nav">
+              ${state.historyMonth !== defaultMonth ? `<button type="button" class="btn btn-ghost btn-sm" data-history-latest>回到最近</button>` : ''}
+              <button type="button" class="cal-arrow" data-history-month="prev" aria-label="上一个月">${ICONS.chevronLeft}</button>
+              <button type="button" class="cal-arrow" data-history-month="next" aria-label="下一个月" ${state.historyMonth >= maxMonth ? 'disabled' : ''}>${ICONS.chevronRight}</button>
+            </div>
+          </div>
+          <div class="cal-weekdays" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+          <div class="cal-grid">${cells.join('')}</div>
+          <div class="cal-legend">
+            ${DOMAIN_KEYS.map((k) => `<span class="cal-legend-item"><i class="domain-${k}"></i>${esc(state.data.domains[k].label)}</span>`).join('')}
+            <span class="cal-legend-sep"></span>
+            <span class="cal-legend-note">带圆点的日期有归档 · 每日 08:00 自动抓取</span>
+          </div>
+        </section>
+        <section class="history-day" aria-live="polite">${dayHtml}</section>
+      </div>
+      <footer class="history-foot">
+        <span>历史快讯来自每日定时抓取，标题与摘要取自来源 RSS；来源链接均指向原始报道。</span>
+        <span>已归档 ${days.length} 天 · 共 ${totalSignals} 条</span>
+      </footer>`;
+
+    bindHistory(root);
+  }
+
+  function bindHistory(root) {
+    const layout = $('.history-layout', root);
+    if (!layout) return;
+    layout.addEventListener('click', (e) => {
+      const dayBtn = e.target.closest('[data-history-date]');
+      if (dayBtn && !dayBtn.disabled) {
+        state.historyDate = dayBtn.dataset.historyDate;
+        state.historyMonth = state.historyDate.slice(0, 7);
+        renderHistory();
+        announce(`已切换到 ${state.historyDate} 的历史快讯`);
+        requestAnimationFrame(() => {
+          const again = root.querySelector(`[data-history-date="${CSS.escape(state.historyDate)}"]`);
+          if (again) again.focus({ preventScroll: true });
+        });
+        return;
+      }
+      const nav = e.target.closest('[data-history-month]');
+      if (nav) {
+        const [y, m] = state.historyMonth.split('-').map(Number);
+        const step = nav.dataset.historyMonth === 'next' ? 1 : -1;
+        const target = new Date(Date.UTC(y, m - 1 + step, 1));
+        state.historyMonth = `${target.getUTCFullYear()}-${pad2(target.getUTCMonth() + 1)}`;
+        renderHistory();
+        return;
+      }
+      if (e.target.closest('[data-history-latest]')) {
+        const latest = historyDays()[0];
+        if (latest) {
+          state.historyDate = latest.date;
+          state.historyMonth = latest.date.slice(0, 7);
+          renderHistory();
+        }
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      BRIEF VIEW
      ------------------------------------------------------------------------ */
 
@@ -1669,7 +1891,7 @@
       ${content}
       <footer class="brief-foot">
         <span class="brief-foot-note">${esc(dataNote())}</span>
-        <span>${esc(meta.scheduleNote || '每日 00:00 / 12:00 自动更新')} · ${allVerified() ? '来源已核验' : '来源待核验'}</span>
+        <span>${esc(meta.scheduleNote || '每日 08:00 (UTC+8) 自动抓取')} · ${allVerified() ? (meta.autoCollected ? '来源来自官方 RSS' : '来源已核验') : '来源待核验'}</span>
       </footer>`;
 
     bindBrief(root);
@@ -1819,7 +2041,7 @@
     lines.push('');
     lines.push(`- 快照：${meta.snapshotLabel}`);
     lines.push(`- 下次更新：${formatUTC8(meta.nextUpdate)} (UTC+8)`);
-    lines.push(`- 数据状态：${meta.isSampleData ? '示例数据，上线前须逐条核实' : '新闻事实与来源已核验（2026-12-29）'}`);
+    lines.push(`- 数据状态：${meta.isSampleData ? '示例数据，上线前须逐条核实' : meta.autoCollected ? `自动抓取自官方 RSS（${date}）` : '新闻事实与来源已核验（2026-12-29）'}`);
     lines.push(`- 信号：${state.signals.length} 条 · 关联路径：${state.edges.length} 条`);
     lines.push('');
     state.signals.forEach((s, i) => {
@@ -1833,7 +2055,7 @@
       if (s._sourceParts) lines.push(`- 信源评估：${s._sourceParts.map((x) => `${x.label}·${x.anchorLabel} +${x.points}`).join('；')}`);
       lines.push(`- 发布时间：${formatUTC8(s.publishedAt)} (UTC+8)`);
       lines.push(`- 地点：${s.location.name} · ${s.location.region}（${s.location.lat}, ${s.location.lon}）`);
-      lines.push(`- 来源：${sourceLabel(s)}${s.source?.verified ? '（已核验）' : '（待核实）'}`);
+      lines.push(`- 来源：${sourceLabel(s)}${s.source?.verified ? (meta.autoCollected ? '（已收录）' : '（已核验）') : '（待核实）'}`);
       if (s.source?.articleTitle) lines.push(`- 原文标题：${s.source.articleTitle}`);
       lines.push(`- 原文链接：${s.source?.url || '待补充'}`);
       lines.push(`- 关联路径：${degreeOf(s.id)} 条 → ${rel}`);
@@ -1907,16 +2129,16 @@
           <div class="drawer-cell"><span>发布时间 (UTC+8)</span><strong>${esc(formatUTC8(s.publishedAt))}</strong></div>
           <div class="drawer-cell"><span>较上一快照</span><strong>${delta > 0 ? '+' : ''}${delta} 分</strong></div>
           <div class="drawer-cell"><span>关联路径</span><strong>${degreeOf(s.id)} 条</strong></div>
-          <div class="drawer-cell"><span>来源 / 状态</span><strong style="${verified ? '' : 'color:var(--warn)'}">${esc(sourceLabel(s))} / ${verified ? '已核验' : '待核实'}</strong></div>
+          <div class="drawer-cell"><span>来源 / 状态</span><strong style="${verified ? '' : 'color:var(--warn)'}">${esc(sourceLabel(s))} / ${verifyLabel(s)}</strong></div>
         </div>
         <div class="drawer-section">
           <h3>来源与链接</h3>
           <div class="source-box${verified ? ' is-verified' : ''}">
-            <p><strong>${verified ? `来源已核验 · ${esc(sourceLabel(s))}` : '来源待补充、链接待补充，当前内容为示例数据。'}</strong></p>
+            <p><strong>${verified ? `${state.data?.meta?.autoCollected ? '来源已收录' : '来源已核验'} · ${esc(sourceLabel(s))}` : '来源待补充、链接待补充，当前内容为示例数据。'}</strong></p>
             ${s.source?.articleTitle ? `<p>原文标题：《${esc(s.source.articleTitle)}》</p>` : ''}
             <p>发布时间：${esc(formatUTC8(s.publishedAt))} (UTC+8)　·　原文链接：${/^https?:\/\//i.test(url) ? `<a class="meta-val is-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">打开原文 ${ICONS.external}</a>` : esc(url)}</p>
             ${s._sourceParts ? `<p>来源评估：${esc(evidenceSummary(s))}</p>` : ''}
-            <p>${verified ? `已于 ${esc(formatUTC8(state.data?.meta?.verifiedAt || state.data?.meta?.snapshot))} 核验；信源充分度按来源属性算分，政策影响、市场敏感度按锚点由编辑部评分，关联与升降为编辑部判断。` : '上线前请逐条核实标题、数字、来源与链接，再关闭示例数据标记。'}</p>
+            <p>${verified ? (state.data?.meta?.autoCollected ? `由每日定时任务于 ${esc(formatUTC8(state.data?.meta?.verifiedAt || state.data?.meta?.snapshot))} (UTC+8) 抓取自来源 RSS；信源充分度按来源属性算分，政策影响、市场敏感度由规则按锚点自动估算，关联与升降为自动判断。` : `已于 ${esc(formatUTC8(state.data?.meta?.verifiedAt || state.data?.meta?.snapshot))} 核验；信源充分度按来源属性算分，政策影响、市场敏感度按锚点由编辑部评分，关联与升降为编辑部判断。`) : '上线前请逐条核实标题、数字、来源与链接，再关闭示例数据标记。'}</p>
           </div>
         </div>
         <div class="drawer-section">
@@ -2094,7 +2316,7 @@
       <div class="notify-list">
         <button type="button" class="notify-item" data-notify-action="open-brief">
           <span class="notify-dot"></span>
-          <span class="notify-body"><span class="notify-title">${esc(meta.snapshotLabel)} 快照已生成</span><span class="notify-desc">本轮 ${stats.signals} 条信号 · ${stats.edges} 条关联 · ${meta.isSampleData ? '示例数据' : '已核验'}</span></span>
+          <span class="notify-body"><span class="notify-title">${esc(meta.snapshotLabel)} 快照已生成</span><span class="notify-desc">本轮 ${stats.signals} 条信号 · ${stats.edges} 条关联 · ${meta.isSampleData ? '示例数据' : meta.autoCollected ? '定时抓取' : '已核验'}</span></span>
         </button>
         <button type="button" class="notify-item" data-notify-action="open-map">
           <span class="notify-dot"></span>
@@ -2102,7 +2324,7 @@
         </button>
         <button type="button" class="notify-item" data-notify-action="open-source">
           <span class="notify-dot${allVerified() ? '' : ' is-warn'}"></span>
-          <span class="notify-body"><span class="notify-title">${allVerified() ? '来源与原文链接已核验' : '来源与链接待补充'}</span><span class="notify-desc">${allVerified() ? `${state.signals.length} 条信号均已附来源网站、原文标题与链接，点击可查看原文。` : `${state.signals.length} 条信号的来源字段均为“待补充”，上线前须逐条核实。`}</span></span>
+          <span class="notify-body"><span class="notify-title">${allVerified() ? (meta.autoCollected ? '来源与原文链接已收录' : '来源与原文链接已核验') : '来源与链接待补充'}</span><span class="notify-desc">${allVerified() ? (meta.autoCollected ? `${state.signals.length} 条信号由每日定时抓取收录，均附来源网站、原文标题与链接。` : `${state.signals.length} 条信号均已附来源网站、原文标题与链接，点击可查看原文。`) : `${state.signals.length} 条信号的来源字段均为“待补充”，上线前须逐条核实。`}</span></span>
         </button>
       </div>
       <div class="notify-foot">${esc(dataNote())}</div>
@@ -2180,7 +2402,8 @@
     if (state.status === 'empty') { root.innerHTML = statePage('empty'); bindStateActions(root); return; }
     if (state.view === 'map') renderMap();
     else if (state.view === 'graph') renderGraph();
-    else renderBrief();
+    else if (state.view === 'brief') renderBrief();
+    else if (state.view === 'history') renderHistory();
   }
 
   function bindStateActions(root) {
@@ -2249,7 +2472,7 @@
     });
     window.addEventListener('hashchange', () => {
       const v = location.hash.replace('#', '');
-      if (['map', 'graph', 'brief'].includes(v) && v !== state.view) setView(v, { hash: false });
+      if (['map', 'graph', 'brief', 'history'].includes(v) && v !== state.view) setView(v, { hash: false });
     });
     let resizeTimer = null;
     window.addEventListener('resize', () => {
@@ -2269,7 +2492,7 @@
     state.preview = params.get('preview');
     if (params.get('theme') === 'light') state.briefTheme = 'light';
     const hashView = location.hash.replace('#', '');
-    if (['map', 'graph', 'brief'].includes(hashView)) state.view = hashView;
+    if (['map', 'graph', 'brief', 'history'].includes(hashView)) state.view = hashView;
     syncBodyTheme();
     bindGlobalEvents();
     loadData();
