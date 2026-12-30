@@ -958,7 +958,6 @@ a.source-link:hover { border-color: color-mix(in srgb, var(--dom) 48%, var(--lin
 .line-sample.s1 { height: 1px; }
 .line-sample.s2 { height: 2px; }
 .line-sample.s3 { height: 3px; }
-.graph-status { color: var(--text-2); }
 .graph-mobile-picker { display: none; }
 
 .graph-detail { padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
@@ -1702,7 +1701,6 @@ a.hc-source:hover { text-decoration: underline; }
   .picker-chip[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: transparent; font-weight: 650; }
   .picker-chip .picker-weight { font-family: var(--font-num); opacity: 0.72; font-variant-numeric: tabular-nums; }
   .graph-foot { flex-direction: column; align-items: flex-start; }
-  .graph-status { display: none; }
   .brief-foot { flex-direction: column; align-items: flex-start; }
 }
 

@@ -347,13 +347,13 @@
     return `
       <header class="page-head">
         <div class="page-head-main">
-          <div class="eyebrow">${esc(eyebrow)}</div>
+          ${eyebrow ? `<div class="eyebrow">${esc(eyebrow)}</div>` : ''}
           <div class="title-row">
             <h1>${esc(title)}</h1>
             ${sample && state.data?.meta?.isSampleData ? '<span class="sample-badge" title="示例数据，上线前须逐条核实">示例数据</span>' : ''}
           ${sample && !state.data?.meta?.isSampleData && state.data?.meta?.verified ? `<span class="sample-badge is-verified" title="${state.data.meta.autoCollected ? '每日 08:00 (UTC+8) 自动抓取自官方 RSS' : '新闻事实、摘要与来源链接已核验'}">${state.data.meta.autoCollected ? '定时抓取' : '来源已核验'}</span>` : ''}
           </div>
-          <p class="subtitle">${esc(subtitle)}</p>
+          ${subtitle ? `<p class="subtitle">${esc(subtitle)}</p>` : ''}
         </div>
         ${right}
       </header>`;
@@ -1209,9 +1209,7 @@
 
     root.innerHTML = `
       ${pageHead({
-        eyebrow: `RELATION GRAPH / ${meta.snapshotLabel} / ${meta.isSampleData ? 'SAMPLE DATA' : 'VERIFIED SOURCES'}`,
         title: '信号关系图谱',
-        subtitle: '点击任意节点，高亮与它直接关联的信号；高亮节点在自身附近缓慢漂浮并带有呼吸感，其余淡化到 25% 的节点保持静止。连线标签只在选中时出现，线宽分为 3 档表示关联强度。',
         right: statsBlock([
           { value: pad2(stats.signals), label: '信号节点' },
           { value: pad2(stats.edges), label: '关联路径' },
@@ -1238,7 +1236,6 @@
               <span>节点越大，权重越高</span>
               <span class="line-legend" aria-label="连线宽度分 3 档：细为强度 1，中为强度 2，粗为强度 3">关联强度 <span class="line-sample s1"></span>1 <span class="line-sample s2"></span>2 <span class="line-sample s3"></span>3</span>
             </div>
-            <span class="graph-status" id="graph-status"></span>
           </div>
         </section>
         <aside class="panel graph-detail" id="graph-detail" aria-label="当前选中信号详情">
@@ -1514,7 +1511,6 @@
     const nodesWrap = $('#graph-nodes');
     const labelsWrap = $('#graph-labels');
     const pickerWrap = $('#graph-mobile-picker');
-    const statusEl = $('#graph-status');
     if (!stage || !svg || !nodesWrap || !labelsWrap) return;
     const W = stage.clientWidth;
     if (!W) return;
@@ -1619,11 +1615,6 @@
       }).join('');
     }
 
-    if (statusEl) {
-      const count = relatedOf(selId).length;
-      const filterLabel = filter === 'all' ? '' : ` · 已筛选 ${state.data.domains[filter].label}`;
-      statusEl.textContent = `已高亮「${s.shortTitle}」的 ${count} 条直接关联，其余节点淡化至 25% 并保持静止；高亮节点缓慢漂浮呼吸${filterLabel}`;
-    }
     startGraphFloat(stage, positions);
   }
 
