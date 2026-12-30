@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-30T15:00:41+08:00",
+    "updatedAt": "2026-12-30T15:36:41+08:00",
     "note": "每日归档快照，由 scripts/crawl.mjs 自动维护；days 按日期倒序。",
     "days": 1,
     "signals": 16
