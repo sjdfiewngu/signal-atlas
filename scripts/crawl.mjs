@@ -230,7 +230,8 @@ function parseFeed(xml, feed) {
     const rawDate = cleanText(pickTag(block, 'pubDate')) || cleanText(pickTag(block, 'published'))
       || cleanText(pickTag(block, 'updated')) || cleanText(pickTag(block, 'dc:date'))
       || cleanText(pickTag(block, 'date')) || cleanText(pickTag(block, 'issued'));
-    const date = new Date(rawDate);
+    const anyDate = rawDate ? null : block.match(/<[a-z0-9:]*date[a-z0-9:]*[^>]*>([^<]{6,60})<\/[a-z0-9:]*date>/i);
+    const date = new Date(rawDate || (anyDate ? cleanText(anyDate[1]) : ''));
     if (!title || !link || Number.isNaN(date.getTime())) continue;
     const desc = cleanText(pickTag(block, 'description') || pickTag(block, 'summary') || pickTag(block, 'content') || pickTag(block, 'content:encoded'));
     items.push({ feed, title, link, date, desc });
@@ -290,7 +291,9 @@ const SOFT_WORDS_EN = [
   'gift guide', 'black friday', 'cyber monday', 'how to', 'tips', 'in pictures', 'photos', 'quiz', 'crossword', 'puzzle',
   'podcast', 'newsletter', 'live updates', 'live blog', 'watch', 'trailer', 'teaser', 'red carpet', 'kardashian', 'royal family',
   'meghan', 'star wars', 'marvel', 'spoiler', 'recap', 'stream it or skip it',
-  'ratings', 'finale', 'episode', 'episodes', 'apologizes', 'apologises', 'apology', 'feud', 'wedding', 'engaged', 'pregnant'
+  'ratings', 'finale', 'episode', 'episodes', 'apologizes', 'apologises', 'apology', 'feud', 'wedding', 'engaged', 'pregnant',
+  'avengers', 'actor', 'actress', 'fans', 'petition', 'sequel', 'prequel', 'premiere', 'remake', 'reboot', 'cameo', 'sitcom', 'soap opera', 'influencer',
+  'slams', 'blasts', 'mom', 'mother', 'wife', 'husband', 'girlfriend', 'boyfriend', 'divorce', 'check out', 'masterpiece', 'masterpieces', 'reality star'
 ];
 
 const CULTURE_STRONG = ['博物馆', '文物', '考古', '非遗', '古琴', '电影院', '电影', '票房', '春晚', '分会场', '展览', '艺术', '音乐', '文学', '图书', '游戏', '动漫', '剧集', '演出', '文旅', '旅游', '遗产', '修复', '玉器', '书画', '戏曲', '民俗', '老字号'];
@@ -445,7 +448,7 @@ const SHORT_PRIMARY = [
   /* 国际报道常用词 */
   '美联储', '欧洲央行', '日本央行', '英国央行', '特朗普', '白宫', '国会', '参议院', '众议院', '最高法院', '北约', '联合国',
   '世界银行', '国际货币基金组织', '世贸组织', '欧佩克', '七国集团', '二十国集团', '金砖', '上合', '出口管制', '实体清单',
-  '反垄断', '补贴', '预算', '减税', '大选', '选举', '议会', '总统', '总理', '首相', '外长', '财长', '外交', '国防',
+  '反垄断', '补贴', '预算', '减税', '大选', '选举', '议会', '外交', '国防', '媒体',
   '加拿大', '澳大利亚', '新西兰', '新加坡', '印尼', '越南', '泰国', '马来西亚', '菲律宾', '沙特', '阿联酋', '卡塔尔',
   '土耳其', '埃及', '南非', '阿根廷', '墨西哥', '意大利', '西班牙', '荷兰', '瑞士', '瑞典', '挪威', '波兰', '比利时', '欧洲', '拉美', '全球', '国际',
   '苹果', '谷歌', '微软', '亚马逊', '特斯拉', 'Meta', 'OpenAI', '台积电', '三星', '索尼', '任天堂', '英特尔', 'AMD', '高通', '马斯克', '星链', '软银',
@@ -464,7 +467,8 @@ const SHORT_PRIMARY = [
   '马斯克', '鲍威尔', '拉加德', '库克', '扎克伯格', '黄仁勋', '奥特曼', '莫迪', '马克龙', '拜登', '哈里斯', '石破茂', '斯塔默', '朔尔茨', '梅洛尼',
   '丰田', '本田', '大众', '宝马', '奔驰', '西门子', '空客', '波音', '阿斯麦', 'ASML', '汇丰', '瑞银', '雀巢', '壳牌', '沙特阿美', '摩根大通', '高盛', '贝莱德', '巴菲特',
   '英伟达', '台积电', '特斯拉', '苹果', '谷歌', '微软', '亚马逊', '三星', '索尼', '任天堂', '英特尔', '高通', '博通', '软银', '甲骨文', '星链',
-  'AI', 'CPI', 'PCE', 'PMI', 'GDP', 'IPO', 'AI芯片', '人形机器人', '具身智能', '大模型', '智能体', 'Robotaxi', '自动驾驶', '新能源车', '电动车', '光伏', '储能', '核电', '稀土', '芯片'
+  'AI', 'CPI', 'PCE', 'PMI', 'GDP', 'IPO', 'AI芯片', '人形机器人', '具身智能', '大模型', '智能体', 'Robotaxi', '自动驾驶', '新能源车', '电动车', '光伏', '储能', '核电', '稀土', '芯片',
+  '电费', '燃气费', '水费', '电价', '气价', '油费', '大豆', '农产品', '威尔士', '语言', 'BBC', 'Nvidia', '网络防御', '网络安全', '数据中心', '云计算', '人工智能'
 ];
 const SHORT_SECONDARY = [
   '发布', '启动', '落地', '突破', '研发', '量产', '报告', '数据', '预测', '项目', '清单', '资金', '规模', '装机', '订单', '增速', '增长', '降速',
@@ -496,6 +500,7 @@ function makeShortTitle(title) {
   const primary = dedupe(collect(SHORT_PRIMARY));
   const longest = [...primary].sort((a, b) => b.term.length - a.term.length || a.idx - b.idx)[0];
   if (longest && longest.term.length >= 6) return longest.term.slice(0, 8);
+  if (primary.length && primary[0].term.length >= 4) return primary[0].term.slice(0, 8);
   const picked = [];
   let len = 0;
   for (const m of primary) {
@@ -982,15 +987,25 @@ function pickByDomain(candidates) {
     const chosen = [];
     const feedCount = new Map();
     const mainlandCount = () => chosen.filter((c) => c.feed.region === '中国大陆').length;
+    const canTake = (c, pass) => !chosen.includes(c)
+      && (feedCount.get(c.feed.key) || 0) < pass.maxFeed
+      && !(c.feed.region === '中国大陆' && mainlandCount() >= pass.maxMainland)
+      && (sourceCount.get(c.feed.source) || 0) < pass.maxSource;
+    const take = (c) => {
+      chosen.push(c);
+      feedCount.set(c.feed.key, (feedCount.get(c.feed.key) || 0) + 1);
+    };
+    // 先保底 2 条中文来源（含国际中文媒体），避免整轮都是机翻稿
+    for (const c of pool) {
+      if (chosen.filter((x) => x.lang === 'zh').length >= 2) break;
+      if (c.lang !== 'zh' || !canTake(c, passes[0])) continue;
+      take(c);
+    }
     for (const pass of passes) {
       for (const c of pool) {
         if (chosen.length >= PER_DOMAIN) break;
-        if (chosen.includes(c)) continue;
-        if ((feedCount.get(c.feed.key) || 0) >= pass.maxFeed) continue;
-        if (c.feed.region === '中国大陆' && mainlandCount() >= pass.maxMainland) continue;
-        if ((sourceCount.get(c.feed.source) || 0) >= pass.maxSource) continue;
-        chosen.push(c);
-        feedCount.set(c.feed.key, (feedCount.get(c.feed.key) || 0) + 1);
+        if (!canTake(c, pass)) continue;
+        take(c);
       }
       if (chosen.length >= PER_DOMAIN) break;
     }
@@ -1098,7 +1113,7 @@ async function main() {
     }
   }
 
-  // 每个领域选 4 条：同领域不重复同一 RSS 源、单一媒体全站最多 2 条、中国大陆来源每领域最多 2 条
+  // 每个领域选 4 条：至少 2 条中文来源；同领域不重复同一 RSS 源、单一媒体全站最多 2 条、中国大陆来源每领域最多 2 条
   const pickedByDomain = pickByDomain(candidates);
 
   // 英文条目：标题与摘要机器翻译为中文（保留英文原文）
