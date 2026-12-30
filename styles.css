@@ -844,6 +844,22 @@ a.source-link:hover { border-color: color-mix(in srgb, var(--dom) 48%, var(--lin
 .graph-node {
   position: absolute;
   transform: translate(-50%, -50%);
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  text-align: center;
+  overflow: visible;
+  z-index: 2;
+  transition: opacity 0.22s ease;
+}
+/* The visible disc floats inside a static hit-box so clicks and focus stay reliable. */
+.graph-node-visual {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -855,24 +871,61 @@ a.source-link:hover { border-color: color-mix(in srgb, var(--dom) 48%, var(--lin
   background:
     radial-gradient(circle at 32% 24%, color-mix(in srgb, var(--dom) 20%, transparent), transparent 58%),
     linear-gradient(180deg, var(--panel-3), var(--panel-2));
-  color: var(--text);
-  cursor: pointer;
-  text-align: center;
   overflow: hidden;
-  transition: opacity 0.22s ease, transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  pointer-events: none;
+  will-change: transform;
+  transform: translate(var(--fx, 0px), var(--fy, 0px)) scale(calc(var(--fs, 1) + var(--hover-boost, 0)));
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
   box-shadow: 0 14px 32px -14px rgba(0, 0, 0, 0.55);
 }
-.graph-node:hover { transform: translate(-50%, -50%) scale(1.045); border-color: var(--dom); z-index: 6; }
-.graph-node.is-selected {
+.graph-node:hover, .graph-node:focus-visible { z-index: 6; }
+.graph-node:hover .graph-node-visual,
+.graph-node:focus-visible .graph-node-visual {
+  --hover-boost: 0.045;
+  border-color: var(--dom);
+}
+@keyframes selected-breathe {
+  0%, 100% {
+    box-shadow:
+      0 0 0 5px color-mix(in srgb, var(--dom) 16%, transparent),
+      0 0 34px -6px color-mix(in srgb, var(--dom) 42%, transparent),
+      0 18px 36px -16px rgba(0, 0, 0, 0.6);
+  }
+  50% {
+    box-shadow:
+      0 0 0 11px color-mix(in srgb, var(--dom) 9%, transparent),
+      0 0 58px 3px color-mix(in srgb, var(--dom) 64%, transparent),
+      0 18px 36px -16px rgba(0, 0, 0, 0.6);
+  }
+}
+@keyframes neighbor-breathe {
+  0%, 100% {
+    box-shadow:
+      0 14px 32px -14px rgba(0, 0, 0, 0.55),
+      0 0 0 0 color-mix(in srgb, var(--dom) 0%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 14px 32px -14px rgba(0, 0, 0, 0.55),
+      0 0 24px 0 color-mix(in srgb, var(--dom) 34%, transparent);
+  }
+}
+.graph-node.is-selected { z-index: 7; }
+.graph-node.is-selected .graph-node-visual {
   border-color: var(--dom);
   border-width: 2px;
-  z-index: 7;
   box-shadow:
     0 0 0 5px color-mix(in srgb, var(--dom) 18%, transparent),
     0 0 42px -4px color-mix(in srgb, var(--dom) 50%, transparent),
     0 18px 36px -16px rgba(0, 0, 0, 0.6);
+  animation: selected-breathe 4.8s ease-in-out infinite;
+  animation-delay: var(--bdelay, 0s);
 }
-.graph-node.is-neighbor { border-color: color-mix(in srgb, var(--dom) 72%, var(--line)); }
+.graph-node.is-neighbor .graph-node-visual { border-color: color-mix(in srgb, var(--dom) 72%, var(--line)); }
+.graph-node.is-neighbor:not(.is-filtered):not(.is-dim) .graph-node-visual {
+  animation: neighbor-breathe 4.8s ease-in-out infinite;
+  animation-delay: var(--bdelay, 0s);
+}
 .graph-node.is-dim { opacity: 0.25; }
 .graph-node.is-filtered { opacity: 0.12; }
 .graph-node.is-hidden { display: none; }
@@ -894,14 +947,14 @@ a.source-link:hover { border-color: color-mix(in srgb, var(--dom) 48%, var(--lin
   word-break: break-word;
   text-wrap: balance;
 }
-.graph-node.tier-xl { padding: 12px; gap: 4px; }
+.graph-node.tier-xl .graph-node-visual { padding: 12px; gap: 4px; }
 .graph-node.tier-xl .node-weight { font-size: 38px; }
 .graph-node.tier-xl .node-title { font-size: 15px; line-height: 1.35; }
 .graph-node.tier-l .node-weight { font-size: 28px; }
 .graph-node.tier-l .node-title { font-size: 13px; }
 .graph-node.tier-m .node-weight { font-size: 24px; }
 .graph-node.tier-m .node-title { font-size: 12px; }
-.graph-node.tier-s { padding: 5px; }
+.graph-node.tier-s .graph-node-visual { padding: 5px; }
 .graph-node.tier-s .node-weight { font-size: 20px; }
 .graph-node.tier-s .node-title { font-size: 12px; line-height: 1.25; }
 
@@ -1507,15 +1560,15 @@ body.brief-light .drawer-overlay { background: rgba(30, 36, 28, 0.42); }
 }
 
 @media (min-width: 761px) and (max-width: 1180px) {
-  .graph-node { padding: 4px; gap: 1px; }
-  .graph-node.tier-xl { padding: 8px; }
+  .graph-node .graph-node-visual { padding: 4px; gap: 1px; }
+  .graph-node.tier-xl .graph-node-visual { padding: 8px; }
   .graph-node.tier-xl .node-weight { font-size: 30px; }
   .graph-node.tier-xl .node-title { font-size: 12px; line-height: 1.25; }
   .graph-node.tier-l .node-weight { font-size: 24px; }
   .graph-node.tier-l .node-title { font-size: 12px; line-height: 1.22; }
   .graph-node.tier-m .node-weight { font-size: 19px; }
   .graph-node.tier-m .node-title { font-size: 12px; line-height: 1.2; }
-  .graph-node.tier-s { padding: 3px; }
+  .graph-node.tier-s .graph-node-visual { padding: 3px; }
   .graph-node.tier-s .node-weight { font-size: 16px; }
   .graph-node.tier-s .node-title { font-size: 12px; line-height: 1.2; }
 }
@@ -1609,4 +1662,5 @@ body.brief-light .drawer-overlay { background: rgba(30, 36, 28, 0.42); }
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+  .graph-node-visual { animation: none !important; }
 }

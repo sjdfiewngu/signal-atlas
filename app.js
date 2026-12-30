@@ -1173,6 +1173,7 @@
   }
 
   function renderGraph() {
+    stopGraphFloat();
     const root = $('#view-graph');
     const s = selectedSignal();
     if (!s) { root.innerHTML = statePage(state.status === 'empty' ? 'empty' : 'error'); bindStateActions(root); return; }
@@ -1189,7 +1190,7 @@
       ${pageHead({
         eyebrow: `RELATION GRAPH / ${meta.snapshotLabel} / ${meta.isSampleData ? 'SAMPLE DATA' : 'VERIFIED SOURCES'}`,
         title: '信号关系图谱',
-        subtitle: '点击任意节点，高亮与它直接关联的信号，其余节点淡化到 25%；连线标签只在选中时出现，线宽分为 3 档表示关联强度。',
+        subtitle: '点击任意节点，高亮与它直接关联的信号；高亮节点在自身附近缓慢漂浮并带有呼吸感，其余淡化到 25% 的节点保持静止。连线标签只在选中时出现，线宽分为 3 档表示关联强度。',
         right: statsBlock([
           { value: pad2(stats.signals), label: '信号节点' },
           { value: pad2(stats.edges), label: '关联路径' },
@@ -1310,8 +1311,185 @@
     renderGraph();
   }
 
+  /* ------------------------------------------------------------------------
+     GRAPH FLOAT & BREATHING
+     The selected node and its highlighted direct neighbours drift slowly around
+     their own base positions and breathe (scale + halo pulse); dimmed / filtered
+     nodes stay still. Edges and edge labels follow the moving endpoints, and a
+     soft separation pass keeps every node clear of the others.
+     ------------------------------------------------------------------------ */
+
+  const GRAPH_FLOAT = {
+    DRIFT: 0.075,          // drift radius as a share of the node radius
+    DRIFT_MIN: 3.2,
+    DRIFT_MAX: 7.6,
+    SELECTED_BOOST: 1.18,
+    BREATH_SELECTED: 0.034,
+    BREATH_NEIGHBOR: 0.022,
+    BREATH_PERIOD: 4.8,    // seconds, matches the CSS halo keyframes
+    GAP: 6                 // minimum clearance (px) kept between moving nodes
+  };
+
+  const graphFloat = {
+    raf: 0, nodes: [], edges: [], labels: [], statics: [], clock: 0, last: 0, W: 0, H: 0
+  };
+
+  function hashUnit(text, salt = 0) {
+    let h = 2166136261 ^ salt;
+    for (let i = 0; i < text.length; i += 1) {
+      h ^= text.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    h ^= h >>> 13;
+    h = Math.imul(h, 1274126177);
+    h ^= h >>> 16;
+    return (h >>> 0) / 4294967296;
+  }
+
+  function stopGraphFloat() {
+    if (graphFloat.raf) cancelAnimationFrame(graphFloat.raf);
+    graphFloat.raf = 0;
+    graphFloat.nodes.forEach((n) => {
+      n.el.style.removeProperty('--fx');
+      n.el.style.removeProperty('--fy');
+      n.el.style.removeProperty('--fs');
+      n.el.style.removeProperty('--bdelay');
+    });
+    graphFloat.nodes = [];
+    graphFloat.edges = [];
+    graphFloat.labels = [];
+    graphFloat.statics = [];
+    graphFloat.clock = 0;
+    graphFloat.last = 0;
+  }
+
+  function startGraphFloat(stage, positions) {
+    stopGraphFloat();
+    if (!stage || !positions || !positions.size) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const W = stage.clientWidth, H = stage.clientHeight;
+    if (!W || !H) return;
+    const nodeEls = $$('.graph-node', stage);
+    const activeEls = nodeEls.filter((el) => el.classList.contains('is-selected')
+      || (el.classList.contains('is-neighbor') && !el.classList.contains('is-filtered')));
+    if (!activeEls.length) return;
+    const activeIds = new Set(activeEls.map((el) => el.dataset.nodeId));
+    const statics = [];
+    nodeEls.forEach((el) => {
+      const id = el.dataset.nodeId;
+      const p = positions.get(id);
+      if (p && !activeIds.has(id)) statics.push({ x: p.x, y: p.y, r: p.r });
+    });
+    const clockRate = (Math.PI * 2) / GRAPH_FLOAT.BREATH_PERIOD;
+    const TWO_PI = Math.PI * 2;
+    const nodes = activeEls.map((el) => {
+      const id = el.dataset.nodeId;
+      const p = positions.get(id);
+      const selected = el.classList.contains('is-selected');
+      const u = (salt) => hashUnit(id, salt);
+      const amp = clamp(p.r * GRAPH_FLOAT.DRIFT, GRAPH_FLOAT.DRIFT_MIN, GRAPH_FLOAT.DRIFT_MAX)
+        * (selected ? GRAPH_FLOAT.SELECTED_BOOST : 0.92);
+      const bPhase = u(11) * TWO_PI;
+      el.style.setProperty('--bdelay', `${(-(bPhase / clockRate)).toFixed(2)}s`);
+      return {
+        el, id, cx: p.x, cy: p.y, x: p.x, y: p.y, r: p.r, selected, amp, bPhase,
+        // slow counter-phased orbits: ~19–30s primary cycle, ~10–15s secondary
+        wx1: 0.21 + u(1) * 0.09, wy1: 0.25 + u(2) * 0.1,
+        wx2: 0.42 + u(3) * 0.13, wy2: 0.4 + u(4) * 0.13,
+        px1: u(5) * TWO_PI, py1: u(6) * TWO_PI,
+        px2: u(7) * TWO_PI, py2: u(8) * TWO_PI,
+        bAmp: selected ? GRAPH_FLOAT.BREATH_SELECTED : GRAPH_FLOAT.BREATH_NEIGHBOR * (0.85 + u(9) * 0.3)
+      };
+    });
+    const edges = $$('#graph-links line.is-active', stage).map((line) => ({
+      line, a: line.dataset.a, b: line.dataset.b
+    }));
+    const labels = $$('#graph-labels .edge-label', stage).map((el) => ({
+      el, a: el.dataset.a, b: el.dataset.b
+    }));
+    graphFloat.nodes = nodes;
+    graphFloat.edges = edges;
+    graphFloat.labels = labels;
+    graphFloat.statics = statics;
+    graphFloat.W = W;
+    graphFloat.H = H;
+    graphFloat.clock = 0;
+    graphFloat.last = 0;
+    const byId = new Map(nodes.map((n) => [n.id, n]));
+
+    const step = (now) => {
+      graphFloat.raf = 0;
+      if (!nodes.length) return;
+      // Integrate a clamped clock so a background tab or long GC never causes a jump.
+      const dt = graphFloat.last ? clamp((now - graphFloat.last) / 1000, 0, 0.05) : 0;
+      graphFloat.last = now;
+      graphFloat.clock += dt;
+      const t = graphFloat.clock;
+      nodes.forEach((n) => {
+        const nx = 0.64 * Math.sin(n.wx1 * t + n.px1) + 0.36 * Math.sin(n.wx2 * t + n.px2);
+        const ny = 0.64 * Math.cos(n.wy1 * t + n.py1) + 0.36 * Math.sin(n.wy2 * t + n.py2);
+        n.x = n.cx + nx * n.amp;
+        n.y = n.cy + ny * n.amp;
+      });
+      // Soft separation: moving nodes keep clear of each other and of static nodes.
+      for (let iter = 0; iter < 2; iter += 1) {
+        for (let i = 0; i < nodes.length; i += 1) {
+          const a = nodes[i];
+          for (let k = i + 1; k < nodes.length; k += 1) {
+            const b = nodes[k];
+            let dx = b.x - a.x, dy = b.y - a.y;
+            let d = Math.hypot(dx, dy);
+            const minD = a.r + b.r + GRAPH_FLOAT.GAP;
+            if (d >= minD) continue;
+            if (!d) { dx = 0.01; dy = 0.01; d = 0.014; }
+            const push = (minD - d) / 2;
+            a.x -= (dx / d) * push; a.y -= (dy / d) * push;
+            b.x += (dx / d) * push; b.y += (dy / d) * push;
+          }
+          for (const st of statics) {
+            let dx = a.x - st.x, dy = a.y - st.y;
+            let d = Math.hypot(dx, dy);
+            const minD = a.r + st.r + GRAPH_FLOAT.GAP;
+            if (d >= minD) continue;
+            if (!d) { dx = 0.01; dy = 0.01; d = 0.014; }
+            const push = minD - d;
+            a.x += (dx / d) * push; a.y += (dy / d) * push;
+          }
+          a.x = clamp(a.x, a.r + 3, graphFloat.W - a.r - 3);
+          a.y = clamp(a.y, a.r + 3, graphFloat.H - a.r - 3);
+        }
+      }
+      nodes.forEach((n) => {
+        n.el.style.setProperty('--fx', `${(n.x - n.cx).toFixed(2)}px`);
+        n.el.style.setProperty('--fy', `${(n.y - n.cy).toFixed(2)}px`);
+        n.el.style.setProperty('--fs', (1 + n.bAmp * Math.sin(clockRate * t + n.bPhase)).toFixed(4));
+      });
+      edges.forEach((e) => {
+        const a = byId.get(e.a), b = byId.get(e.b);
+        if (!a || !b) return;
+        e.line.setAttribute('x1', a.x.toFixed(1));
+        e.line.setAttribute('y1', a.y.toFixed(1));
+        e.line.setAttribute('x2', b.x.toFixed(1));
+        e.line.setAttribute('y2', b.y.toFixed(1));
+      });
+      labels.forEach((l) => {
+        const a = byId.get(l.a), b = byId.get(l.b);
+        if (!a || !b) return;
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const len = Math.hypot(dx, dy) || 1;
+        const lx = (a.x + b.x) / 2 + (-dy / len) * 9;
+        const ly = (a.y + b.y) / 2 + (dx / len) * 9;
+        l.el.style.left = `${lx.toFixed(1)}px`;
+        l.el.style.top = `${ly.toFixed(1)}px`;
+      });
+      graphFloat.raf = requestAnimationFrame(step);
+    };
+    graphFloat.raf = requestAnimationFrame(step);
+  }
+
   function layoutGraph() {
     if (state.view !== 'graph' || state.status !== 'ready') return;
+    stopGraphFloat();
     const stage = $('#graph-stage');
     const svg = $('#graph-links');
     const nodesWrap = $('#graph-nodes');
@@ -1382,7 +1560,7 @@
       else if (incident) cls += ' is-active';
       else cls += ' is-dim';
       const style = incident ? `style="--edge-opacity:${edgeOpacity[e.strength] || 0.62}"` : '';
-      edgeHtml += `<line class="${cls}" x1="${A.x.toFixed(1)}" y1="${A.y.toFixed(1)}" x2="${B.x.toFixed(1)}" y2="${B.y.toFixed(1)}" ${style}></line>`;
+      edgeHtml += `<line class="${cls}" data-a="${esc(e.a)}" data-b="${esc(e.b)}" x1="${A.x.toFixed(1)}" y1="${A.y.toFixed(1)}" x2="${B.x.toFixed(1)}" y2="${B.y.toFixed(1)}" ${style}></line>`;
       if (incident && !filtered && !mobile) {
         // Labels on desktop only: at the midpoint, nudged slightly off the line.
         const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
@@ -1390,7 +1568,7 @@
         const len = Math.hypot(dx, dy) || 1;
         const nx = -dy / len, ny = dx / len;
         const lx = mx + nx * 9, ly = my + ny * 9;
-        labelHtml += `<span class="edge-label" style="left:${lx.toFixed(1)}px;top:${ly.toFixed(1)}px">${esc(e.label)}</span>`;
+        labelHtml += `<span class="edge-label" data-a="${esc(e.a)}" data-b="${esc(e.b)}" style="left:${lx.toFixed(1)}px;top:${ly.toFixed(1)}px">${esc(e.label)}</span>`;
       }
     });
     svg.innerHTML = edgeHtml;
@@ -1410,10 +1588,7 @@
       else if (!neighbor && !mobile) cls += ' is-dim';
       if (neighbor) cls += ' is-neighbor';
       const size = Math.round(p.r * 2);
-      nodeHtml += `<button type="button" class="${cls}" data-node-id="${esc(sig.id)}" aria-pressed="${isSel}" aria-label="${esc(sig.title)}，${esc(domainOf(sig).label)}，权重 ${sig.weight}${isSel ? '，已选中' : '，点击聚焦直接关联'}" style="left:${p.x.toFixed(1)}px;top:${p.y.toFixed(1)}px;width:${size}px;height:${size}px">
-        <span class="node-weight">${sig.weight}</span>
-        <span class="node-title">${esc(sig.shortTitle)}</span>
-      </button>`;
+      nodeHtml += `<button type="button" class="${cls}" data-node-id="${esc(sig.id)}" aria-pressed="${isSel}" aria-label="${esc(sig.title)}，${esc(domainOf(sig).label)}，权重 ${sig.weight}${isSel ? '，已选中' : '，点击聚焦直接关联'}" style="left:${p.x.toFixed(1)}px;top:${p.y.toFixed(1)}px;width:${size}px;height:${size}px"><span class="graph-node-visual"><span class="node-weight">${sig.weight}</span><span class="node-title">${esc(sig.shortTitle)}</span></span></button>`;
     });
     nodesWrap.innerHTML = nodeHtml;
 
@@ -1428,8 +1603,9 @@
     if (statusEl) {
       const count = relatedOf(selId).length;
       const filterLabel = filter === 'all' ? '' : ` · 已筛选 ${state.data.domains[filter].label}`;
-      statusEl.textContent = `已高亮「${s.shortTitle}」的 ${count} 条直接关联，其余节点淡化至 25%${filterLabel}`;
+      statusEl.textContent = `已高亮「${s.shortTitle}」的 ${count} 条直接关联，其余节点淡化至 25% 并保持静止；高亮节点缓慢漂浮呼吸${filterLabel}`;
     }
+    startGraphFloat(stage, positions);
   }
 
   /* ------------------------------------------------------------------------
@@ -1991,6 +2167,7 @@
      ------------------------------------------------------------------------ */
 
   function render() {
+    if (state.view !== 'graph' || state.status !== 'ready') stopGraphFloat();
     syncTopbar();
     $$('.view').forEach((panel) => {
       const active = panel.dataset.viewPanel === state.view;
