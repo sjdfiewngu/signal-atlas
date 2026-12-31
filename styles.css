@@ -1781,7 +1781,7 @@ a.hc-source:hover { text-decoration: underline; }
 .stage-ongoing { color: var(--text-3); background: var(--panel-3); }
 .tl-legend { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
-.thread-board { display: flex; flex-direction: column; gap: 12px; max-height: 640px; overflow-y: auto; padding-right: 4px; }
+.thread-board { display: flex; flex-direction: column; gap: 12px; padding-right: 4px; }
 .thread-lane { border: 1px solid var(--line-soft); border-radius: 16px; background: var(--panel-2); padding: 12px 14px 14px; min-width: 0; }
 .thread-lane-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
 .thread-lane-head h3 { font-size: 14px; font-weight: 650; color: var(--text); }
@@ -1879,7 +1879,6 @@ a.hc-source:hover { text-decoration: underline; }
 .thread-item-latest { font-size: 12px; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 @media (max-width: 760px) {
-  .thread-board { max-height: none; }
   .chain-node { width: 112px; }
   .graph-toolbar-right { width: 100%; }
   .thread-list { grid-template-columns: 1fr; }
