@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { buildRelations } from '../crawl.mjs';
+import { buildRelations, buildThreads } from '../crawl.mjs';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const load = (f) => JSON.parse(readFileSync(path.join(DIR, f), 'utf8'));
@@ -97,6 +97,38 @@ for (const [name, a, b, expectLabel, expectStrength] of cases) {
 // 无机制不连边
 const none = edgeOf(sig('城市咖啡节周末开幕', '市民在江边品尝手冲咖啡。', 'culture'), sig('量子计算机实现新突破', '科研团队发布新论文。'));
 ok('fixture 无机制不连边（咖啡节 ↔ 量子计算）', none === null, none ? `${none.label}` : 'no edge');
+
+/* ---------- 事件线（跨日同一事件追踪）fixtures ---------- */
+const day = (date, list) => ({ date, signals: list });
+const T1 = sig('华为公布人工智能芯片进展', '华为发布新一代AI芯片与昇腾方案。', 'tech');
+const T2 = sig('华为人工智能芯片需求大增', '华为公布销售记录与AI芯片需求。', 'tech');
+let ths = buildThreads([day('2026-12-29', [T1]), day('2026-12-30', [T2])]);
+ok('threads: 同主体 + 同具体议题跨日归并', ths.length === 1 && ths[0].evidenceCount === 2 && ths[0].coverageDays === 2 && ths[0].firstSeen === '2026-12-29' && ths[0].lastSeen === '2026-12-30', JSON.stringify(ths.map((t) => [t.title, t.evidenceCount])));
+ok('threads: 事件线条目按日期升序', ths[0].items[0].date === '2026-12-29' && ths[0].items[1].date === '2026-12-30');
+
+const C1 = sig('特朗普签署汽车关税法案', '对进口汽车加征关税。', 'politics');
+const C2 = sig('特朗普签署人工智能芯片法案', '限制AI芯片出口。', 'politics');
+ths = buildThreads([day('2026-12-30', [C1]), day('2026-12-31', [C2])]);
+ok('threads: 只共享泛议题（贸易）不合并', ths.length === 2 && ths.every((t) => t.evidenceCount === 1), ths.map((t) => t.title + ':' + t.themes.join(',')).join(' | '));
+
+const W1 = sig('华为公布人工智能芯片进展', '华为发布新一代AI芯片与昇腾方案。', 'tech');
+const W2 = sig('华为人工智能芯片需求大增', '华为公布销售记录与AI芯片需求。', 'tech');
+ths = buildThreads([day('2026-11-20', [W1]), day('2026-12-31', [W2])]);
+ok('threads: 超过 30 天窗口不合并', ths.length === 2, String(ths.length));
+
+ths = buildThreads([day('2026-12-31', [sig('城市咖啡节周末开幕', '市民在江边品尝手冲咖啡。', 'culture')])]);
+ok('threads: 无机构/公司主体不建线', ths.length === 0, String(ths.length));
+
+const E1 = sig('英伟达芯片出口管制法案公布', '新法案公布，将限制先进芯片出口。', 'politics');
+const E2 = sig('英伟达芯片出口管制法案正式生效', '出口管制新规正式生效。', 'politics');
+ths = buildThreads([day('2026-12-29', [E1]), day('2026-12-30', [E2])]);
+const stageOk = ths.length === 1 && ths[0].items[0].stage === 'adopted' && ths[0].items[1].stage === 'effective' && ths[0].stage === 'effective';
+ok('threads: 阶段按标题明确字眼推进（公布→生效）', stageOk, ths.map((t) => `${t.stage}:${t.items.map((i) => i.stage).join(',')}`).join(' | '));
+
+const L1 = sig('台积电发布2纳米芯片工艺', '台积电推出新一代芯片制造工艺。', 'tech');
+const L2 = sig('台积电芯片代工订单增长', '台积电晶圆代工产能满载。', 'tech');
+ths = buildThreads([day('2026-12-29', [L1]), day('2026-12-30', [L2])]);
+ok('threads: 产品发布不套用政策阶段', ths.length === 1 && ths[0].stage === 'ongoing' && ths[0].items.every((i) => i.stage === 'ongoing' || i.stage === 'followup'), ths.map((t) => t.stage + ':' + t.items.map((i) => i.stage).join(',')).join(' | '));
 
 console.log(`\n${total - failed}/${total} passed`);
 if (failed) process.exit(1);

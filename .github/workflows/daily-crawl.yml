@@ -49,12 +49,12 @@ jobs:
 
       - name: Commit and push
         run: |
-          if git diff --quiet -- signals.json history.json; then
+          if git diff --quiet -- signals.json history.json threads.json; then
             echo "No data changes to commit."
             exit 0
           fi
           git config user.name "signal-atlas-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add signals.json history.json
+          git add signals.json history.json threads.json
           git commit -m "chore(data): daily crawl $(TZ=Asia/Shanghai date +%F)"
           git push

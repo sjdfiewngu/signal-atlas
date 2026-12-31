@@ -128,12 +128,68 @@ if (existsSync(historyPath)) {
   if (history.meta && history.meta.days !== undefined && history.meta.days !== days.length) fail('history: meta.days 与 days 数量不一致');
 }
 
+// 5) threads.json 事件线（存在时校验；由 scripts/crawl.mjs 生成）
+const STAGE_LABELS = { proposed: '提出/酝酿', adopted: '通过/签署', effective: '生效/实施', ended: '中止/废止', followup: '后续进展', ongoing: '持续跟踪' };
+let threadCount = 0;
+let multiThreadCount = 0;
+const threadsPath = new URL('./threads.json', import.meta.url);
+if (!existsSync(threadsPath)) {
+  fail('缺少 threads.json（事件线），请运行 node scripts/rebuild-threads.mjs');
+} else {
+  const doc = JSON.parse(readFileSync(threadsPath, 'utf8'));
+  const list = Array.isArray(doc.threads) ? doc.threads : [];
+  const allSignals = new Map();
+  for (const s of data.signals) allSignals.set(s.id, { ...s, day: data.meta?.snapshot ? new Date(new Date(data.meta.snapshot).getTime() + 8 * 3600000).toISOString().slice(0, 10) : null });
+  if (existsSync(historyPath)) {
+    const history = JSON.parse(readFileSync(historyPath, 'utf8'));
+    for (const day of history.days || []) for (const s of day.signals || []) allSignals.set(s.id, { ...s, day: day.date });
+  }
+  const seenThreadIds = new Set();
+  let itemsTotal = 0;
+  for (const th of list) {
+    if (!th.id || seenThreadIds.has(th.id)) fail(`threads: id 缺失或重复 ${th.id}`);
+    seenThreadIds.add(th.id);
+    if (!th.title) fail(`threads: ${th.id} 缺少标题`);
+    if (!STAGE_LABELS[th.stage]) fail(`threads: ${th.id} 阶段 ${th.stage} 不合法`);
+    if (STAGE_LABELS[th.stage] !== th.stageLabel) fail(`threads: ${th.id} 阶段标签 ${th.stageLabel} 与 ${th.stage} 不一致`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(th.firstSeen || '') || !/^\d{4}-\d{2}-\d{2}$/.test(th.lastSeen || '')) fail(`threads: ${th.id} 日期格式不正确`);
+    if (th.firstSeen > th.lastSeen) fail(`threads: ${th.id} firstSeen 晚于 lastSeen`);
+    const items = Array.isArray(th.items) ? th.items : [];
+    if (!items.length) fail(`threads: ${th.id} 没有证据条目`);
+    if (th.evidenceCount !== items.length) fail(`threads: ${th.id} evidenceCount ${th.evidenceCount} ≠ 条目数 ${items.length}`);
+    if (th.coverageDays !== new Set(items.map((i) => i.date)).size) fail(`threads: ${th.id} coverageDays 与日期去重数不一致`);
+    let prevDate = '';
+    for (const it of items) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(it.date || '')) fail(`threads: ${th.id} 条目日期格式不正确 ${it.date}`);
+      if (it.date < prevDate) fail(`threads: ${th.id} 条目未按日期升序`);
+      if (it.date < th.firstSeen || it.date > th.lastSeen) fail(`threads: ${th.id} 条目日期 ${it.date} 超出线的时间范围`);
+      prevDate = it.date;
+      if (!STAGE_LABELS[it.stage]) fail(`threads: ${th.id} 条目阶段 ${it.stage} 不合法`);
+      if (STAGE_LABELS[it.stage] !== it.stageLabel) fail(`threads: ${th.id} 条目阶段标签不一致`);
+      const src = allSignals.get(it.signalId);
+      if (!src) { fail(`threads: ${th.id} 引用了不存在的信号 ${it.signalId}`); continue; }
+      if (src.day !== it.date) fail(`threads: ${th.id} 条目 ${it.signalId} 日期 ${it.date} 与信号所属 ${src.day} 不一致`);
+      if (src.shortTitle !== it.shortTitle || src.domain !== it.domain || src.weight !== it.weight) fail(`threads: ${th.id} 条目 ${it.signalId} 的短标题/领域/权重与信号不一致`);
+      itemsTotal += 1;
+    }
+  }
+  const sortedThreads = [...list].sort((a, b) => String(b.lastSeen).localeCompare(String(a.lastSeen)) || b.evidenceCount - a.evidenceCount);
+  if (list.some((t, i) => t.id !== sortedThreads[i].id)) fail('threads: 未按最近更新倒序');
+  if (doc.meta) {
+    if (doc.meta.threads !== list.length) fail('threads: meta.threads 与数量不一致');
+    if (doc.meta.multiItemThreads !== list.filter((t) => t.evidenceCount > 1).length) fail('threads: meta.multiItemThreads 与数量不一致');
+    if (doc.meta.items !== itemsTotal) fail('threads: meta.items 与条目总数不一致');
+  }
+  threadCount = list.length;
+  multiThreadCount = list.filter((t) => t.evidenceCount > 1).length;
+}
+
 // 输出摘要
 const sourceNames = [...new Set(data.signals.map((s) => s.source?.name).filter(Boolean))];
 const regions = [...new Set(data.signals.map((s) => s.source?.region).filter(Boolean))];
 const translated = data.signals.filter((s) => s.source?.lang === 'en' && s.source.translated).length;
 const enCount = data.signals.filter((s) => s.source?.lang === 'en').length;
-console.log(`信号 ${data.signals.length} 条 · 来源 ${sourceNames.length} 家 / ${regions.length} 个地区（英文 ${enCount} 条，已译 ${translated} 条） · 关联 ${seen.size} 条 · 维度 ${dims.length} 个 · 历史归档 ${historyDays} 天`);
+console.log(`信号 ${data.signals.length} 条 · 来源 ${sourceNames.length} 家 / ${regions.length} 个地区（英文 ${enCount} 条，已译 ${translated} 条） · 关联 ${seen.size} 条 · 维度 ${dims.length} 个 · 历史归档 ${historyDays} 天 · 事件线 ${threadCount} 条（跨日 ${multiThreadCount} 条）`);
 console.log('维度占比:', dims.map((d) => `${d.label} ${d.max}`).join(' / '), '=', weightMax);
 console.table(sorted.map((s, i) => ({
   '#': i + 1,
@@ -151,4 +207,4 @@ if (errors.length) {
   errors.forEach((e) => console.error(' - ' + e));
   process.exit(1);
 }
-console.log('\n校验通过：评分公式、权重合计、信源属性算分、锚点区间、关联对称性均一致。');
+console.log('\n校验通过：评分公式、权重合计、信源属性算分、锚点区间、关联对称性、历史归档与事件线均一致。');

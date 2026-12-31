@@ -1,0 +1,336 @@
+{
+  "meta": {
+    "updatedAt": "2026-12-31T07:49:55Z",
+    "windowDays": 30,
+    "note": "事件线由 scripts/crawl.mjs 依据「同一主体（机构/公司）+ 同一具体议题」在 30 天内自动归并；只记录首次/最近出现、覆盖天数、证据条数与阶段标签（仅原文出现明确字眼时标注），不做因果推断，也不代表已证实的影响。",
+    "threads": 11,
+    "multiItemThreads": 1,
+    "items": 12
+  },
+  "threads": [
+    {
+      "id": "th-20261231-politics-3",
+      "title": "特朗普",
+      "anchors": [
+        "trump"
+      ],
+      "themes": [],
+      "stage": "adopted",
+      "stageLabel": "通过/签署",
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31",
+      "coverageDays": 1,
+      "evidenceCount": 1,
+      "items": [
+        {
+          "date": "2026-12-31",
+          "signalId": "20261231-politics-3",
+          "shortTitle": "特朗普汽车",
+          "title": "特朗普签署中国汽车禁令法案，给贸易关系带来新的风险",
+          "domain": "politics",
+          "weight": 66,
+          "stage": "adopted",
+          "stageLabel": "通过/签署"
+        }
+      ]
+    },
+    {
+      "id": "th-20261231-economy-4",
+      "title": "特朗普 · AI产业",
+      "anchors": [
+        "trump"
+      ],
+      "themes": [
+        "ai",
+        "chip"
+      ],
+      "stage": "ongoing",
+      "stageLabel": "持续跟踪",
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31",
+      "coverageDays": 1,
+      "evidenceCount": 1,
+      "items": [
+        {
+          "date": "2026-12-31",
+          "signalId": "20261231-economy-4",
+          "shortTitle": "特朗普人工智能",
+          "title": "特朗普的新人工智能芯片法案引发中国的愤怒——北京为何考虑限制稀土出口：我们所知道的信息",
+          "domain": "economy",
+          "weight": 65,
+          "stage": "ongoing",
+          "stageLabel": "持续跟踪"
+        }
+      ]
+    },
+    {
+      "id": "th-20261231-culture-4",
+      "title": "Netflix · 流媒体",
+      "anchors": [
+        "netflix"
+      ],
+      "themes": [
+        "streaming",
+        "sports"
+      ],
+      "stage": "ongoing",
+      "stageLabel": "持续跟踪",
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31",
+      "coverageDays": 1,
+      "evidenceCount": 1,
+      "items": [
+        {
+          "date": "2026-12-31",
+          "signalId": "20261231-culture-4",
+          "shortTitle": "Netflix",
+          "title": "Netflix 播出的圣诞节比尔斯队对野马队比赛创下 3600 万美国观众的收视纪录",
+          "domain": "culture",
+          "weight": 51,
+          "stage": "ongoing",
+          "stageLabel": "持续跟踪"
+        }
+      ]
+    },
+    {
+      "id": "th-deepseek-huawei",
+      "title": "华为 · AI产业",
+      "anchors": [
+        "huawei",
+        "deepseek"
+      ],
+      "themes": [
+        "ai",
+        "chip"
+      ],
+      "stage": "ongoing",
+      "stageLabel": "持续跟踪",
+      "firstSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
+      "coverageDays": 2,
+      "evidenceCount": 2,
+      "items": [
+        {
+          "date": "2026-12-29",
+          "signalId": "deepseek-huawei",
+          "shortTitle": "昇腾集结AI",
+          "title": "DeepSeek 等中国 AI 企业加速转向华为芯片训练与推理",
+          "domain": "tech",
+          "weight": 72,
+          "stage": "ongoing",
+          "stageLabel": "持续跟踪"
+        },
+        {
+          "date": "2026-12-30",
+          "signalId": "20261230-tech-3",
+          "shortTitle": "华为人工智能",
+          "title": "华为公布销售记录和巨大的人工智能芯片需求",
+          "domain": "tech",
+          "weight": 66,
+          "stage": "followup",
+          "stageLabel": "后续进展"
+        }
+      ]
+    },
+    {
+      "id": "th-20261230-economy-2",
+      "title": "人工智能",
+      "anchors": [
+        "hkma"
+      ],
+      "themes": [
+        "ai",
+        "cyber"
+      ],
+      "stage": "ongoing",
+      "stageLabel": "持续跟踪",
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "coverageDays": 1,
+      "evidenceCount": 1,
+      "items": [
+        {
+          "date": "2026-12-30",
+          "signalId": "20261230-economy-2",
+          "shortTitle": "人工智能",
+          "title": "“人工智能 vs 人工智能”：随着金融安全威胁的增加，香港计划进行网络防御试验",
+          "domain": "economy",
+          "weight": 69,
+          "stage": "ongoing",
+          "stageLabel": "持续跟踪"
+        }
+      ]
+    },
+    {
+      "id": "th-20261230-politics-4",
+      "title": "马斯克 · AI产业",
+      "anchors": [
+        "musk"
+      ],
+      "themes": [
+        "ai"
+      ],
+      "stage": "ongoing",
+      "stageLabel": "持续跟踪",
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "coverageDays": 1,
+      "evidenceCount": 1,
+      "items": [
+        {
+          "date": "2026-12-30",
+          "signalId": "20261230-politics-4",
+          "shortTitle": "美国监管马斯克",
+          "title": "美国民主党拟加强AI监管 马斯克等五大科技巨头掌门人将出席国会听证会",
+          "domain": "politics",
+          "weight": 63,
+          "stage": "ongoing",
+          "stageLabel": "持续跟踪"
+        }
+      ]
+    },
+    {
+      "id": "th-20261230-tech-4",
+      "title": "英伟达 · AI产业",
+      "anchors": [
+        "nvidia"
+      ],
+      "themes": [
+        "ai",
+        "chip"
+      ],
+      "stage": "ongoing",
+      "stageLabel": "持续跟踪",
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "coverageDays": 1,
+      "evidenceCount": 1,
+      "items": [
+        {
+          "date": "2026-12-30",
+          "signalId": "20261230-tech-4",
+          "shortTitle": "Nvidia",
+          "title": "中国的非法 Nvidia 芯片贸易如何与其人工智能产业交叉",
+          "domain": "tech",
+          "weight": 59,
+          "stage": "ongoing",
+          "stageLabel": "持续跟踪"
+        }
+      ]
+    },
+    {
+      "id": "th-moore-threads",
+      "title": "摩尔线程 · AI产业",
+      "anchors": [
+        "moore-threads"
+      ],
+      "themes": [
+        "ai",
+        "chip",
+        "compute"
+      ],
+      "stage": "ongoing",
+      "stageLabel": "持续跟踪",
+      "firstSeen": "2026-12-29",
+      "lastSeen": "2026-12-29",
+      "coverageDays": 1,
+      "evidenceCount": 1,
+      "items": [
+        {
+          "date": "2026-12-29",
+          "signalId": "moore-threads",
+          "shortTitle": "庐山GPU工程",
+          "title": "摩尔线程发布“庐山”工程，旗舰 GPU MTT S6000 亮相",
+          "domain": "tech",
+          "weight": 98,
+          "stage": "ongoing",
+          "stageLabel": "持续跟踪"
+        }
+      ]
+    },
+    {
+      "id": "th-us-chip-act",
+      "title": "美芯片管制法案",
+      "anchors": [
+        "nvidia",
+        "trump"
+      ],
+      "themes": [
+        "compute"
+      ],
+      "stage": "effective",
+      "stageLabel": "生效/实施",
+      "firstSeen": "2026-12-29",
+      "lastSeen": "2026-12-29",
+      "coverageDays": 1,
+      "evidenceCount": 1,
+      "items": [
+        {
+          "date": "2026-12-29",
+          "signalId": "us-chip-act",
+          "shortTitle": "美芯片管制法案",
+          "title": "美《2026年出口管制现代化法案》将不经签署自动生效",
+          "domain": "politics",
+          "weight": 93,
+          "stage": "effective",
+          "stageLabel": "生效/实施"
+        }
+      ]
+    },
+    {
+      "id": "th-boj-minutes",
+      "title": "日本央行",
+      "anchors": [
+        "boj"
+      ],
+      "themes": [],
+      "stage": "ongoing",
+      "stageLabel": "持续跟踪",
+      "firstSeen": "2026-12-29",
+      "lastSeen": "2026-12-29",
+      "coverageDays": 1,
+      "evidenceCount": 1,
+      "items": [
+        {
+          "date": "2026-12-29",
+          "signalId": "boj-minutes",
+          "shortTitle": "日银纪要预警",
+          "title": "日本央行纪要警示暂缓加息风险，日元逼近162关口",
+          "domain": "economy",
+          "weight": 87,
+          "stage": "ongoing",
+          "stageLabel": "持续跟踪"
+        }
+      ]
+    },
+    {
+      "id": "th-hollywood-boxoffice",
+      "title": "迪士尼 · 电影",
+      "anchors": [
+        "disney"
+      ],
+      "themes": [
+        "film",
+        "gaming"
+      ],
+      "stage": "ongoing",
+      "stageLabel": "持续跟踪",
+      "firstSeen": "2026-12-29",
+      "lastSeen": "2026-12-29",
+      "coverageDays": 1,
+      "evidenceCount": 1,
+      "items": [
+        {
+          "date": "2026-12-29",
+          "signalId": "hollywood-boxoffice",
+          "shortTitle": "北美圣诞档",
+          "title": "《复仇者联盟5》蝉联北美周末票房，迪士尼全球票房破60亿美元",
+          "domain": "culture",
+          "weight": 87,
+          "stage": "ongoing",
+          "stageLabel": "持续跟踪"
+        }
+      ]
+    }
+  ]
+}

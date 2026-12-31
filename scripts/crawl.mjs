@@ -21,6 +21,7 @@ import path from 'node:path';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SIGNALS_PATH = path.join(ROOT, 'signals.json');
 const HISTORY_PATH = path.join(ROOT, 'history.json');
+const THREADS_PATH = path.join(ROOT, 'threads.json');
 
 const FORCE = process.argv.includes('--force');
 const DRY = process.argv.includes('--dry-run');
@@ -1354,6 +1355,133 @@ function buildRelations(signals) {
 }
 
 /* ------------------------------------------------------------------ */
+/* 事件线（threads）· 最小版 A                                           */
+/* ------------------------------------------------------------------ */
+// 只做「同一事件的跨日追踪」：把同一主体（机构 / 公司）在同一个具体议题上的多天报道归到一条线。
+// 不做跨日因果推断（那是 B），也不给「影响力」打分（那是 C）；线上只记录可核实的事实：
+// 首次出现、最近更新、覆盖天数、证据条数、当前阶段（仅当原文出现明确字眼时才标）。
+const THREAD_WINDOW_DAYS = 30;
+// 泛议题不参与「同一事件」判定：只共享「贸易 / 股市 / 财政 / 利率 / 货币结算」不算同一件事
+const THREAD_BROAD_THEMES = new Set(['market', 'trade', 'fiscal', 'rates', 'currency']);
+const THREAD_STAGES = [
+  { key: 'ended', zh: ['废止', '暂停', '取消', '撤回', '终止', '解除', '撤销'], en: ['repeal', 'suspended', 'scrapped', 'withdrawn', 'terminated', 'lifted', 'cancelled'] },
+  { key: 'effective', zh: ['生效', '落地', '正式施行', '起实施', '起施行', '开征', '正式执行'], en: ['takes effect', 'take effect', 'took effect', 'comes into force', 'came into force', 'enforced', 'in force'] },
+  { key: 'adopted', zh: ['通过', '签署', '批准', '表决', '公布', '发布', '出台', '审议通过'], en: ['passed', 'signed', 'approved', 'enacted', 'cleared', 'voted'] },
+  { key: 'proposed', zh: ['提出', '提案', '草案', '酝酿', '计划', '研究制定', '征求意见', '建议'], en: ['propose', 'proposed', 'proposal', 'draft', 'plans', 'weighs', 'mulls'] }
+];
+const STAGE_LABEL = {
+  proposed: '提出/酝酿', adopted: '通过/签署', effective: '生效/实施', ended: '中止/废止',
+  followup: '后续进展', ongoing: '持续跟踪'
+};
+
+// 只有带政策动作的资讯才判断阶段（产品发布、财报这类不用「提出/通过/生效」去套）
+const THREAD_POLICY_ACTIONS = new Set(['regulate', 'restrict', 'support', 'tariff', 'fiscal_expand', 'fiscal_tighten', 'procurement', 'reimbursement', 'license', 'supply_cut', 'hike', 'cut', 'settle']);
+
+function detectStage(textZh, textEn) {
+  for (const st of THREAD_STAGES) {
+    if (st.zh.some((w) => textZh.includes(w))) return st.key;
+    if (textEn && st.en.some((w) => wordRe(w).test(textEn))) return st.key;
+  }
+  return null;
+}
+
+// 判断某条资讯的阶段：先看标题（最精确），标题没有明确字眼就返回 null，不拿摘要里的泛词去猜
+function stageOfSignal(s, sig) {
+  if (![...sig.actions].some((a) => THREAD_POLICY_ACTIONS.has(a))) return null;
+  const textEn = s.source?.lang === 'en' ? `${s.source.articleTitle || ''}` : '';
+  return detectStage(s.title || '', textEn);
+}
+
+// 主体是否出现在标题里（用于给事件线取更贴切的名字）
+function anchorInText(anchor, text) {
+  const ent = REL_ENTITIES.find((e) => e.key === anchor);
+  if (ent) {
+    if (ent.zh.some((w) => text.includes(w))) return true;
+    if (ent.en.some((w) => wordRe(w).test(text))) return true;
+    return false;
+  }
+  const co = COMPANY_BY_ID[anchor];
+  if (co) return (co.aliases || []).some((a) => (/^[\x00-\x7F]+$/.test(a) ? wordRe(a).test(text) : text.includes(a)));
+  return false;
+}
+
+function anchorLabelOf(anchor) {
+  return ENTITY_LABEL[anchor] || COMPANY_BY_ID[anchor]?.label || CHAIN_NODE_BY_ID[anchor]?.label || anchor;
+}
+
+// days: [{ date: 'YYYY-MM-DD', signals: [...] }]，按日期升序处理；返回事件线数组（按最近更新倒序）。
+function buildThreads(days) {
+  const ordered = [...(days || [])].filter((d) => d && d.date && Array.isArray(d.signals))
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const threads = [];
+  for (const day of ordered) {
+    const list = [...day.signals].sort((a, b) => (b.weight || 0) - (a.weight || 0) || String(a.id).localeCompare(String(b.id)));
+    for (const s of list) {
+      const sig = extractSignature(s);
+      const allAnchors = [...sig.entities, ...sig.companies];
+      if (!allAnchors.length) continue; // 没有机构 / 公司主体就不建线，避免用泛议题凑出「伪事件线」
+      // 主体优先取标题里明确出现的；标题没提（例如只写「出口管制法案」）才退回全部主体
+      const titleAnchors = allAnchors.filter((a) => anchorInText(a, s.title || ''));
+      const anchors = titleAnchors.length ? titleAnchors : allAnchors;
+      const themes = [...sig.themes].filter((t) => !THREAD_BROAD_THEMES.has(t));
+      const explicit = stageOfSignal(s, sig);
+      // 只和「线创建时冻结的画像」比对：同一主体 + 至少一个相同具体议题，30 天内
+      let best = null;
+      let bestScore = 0;
+      for (const th of threads) {
+        const gap = (Date.parse(day.date) - Date.parse(th.lastSeen)) / 86400000;
+        if (gap > THREAD_WINDOW_DAYS) continue;
+        const sharedAnchors = anchors.filter((a) => th.anchors.includes(a));
+        if (!sharedAnchors.length) continue;
+        const sharedThemes = themes.filter((t) => th.themes.includes(t));
+        if (!sharedThemes.length) continue;
+        const sc = sharedAnchors.length * 2 + sharedThemes.length;
+        if (sc > bestScore) { best = th; bestScore = sc; }
+      }
+      const stage = explicit || (best ? 'followup' : 'ongoing');
+      const item = { date: day.date, signalId: s.id, shortTitle: s.shortTitle, title: s.title, domain: s.domain, weight: s.weight, stage };
+      if (best) {
+        best.items.push(item);
+        best.lastSeen = day.date;
+      } else {
+        const anchor = anchors[0];
+        const theme = themes[0] || null;
+        // 标题里没出现主体时，用短标题给这条线命名（比硬套主体名更贴切）
+        const title = titleAnchors.length
+          ? `${anchorLabelOf(anchor)}${theme ? ` · ${THEME_LABEL[theme] || theme}` : ''}`
+          : (s.shortTitle || anchorLabelOf(anchor));
+        threads.push({
+          id: `th-${s.id}`,
+          title,
+          anchors: [...new Set(anchors)],
+          themes: [...new Set(themes)],
+          firstSeen: day.date,
+          lastSeen: day.date,
+          items: [item]
+        });
+      }
+    }
+  }
+  return threads.map((th) => {
+    const explicitStages = th.items.map((x) => x.stage).filter((x) => x !== 'followup' && x !== 'ongoing');
+    const stage = explicitStages.length ? explicitStages[explicitStages.length - 1] : 'ongoing';
+    return {
+      id: th.id,
+      title: th.title,
+      anchors: th.anchors,
+      themes: th.themes,
+      stage,
+      stageLabel: STAGE_LABEL[stage],
+      firstSeen: th.firstSeen,
+      lastSeen: th.lastSeen,
+      coverageDays: new Set(th.items.map((x) => x.date)).size,
+      evidenceCount: th.items.length,
+      items: th.items.map((x) => ({ ...x, stageLabel: STAGE_LABEL[x.stage] }))
+    };
+  }).sort((a, b) => b.lastSeen.localeCompare(a.lastSeen) || b.evidenceCount - a.evidenceCount || (b.items[0]?.weight || 0) - (a.items[0]?.weight || 0));
+}
+
+/* ------------------------------------------------------------------ */
 /* 多样性选稿                                                          */
 /* ------------------------------------------------------------------ */
 
@@ -1635,6 +1763,25 @@ async function main() {
     || bd(b, 'source') - bd(a, 'source')
     || bd(b, 'market') - bd(a, 'market'));
 
+  // 事件线（跨日同一事件追踪）：用全部归档 + 今日快照重建，结果确定、可自愈
+  const threadDays = [
+    ...history.days.map((d) => ({ date: d.date, signals: d.signals || [] })).filter((d) => d.date !== today.dateKey),
+    { date: today.dateKey, signals }
+  ];
+  const threads = buildThreads(threadDays);
+  const multiThreads = threads.filter((t) => t.evidenceCount > 1);
+  const threadsDoc = {
+    meta: {
+      updatedAt: isoUTC8(now),
+      windowDays: THREAD_WINDOW_DAYS,
+      note: '事件线由 scripts/crawl.mjs 依据「同一主体（机构/公司）+ 同一具体议题」在 30 天内自动归并；只记录首次/最近出现、覆盖天数、证据条数与阶段标签（仅原文出现明确字眼时标注），不做因果推断，也不代表已证实的影响。',
+      threads: threads.length,
+      multiItemThreads: multiThreads.length,
+      items: threads.reduce((n, t) => n + t.evidenceCount, 0)
+    },
+    threads
+  };
+
   // 下一次 08:17（UTC+8）= 当天 00:17 UTC（与工作流 cron 对齐）
   const next = new Date(Date.UTC(today.y, today.m - 1, today.d, 0, 17, 0));
   const nextRun = next.getTime() <= now.getTime() ? new Date(next.getTime() + 24 * 3600000) : next;
@@ -1693,7 +1840,8 @@ async function main() {
   }
   writeFileSync(SIGNALS_PATH, JSON.stringify(nextData, null, 2) + '\n', 'utf8');
   writeFileSync(HISTORY_PATH, JSON.stringify(history, null, 2) + '\n', 'utf8');
-  console.log(`\n已写入 signals.json（${today.dateKey}）与 history.json（归档 ${history.days.length} 天）`);
+  writeFileSync(THREADS_PATH, JSON.stringify(threadsDoc, null, 2) + '\n', 'utf8');
+  console.log(`\n已写入 signals.json（${today.dateKey}）、history.json（归档 ${history.days.length} 天）与 threads.json（${threads.length} 条事件线，其中 ${multiThreads.length} 条跨日）`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -1703,4 +1851,4 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   });
 }
 
-export { buildRelations, extractSignature };
+export { buildRelations, extractSignature, buildThreads, detectStage, STAGE_LABEL, THREAD_BROAD_THEMES, THREAD_WINDOW_DAYS };
