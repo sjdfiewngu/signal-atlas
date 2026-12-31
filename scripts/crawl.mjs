@@ -1437,6 +1437,9 @@ function matchThread(sig, title, thread, dateKey) {
 // 且只收录「能挂到历史事件线上」的候选（同主体 + 同具体议题），同一条线同一天最多 1 条。
 const FOLLOWUP_MAX = 4;
 const FOLLOWUP_PER_THREAD = 1;
+// 至少「同主体 + 两个相同具体议题」（2 + 2 = 4），或「两个主体 + 一个议题」；
+// 只是提到同一家公司顺带聊到一个话题的稿子（score 3）不算后续进展
+const FOLLOWUP_MIN_SCORE = 4;
 
 function pickFollowUps(candidates, picked, priorDays, dateKey, limit = FOLLOWUP_MAX) {
   const threads = buildThreads(priorDays);
@@ -1447,15 +1450,19 @@ function pickFollowUps(candidates, picked, priorDays, dateKey, limit = FOLLOWUP_
   const pool = candidates.filter((c) => !pickedLinks.has(c.link)).sort((a, b) => (b.score || 0) - (a.score || 0));
   for (const c of pool) {
     if (out.length >= limit) break;
+    // 用与正式入榜时一致的文本（清洗 + 截断后的摘要）来判定，避免原始 RSS 描述里的长尾内容造成误配
+    const summary = c.lang === 'en'
+      ? (c.rawSummary || cleanSummaryEn(c.desc) || c.title)
+      : cleanSummary(c.desc, c.title);
     const sig = extractSignature({
       title: c.title,
-      summary: c.desc,
-      source: { lang: c.lang, articleTitle: c.title, originalSummary: c.desc }
+      summary,
+      source: { lang: c.lang, articleTitle: c.title, originalSummary: c.lang === 'en' ? summary : c.desc }
     });
     let best = null;
     for (const th of threads) {
       const hit = matchThread(sig, c.title, th, dateKey);
-      if (!hit) continue;
+      if (!hit || hit.score < FOLLOWUP_MIN_SCORE) continue;
       if (!best || hit.score > best.score || (hit.score === best.score && th.lastSeen > best.thread.lastSeen)) best = { thread: th, score: hit.score };
     }
     if (!best) continue;
@@ -1777,7 +1784,7 @@ async function main() {
       related: []
     };
   };
-  const signals = [];
+  let signals = [];
   for (const domain of DOMAINS) {
     pickedByDomain[domain].forEach((c, idx) => signals.push(makeSignal(c, domain, `${compactDate}-${domain}-${idx + 1}`, false)));
   }
@@ -1827,11 +1834,23 @@ async function main() {
     || bd(b, 'market') - bd(a, 'market'));
 
   // 事件线（跨日同一事件追踪）：用全部归档 + 今日快照重建，结果确定、可自愈
-  const threadDays = [
+  const buildThreadDays = () => [
     ...history.days.map((d) => ({ date: d.date, signals: d.signals || [] })).filter((d) => d.date !== today.dateKey),
     { date: today.dateKey, signals }
   ];
-  const threads = buildThreads(threadDays);
+  let threads = buildThreads(buildThreadDays());
+
+  // 兜底：后续进展必须真的挂到跨日事件线上（翻译后文本变化、标题里主体变化等都可能让匹配落空），
+  // 没挂上的直接剔除并重算关联，宁可少一条后续，也不让「标记为后续进展却不属于任何事件线」的数据进库
+  const attachedFollowUps = new Set(threads.filter((t) => t.evidenceCount > 1).flatMap((t) => t.items.map((it) => it.signalId)));
+  const droppedFollowUps = signals.filter((s) => s.followUp && !attachedFollowUps.has(s.id));
+  if (droppedFollowUps.length) {
+    console.log(`\n后续进展复核：剔除 ${droppedFollowUps.length} 条未挂上跨日事件线的条目（${droppedFollowUps.map((s) => s.id).join('、')}）`);
+    signals = signals.filter((s) => !droppedFollowUps.includes(s));
+    const relatedAfter = buildRelations(signals);
+    signals.forEach((s, i) => { s.related = relatedAfter[i]; });
+    threads = buildThreads(buildThreadDays());
+  }
   const multiThreads = threads.filter((t) => t.evidenceCount > 1);
   const threadsDoc = {
     meta: {
