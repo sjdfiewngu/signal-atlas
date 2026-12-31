@@ -1399,8 +1399,9 @@
       "label": "腾讯",
       "node": "game-platform",
       "aliases": [
-        "腾讯",
-        "Tencent"
+        "腾讯游戏",
+        "Tencent Games",
+        "腾讯互娱"
       ],
       "suppliers": [
         "china-literature"
@@ -1408,9 +1409,8 @@
       "competitors": [
         "netease",
         "mihoyo",
-        "netflix",
-        "disney",
-        "bilibili"
+        "bilibili",
+        "iqiyi"
       ]
     },
     {
@@ -2138,9 +2138,7 @@
       "competitors": [
         "disney",
         "warner",
-        "comcast",
-        "tencent",
-        "bilibili"
+        "comcast"
       ]
     },
     {

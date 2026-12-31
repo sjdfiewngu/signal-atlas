@@ -1167,10 +1167,6 @@ function relate(a, b) {
   const aiRegulateSecurity = (S) => has(S, 'actions', 'regulate') && has(S, 'themes', 'security');
   const localizeSide = (S) => has(S, 'actions', 'localize') || has(S, 'themes', 'chip');
 
-  // 1) 同一事件：同一主体 + 同一动作 + 同一具体议题
-  if (sharedEntities.length && sharedActions.length && sharedThemes.length) {
-    return { label: '同一事件', strength: 3 };
-  }
   // 2) 攻防对应：一方的网络威胁 ↔ 另一方的防御投入
   if ((has(A, 'actions', 'cyber_defend') && has(B, 'actions', 'cyber_threat')) || (has(B, 'actions', 'cyber_defend') && has(A, 'actions', 'cyber_threat'))) {
     return { label: 'AI威胁↔防御投入', strength: 3 };
