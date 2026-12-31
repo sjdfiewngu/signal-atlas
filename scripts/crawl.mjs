@@ -1024,8 +1024,8 @@ const REL_THEMES = [
 const THEME_LABEL = Object.fromEntries(REL_THEMES.map((t) => [t.key, t.label]));
 
 const REL_ACTIONS = [
-  { key: 'hike', zh: ['加息', '上调利率', '提高利率', '收紧货币', '鹰派'], en: ['rate hike', 'raise rates', 'raising rates', 'higher rates', 'hike rates', 'hawkish', 'tightening'] },
-  { key: 'cut', zh: ['降息', '下调利率', '降低利率', '宽松货币', '鸽派'], en: ['rate cut', 'cut rates', 'lower rates', 'dovish', 'easing'] },
+  { key: 'hike', zh: ['加息', '上调利率', '提高利率', '收紧货币', '鹰派'], en: ['rate hike', 'raise rates', 'raising rates', 'higher rates', 'hike rates', 'hawkish', 'rate tightening'] },
+  { key: 'cut', zh: ['降息', '下调利率', '降低利率', '宽松货币', '鸽派'], en: ['rate cut', 'cut rates', 'lower rates', 'dovish', 'rate easing'] },
   { key: 'fiscal_expand', zh: ['放松财政', '扩张财政', '扩大支出', '增加借款', '增加支出', '财政刺激', '扩大财政'], en: ['loosen fiscal', 'fiscal loosening', 'loosen its fiscal', 'boost spending', 'increase spending', 'expansionary'] },
   { key: 'fiscal_tighten', zh: ['财政紧缩', '削减支出', '紧缩财政'], en: ['austerity', 'spending cuts', 'fiscal tightening'] },
   { key: 'invest', zh: ['投资', '资金支持', '拨款', '资本开支', '建设资金', '资金', '融资', '注资'], en: ['invest', 'investment', 'investments', 'funding', 'capital spending', 'capex', 'financing'] },
@@ -1149,10 +1149,6 @@ function relate(a, b) {
   if (fundingAI(A) && fundingAI(B)) {
     return { label: 'AI投资共振', strength: 1 };
   }
-  // 7) 产业链：AI 产业侧 ↔ 芯片
-  if ((aiEconomy(A) && has(B, 'themes', 'chip')) || (aiEconomy(B) && has(A, 'themes', 'chip'))) {
-    return { label: 'AI产业链↔芯片', strength: 2 };
-  }
   // 8) 技术管制 → 国产替代
   if ((has(A, 'actions', 'restrict') && localizeSide(B)) || (has(B, 'actions', 'restrict') && localizeSide(A))) {
     return { label: '技术管制→国产替代', strength: 3 };
@@ -1160,6 +1156,10 @@ function relate(a, b) {
   // 9) 国家安全监管 → 技术自主
   if ((aiRegulateSecurity(A) && localizeSide(B)) || (aiRegulateSecurity(B) && localizeSide(A))) {
     return { label: '安全监管→技术自主', strength: 2 };
+  }
+  // 7) 产业链：AI 产业侧 ↔ 芯片
+  if ((aiEconomy(A) && has(B, 'themes', 'chip')) || (aiEconomy(B) && has(A, 'themes', 'chip'))) {
+    return { label: 'AI产业链↔芯片', strength: 2 };
   }
   // 10) 网络/数据监管 ↔ 安全防御
   if ((has(A, 'actions', 'regulate') && has(A, 'themes', 'cyber') && has(B, 'themes', 'cyber') && has(B, 'actions', 'cyber_defend'))
@@ -1174,6 +1174,10 @@ function relate(a, b) {
   // 12) 同题·网络安全（都涉及网络威胁/防御，但不成攻防对应）
   if (both('themes', 'cyber')) {
     return { label: '同题·网络安全', strength: 1 };
+  }
+  // 12b) 同题·AI安全（都谈 AI 与国家安全/加密被 AI 攻击等）
+  if (both('themes', 'security') && both('themes', 'ai')) {
+    return { label: '同题·AI安全', strength: 1 };
   }
   // 13) 同一主体（同一家央行/公司/机构）
   if (sharedEntities.length) {
@@ -1217,13 +1221,15 @@ function buildRelations(signals) {
     degree[p.i] += 1;
     degree[p.j] += 1;
   }
-  // 没有连上任何边的节点：只在「同一具体议题」上做一次弱连接（强度 1），不硬凑
+  // 没有连上任何边的节点：只在少数「内聚型」具体议题上补一条弱连接（强度 1）；
+  // 贸易、市场、财政这类泛议题不用于兜底，找不到就保持孤立，不硬凑
+  const FILLER_THEMES = new Set(['ai', 'chip', 'cyber', 'health', 'education', 'film', 'gaming', 'streaming', 'climate', 'energy', 'museum', 'robot', 'satellite', 'crypto', 'ev']);
   for (let i = 0; i < nodes.length; i += 1) {
     if (degree[i] > 0) continue;
     let best = null;
     for (let j = 0; j < nodes.length; j += 1) {
       if (j === i || degree[j] >= MAX_DEG) continue;
-      const shared = [...nodes[i].sig.themes].filter((t) => nodes[j].sig.themes.has(t));
+      const shared = [...nodes[i].sig.themes].filter((t) => FILLER_THEMES.has(t) && nodes[j].sig.themes.has(t));
       if (!shared.length) continue;
       const sc = shared.length * 1000 + (signals[i].weight + signals[j].weight);
       if (!best || sc > best.sc) best = { j, sc, theme: shared[0] };
