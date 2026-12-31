@@ -1038,6 +1038,7 @@ const REL_ACTIONS = [
   { key: 'cyber_threat', zh: ['网络威胁', '网络攻击', '威胁', '黑客攻击', '攻击'], en: ['threat', 'threats', 'cyberattack', 'cyberattacks', 'attack', 'attacks', 'hackers'] },
   { key: 'settle', zh: ['和解', '赔偿', '罚款', '处罚', '达成和解'], en: ['settle', 'settlement', 'fine', 'penalty', 'lawsuit'] },
   { key: 'localize', zh: ['国产替代', '国产适配', '适配', '自主可控', '国产化', '国产芯片'], en: ['localization', 'self-reliance', 'domestic chips', 'domestic chip', 'substitute'] },
+  { key: 'tariff', zh: ['关税', '加征', '反倾销税', '贸易壁垒'], en: ['tariff', 'tariffs', 'duties', 'trade barrier'] },
   { key: 'launch', zh: ['发布', '推出', '启动', '上线', '首发'], en: ['launch', 'unveils', 'unveiled', 'rolls out', 'release'] },
   { key: 'grow', zh: ['增长', '上涨', '上升', '创下', '创新高', '突破', '销量超'], en: ['growth', 'rise', 'rose', 'surge', 'record', 'expand'] },
   { key: 'decline', zh: ['下滑', '下降', '收缩', '低迷', '消退', '承压', '艰难'], en: ['slump', 'decline', 'slowdown', 'fall', 'fell', 'pressure', 'struggles'] },
@@ -1072,6 +1073,48 @@ const REL_ENTITIES = [
 ];
 const ENTITY_LABEL = Object.fromEntries(REL_ENTITIES.map((e) => [e.key, e.label]));
 
+/* ---- 产业知识层（scripts/relations/*.json）：产业链 / 公司供应链 / 政策作用对象 ---- */
+const REL_DIR = path.join(ROOT, 'scripts', 'relations');
+function loadRelationData(file, fallback) {
+  try {
+    return JSON.parse(readFileSync(path.join(REL_DIR, file), 'utf8'));
+  } catch (err) {
+    console.warn(`  [relations] 读取 ${file} 失败（${err.message}），产业词典规则将跳过`);
+    return fallback;
+  }
+}
+const CHAIN_DATA = loadRelationData('chains.json', { nodes: [], edges: [] });
+const COMPANY_DATA = loadRelationData('companies.json', { companies: [] });
+const POLICY_DATA = loadRelationData('policy-targets.json', { rules: [] });
+const CHAIN_NODES = CHAIN_DATA.nodes || [];
+const CHAIN_NODE_BY_ID = Object.fromEntries(CHAIN_NODES.map((n) => [n.id, n]));
+const CHAIN_UP = new Map();
+for (const e of CHAIN_DATA.edges || []) {
+  if (!CHAIN_UP.has(e.from)) CHAIN_UP.set(e.from, new Set());
+  CHAIN_UP.get(e.from).add(e.to);
+}
+const COMPANIES = COMPANY_DATA.companies || [];
+const COMPANY_BY_ID = Object.fromEntries(COMPANIES.map((c) => [c.id, c]));
+const SUPPLY_PAIRS = new Set(); // "supplier>customer"
+for (const c of COMPANIES) {
+  for (const sup of c.suppliers || []) SUPPLY_PAIRS.add(`${sup}>${c.id}`);
+  for (const cus of c.customers || []) SUPPLY_PAIRS.add(`${c.id}>${cus}`);
+}
+const COMPETITOR_PAIRS = new Set();
+for (const c of COMPANIES) for (const k of c.competitors || []) COMPETITOR_PAIRS.add([c.id, k].sort().join('|'));
+
+// 中英文混合别名匹配：中文别名在中文文本里直接包含；英文别名按整词匹配中文译文或英文原文
+function aliasListHit(textZh, textEn, list) {
+  for (const a of list || []) {
+    if (/^[\x00-\x7F]+$/.test(a)) {
+      if (wordRe(a).test(textZh) || (textEn && wordRe(a).test(textEn))) return true;
+    } else if (textZh.includes(a)) {
+      return true;
+    }
+  }
+  return false;
+}
+
 function aliasHit(textZh, textEn, def) {
   if (def.zh.some((w) => textZh.includes(w))) return true;
   if (textEn && def.en.some((w) => (isAcronym(w) ? wordRe(w).test(textEn) : wordRe(w).test(textEn)))) return true;
@@ -1089,6 +1132,16 @@ function extractSignature(s) {
   const aiNearFund = /(人工智能|大模型|AI)(?:[^，。；,.;]{0,8})(投资|资金|拨款|融资|资本开支|建设资金|补贴|注资)|(投资|资金|拨款|融资|资本开支|建设资金|补贴|注资)(?:[^，。；,.;]{0,8})(人工智能|大模型|AI)/;
   const aiNearFundEn = /\b(AI|artificial intelligence)\b[^.;]{0,40}\b(invest|invests|invested|investing|investment|investments|funding|capital spending|capex|financing|subsidy|subsidies)\b|\b(invest|invests|invested|investing|investment|investments|funding|capital spending|capex|financing|subsidy|subsidies)\b[^.;]{0,40}\b(AI|artificial intelligence)\b/i;
   sig.aiFund = aiNearFund.test(textZh) || (!!textEn && aiNearFundEn.test(textEn));
+  // 产业词典匹配：产业链环节节点 + 公司（公司同时贡献其所在环节）
+  sig.nodes = new Set();
+  sig.companies = new Set();
+  for (const n of CHAIN_NODES) if (aliasListHit(textZh, textEn, n.aliases)) sig.nodes.add(n.id);
+  for (const c of COMPANIES) {
+    if (aliasListHit(textZh, textEn, c.aliases)) {
+      sig.companies.add(c.id);
+      if (c.node) sig.nodes.add(c.node);
+    }
+  }
   return sig;
 }
 
@@ -1151,6 +1204,34 @@ function relate(a, b) {
   if (fundingAI(A) && fundingAI(B)) {
     return { label: 'AI投资共振', strength: 1 };
   }
+  // 9b) 公司关系：同一公司 → 同一主体；供货 → 供货·供应商→客户；竞争 → 竞争·A↔B
+  const sharedCompanies = [...A.companies].filter((c) => B.companies.has(c));
+  if (sharedCompanies.length) {
+    return { label: `同一主体·${COMPANY_BY_ID[sharedCompanies[0]].label}`, strength: 2 };
+  }
+  for (const ca of A.companies) {
+    for (const cb of B.companies) {
+      if (ca === cb) continue;
+      if (SUPPLY_PAIRS.has(`${ca}>${cb}`)) return { label: `供货·${COMPANY_BY_ID[ca].label}→${COMPANY_BY_ID[cb].label}`, strength: 2 };
+      if (SUPPLY_PAIRS.has(`${cb}>${ca}`)) return { label: `供货·${COMPANY_BY_ID[cb].label}→${COMPANY_BY_ID[ca].label}`, strength: 2 };
+      if (COMPETITOR_PAIRS.has([ca, cb].sort().join('|'))) return { label: `竞争·${COMPANY_BY_ID[ca].label}↔${COMPANY_BY_ID[cb].label}`, strength: 2 };
+    }
+  }
+  // 9c) 政策—作用对象：政策动作 + 具体对象 → 受影响环节/议题
+  for (const rule of POLICY_DATA.rules || []) {
+    const acts = rule.actions || [];
+    const objNodes = rule.objectNodes || [];
+    const tgtNodes = rule.targetNodes || [];
+    const tgtThemes = rule.targetThemes || [];
+    const hit = (S, other) => {
+      if (!acts.some((a) => has(S, 'actions', a))) return false;
+      if (objNodes.length && !objNodes.some((n) => has(S, 'nodes', n))) return false;
+      const n = tgtNodes.some((x) => has(other, 'nodes', x));
+      const t = tgtThemes.some((x) => has(other, 'themes', x));
+      return n || t;
+    };
+    if (hit(A, B) || hit(B, A)) return { label: rule.label, strength: rule.strength || 2 };
+  }
   // 8) 技术管制 → 国产替代
   if ((has(A, 'actions', 'restrict') && localizeSide(B)) || (has(B, 'actions', 'restrict') && localizeSide(A))) {
     return { label: '技术管制→国产替代', strength: 3 };
@@ -1158,6 +1239,22 @@ function relate(a, b) {
   // 9) 国家安全监管 → 技术自主
   if ((aiRegulateSecurity(A) && localizeSide(B)) || (aiRegulateSecurity(B) && localizeSide(A))) {
     return { label: '安全监管→技术自主', strength: 2 };
+  }
+  // 9d) 产业链上下游：相邻 1 跳 → 上游·X→Y（强度 2）
+  const nodePairs = [];
+  for (const x of A.nodes) for (const y of B.nodes) if (x !== y) nodePairs.push([x, y]);
+  for (const [x, y] of nodePairs) {
+    if (CHAIN_UP.get(x)?.has(y)) return { label: `上游·${CHAIN_NODE_BY_ID[x].label}→${CHAIN_NODE_BY_ID[y].label}`, strength: 2 };
+    if (CHAIN_UP.get(y)?.has(x)) return { label: `上游·${CHAIN_NODE_BY_ID[y].label}→${CHAIN_NODE_BY_ID[x].label}`, strength: 2 };
+  }
+  // 9e) 产业链 2 跳 → 链条·X→Y（强度 1）
+  for (const [x, y] of nodePairs) {
+    for (const mid of CHAIN_UP.get(x) || []) {
+      if (CHAIN_UP.get(mid)?.has(y)) return { label: `链条·${CHAIN_NODE_BY_ID[x].label}→${CHAIN_NODE_BY_ID[y].label}`, strength: 1 };
+    }
+    for (const mid of CHAIN_UP.get(y) || []) {
+      if (CHAIN_UP.get(mid)?.has(x)) return { label: `链条·${CHAIN_NODE_BY_ID[y].label}→${CHAIN_NODE_BY_ID[x].label}`, strength: 1 };
+    }
   }
   // 7) 产业链：AI 产业侧 ↔ 芯片
   if ((aiEconomy(A) && has(B, 'themes', 'chip')) || (aiEconomy(B) && has(A, 'themes', 'chip'))) {
@@ -1197,6 +1294,12 @@ function relate(a, b) {
   // 16) 财政与利率
   if ((has(A, 'themes', 'fiscal') && has(B, 'themes', 'rates')) || (has(B, 'themes', 'fiscal') && has(A, 'themes', 'rates'))) {
     return { label: '财政↔利率', strength: 2 };
+  }
+  // 17) 同一条产业链环节（同一节点）→ 同题·{环节}（强度 1）
+  const sharedNodes = [...A.nodes].filter((n) => B.nodes.has(n));
+  if (sharedNodes.length) {
+    const n = CHAIN_NODE_BY_ID[sharedNodes[0]];
+    return { label: `同题·${n.label}`, strength: 1 };
   }
   return null;
 }

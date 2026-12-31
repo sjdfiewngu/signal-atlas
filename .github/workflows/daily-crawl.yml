@@ -44,6 +44,9 @@ jobs:
       - name: Validate data
         run: node validate.mjs
 
+      - name: Self-test relation dictionaries
+        run: node scripts/relations/test.mjs
+
       - name: Commit and push
         run: |
           if git diff --quiet -- signals.json history.json; then

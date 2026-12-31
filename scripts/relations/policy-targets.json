@@ -1,0 +1,15 @@
+{
+  "note": "政策—作用对象：actions 命中左栏动作、objectNodes 命中左栏具体环节（可留空表示不限对象）、右栏 targetNodes / targetThemes 命中另一条资讯时连边。",
+  "rules": [
+    { "id": "rare-earth-restrict", "actions": ["restrict"], "objectNodes": ["rare-earth"], "targetNodes": ["sem-mat", "motor", "ev", "battery"], "label": "稀土管制→材料/电驱", "strength": 2 },
+    { "id": "battery-material-restrict", "actions": ["restrict"], "objectNodes": ["battery-material"], "targetNodes": ["battery", "ev"], "label": "锂电材料管制→电池", "strength": 2 },
+    { "id": "semi-equip-restrict", "actions": ["restrict"], "objectNodes": ["sem-eq", "sem-mat"], "targetNodes": ["foundry", "chip-design", "ai-chip"], "label": "设备材料管制→制造", "strength": 2 },
+    { "id": "ai-chip-restrict", "actions": ["restrict"], "objectNodes": ["ai-chip"], "targetNodes": ["server", "datacenter", "model", "ai-app"], "label": "AI芯片管制→算力链", "strength": 2 },
+    { "id": "ai-subsidy", "actions": ["fiscal_expand", "support"], "objectNodes": ["ai-chip", "server", "datacenter", "model"], "targetNodes": ["server", "datacenter", "power"], "label": "AI补贴→算力基建", "strength": 2 },
+    { "id": "ev-subsidy", "actions": ["support", "fiscal_expand"], "objectNodes": ["battery", "ev", "charging"], "targetNodes": ["battery", "ev", "charging", "battery-material"], "label": "新能源补贴→整车链", "strength": 2 },
+    { "id": "ev-tariff", "actions": ["tariff", "restrict"], "objectNodes": ["ev", "battery"], "targetNodes": ["ev", "battery", "battery-material"], "label": "关税→整车/电池成本", "strength": 2 },
+    { "id": "hike-risk-assets", "actions": ["hike"], "targetThemes": ["market", "crypto", "vc"], "label": "加息→风险资产估值", "strength": 2 },
+    { "id": "ai-regulate", "actions": ["regulate"], "objectNodes": ["ai-app", "server", "datacenter", "model"], "targetNodes": ["ai-chip", "server", "datacenter", "model", "ai-app"], "label": "AI监管→算力合规", "strength": 1 },
+    { "id": "fiscal-tighten-ev", "actions": ["fiscal_tighten"], "targetNodes": ["charging", "ev", "battery"], "label": "财政紧缩→补贴退坡", "strength": 1 }
+  ]
+}

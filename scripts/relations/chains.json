@@ -1,0 +1,42 @@
+{
+  "note": "产业链有向图（最小可验证版）：edges 的 from 为上游、to 为下游；aliases 用于匹配资讯标题与摘要（中文直接包含，英文按整词匹配）。新增链节点或边只改本文件即可。",
+  "nodes": [
+    { "id": "sem-eq", "label": "设备", "chain": "半导体", "aliases": ["光刻机", "刻蚀机", "薄膜沉积", "半导体设备", "光刻设备", "EUV", "DUV", "lithography", "semiconductor equipment"] },
+    { "id": "sem-mat", "label": "材料", "chain": "半导体", "aliases": ["光刻胶", "硅片", "电子特气", "半导体材料", "靶材", "晶圆材料", "photoresist", "silicon wafer", "semiconductor materials"] },
+    { "id": "foundry", "label": "代工", "chain": "半导体", "aliases": ["晶圆代工", "晶圆制造", "代工厂", "晶圆厂", "晶圆", "foundry", "wafer fabrication"] },
+    { "id": "packaging", "label": "封测", "chain": "半导体", "aliases": ["封装测试", "封测", "先进封装", "chip packaging", "advanced packaging", "OSAT"] },
+    { "id": "chip-design", "label": "设计", "chain": "半导体", "aliases": ["芯片设计", "IC设计", "集成电路设计", "chip design", "IC design"] },
+    { "id": "hbm", "label": "存储", "chain": "AI算力", "aliases": ["HBM", "高带宽内存", "存储芯片", "DRAM", "闪存", "high bandwidth memory", "memory chip"] },
+    { "id": "ai-chip", "label": "AI芯片", "chain": "AI算力", "aliases": ["AI芯片", "人工智能芯片", "算力芯片", "GPU", "加速卡", "AI 芯片", "AI chip", "AI chips", "GPU", "accelerator"] },
+    { "id": "server", "label": "服务器", "chain": "AI算力", "aliases": ["AI服务器", "服务器", "算力集群", "AI server", "servers"] },
+    { "id": "datacenter", "label": "数据中心", "chain": "AI算力", "aliases": ["数据中心", "智算中心", "算力中心", "超算中心", "data center", "data centers", "data centre", "data centres"] },
+    { "id": "model", "label": "大模型", "chain": "AI算力", "aliases": ["大模型", "基础模型", "AI模型", "模型训练", "大语言模型", "LLM", "large language model", "foundation model"] },
+    { "id": "ai-app", "label": "AI应用", "chain": "AI算力", "aliases": ["AI应用", "智能体", "具身智能", "人形机器人", "自动驾驶", "AI 应用", "AI agents", "humanoid robot", "autonomous driving"] },
+    { "id": "power", "label": "电力", "chain": "AI算力", "aliases": ["电力", "电网", "供电", "发电", "变电站", "核电", "power grid", "electricity", "power supply"] },
+    { "id": "battery-material", "label": "锂电材料", "chain": "新能源车", "aliases": ["锂矿", "碳酸锂", "锂", "钴", "镍", "正极材料", "负极材料", "隔膜", "电解液", "石墨", "锰矿", "lithium", "cobalt", "nickel", "cathode", "anode", "graphite"] },
+    { "id": "rare-earth", "label": "稀土", "chain": "新能源车", "aliases": ["稀土", "关键矿产", "镓", "锗", "锑", "钨", "永磁材料", "rare earth", "rare earths", "gallium", "germanium", "critical minerals"] },
+    { "id": "battery", "label": "电池", "chain": "新能源车", "aliases": ["动力电池", "电池", "锂电池", "电芯", "储能电池", "battery", "batteries", "battery cell"] },
+    { "id": "motor", "label": "电驱", "chain": "新能源车", "aliases": ["电机", "电驱", "电控", "逆变器", "永磁电机", "electric motor", "inverter"] },
+    { "id": "ev", "label": "整车", "chain": "新能源车", "aliases": ["电动车", "新能源车", "电动汽车", "整车", "车企", "新能源汽车", "electric vehicle", "EV", "EVs", "automaker"] },
+    { "id": "charging", "label": "补能", "chain": "新能源车", "aliases": ["充电桩", "充电站", "换电", "超充", "充电网络", "charging station", "charging network", "battery swapping", "fast charging"] }
+  ],
+  "edges": [
+    { "from": "sem-eq", "to": "foundry", "chain": "半导体" },
+    { "from": "sem-mat", "to": "foundry", "chain": "半导体" },
+    { "from": "rare-earth", "to": "sem-mat", "chain": "半导体" },
+    { "from": "chip-design", "to": "foundry", "chain": "半导体" },
+    { "from": "foundry", "to": "packaging", "chain": "半导体" },
+    { "from": "packaging", "to": "ai-chip", "chain": "半导体 → AI算力" },
+    { "from": "hbm", "to": "ai-chip", "chain": "AI算力" },
+    { "from": "ai-chip", "to": "server", "chain": "AI算力" },
+    { "from": "server", "to": "datacenter", "chain": "AI算力" },
+    { "from": "power", "to": "datacenter", "chain": "AI算力" },
+    { "from": "datacenter", "to": "model", "chain": "AI算力" },
+    { "from": "model", "to": "ai-app", "chain": "AI算力" },
+    { "from": "battery-material", "to": "battery", "chain": "新能源车" },
+    { "from": "rare-earth", "to": "motor", "chain": "新能源车" },
+    { "from": "battery", "to": "ev", "chain": "新能源车" },
+    { "from": "motor", "to": "ev", "chain": "新能源车" },
+    { "from": "ev", "to": "charging", "chain": "新能源车" }
+  ]
+}

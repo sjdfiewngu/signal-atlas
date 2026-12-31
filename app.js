@@ -1235,7 +1235,7 @@
             <div class="graph-legend">
               <span>节点越大，权重越高</span>
               <span class="line-legend" aria-label="连线宽度分 3 档：细为强度 1，中为强度 2，粗为强度 3">关联强度 <span class="line-sample s1"></span>1 <span class="line-sample s2"></span>2 <span class="line-sample s3"></span>3</span>
-              <span class="graph-legend-note">连线标签是规则推断的关联机制：3 = 直接传导/攻防，2 = 政策或产业传导、取向对照，1 = 同题延伸；没有可说明的机制就不连边</span>
+              <span class="graph-legend-note">连线标签是规则推断的关联机制：3 = 直接传导/攻防，2 = 政策或产业传导、产业链上下游/供货/竞争、取向对照，1 = 同题延伸；没有可说明的机制就不连边</span>
             </div>
           </div>
         </section>
