@@ -152,6 +152,9 @@ if (!existsSync(threadsPath)) {
     if (!th.id || seenThreadIds.has(th.id)) fail(`threads: id 缺失或重复 ${th.id}`);
     seenThreadIds.add(th.id);
     if (!th.title) fail(`threads: ${th.id} 缺少标题`);
+    if (String(th.title).length > 24) fail(`threads: ${th.id} 标题过长（${th.title}）`);
+    if (!Array.isArray(th.anchors) || !th.anchors.length) fail(`threads: ${th.id} 缺少主体 / 政策锚点`);
+    if (!Array.isArray(th.themes)) fail(`threads: ${th.id} 缺少 themes`);
     if (!STAGE_LABELS[th.stage]) fail(`threads: ${th.id} 阶段 ${th.stage} 不合法`);
     if (STAGE_LABELS[th.stage] !== th.stageLabel) fail(`threads: ${th.id} 阶段标签 ${th.stageLabel} 与 ${th.stage} 不一致`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(th.firstSeen || '') || !/^\d{4}-\d{2}-\d{2}$/.test(th.lastSeen || '')) fail(`threads: ${th.id} 日期格式不正确`);

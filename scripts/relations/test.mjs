@@ -3,13 +3,14 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { buildRelations, buildThreads, pickFollowUps } from '../crawl.mjs';
+import { buildRelations, buildThreads, pickFollowUps, extractPolicyAnchors, extractPolicyNames } from '../crawl.mjs';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const load = (f) => JSON.parse(readFileSync(path.join(DIR, f), 'utf8'));
 const chains = load('chains.json');
 const companies = load('companies.json');
 const policies = load('policy-targets.json');
+const policyNames = load('policies.json');
 
 let total = 0;
 let failed = 0;
@@ -35,6 +36,8 @@ ok('policy-targets: 21 条规则', policies.rules.length === 21, String(policies
 const actions = new Set(['hike', 'cut', 'fiscal_expand', 'fiscal_tighten', 'invest', 'regulate', 'restrict', 'support', 'cyber_defend', 'cyber_threat', 'settle', 'localize', 'tariff', 'procurement', 'reimbursement', 'license', 'supply_cut', 'launch', 'grow', 'decline', 'year_review']);
 ok('policy-targets: 动作 / 节点引用有效', policies.rules.every((r) => (r.actions || []).every((a) => actions.has(a))
   && [...(r.objectNodes || []), ...(r.targetNodes || [])].every((n) => nodeIds.has(n))));
+const policyIds = policyNames.policies.map((x) => x.id);
+ok('policies: 22 条政策名，id 唯一且别名为非空字符串', policyIds.length === 22 && new Set(policyIds).size === policyIds.length && policyNames.policies.every((x) => x.label && Array.isArray(x.aliases) && x.aliases.length && x.aliases.every((a) => typeof a === 'string' && a.length >= 2)), String(policyIds.length));
 
 /* ---------- 关系判定 fixtures ---------- */
 let seq = 0;
@@ -147,6 +150,32 @@ fu = pickFollowUps(pool, [], [], '2026-12-30');
 ok('followUp: 没有历史事件线时不追加', fu.length === 0);
 fu = pickFollowUps(pool, [], prior, '2027-03-01');
 ok('followUp: 超过 30 天窗口不追加', fu.length === 0, String(fu.length));
+
+/* ---------- 政策名锚点（第 3 项：纯政策名建线） ---------- */
+ok('policy: 词典命中（出口管制现代化法案）', [...extractPolicyAnchors('美《2026年出口管制现代化法案》将不经签署自动生效', '')].join(',') === 'pol:export-control-modernization');
+ok('policy: 书名号通用抽取', extractPolicyNames('《数据出境安全评估办法》发布').has('数据出境安全评估办法'));
+ok('policy: 引号+政策名抽取', extractPolicyNames('2027年“两新”政策发布').has('两新政策'));
+ok('policy: 非政策书名号不误抽', extractPolicyNames('《复仇者联盟5》蝉联北美周末票房').size === 0 && extractPolicyNames('《零境·入侵》已获游戏版号').size === 0);
+ok('policy: 词典优先，不重复抽通用名', [...extractPolicyAnchors('《反间谍法实施条例》公布', '')].join(',') === 'pol:counter-espionage');
+
+const P1 = sig('《反间谍法实施条例》公布', '条例将人工智能与无人机纳入监管。', 'politics');
+const P2 = sig('反间谍法实施条例正式实施', '新规开始实施。', 'politics');
+ths = buildThreads([day('2026-12-29', [P1]), day('2026-12-30', [P2])]);
+ok('policy: 具名政策跨日建线并用政策名命名', ths.length === 1 && ths[0].title === '反间谍法实施条例' && ths[0].evidenceCount === 2 && ths[0].stage === 'effective', ths.map((t) => `${t.title}:${t.evidenceCount}:${t.stage}`).join(' | '));
+
+const Q1 = sig('特朗普签署中国汽车禁令法案', '对进口中国汽车设限。', 'politics');
+const Q2 = sig('中国汽车禁令法案遭车企反对', '多家车企游说反对该法案。', 'politics');
+ths = buildThreads([day('2026-12-30', [Q1]), day('2026-12-31', [Q2])]);
+ok('policy: 只共享具名政策（无共同具体议题）也能挂线', ths.length === 1 && ths[0].title === '中国汽车禁令法案' && ths[0].evidenceCount === 2, ths.map((t) => `${t.title}:${t.evidenceCount}`).join(' | '));
+
+const G1 = sig('《生成式人工智能服务管理办法》发布', '管理办法明确生成式AI服务要求。', 'politics');
+const G2 = sig('《生成式人工智能服务管理办法》正式施行', '办法即日起施行。', 'politics');
+ths = buildThreads([day('2026-12-29', [G1]), day('2026-12-30', [G2])]);
+ok('policy: 未收录词典的政策名也能建线（书名号通用抽取）', ths.length === 1 && ths[0].title === '生成式人工智能服务管理办法' && ths[0].evidenceCount === 2, ths.map((t) => `${t.title}:${t.evidenceCount}`).join(' | '));
+
+const R1 = sig('《关于进一步推动抽水蓄能高质量发展的指导意见》印发', '指导意见提出抽水蓄能装机目标。', 'politics');
+ths = buildThreads([day('2026-12-30', [R1])]);
+ok('policy: 公文全名展示时取「关于…的」中间段', ths.length === 1 && ths[0].title === '进一步推动抽水蓄能高质量发展', ths.map((t) => t.title).join(' | '));
 
 console.log(`\n${total - failed}/${total} passed`);
 if (failed) process.exit(1);

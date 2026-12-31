@@ -1,0 +1,232 @@
+{
+  "note": "政策名词典：给「没有机构/公司主体、只有政策名称」的资讯提供事件线锚点（pol:<id>）。aliases 中中文按包含匹配、英文按整词匹配；同一政策的不同叫法都写进来。未收录的政策名会由《…法/条例/办法/方案…》与「…政策」书名号/引号模式自动抽取（同一篇同时命中词典与模式时只取词典）。",
+  "policies": [
+    {
+      "id": "liangxin",
+      "label": "“两新”政策",
+      "aliases": [
+        "“两新”政策",
+        "「两新」政策",
+        "两新政策",
+        "大规模设备更新",
+        "消费品以旧换新",
+        "设备更新和消费品以旧换新",
+        "以旧换新"
+      ]
+    },
+    {
+      "id": "counter-espionage",
+      "label": "反间谍法实施条例",
+      "aliases": [
+        "反间谍法实施条例",
+        "反间谍法",
+        "反间谍条例",
+        "反间谍工作条例",
+        "Counter-Espionage Law",
+        "counterespionage law"
+      ]
+    },
+    {
+      "id": "eudr",
+      "label": "欧盟反森林砍伐法",
+      "aliases": [
+        "反森林砍伐法",
+        "森林砍伐法",
+        "欧盟反森林砍伐法规",
+        "EUDR",
+        "EU deforestation regulation",
+        "deforestation law",
+        "deforestation regulation"
+      ]
+    },
+    {
+      "id": "export-control-modernization",
+      "label": "出口管制现代化法案",
+      "aliases": [
+        "出口管制现代化法案",
+        "出口管制法案",
+        "Export Control Modernization Act",
+        "export control modernization",
+        "export control bill"
+      ]
+    },
+    {
+      "id": "auto-ban",
+      "label": "中国汽车禁令法案",
+      "aliases": [
+        "中国汽车禁令法案",
+        "汽车禁令法案",
+        "中国汽车禁令",
+        "China auto ban",
+        "Chinese auto ban",
+        "auto ban bill"
+      ]
+    },
+    {
+      "id": "carf",
+      "label": "加密资产报告框架",
+      "aliases": [
+        "加密资产报告规则",
+        "加密资产报告框架",
+        "加密资产申报框架",
+        "CARF",
+        "Crypto-Asset Reporting Framework",
+        "crypto-asset reporting framework"
+      ]
+    },
+    {
+      "id": "eu-ai-act",
+      "label": "欧盟人工智能法案",
+      "aliases": [
+        "欧盟人工智能法案",
+        "欧盟AI法案",
+        "EU AI Act"
+      ]
+    },
+    {
+      "id": "chips-act",
+      "label": "芯片法案",
+      "aliases": [
+        "芯片与科学法案",
+        "CHIPS Act",
+        "CHIPS and Science Act"
+      ]
+    },
+    {
+      "id": "ira",
+      "label": "通胀削减法案",
+      "aliases": [
+        "通胀削减法案",
+        "Inflation Reduction Act"
+      ]
+    },
+    {
+      "id": "dma",
+      "label": "数字市场法",
+      "aliases": [
+        "数字市场法",
+        "数字市场法案",
+        "Digital Markets Act",
+        "DMA"
+      ]
+    },
+    {
+      "id": "dsa",
+      "label": "数字服务法",
+      "aliases": [
+        "数字服务法",
+        "数字服务法案",
+        "Digital Services Act",
+        "DSA"
+      ]
+    },
+    {
+      "id": "cbam",
+      "label": "碳边境调节机制",
+      "aliases": [
+        "碳边境调节机制",
+        "碳边境税",
+        "碳关税",
+        "CBAM",
+        "Carbon Border Adjustment Mechanism"
+      ]
+    },
+    {
+      "id": "rare-earth-controls",
+      "label": "稀土出口管制",
+      "aliases": [
+        "稀土出口管制",
+        "稀土管制",
+        "rare earth export controls",
+        "rare earth export curbs",
+        "rare earth curbs"
+      ]
+    },
+    {
+      "id": "ev-tariff",
+      "label": "电动车关税",
+      "aliases": [
+        "电动车关税",
+        "电动汽车关税",
+        "EV tariffs",
+        "electric vehicle tariffs"
+      ]
+    },
+    {
+      "id": "stablecoin",
+      "label": "稳定币法案",
+      "aliases": [
+        "稳定币法案",
+        "稳定币条例",
+        "GENIUS Act",
+        "stablecoin bill",
+        "stablecoin law"
+      ]
+    },
+    {
+      "id": "biosecure",
+      "label": "生物安全法案",
+      "aliases": [
+        "生物安全法案",
+        "BIOSECURE Act",
+        "BIOSECURE"
+      ]
+    },
+    {
+      "id": "ndaa",
+      "label": "国防授权法案",
+      "aliases": [
+        "国防授权法案",
+        "National Defense Authorization Act",
+        "NDAA"
+      ]
+    },
+    {
+      "id": "data-security-law",
+      "label": "数据安全法",
+      "aliases": [
+        "数据安全法",
+        "Data Security Law"
+      ]
+    },
+    {
+      "id": "pipl",
+      "label": "个人信息保护法",
+      "aliases": [
+        "个人信息保护法",
+        "Personal Information Protection Law",
+        "PIPL"
+      ]
+    },
+    {
+      "id": "anti-foreign-sanctions",
+      "label": "反外国制裁法",
+      "aliases": [
+        "反外国制裁法",
+        "反制裁法",
+        "Anti-Foreign Sanctions Law"
+      ]
+    },
+    {
+      "id": "minimum-tax",
+      "label": "全球最低税",
+      "aliases": [
+        "全球最低税",
+        "全球最低企业税",
+        "支柱二",
+        "Pillar Two",
+        "global minimum tax"
+      ]
+    },
+    {
+      "id": "made-in-europe",
+      "label": "欧洲制造规则",
+      "aliases": [
+        "欧洲制造规则",
+        "“欧洲制造”规则",
+        "Made in Europe rules",
+        "made-in-Europe rules"
+      ]
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 {
   "meta": {
-    "updatedAt": "2026-12-31T16:10:47+08:00",
+    "updatedAt": "2026-12-31T08:23:45Z",
     "windowDays": 30,
     "note": "事件线由 scripts/crawl.mjs 依据「同一主体（机构/公司）+ 同一具体议题」在 30 天内自动归并；只记录首次/最近出现、覆盖天数、证据条数与阶段标签（仅原文出现明确字眼时标注），不做因果推断，也不代表已证实的影响。",
-    "threads": 12,
-    "multiItemThreads": 2,
-    "items": 15
+    "threads": 18,
+    "multiItemThreads": 3,
+    "items": 22
   },
   "threads": [
     {
@@ -59,8 +59,46 @@
       ]
     },
     {
+      "id": "th-us-chip-act",
+      "title": "出口管制现代化法案",
+      "anchors": [
+        "pol:export-control-modernization"
+      ],
+      "themes": [
+        "compute"
+      ],
+      "stage": "effective",
+      "stageLabel": "生效/实施",
+      "firstSeen": "2026-12-29",
+      "lastSeen": "2026-12-31",
+      "coverageDays": 2,
+      "evidenceCount": 2,
+      "items": [
+        {
+          "date": "2026-12-29",
+          "signalId": "us-chip-act",
+          "shortTitle": "美芯片管制法案",
+          "title": "美《2026年出口管制现代化法案》将不经签署自动生效",
+          "domain": "politics",
+          "weight": 93,
+          "stage": "effective",
+          "stageLabel": "生效/实施"
+        },
+        {
+          "date": "2026-12-31",
+          "signalId": "20261231-politics-1",
+          "shortTitle": "出口管制",
+          "title": "美出口管制法案损人害己",
+          "domain": "politics",
+          "weight": 76,
+          "stage": "followup",
+          "stageLabel": "后续进展"
+        }
+      ]
+    },
+    {
       "id": "th-20261230-economy-2",
-      "title": "人工智能",
+      "title": "香港金管局 · AI产业",
       "anchors": [
         "hkma"
       ],
@@ -98,6 +136,32 @@
       ]
     },
     {
+      "id": "th-20261231-politics-2",
+      "title": "“两新”政策",
+      "anchors": [
+        "pol:liangxin"
+      ],
+      "themes": [],
+      "stage": "adopted",
+      "stageLabel": "通过/签署",
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31",
+      "coverageDays": 1,
+      "evidenceCount": 1,
+      "items": [
+        {
+          "date": "2026-12-31",
+          "signalId": "20261231-politics-2",
+          "shortTitle": "政策发布",
+          "title": "2027年“两新”政策发布 首批资金已经下达",
+          "domain": "politics",
+          "weight": 88,
+          "stage": "adopted",
+          "stageLabel": "通过/签署"
+        }
+      ]
+    },
+    {
       "id": "th-20261231-economy-3",
       "title": "美国进口关税",
       "anchors": [
@@ -124,10 +188,69 @@
       ]
     },
     {
-      "id": "th-20261231-politics-3",
-      "title": "特朗普",
+      "id": "th-20261231-economy-4",
+      "title": "加密资产报告框架",
       "anchors": [
-        "trump"
+        "pol:carf"
+      ],
+      "themes": [
+        "crypto"
+      ],
+      "stage": "effective",
+      "stageLabel": "生效/实施",
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31",
+      "coverageDays": 1,
+      "evidenceCount": 1,
+      "items": [
+        {
+          "date": "2026-12-31",
+          "signalId": "20261231-economy-4",
+          "shortTitle": "加密资产报告规则",
+          "title": "“新的视角”：加密资产报告规则在香港生效",
+          "domain": "economy",
+          "weight": 70,
+          "stage": "effective",
+          "stageLabel": "生效/实施"
+        }
+      ]
+    },
+    {
+      "id": "th-20261231-politics-4",
+      "title": "反间谍法实施条例",
+      "anchors": [
+        "pol:counter-espionage"
+      ],
+      "themes": [
+        "ai",
+        "vc",
+        "security"
+      ],
+      "stage": "ongoing",
+      "stageLabel": "持续跟踪",
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31",
+      "coverageDays": 1,
+      "evidenceCount": 1,
+      "items": [
+        {
+          "date": "2026-12-31",
+          "signalId": "20261231-politics-4",
+          "shortTitle": "人工智能",
+          "title": "中国新的反间谍法规针对人工智能和无人机，并对检查金融资产的权力进行了规范。",
+          "domain": "politics",
+          "weight": 69,
+          "stage": "ongoing",
+          "stageLabel": "持续跟踪"
+        }
+      ]
+    },
+    {
+      "id": "th-20261231-politics-3",
+      "title": "中国汽车禁令法案",
+      "anchors": [
+        "trump",
+        "pol:auto-ban"
       ],
       "themes": [],
       "stage": "adopted",
@@ -203,6 +326,62 @@
           "weight": 51,
           "stage": "ongoing",
           "stageLabel": "持续跟踪"
+        }
+      ]
+    },
+    {
+      "id": "th-20261230-politics-2",
+      "title": "进一步推动抽水蓄能高质量发展",
+      "anchors": [
+        "pol:关于进一步推动抽水蓄能高质量发展的指导意见"
+      ],
+      "themes": [
+        "energy"
+      ],
+      "stage": "ongoing",
+      "stageLabel": "持续跟踪",
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "coverageDays": 1,
+      "evidenceCount": 1,
+      "items": [
+        {
+          "date": "2026-12-30",
+          "signalId": "20261230-politics-2",
+          "shortTitle": "抽水蓄能",
+          "title": "到2030年我国抽水蓄能装机规模将达到1.6亿千瓦左右",
+          "domain": "politics",
+          "weight": 75,
+          "stage": "ongoing",
+          "stageLabel": "持续跟踪"
+        }
+      ]
+    },
+    {
+      "id": "th-20261230-politics-3",
+      "title": "欧盟反森林砍伐法",
+      "anchors": [
+        "pol:eudr"
+      ],
+      "themes": [
+        "climate"
+      ],
+      "stage": "effective",
+      "stageLabel": "生效/实施",
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "coverageDays": 1,
+      "evidenceCount": 1,
+      "items": [
+        {
+          "date": "2026-12-30",
+          "signalId": "20261230-politics-3",
+          "shortTitle": "欧盟反森林砍伐",
+          "title": "具有里程碑意义的欧盟反森林砍伐法生效",
+          "domain": "politics",
+          "weight": 65,
+          "stage": "effective",
+          "stageLabel": "生效/实施"
         }
       ]
     },
@@ -294,35 +473,6 @@
       ]
     },
     {
-      "id": "th-us-chip-act",
-      "title": "美芯片管制法案",
-      "anchors": [
-        "nvidia",
-        "trump"
-      ],
-      "themes": [
-        "compute"
-      ],
-      "stage": "effective",
-      "stageLabel": "生效/实施",
-      "firstSeen": "2026-12-29",
-      "lastSeen": "2026-12-29",
-      "coverageDays": 1,
-      "evidenceCount": 1,
-      "items": [
-        {
-          "date": "2026-12-29",
-          "signalId": "us-chip-act",
-          "shortTitle": "美芯片管制法案",
-          "title": "美《2026年出口管制现代化法案》将不经签署自动生效",
-          "domain": "politics",
-          "weight": 93,
-          "stage": "effective",
-          "stageLabel": "生效/实施"
-        }
-      ]
-    },
-    {
       "id": "th-boj-minutes",
       "title": "日本央行",
       "anchors": [
@@ -372,6 +522,34 @@
           "title": "《复仇者联盟5》蝉联北美周末票房，迪士尼全球票房破60亿美元",
           "domain": "culture",
           "weight": 87,
+          "stage": "ongoing",
+          "stageLabel": "持续跟踪"
+        }
+      ]
+    },
+    {
+      "id": "th-eu-ev-rules",
+      "title": "欧洲制造规则",
+      "anchors": [
+        "pol:made-in-europe"
+      ],
+      "themes": [
+        "ev"
+      ],
+      "stage": "ongoing",
+      "stageLabel": "持续跟踪",
+      "firstSeen": "2026-12-29",
+      "lastSeen": "2026-12-29",
+      "coverageDays": 1,
+      "evidenceCount": 1,
+      "items": [
+        {
+          "date": "2026-12-29",
+          "signalId": "eu-ev-rules",
+          "shortTitle": "欧盟电车规则",
+          "title": "欧盟电动汽车“欧洲制造”规则谈判破裂",
+          "domain": "politics",
+          "weight": 80,
           "stage": "ongoing",
           "stageLabel": "持续跟踪"
         }

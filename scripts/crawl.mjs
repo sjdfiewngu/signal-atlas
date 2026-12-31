@@ -1092,6 +1092,9 @@ function loadRelationData(file, fallback) {
 const CHAIN_DATA = loadRelationData('chains.json', { nodes: [], edges: [] });
 const COMPANY_DATA = loadRelationData('companies.json', { companies: [] });
 const POLICY_DATA = loadRelationData('policy-targets.json', { rules: [] });
+const POLICY_NAME_DATA = loadRelationData('policies.json', { policies: [] });
+const POLICY_NAMES = (POLICY_NAME_DATA.policies || []).filter((x) => x && x.id && x.label && Array.isArray(x.aliases));
+const POLICY_NAME_BY_ID = Object.fromEntries(POLICY_NAMES.map((x) => [x.id, x]));
 const CHAIN_NODES = CHAIN_DATA.nodes || [];
 const CHAIN_NODE_BY_ID = Object.fromEntries(CHAIN_NODES.map((n) => [n.id, n]));
 const CHAIN_UP = new Map();
@@ -1127,6 +1130,34 @@ function aliasHit(textZh, textEn, def) {
   return false;
 }
 
+/* ---- 政策名锚点：给没有机构/公司主体、只有政策名称的资讯一条事件线 ---- */
+// 未收录词典的政策名用两个高置信模式抽取：《…法/条例/办法/方案…》与「…」政策/方案/计划
+const POLICY_SUFFIX = '(?:法|法案|条例|规定|办法|规则|细则|方案|计划|纲要|意见|通知|决定|政策|措施|标准|指导意见|实施意见|行动方案)';
+const POLICY_BOOK_RE = /《([^》]{2,30})》/g;
+const POLICY_QUOTE_RE = new RegExp(`[“"「]([^”"」]{2,12})[”"」]\\s*(${POLICY_SUFFIX})`, 'g');
+const POLICY_SUFFIX_RE = new RegExp(`${POLICY_SUFFIX}$`);
+
+function extractPolicyNames(textZh) {
+  const names = new Set();
+  if (!textZh) return names;
+  for (const m of textZh.matchAll(POLICY_BOOK_RE)) {
+    const name = m[1].trim();
+    if (POLICY_SUFFIX_RE.test(name)) names.add(name);
+  }
+  for (const m of textZh.matchAll(POLICY_QUOTE_RE)) names.add(`${m[1]}${m[2]}`);
+  return names;
+}
+
+function extractPolicyAnchors(textZh, textEn) {
+  const out = new Set();
+  for (const p of POLICY_NAMES) {
+    if (aliasListHit(textZh, textEn, p.aliases)) out.add(`pol:${p.id}`);
+  }
+  // 同一篇同时命中词典与模式时只取词典，避免「《2026年出口管制现代化法案》」既挂词典又挂通用名
+  if (!out.size) for (const name of extractPolicyNames(textZh)) out.add(`pol:${name}`);
+  return out;
+}
+
 function extractSignature(s) {
   const textZh = `${s.title || ''} ${s.summary || ''}`;
   const textEn = s.source?.lang === 'en' ? `${s.source.articleTitle || ''} ${s.source.originalSummary || ''}` : '';
@@ -1134,6 +1165,8 @@ function extractSignature(s) {
   for (const t of REL_THEMES) if (aliasHit(textZh, textEn, t)) sig.themes.add(t.key);
   for (const a of REL_ACTIONS) if (aliasHit(textZh, textEn, a)) sig.actions.add(a.key);
   for (const e of REL_ENTITIES) if (aliasHit(textZh, textEn, e)) sig.entities.add(e.key);
+  // 政策名锚点（pol:<id> 或 pol:<名称>）：纯政策类资讯也能建事件线
+  sig.policies = extractPolicyAnchors(textZh, textEn);
   // AI 与资金动作是否在同一小句内相邻出现（避免「投资协议……人工智能」这类隔了半句的误判）
   const aiNearFund = /(人工智能|大模型|AI)(?:[^，。；,.;]{0,8})(投资|资金|拨款|融资|资本开支|建设资金|补贴|注资)|(投资|资金|拨款|融资|资本开支|建设资金|补贴|注资)(?:[^，。；,.;]{0,8})(人工智能|大模型|AI)/;
   const aiNearFundEn = /\b(AI|artificial intelligence)\b[^.;]{0,40}\b(invest|invests|invested|investing|investment|investments|funding|capital spending|capex|financing|subsidy|subsidies)\b|\b(invest|invests|invested|investing|investment|investments|funding|capital spending|capex|financing|subsidy|subsidies)\b[^.;]{0,40}\b(AI|artificial intelligence)\b/i;
@@ -1365,7 +1398,7 @@ const THREAD_WINDOW_DAYS = 30;
 const THREAD_BROAD_THEMES = new Set(['market', 'trade', 'fiscal', 'rates', 'currency']);
 const THREAD_STAGES = [
   { key: 'ended', zh: ['废止', '暂停', '取消', '撤回', '终止', '解除', '撤销'], en: ['repeal', 'suspended', 'scrapped', 'withdrawn', 'terminated', 'lifted', 'cancelled'] },
-  { key: 'effective', zh: ['生效', '落地', '正式施行', '起实施', '起施行', '开征', '正式执行'], en: ['takes effect', 'take effect', 'took effect', 'comes into force', 'came into force', 'enforced', 'in force'] },
+  { key: 'effective', zh: ['生效', '落地', '正式施行', '正式实施', '起实施', '起施行', '开征', '正式执行'], en: ['takes effect', 'take effect', 'took effect', 'comes into force', 'came into force', 'enforced', 'in force'] },
   { key: 'adopted', zh: ['通过', '签署', '批准', '表决', '公布', '发布', '出台', '审议通过'], en: ['passed', 'signed', 'approved', 'enacted', 'cleared', 'voted'] },
   { key: 'proposed', zh: ['提出', '提案', '草案', '酝酿', '计划', '研究制定', '征求意见', '建议'], en: ['propose', 'proposed', 'proposal', 'draft', 'plans', 'weighs', 'mulls'] }
 ];
@@ -1394,6 +1427,12 @@ function stageOfSignal(s, sig) {
 
 // 主体是否出现在标题里（用于给事件线取更贴切的名字）
 function anchorInText(anchor, text) {
+  if (anchor.startsWith('pol:')) {
+    const id = anchor.slice(4);
+    const def = POLICY_NAME_BY_ID[id];
+    const aliases = def ? def.aliases : [id];
+    return aliases.some((a) => (/^[\x00-\x7F]+$/.test(a) ? wordRe(a).test(text) : text.includes(a)));
+  }
   const ent = REL_ENTITIES.find((e) => e.key === anchor);
   if (ent) {
     if (ent.zh.some((w) => text.includes(w))) return true;
@@ -1405,13 +1444,23 @@ function anchorInText(anchor, text) {
   return false;
 }
 
+// 通用模式抽到的公文全名太长（如「关于进一步推动抽水蓄能高质量发展的指导意见」），展示时取「关于…的」中间那段
+function shortPolicyLabel(name) {
+  const m = /^关于(.{2,30}?)的(?:指导|实施|行动)?(?:意见|通知|决定|方案|办法|规定|细则|规划|纲要)$/.exec(name || '');
+  return m ? m[1] : (name || '');
+}
+
 function anchorLabelOf(anchor) {
+  if (anchor.startsWith('pol:')) {
+    const id = anchor.slice(4);
+    return POLICY_NAME_BY_ID[id]?.label || shortPolicyLabel(id);
+  }
   return ENTITY_LABEL[anchor] || COMPANY_BY_ID[anchor]?.label || CHAIN_NODE_BY_ID[anchor]?.label || anchor;
 }
 
 // 一条资讯的主体 / 议题画像：主体优先取标题里出现的，标题没提就退回全部主体
 function threadProfile(sig, title) {
-  const allAnchors = [...sig.entities, ...sig.companies];
+  const allAnchors = [...sig.entities, ...sig.companies, ...(sig.policies || [])];
   const titleAnchors = allAnchors.filter((a) => anchorInText(a, title || ''));
   return {
     anchors: titleAnchors.length ? titleAnchors : allAnchors,
@@ -1429,8 +1478,10 @@ function matchThread(sig, title, thread, dateKey) {
   const sharedAnchors = p.anchors.filter((a) => thread.anchors.includes(a));
   if (!sharedAnchors.length) return null;
   const sharedThemes = p.themes.filter((t) => thread.themes.includes(t));
-  if (!sharedThemes.length) return null;
-  return { score: sharedAnchors.length * 2 + sharedThemes.length, ...p };
+  const sharedPolicies = sharedAnchors.filter((a) => a.startsWith('pol:'));
+  // 同一个具名政策本身就是强关联：即使没有共同的具体议题（如「中国汽车禁令法案」只有贸易议题）也能挂线
+  if (!sharedThemes.length && !sharedPolicies.length) return null;
+  return { score: sharedAnchors.length * 2 + sharedThemes.length + (sharedPolicies.length ? 1 : 0), ...p };
 }
 
 // 事件线后续进展名额：不占每日 16 条（4 领域 × 4）主名额，单独最多追加 4 条，
@@ -1502,10 +1553,13 @@ function buildThreads(days) {
       } else {
         const anchor = anchors[0];
         const theme = themes[0] || null;
-        // 标题里没出现主体时，用短标题给这条线命名（比硬套主体名更贴切）
-        const title = titleAnchors.length
-          ? `${anchorLabelOf(anchor)}${theme ? ` · ${THEME_LABEL[theme] || theme}` : ''}`
-          : (s.shortTitle || anchorLabelOf(anchor));
+        const policyAnchors = anchors.filter((a) => a.startsWith('pol:'));
+        // 命名优先级：具名政策直接用政策名；否则「主体 · 议题」（主体不在标题里且没有具体议题时，用短标题更贴切）
+        const title = policyAnchors.length
+          ? anchorLabelOf(policyAnchors[0])
+          : (titleAnchors.length || theme
+            ? `${anchorLabelOf(anchor)}${theme ? ` · ${THEME_LABEL[theme] || theme}` : ''}`
+            : (s.shortTitle || anchorLabelOf(anchor)));
         threads.push({
           id: `th-${s.id}`,
           title,
@@ -1934,4 +1988,4 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   });
 }
 
-export { buildRelations, extractSignature, buildThreads, detectStage, STAGE_LABEL, THREAD_BROAD_THEMES, THREAD_WINDOW_DAYS, pickFollowUps, matchThread, FOLLOWUP_MAX };
+export { buildRelations, extractSignature, buildThreads, detectStage, STAGE_LABEL, THREAD_BROAD_THEMES, THREAD_WINDOW_DAYS, pickFollowUps, matchThread, FOLLOWUP_MAX, extractPolicyAnchors, extractPolicyNames };
