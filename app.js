@@ -1235,6 +1235,7 @@
             <div class="graph-legend">
               <span>节点越大，权重越高</span>
               <span class="line-legend" aria-label="连线宽度分 3 档：细为强度 1，中为强度 2，粗为强度 3">关联强度 <span class="line-sample s1"></span>1 <span class="line-sample s2"></span>2 <span class="line-sample s3"></span>3</span>
+              <span class="graph-legend-note">连线标签是规则推断的关联机制：3 = 直接传导/攻防，2 = 政策或产业传导、取向对照，1 = 同题延伸；没有可说明的机制就不连边</span>
             </div>
           </div>
         </section>
@@ -1269,7 +1270,7 @@
         <div class="meta-row"><span class="meta-key">原文链接</span>${linkHtml}</div>
       </div>
       <div class="detail-section">
-        <div class="detail-section-head"><h3>直接关联</h3><span>${degreeOf(s.id)} 条 · 标签仅在选中时显示</span></div>
+        <div class="detail-section-head"><h3>直接关联</h3><span>${degreeOf(s.id)} 条 · 规则推断的机制（3 强 / 2 中 / 1 弱）</span></div>
         ${relatedRows(s, 'buttons')}
       </div>
       <div class="detail-section">
@@ -2120,7 +2121,7 @@
             ${s.source?.region ? `<p>来源地区：${esc(s.source.region)}　·　原文语言：${s.source.lang === 'en' ? `英文${s.source.translated ? '（标题与摘要为机器翻译，以原文为准）' : '（未取得机器翻译，保留英文）'}` : '中文'}</p>` : ''}
             <p>发布时间：${esc(formatUTC8(s.publishedAt))} (UTC+8)　·　原文链接：${/^https?:\/\//i.test(url) ? `<a class="meta-val is-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">打开原文 ${ICONS.external}</a>` : esc(url)}</p>
             ${s._sourceParts ? `<p>来源评估：${esc(evidenceSummary(s))}</p>` : ''}
-            <p>${verified ? (state.data?.meta?.autoCollected ? `由每日定时任务于 ${esc(formatUTC8(state.data?.meta?.verifiedAt || state.data?.meta?.snapshot))} (UTC+8) 抓取自来源 RSS；信源充分度按来源属性算分，政策影响、市场敏感度由规则按锚点自动估算，关联与领域热度升降为自动判断。` : `已于 ${esc(formatUTC8(state.data?.meta?.verifiedAt || state.data?.meta?.snapshot))} 核验；信源充分度按来源属性算分，政策影响、市场敏感度按锚点由编辑部评分，关联与领域热度升降为编辑部判断。`) : '上线前请逐条核实标题、数字、来源与链接，再关闭示例数据标记。'}</p>
+            <p>${verified ? (state.data?.meta?.autoCollected ? `由每日定时任务于 ${esc(formatUTC8(state.data?.meta?.verifiedAt || state.data?.meta?.snapshot))} (UTC+8) 抓取自来源 RSS；信源充分度按来源属性算分，政策影响、市场敏感度由规则按锚点自动估算，关联关系与领域热度升降为规则自动推断。` : `已于 ${esc(formatUTC8(state.data?.meta?.verifiedAt || state.data?.meta?.snapshot))} 核验；信源充分度按来源属性算分，政策影响、市场敏感度按锚点由编辑部评分，关联关系与领域热度升降为编辑部判断。`) : '上线前请逐条核实标题、数字、来源与链接，再关闭示例数据标记。'}</p>
           </div>
         </div>
         <div class="drawer-section">

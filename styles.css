@@ -954,6 +954,7 @@ a.source-link:hover { border-color: color-mix(in srgb, var(--dom) 48%, var(--lin
 }
 .graph-legend { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .line-legend { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.graph-legend-note { flex-basis: 100%; font-size: 12px; line-height: 1.5; color: var(--text-3); }
 .line-sample { width: 24px; border-radius: 2px; background: currentColor; display: inline-block; }
 .line-sample.s1 { height: 1px; }
 .line-sample.s2 { height: 2px; }

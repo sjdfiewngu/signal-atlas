@@ -15,7 +15,7 @@
 //   6. 把上一份 signals.json 归档进 history.json，再写入新快照
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -979,79 +979,260 @@ function scoreMarket(text, domain, lang) {
 }
 
 /* ------------------------------------------------------------------ */
-/* 关联生成                                                            */
+/* 关联生成 · 关系引擎 v2                                              */
 /* ------------------------------------------------------------------ */
+// 不再用「命中同一个宽泛关键词就算关联」的做法。先从每条资讯里抽取
+// 主体（entity）/ 动作（action）/ 议题对象（theme），再按可解释的机制判断两条资讯的关系：
+//   · 政策传导：加息→股市估值、财政支持↔AI投资、AI投资→芯片需求、美元紧缩↔本币结算
+//   · 攻防对应：AI网络威胁↔防御投入
+//   · 取向对照：紧缩货币↔扩张财政
+//   · 安全/合规传导：安全监管→技术自主、网络监管↔安全防御、平台合规↔安全监管
+//   · 产业关联：AI产业链↔芯片
+//   · 同一主体 / 同一事件
+//   · 同题延伸（仅在同一个具体议题上重合、且没有更强关系时才用，强度 1）
+// 找不到可说明的机制就不连边——宁可少一条边，也不拿「同领域 / 宏观政策」这类属性凑数。
 
-const TOPICS = [
-  { key: 'ai', label: '智能算力', words: ['人工智能', 'AI', '大模型', '模型', '算力', '芯片', '半导体', 'GPU', '机器人', '具身', '算法', '数据中心', '量子'], wordsEn: ['artificial intelligence', 'AI', 'large language model', 'LLM', 'model', 'models', 'chip', 'chips', 'semiconductor', 'semiconductors', 'GPU', 'nvidia', 'openai', 'anthropic', 'robot', 'robots', 'robotics', 'algorithm', 'data center', 'data centers', 'data centre', 'data centres', 'quantum', 'computing'] },
-  { key: 'trade', label: '贸易往来', words: ['关税', '贸易', '出口', '进口', '跨境', '供应链', '物流', '港口', '自贸', '通关', '反倾销'], wordsEn: ['tariff', 'tariffs', 'trade', 'exports', 'imports', 'export', 'import', 'supply chain', 'supply chains', 'shipping', 'port', 'logistics', 'free trade', 'anti-dumping', 'customs', 'wto'] },
-  { key: 'macro', label: '宏观政策', words: ['央行', '利率', '降息', '加息', '通胀', '汇率', 'GDP', '财政', '税收', '消费', '投资', '融资', '信贷', '贷款', '货币'], wordsEn: ['central bank', 'federal reserve', 'fed', 'ecb', 'bank of japan', 'interest rate', 'interest rates', 'rate cut', 'rate hike', 'inflation', 'GDP', 'fiscal', 'tax', 'taxes', 'consumer', 'consumption', 'investment', 'lending', 'loan', 'loans', 'monetary', 'budget'] },
-  { key: 'energy', label: '能源转型', words: ['能源', '石油', '油价', '天然气', '电力', '光伏', '风电', '储能', '抽水蓄能', '绿色', '碳', '气候', '变暖'], wordsEn: ['energy', 'oil', 'crude', 'gas', 'natural gas', 'power', 'solar', 'wind', 'battery', 'batteries', 'storage', 'renewable', 'renewables', 'green', 'carbon', 'climate', 'warming', 'emissions', 'hydrogen', 'nuclear'] },
-  { key: 'policy', label: '政策协同', words: ['政策', '规划', '法案', '条例', '意见', '办法', '监管', '标准', '改革', '战略', '方案', '国务院', '发改委', '商务部'], wordsEn: ['policy', 'policies', 'regulation', 'regulations', 'regulator', 'bill', 'law', 'laws', 'rule', 'rules', 'standard', 'standards', 'reform', 'strategy', 'plan', 'plans', 'white house', 'congress', 'senate', 'parliament', 'commission', 'ministry', 'government', 'summit', 'treaty'] },
-  { key: 'culture', label: '文化消费', words: ['文化', '电影', '票房', '音乐', '演出', '展览', '博物馆', '文物', '考古', '非遗', '旅游', '文旅', '游戏', '动漫', '剧集', '春晚', '艺术', '文学'], wordsEn: ['culture', 'cultural', 'film', 'films', 'movie', 'movies', 'cinema', 'box office', 'music', 'concert', 'album', 'festival', 'exhibition', 'museum', 'museums', 'heritage', 'archaeology', 'tourism', 'game', 'gaming', 'anime', 'series', 'streaming', 'art', 'arts', 'literature', 'books', 'theatre', 'theater'] },
-  { key: 'apply', label: '技术落地', words: ['发布', '首发', '量产', '上市', '落地', '应用', '突破', '研发', '专利', '试验', '示范'], wordsEn: ['launch', 'launches', 'unveils', 'announces', 'rolls out', 'deploys', 'approves', 'approval', 'breakthrough', 'develops', 'develop', 'patent', 'pilot', 'trial', 'trials', 'commercial'] },
-  { key: 'intl', label: '国际联动', words: ['美国', '欧盟', '日本', '韩国', '欧洲', '东南亚', '非洲', '拉美', '中东', '全球', '海外', '国际', '联合国', '峰会', '合作', '协议'], wordsEn: ['united states', 'US', 'america', 'european union', 'EU', 'japan', 'south korea', 'korea', 'europe', 'southeast asia', 'asean', 'africa', 'latin america', 'middle east', 'global', 'international', 'united nations', 'summit', 'cooperation', 'agreement', 'treaty', 'G20', 'G7', 'brics'] }
+const REL_THEMES = [
+  { key: 'ai', label: 'AI产业', zh: ['人工智能', '大模型', '智能体', '具身智能', 'AI'], en: ['artificial intelligence', 'AI', 'LLM', 'large language model', 'AI models'] },
+  { key: 'chip', label: '芯片', zh: ['芯片', '半导体', '晶圆', '光刻', '国产芯片'], en: ['chip', 'chips', 'semiconductor', 'semiconductors', 'wafer', 'lithography'] },
+  { key: 'compute', label: '算力', zh: ['算力', '数据中心', '云计算', '超算'], en: ['computing power', 'data center', 'data centers', 'data centre', 'cloud computing'] },
+  { key: 'cyber', label: '网络安全', zh: ['网络防御', '网络安全', '网络攻击', '网络威胁', '黑客', '攻防', '网络数据', '网络安全事件', '网络攻防'], en: ['cyber', 'cyberattack', 'cyberattacks', 'cybersecurity', 'hacker', 'hackers', 'online threat', 'network security', 'cyber threat'] },
+  { key: 'grid', label: '电网', zh: ['电网', '输电网', '电力系统', '供电', '变电站'], en: ['power grid', 'grid', 'electricity transmission', 'power supply'] },
+  { key: 'rates', label: '利率', zh: ['加息', '降息', '利率', '货币政策', '联邦基金利率', '国债收益率'], en: ['interest rate', 'interest rates', 'rate hike', 'rate cut', 'federal funds', 'monetary policy', 'yields'] },
+  { key: 'fiscal', label: '财政', zh: ['财政规则', '财政', '预算', '赤字', '借款空间', '公共支出', '国债'], en: ['fiscal', 'budget', 'deficit', 'borrowing', 'public spending', 'austerity'] },
+  { key: 'market', label: '股市', zh: ['股市', '股价', '市值', 'A股', '港股', '美股', '股票', '资本市场', '估值'], en: ['stock market', 'stocks', 'shares', 'equities', 'valuation', 'equity market'] },
+  { key: 'currency', label: '货币结算', zh: ['人民币', '跨境支付', '跨境结算', '结算', '汇率', '去美元化', '本币'], en: ['yuan', 'renminbi', 'RMB', 'cross-border payment', 'cross-border settlement', 'settlement', 'currency', 'de-dollarization'] },
+  { key: 'crypto', label: '加密资产', zh: ['比特币', '加密货币', '稳定币', '数字资产'], en: ['bitcoin', 'crypto', 'cryptocurrency', 'stablecoin'] },
+  { key: 'vc', label: '风险投资', zh: ['风险投资', '风投', '创业', '初创', '独角兽', '融资'], en: ['venture capital', 'venture', 'startup', 'startups', 'funding round'] },
+  { key: 'trade', label: '贸易', zh: ['关税', '出口', '进口', '贸易', '供应链', '反倾销'], en: ['tariff', 'tariffs', 'trade', 'exports', 'imports', 'supply chain'] },
+  { key: 'ev', label: '电动车', zh: ['电动车', '新能源车', '电池', '充电桩'], en: ['electric vehicle', 'EV', 'EVs', 'battery', 'batteries'] },
+  { key: 'satellite', label: '航天', zh: ['卫星', '火箭', '航天', '星链'], en: ['satellite', 'satellites', 'rocket', 'spacex', 'starlink'] },
+  { key: 'robot', label: '机器人', zh: ['机器人', '人形机器人'], en: ['robot', 'robots', 'robotics', 'humanoid'] },
+  { key: 'energy', label: '能源', zh: ['石油', '原油', '油价', '天然气', '能源'], en: ['oil', 'crude', 'natural gas', 'energy'] },
+  { key: 'climate', label: '气候', zh: ['气候', '碳排', '碳中和', '变暖'], en: ['climate', 'emissions', 'carbon', 'warming'] },
+  { key: 'film', label: '电影', zh: ['电影', '影片', '票房', '院线'], en: ['film', 'films', 'movie', 'movies', 'box office', 'cinema'] },
+  { key: 'streaming', label: '流媒体', zh: ['流媒体', 'Netflix', '剧集'], en: ['streaming', 'Netflix', 'streaming platform'] },
+  { key: 'sports', label: '赛事转播', zh: ['NFL', '比赛', '球队', '联赛', '赛事', '收视'], en: ['NFL', 'league', 'match', 'viewers', 'viewership', 'audience'] },
+  { key: 'gaming', label: '游戏', zh: ['游戏', 'Steam', '主机'], en: ['video game', 'video games', 'gaming', 'gamer', 'Steam'] },
+  { key: 'awards', label: '年度盘点', zh: ['年度最佳', '颁个奖', '年度盘点', '年度榜单', '颁奖'], en: ['best of', 'awards', 'year-end list'] },
+  { key: 'social', label: '社交平台', zh: ['社交媒体', '社交平台', '青少年', '上瘾', 'Snapchat'], en: ['social media', 'social platform', 'teens', 'teenagers', 'Snapchat'] },
+  { key: 'security', label: '国家安全', zh: ['反间谍', '国家安全', '间谍', '安全审查', '国家秘密'], en: ['national security', 'counter-espionage', 'espionage', 'security review'] },
+  { key: 'education', label: '教育', zh: ['教育', '高校', '大学', '学生'], en: ['education', 'university', 'universities', 'students', 'school'] },
+  { key: 'health', label: '医疗健康', zh: ['医疗', '健康', '疾病', '医药', '医院'], en: ['health', 'healthcare', 'medicine', 'disease', 'hospital'] },
+  { key: 'museum', label: '文博', zh: ['博物馆', '文物', '考古', '非遗', '遗产'], en: ['museum', 'museums', 'heritage', 'archaeology', 'relics'] }
+];
+const THEME_LABEL = Object.fromEntries(REL_THEMES.map((t) => [t.key, t.label]));
+
+const REL_ACTIONS = [
+  { key: 'hike', zh: ['加息', '上调利率', '提高利率', '收紧货币', '鹰派'], en: ['rate hike', 'raise rates', 'raising rates', 'higher rates', 'hike rates', 'hawkish', 'tightening'] },
+  { key: 'cut', zh: ['降息', '下调利率', '降低利率', '宽松货币', '鸽派'], en: ['rate cut', 'cut rates', 'lower rates', 'dovish', 'easing'] },
+  { key: 'fiscal_expand', zh: ['放松财政', '扩张财政', '扩大支出', '增加借款', '增加支出', '财政刺激', '扩大财政'], en: ['loosen fiscal', 'fiscal loosening', 'loosen its fiscal', 'boost spending', 'increase spending', 'expansionary'] },
+  { key: 'fiscal_tighten', zh: ['财政紧缩', '削减支出', '紧缩财政'], en: ['austerity', 'spending cuts', 'fiscal tightening'] },
+  { key: 'invest', zh: ['投资', '资金支持', '拨款', '资本开支', '建设资金', '资金', '融资', '注资'], en: ['invest', 'investment', 'investments', 'funding', 'capital spending', 'capex', 'financing'] },
+  { key: 'regulate', zh: ['监管', '条例', '法规', '立法', '法案', '新规', '规定', '审查', '合规', '实施办法'], en: ['regulation', 'regulations', 'regulatory', 'regulator', 'legislation', 'oversight', 'compliance', 'mandate'] },
+  { key: 'restrict', zh: ['限制', '禁令', '出口管制', '禁止', '管制', '封锁'], en: ['restrict', 'restrictions', 'ban', 'bans', 'export control', 'curb', 'curbs', 'blacklist'] },
+  { key: 'support', zh: ['补贴', '扶持', '优惠政策', '政策支持', '资金支持'], en: ['subsidy', 'subsidies', 'incentive', 'incentives'] },
+  { key: 'cyber_defend', zh: ['网络防御', '攻防演练', '防御能力', '防护', '安全防御', '网络攻防'], en: ['cyber defense', 'cyber defence', 'defend', 'defense', 'protection'] },
+  { key: 'cyber_threat', zh: ['网络威胁', '网络攻击', '威胁', '黑客攻击', '攻击'], en: ['threat', 'threats', 'cyberattack', 'cyberattacks', 'attack', 'attacks', 'hackers'] },
+  { key: 'settle', zh: ['和解', '赔偿', '罚款', '处罚', '达成和解'], en: ['settle', 'settlement', 'fine', 'penalty', 'lawsuit'] },
+  { key: 'localize', zh: ['国产替代', '国产适配', '适配', '自主可控', '国产化', '国产芯片'], en: ['localization', 'self-reliance', 'domestic chips', 'domestic chip', 'substitute'] },
+  { key: 'launch', zh: ['发布', '推出', '启动', '上线', '首发'], en: ['launch', 'unveils', 'unveiled', 'rolls out', 'release'] },
+  { key: 'grow', zh: ['增长', '上涨', '上升', '创下', '创新高', '突破', '销量超'], en: ['growth', 'rise', 'rose', 'surge', 'record', 'expand'] },
+  { key: 'decline', zh: ['下滑', '下降', '收缩', '低迷', '消退', '承压', '艰难'], en: ['slump', 'decline', 'slowdown', 'fall', 'fell', 'pressure', 'struggles'] },
+  { key: 'year_review', zh: ['年度最佳', '年度盘点', '年度榜单', '颁个奖', '盘点', '收官'], en: ['best of', 'of the year', 'year-end', 'annual'] }
 ];
 
-const DOMAIN_FALLBACK_LABEL = { politics: '政策关联', economy: '市场联动', tech: '技术演进', culture: '内容生态' };
+const REL_ENTITIES = [
+  { key: 'fed', label: '美联储', zh: ['美联储', '联邦储备委员会'], en: ['Fed', 'Federal Reserve'] },
+  { key: 'ecb', label: '欧洲央行', zh: ['欧洲央行'], en: ['ECB', 'European Central Bank'] },
+  { key: 'boj', label: '日本央行', zh: ['日本央行'], en: ['BOJ', 'Bank of Japan'] },
+  { key: 'boe', label: '英国央行', zh: ['英国央行'], en: ['BOE', 'Bank of England'] },
+  { key: 'hkma', label: '香港金管局', zh: ['香港金管局', '金管局'], en: ['HKMA'] },
+  { key: 'cips', label: '人民币跨境支付系统', zh: ['人民币跨境支付系统', 'CIPS'], en: ['CIPS'] },
+  { key: 'snap', label: 'Snap', zh: ['Snap', 'Snapchat'], en: ['Snap', 'Snapchat'] },
+  { key: 'netflix', label: 'Netflix', zh: ['Netflix'], en: ['Netflix'] },
+  { key: 'nvidia', label: '英伟达', zh: ['英伟达'], en: ['Nvidia'] },
+  { key: 'openai', label: 'OpenAI', zh: ['OpenAI'], en: ['OpenAI'] },
+  { key: 'anthropic', label: 'Anthropic', zh: ['Anthropic'], en: ['Anthropic'] },
+  { key: 'spacex', label: 'SpaceX', zh: ['SpaceX'], en: ['SpaceX'] },
+  { key: 'tesla', label: '特斯拉', zh: ['特斯拉'], en: ['Tesla'] },
+  { key: 'apple', label: '苹果', zh: ['苹果公司'], en: ['Apple'] },
+  { key: 'google', label: '谷歌', zh: ['谷歌'], en: ['Google', 'Alphabet'] },
+  { key: 'microsoft', label: '微软', zh: ['微软'], en: ['Microsoft'] },
+  { key: 'amazon', label: '亚马逊', zh: ['亚马逊'], en: ['Amazon'] },
+  { key: 'huawei', label: '华为', zh: ['华为'], en: ['Huawei'] },
+  { key: 'tsmc', label: '台积电', zh: ['台积电'], en: ['TSMC'] },
+  { key: 'byd', label: '比亚迪', zh: ['比亚迪'], en: ['BYD'] },
+  { key: 'zhipu', label: '智谱', zh: ['智谱'], en: ['Zhipu'] },
+  { key: 'trump', label: '特朗普', zh: ['特朗普'], en: ['Trump'] },
+  { key: 'musk', label: '马斯克', zh: ['马斯克'], en: ['Musk'] },
+  { key: 'imf', label: 'IMF', zh: ['国际货币基金组织'], en: ['IMF'] }
+];
+const ENTITY_LABEL = Object.fromEntries(REL_ENTITIES.map((e) => [e.key, e.label]));
+
+function aliasHit(textZh, textEn, def) {
+  if (def.zh.some((w) => textZh.includes(w))) return true;
+  if (textEn && def.en.some((w) => (isAcronym(w) ? wordRe(w).test(textEn) : wordRe(w).test(textEn)))) return true;
+  return false;
+}
+
+function extractSignature(s) {
+  const textZh = `${s.title || ''} ${s.summary || ''}`;
+  const textEn = s.source?.lang === 'en' ? `${s.source.articleTitle || ''} ${s.source.originalSummary || ''}` : '';
+  const sig = { themes: new Set(), actions: new Set(), entities: new Set() };
+  for (const t of REL_THEMES) if (aliasHit(textZh, textEn, t)) sig.themes.add(t.key);
+  for (const a of REL_ACTIONS) if (aliasHit(textZh, textEn, a)) sig.actions.add(a.key);
+  for (const e of REL_ENTITIES) if (aliasHit(textZh, textEn, e)) sig.entities.add(e.key);
+  // AI 与资金动作是否在同一小句内相邻出现（避免「投资协议……人工智能」这类隔了半句的误判）
+  const aiNearFund = /(人工智能|大模型|AI)(?:[^，。；,.;]{0,8})(投资|资金|拨款|融资|资本开支|建设资金|补贴|注资)|(投资|资金|拨款|融资|资本开支|建设资金|补贴|注资)(?:[^，。；,.;]{0,8})(人工智能|大模型|AI)/;
+  const aiNearFundEn = /\b(AI|artificial intelligence)\b[^.;]{0,40}\b(invest|invests|invested|investing|investment|investments|funding|capital spending|capex|financing|subsidy|subsidies)\b|\b(invest|invests|invested|investing|investment|investments|funding|capital spending|capex|financing|subsidy|subsidies)\b[^.;]{0,40}\b(AI|artificial intelligence)\b/i;
+  sig.aiFund = aiNearFund.test(textZh) || (!!textEn && aiNearFundEn.test(textEn));
+  return sig;
+}
+
+// 判断两条资讯之间最强的可解释机制；返回 null 表示没有可说明的关联，不连边。
+function relate(a, b) {
+  const A = a.sig, B = b.sig;
+  const has = (S, k, v) => S[k].has(v);
+  const either = (k, v) => has(A, k, v) || has(B, k, v);
+  const both = (k, v) => has(A, k, v) && has(B, k, v);
+  const shared = (k) => [...A[k]].filter((x) => B[k].has(x));
+  const sharedEntities = shared('entities');
+  const sharedThemes = shared('themes');
+  const sharedActions = shared('actions');
+  // AI 资金投入：AI 与投资/资金/拨款在同一小句相邻出现
+  const fundingAI = (S) => S.aiFund;
+  // 「AI 产业侧」：既谈 AI，又涉及 AI 投资/市场/芯片/算力/创投/落地，用来把纯监管、纯安全类 AI 新闻排除在产业传导之外
+  const aiEconomy = (S) => has(S, 'themes', 'ai') && (S.aiFund || has(S, 'actions', 'localize') || has(S, 'actions', 'launch') || has(S, 'themes', 'market') || has(S, 'themes', 'chip') || has(S, 'themes', 'compute') || has(S, 'themes', 'vc'));
+  const aiRegulateSecurity = (S) => has(S, 'actions', 'regulate') && has(S, 'themes', 'security');
+  const localizeSide = (S) => has(S, 'actions', 'localize') || has(S, 'themes', 'chip');
+
+  // 1) 同一事件：同一主体 + 同一动作 + 同一具体议题
+  if (sharedEntities.length && sharedActions.length && sharedThemes.length) {
+    return { label: '同一事件', strength: 3 };
+  }
+  // 2) 攻防对应：一方的网络威胁 ↔ 另一方的防御投入
+  if ((has(A, 'actions', 'cyber_defend') && has(B, 'actions', 'cyber_threat')) || (has(B, 'actions', 'cyber_defend') && has(A, 'actions', 'cyber_threat'))) {
+    return { label: 'AI威胁↔防御投入', strength: 3 };
+  }
+  // 3) 政策取向对照：货币紧缩 ↔ 财政扩张（一个收紧利率、一个扩大借款，共同影响融资成本与财政空间）
+  if ((has(A, 'actions', 'hike') && has(B, 'actions', 'fiscal_expand')) || (has(B, 'actions', 'hike') && has(A, 'actions', 'fiscal_expand'))) {
+    return { label: '紧缩货币↔扩张财政', strength: 2 };
+  }
+  // 4) 利率 → 股市估值
+  if ((has(A, 'actions', 'hike') && has(B, 'themes', 'market')) || (has(B, 'actions', 'hike') && has(A, 'themes', 'market'))) {
+    return { label: '利率↑→股市估值', strength: 3 };
+  }
+  if ((has(A, 'actions', 'cut') && has(B, 'themes', 'market')) || (has(B, 'actions', 'cut') && has(A, 'themes', 'market'))) {
+    return { label: '利率↓→股市估值', strength: 3 };
+  }
+  if ((has(A, 'themes', 'rates') && has(B, 'themes', 'market')) || (has(B, 'themes', 'rates') && has(A, 'themes', 'market'))) {
+    return { label: '利率→股市估值', strength: 2 };
+  }
+  // 5) 美元紧缩 ↔ 本币跨境结算（利率高企下的货币多元化/去美元化潜在关联，弱）
+  if ((has(A, 'actions', 'hike') && has(B, 'themes', 'currency')) || (has(B, 'actions', 'hike') && has(A, 'themes', 'currency'))) {
+    return { label: '美元紧缩↔本币结算', strength: 1 };
+  }
+  // 6) AI 资金投入 → 芯片 / 算力 / 股市 / AI 产业
+  if ((fundingAI(A) && has(B, 'themes', 'chip')) || (fundingAI(B) && has(A, 'themes', 'chip'))) {
+    return { label: 'AI投资→芯片需求', strength: 3 };
+  }
+  if ((fundingAI(A) && has(B, 'themes', 'compute')) || (fundingAI(B) && has(A, 'themes', 'compute'))) {
+    return { label: 'AI投资→算力需求', strength: 3 };
+  }
+  if ((has(A, 'actions', 'fiscal_expand') && has(A, 'themes', 'ai') && aiEconomy(B)) || (has(B, 'actions', 'fiscal_expand') && has(B, 'themes', 'ai') && aiEconomy(A))) {
+    return { label: '财政支持↔AI投资', strength: 3 };
+  }
+  if ((fundingAI(A) && has(B, 'themes', 'market')) || (fundingAI(B) && has(A, 'themes', 'market'))) {
+    return { label: 'AI资本开支↔市场预期', strength: 2 };
+  }
+  if (fundingAI(A) && fundingAI(B)) {
+    return { label: 'AI投资共振', strength: 1 };
+  }
+  // 7) 产业链：AI 产业侧 ↔ 芯片
+  if ((aiEconomy(A) && has(B, 'themes', 'chip')) || (aiEconomy(B) && has(A, 'themes', 'chip'))) {
+    return { label: 'AI产业链↔芯片', strength: 2 };
+  }
+  // 8) 技术管制 → 国产替代
+  if ((has(A, 'actions', 'restrict') && localizeSide(B)) || (has(B, 'actions', 'restrict') && localizeSide(A))) {
+    return { label: '技术管制→国产替代', strength: 3 };
+  }
+  // 9) 国家安全监管 → 技术自主
+  if ((aiRegulateSecurity(A) && localizeSide(B)) || (aiRegulateSecurity(B) && localizeSide(A))) {
+    return { label: '安全监管→技术自主', strength: 2 };
+  }
+  // 10) 网络/数据监管 ↔ 安全防御
+  if ((has(A, 'actions', 'regulate') && has(A, 'themes', 'cyber') && has(B, 'themes', 'cyber') && has(B, 'actions', 'cyber_defend'))
+    || (has(B, 'actions', 'regulate') && has(B, 'themes', 'cyber') && has(A, 'themes', 'cyber') && has(A, 'actions', 'cyber_defend'))) {
+    return { label: '网络监管↔安全防御', strength: 2 };
+  }
+  // 11) 平台合规 ↔ 数据/安全监管
+  if ((has(A, 'actions', 'settle') && has(A, 'themes', 'social') && has(B, 'actions', 'regulate') && (has(B, 'themes', 'security') || has(B, 'themes', 'cyber')))
+    || (has(B, 'actions', 'settle') && has(B, 'themes', 'social') && has(A, 'actions', 'regulate') && (has(A, 'themes', 'security') || has(A, 'themes', 'cyber')))) {
+    return { label: '平台合规↔安全监管', strength: 1 };
+  }
+  // 12) 同题·网络安全（都涉及网络威胁/防御，但不成攻防对应）
+  if (both('themes', 'cyber')) {
+    return { label: '同题·网络安全', strength: 1 };
+  }
+  // 13) 同一主体（同一家央行/公司/机构）
+  if (sharedEntities.length) {
+    return { label: `同一主体·${ENTITY_LABEL[sharedEntities[0]] || ''}`, strength: 2 };
+  }
+  // 14) 同题·风险投资
+  if (both('themes', 'vc')) {
+    return { label: '同题·风险投资', strength: 1 };
+  }
+  // 15) 年度盘点 ↔ 具体内容品类
+  if ((has(A, 'themes', 'awards') && (has(B, 'themes', 'film') || has(B, 'themes', 'gaming') || has(B, 'themes', 'streaming')))
+    || (has(B, 'themes', 'awards') && (has(A, 'themes', 'film') || has(A, 'themes', 'gaming') || has(A, 'themes', 'streaming')))) {
+    return { label: '同题·年度作品', strength: 1 };
+  }
+  // 16) 财政与利率
+  if ((has(A, 'themes', 'fiscal') && has(B, 'themes', 'rates')) || (has(B, 'themes', 'fiscal') && has(A, 'themes', 'rates'))) {
+    return { label: '财政↔利率', strength: 2 };
+  }
+  return null;
+}
 
 function buildRelations(signals) {
-  const topics = signals.map((s) => {
-    const text = `${s.title} ${s.summary}`;
-    const enText = s.source?.lang === 'en' ? `${s.source?.articleTitle || ''} ${s.source?.originalSummary || ''}` : '';
-    const set = new Set();
-    for (const topic of TOPICS) {
-      const zhHit = topic.words.some((w) => text.includes(w));
-      const enHit = enText ? topic.wordsEn.some((w) => reFor(w).test(enText)) : false;
-      if (zhHit || enHit) set.add(topic.key);
-    }
-    return set;
-  });
-  const pairInfo = (i, j) => {
-    const shared = [...topics[i]].filter((k) => topics[j].has(k));
-    let score = shared.length * 2 + (signals[i].domain === signals[j].domain ? 1 : 0);
-    let label = null;
-    let strength = 1;
-    if (shared.length) {
-      label = (TOPICS.find((t) => t.key === shared[0]) || {}).label || '议题关联';
-      strength = shared.length >= 2 ? 3 : 2;
-    } else if (signals[i].domain === signals[j].domain) {
-      label = DOMAIN_FALLBACK_LABEL[signals[i].domain] || '议题关联';
-    }
-    return { shared, score, label, strength };
-  };
-  const degree = new Array(signals.length).fill(0);
+  const nodes = signals.map((s) => ({ sig: extractSignature(s) }));
+  const MAX_DEG = 5;
+  const degree = new Array(nodes.length).fill(0);
   const edges = [];
-  const has = (i, j) => edges.some((e) => (e.i === i && e.j === j) || (e.i === j && e.j === i));
-  const add = (i, j, info) => {
-    edges.push({ i, j, label: info.label, strength: info.strength });
-    degree[i] += 1; degree[j] += 1;
-  };
   const pairs = [];
-  for (let i = 0; i < signals.length; i += 1) {
-    for (let j = i + 1; j < signals.length; j += 1) pairs.push({ i, j, info: pairInfo(i, j) });
-  }
-  pairs.sort((a, b) => b.info.score - a.info.score || a.i - b.i || a.j - b.j);
-  // 第一轮：优先连接有共同议题的节点，单节点度数不超过 4
-  for (const p of pairs) {
-    if (!p.info.shared.length) continue;
-    if (degree[p.i] >= 4 || degree[p.j] >= 4) continue;
-    if (has(p.i, p.j)) continue;
-    add(p.i, p.j, p.info);
-  }
-  // 第二轮：让度数不足 2 的节点至少连上同领域或最相近的节点
-  for (let pass = 0; pass < 2; pass += 1) {
-    for (let i = 0; i < signals.length; i += 1) {
-      if (degree[i] >= 2) continue;
-      const candidates = signals
-        .map((_, j) => ({ j, info: j === i ? null : pairInfo(i, j) }))
-        .filter((x) => x.j !== i && !has(i, x.j) && degree[x.j] < 5)
-        .sort((a, b) => b.info.score - a.info.score || a.j - b.j);
-      if (!candidates.length) continue;
-      add(i, candidates[0].j, candidates[0].info);
+  for (let i = 0; i < nodes.length; i += 1) {
+    for (let j = i + 1; j < nodes.length; j += 1) {
+      const rel = relate(nodes[i], nodes[j]);
+      if (!rel) continue;
+      const sharedThemes = [...nodes[i].sig.themes].filter((t) => nodes[j].sig.themes.has(t)).length;
+      const score = rel.strength * 10000 + sharedThemes * 100 + (signals[i].weight + signals[j].weight);
+      pairs.push({ i, j, label: rel.label, strength: rel.strength, score });
     }
   }
-  // 转成双向 related 列表
+  pairs.sort((a, b) => b.score - a.score || a.i - b.i || a.j - b.j);
+  for (const p of pairs) {
+    if (degree[p.i] >= MAX_DEG || degree[p.j] >= MAX_DEG) continue;
+    edges.push(p);
+    degree[p.i] += 1;
+    degree[p.j] += 1;
+  }
+  // 没有连上任何边的节点：只在「同一具体议题」上做一次弱连接（强度 1），不硬凑
+  for (let i = 0; i < nodes.length; i += 1) {
+    if (degree[i] > 0) continue;
+    let best = null;
+    for (let j = 0; j < nodes.length; j += 1) {
+      if (j === i || degree[j] >= MAX_DEG) continue;
+      const shared = [...nodes[i].sig.themes].filter((t) => nodes[j].sig.themes.has(t));
+      if (!shared.length) continue;
+      const sc = shared.length * 1000 + (signals[i].weight + signals[j].weight);
+      if (!best || sc > best.sc) best = { j, sc, theme: shared[0] };
+    }
+    if (!best) continue;
+    edges.push({ i, j: best.j, label: `同题·${THEME_LABEL[best.theme]}`, strength: 1 });
+    degree[i] += 1;
+    degree[best.j] += 1;
+  }
   const related = signals.map(() => []);
   edges.forEach((e) => {
     related[e.i].push({ id: signals[e.j].id, strength: e.strength, label: e.label });
@@ -1403,7 +1584,11 @@ async function main() {
   console.log(`\n已写入 signals.json（${today.dateKey}）与 history.json（归档 ${history.days.length} 天）`);
 }
 
-main().catch((err) => {
-  console.error('\n抓取失败：' + (err && err.stack ? err.stack : err));
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((err) => {
+    console.error('\n抓取失败：' + (err && err.stack ? err.stack : err));
+    process.exit(1);
+  });
+}
+
+export { buildRelations, extractSignature };
