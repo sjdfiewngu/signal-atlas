@@ -1,11 +1,11 @@
 {
   "meta": {
-    "updatedAt": "2026-12-31T07:49:55Z",
+    "updatedAt": "2026-12-31T15:50:34+08:00",
     "windowDays": 30,
     "note": "事件线由 scripts/crawl.mjs 依据「同一主体（机构/公司）+ 同一具体议题」在 30 天内自动归并；只记录首次/最近出现、覆盖天数、证据条数与阶段标签（仅原文出现明确字眼时标注），不做因果推断，也不代表已证实的影响。",
-    "threads": 11,
+    "threads": 10,
     "multiItemThreads": 1,
-    "items": 12
+    "items": 11
   },
   "threads": [
     {
@@ -35,36 +35,7 @@
       ]
     },
     {
-      "id": "th-20261231-economy-4",
-      "title": "特朗普 · AI产业",
-      "anchors": [
-        "trump"
-      ],
-      "themes": [
-        "ai",
-        "chip"
-      ],
-      "stage": "ongoing",
-      "stageLabel": "持续跟踪",
-      "firstSeen": "2026-12-31",
-      "lastSeen": "2026-12-31",
-      "coverageDays": 1,
-      "evidenceCount": 1,
-      "items": [
-        {
-          "date": "2026-12-31",
-          "signalId": "20261231-economy-4",
-          "shortTitle": "特朗普人工智能",
-          "title": "特朗普的新人工智能芯片法案引发中国的愤怒——北京为何考虑限制稀土出口：我们所知道的信息",
-          "domain": "economy",
-          "weight": 65,
-          "stage": "ongoing",
-          "stageLabel": "持续跟踪"
-        }
-      ]
-    },
-    {
-      "id": "th-20261231-culture-4",
+      "id": "th-20261231-culture-3",
       "title": "Netflix · 流媒体",
       "anchors": [
         "netflix"
@@ -82,7 +53,7 @@
       "items": [
         {
           "date": "2026-12-31",
-          "signalId": "20261231-culture-4",
+          "signalId": "20261231-culture-3",
           "shortTitle": "Netflix",
           "title": "Netflix 播出的圣诞节比尔斯队对野马队比赛创下 3600 万美国观众的收视纪录",
           "domain": "culture",

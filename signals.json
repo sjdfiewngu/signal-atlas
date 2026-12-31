@@ -2,46 +2,42 @@
   "meta": {
     "brand": "SIGNAL ATLAS",
     "title": "全球战略资讯地图",
-    "snapshot": "2026-12-31T14:55:12+08:00",
-    "snapshotLabel": "快照 14:55 (UTC+8)",
+    "snapshot": "2026-12-31T15:50:34+08:00",
+    "snapshotLabel": "快照 15:50 (UTC+8)",
     "nextUpdate": "2027-01-01T08:17:00+08:00",
     "cadenceHours": 24,
     "updateWindowLabel": "每日 08:17 (UTC+8)",
-    "scheduleNote": "每日 08:17 (UTC+8) 自动抓取（09:17 / 10:32 补跑）· 最近运行 2026-12-31 14:55",
+    "scheduleNote": "每日 08:17 (UTC+8) 自动抓取（09:17 / 10:32 补跑）· 最近运行 2026-12-31 15:50",
     "previousSnapshotLabel": "上一快照 2026-12-30 15:58 (UTC+8)",
     "isSampleData": false,
     "verified": true,
-    "verifiedAt": "2026-12-31T14:55:12+08:00",
+    "verifiedAt": "2026-12-31T15:50:34+08:00",
     "autoCollected": true,
     "collectionMode": "rss",
     "sourceFeeds": [
       "中国新闻网",
-      "IT之家",
+      "South China Morning Post",
       "Bloomberg",
       "法国国际广播电台",
       "德国之声",
-      "Mint",
+      "IT之家",
       "虎嗅",
-      "South China Morning Post",
-      "The Information",
       "机核",
       "少数派",
-      "Variety"
+      "Variety",
+      "TIME"
     ],
-    "sourceCount": 12,
+    "sourceCount": 11,
     "sourceRegions": [
       "中国大陆",
+      "中国香港",
       "美国",
       "法国",
-      "德国",
-      "印度",
-      "中国香港"
+      "德国"
     ],
     "translatedCount": 7,
-    "failedFeeds": [
-      "Euronews"
-    ],
-    "dataNote": "本轮 16 条由 GitHub Actions 每日 08:17 (UTC+8) 起从 12 家媒体（中国大陆、美国、法国、德国、印度等 6 个地区）的 RSS 自动抓取；其中 7 条英文来源的标题与摘要是机器翻译，原文标题、原文摘要与链接可在详情中核对；权重、关联与领域热度按既定锚点与规则自动估算，未逐条人工复核，不构成投资建议。",
+    "failedFeeds": [],
+    "dataNote": "本轮 16 条由 GitHub Actions 每日 08:17 (UTC+8) 起从 11 家媒体（中国大陆、中国香港、美国、法国、德国）的 RSS 自动抓取；其中 7 条英文来源的标题与摘要是机器翻译，原文标题、原文摘要与链接可在详情中核对；权重、关联与领域热度按既定锚点与规则自动估算，未逐条人工复核，不构成投资建议。",
     "scoring": {
       "formula": "权重 = 信源充分度(/40) + 政策影响(/35) + 市场敏感度(/25)，满分 100",
       "note": "信源充分度由 source.evidence 按规则算出；政策影响与市场敏感度由抓取脚本按关键词规则自动估算（锚点不变），均为编辑部口径下的自动判断，不是来源网站的事实。",
@@ -337,11 +333,6 @@
       ],
       "related": [
         {
-          "id": "20261231-economy-4",
-          "strength": 3,
-          "label": "技术管制→国产替代"
-        },
-        {
           "id": "20261231-tech-3",
           "strength": 3,
           "label": "技术管制→国产替代"
@@ -355,38 +346,50 @@
           "id": "20261231-politics-4",
           "strength": 2,
           "label": "安全监管→技术自主"
+        },
+        {
+          "id": "20261231-tech-1",
+          "strength": 2,
+          "label": "AI产业链↔芯片"
+        },
+        {
+          "id": "20261231-tech-4",
+          "strength": 1,
+          "label": "同题·AI产业"
         }
       ]
     },
     {
-      "id": "20261231-tech-1",
-      "domain": "tech",
-      "title": "高速电子收费车道配套新标准发布：细分 ETC 与混合车道，明年 6 月 1 日起实施",
-      "shortTitle": "标准发布",
-      "summary": "市场监管总局（国家标准委）今日公布，《电子收费车道配套设施技术要求》国家标准（GB/T 28968—2026）将自 2027 年 6 月 1 日 起实施。",
-      "weight": 69,
+      "id": "20261231-economy-4",
+      "domain": "economy",
+      "title": "“新的视角”：加密资产报告规则在香港生效",
+      "shortTitle": "加密资产报告规则",
+      "summary": "随着全球监管机构采取行动以加强数字资产的透明度，一项新的税务申报框架将于周五在香港生效，该框架将使监管机构能够更清楚地了解加密货币交易情况。",
+      "weight": 70,
       "previousWeight": 68,
-      "time": "11:02",
-      "publishedAt": "2026-12-31T11:02:03+08:00",
+      "time": "15:00",
+      "publishedAt": "2026-12-31T15:00:37+08:00",
       "location": {
-        "name": "北京",
+        "name": "香港",
         "region": "东亚",
-        "lat": 39.9042,
-        "lon": 116.4074,
-        "labelSide": "left"
+        "lat": 22.3193,
+        "lon": 114.1694,
+        "labelSide": "bottom"
       },
       "source": {
-        "name": "IT之家",
-        "region": "中国大陆",
-        "lang": "zh",
-        "url": "https://www.ithome.com/1/050/156.htm",
+        "name": "South China Morning Post",
+        "region": "中国香港",
+        "lang": "en",
+        "url": "https://www.scmp.com/business/cryptocurrency/article/3379878/new-set-eyes-crypto-asset-reporting-rules-take-effect-hong-kong",
         "verified": true,
-        "articleTitle": "高速电子收费车道配套新标准发布：细分 ETC 与混合车道，明年 6 月 1 日起实施",
+        "articleTitle": "‘A new set of eyes’: crypto-asset reporting rules to take effect in Hong Kong",
+        "originalSummary": "A new tax reporting framework taking effect in Hong Kong on Friday is set to give authorities greater visibility into cryptocurrency transactions, as global regulators move to strengthen transparency in digital assets.",
+        "translated": true,
         "evidence": {
           "tier": "original",
           "material": "secondary",
           "granularity": "detailed",
-          "basis": "IT之家 RSS 自动抓取（2026-12-31 11:02 发布），摘要取自 RSS 描述。"
+          "basis": "SCMP·Economy RSS 自动抓取（2026-12-31 15:00 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
         }
       },
       "weightBreakdown": [
@@ -405,7 +408,7 @@
         {
           "key": "market",
           "label": "市场敏感度",
-          "score": 14,
+          "score": 15,
           "max": 25
         }
       ],
@@ -418,7 +421,7 @@
       "shortTitle": "加拿大关税",
       "summary": "继11月旨在促进两国贸易的协议之后，中国将对部分加拿大农产品进口的关税减免措施再延长两年。",
       "weight": 69,
-      "previousWeight": 68,
+      "previousWeight": 67,
       "time": "12:52",
       "publishedAt": "2026-12-31T12:52:25+08:00",
       "location": {
@@ -524,19 +527,14 @@
           "label": "安全监管→技术自主"
         },
         {
-          "id": "20261231-economy-4",
-          "strength": 2,
-          "label": "安全监管→技术自主"
-        },
-        {
           "id": "20261231-tech-3",
           "strength": 2,
           "label": "安全监管→技术自主"
         },
         {
-          "id": "20261231-tech-4",
+          "id": "20261231-culture-4",
           "strength": 1,
-          "label": "同题·AI安全"
+          "label": "同题·AI产业"
         }
       ]
     },
@@ -547,7 +545,7 @@
       "shortTitle": "美报告中国军售或",
       "summary": "五角大楼最新中国军力报告预测，中国在全球武器出口市场所占的份额可能超过俄罗斯。报告也关注中国在海外的商业港口、智慧城市项目以及吸引外国科技人才的举措。",
       "weight": 68,
-      "previousWeight": 67,
+      "previousWeight": 66,
       "time": "20:22",
       "publishedAt": "2026-12-30T20:22:00+08:00",
       "location": {
@@ -598,7 +596,7 @@
       "domain": "politics",
       "title": "特朗普签署中国汽车禁令法案，给贸易关系带来新的风险",
       "shortTitle": "特朗普汽车",
-      "summary": "唐纳德·特朗普总统签署了一项法案，禁止中国汽车进入美国市场，即使在两大经济超级大国同意将贸易休战延长六个月之后，仍对与中国的经济关系施加了新的压力。",
+      "summary": "唐纳德·特朗普总统签署了一项法案，禁止中国汽车进入美国市场，即使在两大经济超级大国同意将贸易休战期延长六个月之后，仍对与中国的经济关系施加了新的压力。",
       "weight": 66,
       "previousWeight": 60,
       "time": "12:01",
@@ -653,11 +651,6 @@
           "label": "技术管制→国产替代"
         },
         {
-          "id": "20261231-economy-4",
-          "strength": 3,
-          "label": "技术管制→国产替代"
-        },
-        {
           "id": "20261231-tech-3",
           "strength": 3,
           "label": "技术管制→国产替代"
@@ -665,15 +658,15 @@
       ]
     },
     {
-      "id": "20261231-economy-4",
-      "domain": "economy",
-      "title": "特朗普的新人工智能芯片法案引发中国的愤怒——北京为何考虑限制稀土出口：我们所知道的信息",
-      "shortTitle": "特朗普人工智能",
-      "summary": "芯片出口限制有可能破坏美国总统唐纳德·特朗普与中国国家主席习近平今年频繁举行的峰会所达成的脆弱贸易休战。",
+      "id": "20261231-tech-1",
+      "domain": "tech",
+      "title": "LG 将在 CES 2027 推出 LG Onspire，打造原生 AI 整车解决方案",
+      "shortTitle": "LG将在CES2",
+      "summary": "LG 电子于美东时间 2026 年 12 月 30 日通过美通社（PR Newswire）发布新闻稿宣布， 将在 CES 2027 上推出旗下 AI 原生出行解决方案（AI Native Mobility Solutions）的全新统一品牌“LG Onspire”，旨在帮助车企从“在车内叠加 AI…",
       "weight": 65,
       "previousWeight": 65,
-      "time": "09:45",
-      "publishedAt": "2026-12-31T09:45:52+08:00",
+      "time": "15:09",
+      "publishedAt": "2026-12-31T15:09:42+08:00",
       "location": {
         "name": "北京",
         "region": "东亚",
@@ -682,61 +675,49 @@
         "labelSide": "left"
       },
       "source": {
-        "name": "Mint",
-        "region": "印度",
-        "lang": "en",
-        "url": "https://www.livemint.com/news/world/trumps-new-ai-chip-bill-draws-chinas-anger-why-is-beijing-weighing-rare-earth-export-curbs-what-we-know-11798679039833.html",
+        "name": "IT之家",
+        "region": "中国大陆",
+        "lang": "zh",
+        "url": "https://www.ithome.com/1/050/367.htm",
         "verified": true,
-        "articleTitle": "Trump's new AI chip bill draws China's anger — Why is Beijing weighing rare earth export curbs: What we know",
-        "originalSummary": "The chip export curbs threaten to undo a fragile trade truce upheld over frequent summits US President Donald Trump had with Chinese leader Xi Jinping this year.",
-        "translated": true,
+        "articleTitle": "LG 将在 CES 2027 推出 LG Onspire，打造原生 AI 整车解决方案",
         "evidence": {
           "tier": "original",
           "material": "secondary",
-          "granularity": "partial",
-          "basis": "Mint RSS 自动抓取（2026-12-31 09:45 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+          "granularity": "detailed",
+          "basis": "IT之家 RSS 自动抓取（2026-12-31 15:09 发布），摘要取自 RSS 描述。"
         }
       },
       "weightBreakdown": [
         {
           "key": "source",
           "label": "信源充分度",
-          "score": 25,
+          "score": 29,
           "max": 40
         },
         {
           "key": "policy",
           "label": "政策影响",
-          "score": 23,
+          "score": 22,
           "max": 35
         },
         {
           "key": "market",
           "label": "市场敏感度",
-          "score": 17,
+          "score": 14,
           "max": 25
         }
       ],
       "related": [
         {
           "id": "20261231-politics-1",
-          "strength": 3,
-          "label": "技术管制→国产替代"
+          "strength": 2,
+          "label": "AI产业链↔芯片"
         },
         {
           "id": "20261231-tech-3",
-          "strength": 3,
-          "label": "技术管制→国产替代"
-        },
-        {
-          "id": "20261231-politics-3",
-          "strength": 3,
-          "label": "技术管制→国产替代"
-        },
-        {
-          "id": "20261231-politics-4",
           "strength": 2,
-          "label": "安全监管→技术自主"
+          "label": "AI产业链↔芯片"
         }
       ]
     },
@@ -747,7 +728,7 @@
       "shortTitle": "腾讯投资",
       "summary": "对于不少养宠人士而言，张延忠的名字或许有些陌生，但瑞鹏、芭比堂、宠颐生、美联众合、安安宠医、艾贝尔、佳雯等遍布全国各地的宠物医院品牌，均隶属于他生前掌舵的新瑞鹏宠物医院集团。",
       "weight": 65,
-      "previousWeight": 64,
+      "previousWeight": 63,
       "time": "13:53",
       "publishedAt": "2026-12-31T13:53:15+08:00",
       "location": {
@@ -796,11 +777,11 @@
     {
       "id": "20261231-tech-3",
       "domain": "tech",
-      "title": "中国着眼于芯片设计方面的人工智能突破，但美国模式仍然对进展至关重要",
+      "title": "中国期待在芯片设计方面取得人工智能突破，但美国模型对于取得进展仍然至关重要",
       "shortTitle": "芯片人工智能",
-      "summary": "中国研究人员正越来越多地转向人工智能代理来编写芯片设计软件，以期绕过日益严苛的美国技术限制。尽管如此，新的研究表明，对于最艰巨的任务，中国本土的人工智能模型仍然依赖于能力更强的美国竞争对手。",
+      "summary": "中国研究人员正越来越多地转向人工智能代理来编写芯片设计软件，以期绕过日益严苛的美国技术限制。尽管有新研究表明，对于最艰巨的任务，中国本土的人工智能模型仍依赖于能力更强的美国竞争对手。",
       "weight": 63,
-      "previousWeight": 62,
+      "previousWeight": 63,
       "time": "17:00",
       "publishedAt": "2026-12-30T17:00:09+08:00",
       "location": {
@@ -853,11 +834,6 @@
           "label": "技术管制→国产替代"
         },
         {
-          "id": "20261231-economy-4",
-          "strength": 3,
-          "label": "技术管制→国产替代"
-        },
-        {
           "id": "20261231-politics-3",
           "strength": 3,
           "label": "技术管制→国产替代"
@@ -866,40 +842,45 @@
           "id": "20261231-politics-4",
           "strength": 2,
           "label": "安全监管→技术自主"
+        },
+        {
+          "id": "20261231-tech-1",
+          "strength": 2,
+          "label": "AI产业链↔芯片"
         }
       ]
     },
     {
       "id": "20261231-tech-4",
       "domain": "tech",
-      "title": "美国国家安全局建议紧急弃用最易受人工智能攻击的加密方法",
-      "shortTitle": "美国人工智能",
-      "summary": "美国国家安全局和其他机构周三敦促各公司更加紧迫地停止使用某些特定的加密方法，称这些方法特别容易受到人工智能密码学研究成果的威胁。人工智能公司已使用其前沿模型发现了……中的新漏洞。",
+      "title": "腾讯誓言在2027年进行全公司范围的人工智能大改造，以跟上竞争对手的步伐",
+      "shortTitle": "腾讯人工智能",
+      "summary": "腾讯控股已承诺在2027年将所有核心业务移至人工智能的“前沿”，并承诺打破内部壁垒，重塑其运营模式。这家中国科技巨头正面临着与快速演变的格局保持同步的日益严峻的压力。",
       "weight": 63,
-      "previousWeight": 62,
-      "time": "10:04",
-      "publishedAt": "2026-12-31T10:04:39+08:00",
+      "previousWeight": 63,
+      "time": "15:47",
+      "publishedAt": "2026-12-31T15:47:37+08:00",
       "location": {
-        "name": "华盛顿",
-        "region": "北美",
-        "lat": 38.9072,
-        "lon": -77.0369,
-        "labelSide": "left"
+        "name": "深圳",
+        "region": "华南",
+        "lat": 22.5431,
+        "lon": 114.0579,
+        "labelSide": "bottom"
       },
       "source": {
-        "name": "The Information",
-        "region": "美国",
+        "name": "South China Morning Post",
+        "region": "中国香港",
         "lang": "en",
-        "url": "https://www.theinformation.com/briefings/nsa-advises-urgent-switch-encryption-methods-vulnerable-ai",
+        "url": "https://www.scmp.com/tech/tech-trends/article/3379927/tencent-vows-company-wide-ai-overhaul-2027-keep-pace-rivals",
         "verified": true,
-        "articleTitle": "NSA Advises Urgent Switch from Encryption Methods Most Vulnerable to AI",
-        "originalSummary": "The National Security Agency and other agencies on Wednesday advised companies with increased urgency to transition away from using specific encryption methods it said were particularly threatened by AI cryptography findings. AI companies have used their frontier models to find new weaknesses in ...",
+        "articleTitle": "Tencent vows company-wide AI overhaul in 2027 to keep pace with rivals",
+        "originalSummary": "Tencent Holdings has vowed to move all core businesses to the “front lines” of artificial intelligence in 2027, pledging to tear down internal silos and reinvent its operations as the Chinese tech giant faces mounting pressure to keep pace with a rapidly evolving landscape.",
         "translated": true,
         "evidence": {
           "tier": "original",
           "material": "secondary",
           "granularity": "detailed",
-          "basis": "The Information RSS 自动抓取（2026-12-31 10:04 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+          "basis": "SCMP·Tech RSS 自动抓取（2026-12-31 15:47 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
         }
       },
       "weightBreakdown": [
@@ -924,9 +905,9 @@
       ],
       "related": [
         {
-          "id": "20261231-politics-4",
+          "id": "20261231-politics-1",
           "strength": 1,
-          "label": "同题·AI安全"
+          "label": "同题·AI产业"
         }
       ]
     },
@@ -937,7 +918,7 @@
       "shortTitle": "新药研发",
       "summary": "编者按：12月30日，中国科学院院士、中国科学院上海有机化学研究所研究员马大为围绕“我国新药研发的机遇和挑战”主题做了精彩演讲，并与来自企业、投资、高校、科研院所等领域的百余位精英人士进行了现场交流。",
       "weight": 63,
-      "previousWeight": 62,
+      "previousWeight": 63,
       "time": "10:21",
       "publishedAt": "2026-12-31T10:21:26+08:00",
       "location": {
@@ -986,32 +967,32 @@
     {
       "id": "20261231-culture-1",
       "domain": "culture",
-      "title": "《超级变色龙》2026年度销量超2200万，开发者正在开发新对战游戏",
-      "shortTitle": "销量游戏",
-      "summary": "游戏开发者 LEMORION 近日宣布，《超级变色龙》2026年度销量超越2200万份。LEMORION 确认，2027年本作将登陆更多平台，还计划举办多场活动。此外，他正在开发一款新的对战游戏，期待能早日向大家展示新作。 《超级变色龙》是一款于2026年6月10日发售的在线对战游戏。",
-      "weight": 53,
-      "previousWeight": 50,
-      "time": "09:15",
-      "publishedAt": "2026-12-31T09:15:00+08:00",
+      "title": "《零境·入侵》已获游戏版号 确认参展第40届广州萤火虫",
+      "shortTitle": "零境入侵已获游戏",
+      "summary": "昨日，由 Streetlamp Studio 研发的3D横版动作肉鸽游戏《零境·入侵》（SlashZero）正式获得游戏版号，国内发行筹备工作有序推进中。同时游戏将亮相第40届萤火虫动漫游戏嘉年华广州站。",
+      "weight": 51,
+      "previousWeight": 48,
+      "time": "15:06",
+      "publishedAt": "2026-12-31T15:06:22+08:00",
       "location": {
-        "name": "北京",
-        "region": "东亚",
-        "lat": 39.9042,
-        "lon": 116.4074,
-        "labelSide": "left"
+        "name": "广州",
+        "region": "华南",
+        "lat": 23.1291,
+        "lon": 113.2644,
+        "labelSide": "bottom"
       },
       "source": {
         "name": "机核",
         "region": "中国大陆",
         "lang": "zh",
-        "url": "https://www.gcores.com/articles/224206",
+        "url": "https://www.gcores.com/articles/224256",
         "verified": true,
-        "articleTitle": "《超级变色龙》2026年度销量超2200万，开发者正在开发新对战游戏",
+        "articleTitle": "《零境·入侵》已获游戏版号 确认参展第40届广州萤火虫",
         "evidence": {
           "tier": "original",
           "material": "secondary",
           "granularity": "detailed",
-          "basis": "机核 RSS 自动抓取（2026-12-31 09:15 发布），摘要取自 RSS 描述。"
+          "basis": "机核 RSS 自动抓取（2026-12-31 15:06 发布），摘要取自 RSS 描述。"
         }
       },
       "weightBreakdown": [
@@ -1030,7 +1011,7 @@
         {
           "key": "market",
           "label": "市场敏感度",
-          "score": 10,
+          "score": 8,
           "max": 25
         }
       ],
@@ -1092,66 +1073,11 @@
     {
       "id": "20261231-culture-3",
       "domain": "culture",
-      "title": "中国通过兆瓦级功率试验，在清洁氢燃料方面更近一步",
-      "shortTitle": "中国通过兆瓦级功",
-      "summary": "中国已开展了全球规模最大的海上试验，该试验旨在测试一种直接从海水中制氢的技术，从而使海上风能更接近于转化为可用于从钢铁厂到货船和火箭等各种用途的清洁燃料。",
-      "weight": 51,
-      "previousWeight": 48,
-      "time": "12:12",
-      "publishedAt": "2026-12-31T12:12:39+08:00",
-      "location": {
-        "name": "北京",
-        "region": "东亚",
-        "lat": 39.9042,
-        "lon": 116.4074,
-        "labelSide": "left"
-      },
-      "source": {
-        "name": "South China Morning Post",
-        "region": "中国香港",
-        "lang": "en",
-        "url": "https://www.scmp.com/news/china/science/article/3379888/china-boosts-sea-hydrogen-production-160-times-megawatt-power-trial",
-        "verified": true,
-        "articleTitle": "China takes step closer to clean hydrogen fuel with megawatt-power trial",
-        "originalSummary": "China has carried out the world’s largest sea trial of a technology that makes hydrogen directly from seawater, bringing it closer to turning offshore wind into a clean fuel for everything from steel mills to cargo ships and rockets.",
-        "translated": true,
-        "evidence": {
-          "tier": "original",
-          "material": "secondary",
-          "granularity": "detailed",
-          "basis": "SCMP·China RSS 自动抓取（2026-12-31 12:12 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 29,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 14,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 8,
-          "max": 25
-        }
-      ],
-      "related": []
-    },
-    {
-      "id": "20261231-culture-4",
-      "domain": "culture",
       "title": "Netflix 播出的圣诞节比尔斯队对野马队比赛创下 3600 万美国观众的收视纪录",
       "shortTitle": "Netflix",
-      "summary": "Netflix 播出的水牛城比尔队在圣诞节战胜丹佛野马队的比赛正式成为流媒体平台上观看人数最多的 NFL 比赛。据Netflix称，比尔队以24-20的比分上演大逆转，这场比赛的美国观众平均人数为3600万，如果将全球流媒体观众人数计入在内，则增至4000万。这超过了流媒体创下的纪录。",
+      "summary": "Netflix 在圣诞节播出的布法罗比尔队战胜丹佛野马队的比赛正式成为流媒体平台上观看人数最多的NFL比赛。据Netflix称，比尔队以24-20的比分上演大逆转，这场比赛的美国观众平均人数为3600万，如果将全球流媒体观众人数计入在内，则增至4000万。这超过了流媒体创下的纪录。",
       "weight": 51,
-      "previousWeight": 48,
+      "previousWeight": 49,
       "time": "06:40",
       "publishedAt": "2026-12-31T06:40:00+08:00",
       "location": {
@@ -1198,6 +1124,67 @@
         }
       ],
       "related": []
+    },
+    {
+      "id": "20261231-culture-4",
+      "domain": "culture",
+      "title": "中国的宠物主人会为他们的狗举办精心筹备的婚礼，为已故宠物焚烧冥纸，而有些人则转向人工智能甚至砖块等不太传统的伴侣。",
+      "shortTitle": "人工智能",
+      "summary": "中国的宠物主人会为他们的狗举办盛大的婚礼，并为已故宠物焚烧冥纸，而有些人则转向人工智能甚至砖块等不那么传统的伴侣。",
+      "weight": 51,
+      "previousWeight": 49,
+      "time": "15:00",
+      "publishedAt": "2026-12-31T15:00:00+08:00",
+      "location": {
+        "name": "北京",
+        "region": "东亚",
+        "lat": 39.9042,
+        "lon": 116.4074,
+        "labelSide": "left"
+      },
+      "source": {
+        "name": "TIME",
+        "region": "美国",
+        "lang": "en",
+        "url": "https://time.com/article/2026/12/31/china-pet-economy-dogs-cats-ai-companions/",
+        "verified": true,
+        "articleTitle": "Pet owners in China are throwing elaborate weddings for their dogs and burning funerary paper treats for their deceased pets, while some turn to less conventional companions like AI and even bricks.",
+        "originalSummary": "Pet owners in China are throwing elaborate weddings for their dogs and burning funerary paper treats for their deceased pets, while some turn to less conventional companions like AI and even bricks.",
+        "translated": true,
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "TIME RSS 自动抓取（2026-12-31 15:00 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 29,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 14,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 8,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20261231-politics-4",
+          "strength": 1,
+          "label": "同题·AI产业"
+        }
+      ]
     }
   ]
 }
