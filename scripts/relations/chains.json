@@ -1,42 +1,994 @@
 {
-  "note": "产业链有向图（最小可验证版）：edges 的 from 为上游、to 为下游；aliases 用于匹配资讯标题与摘要（中文直接包含，英文按整词匹配）。新增链节点或边只改本文件即可。",
+  "note": "产业链有向图：edges 的 from 为上游、to 为下游；aliases 用于匹配资讯标题与摘要（中文直接包含，英文按整词匹配）。共 8 条链：半导体、AI算力、新能源车、医药医疗、消费电子、传媒内容、光伏储能、航运大宗。新增链节点或边只改本文件即可。",
   "nodes": [
-    { "id": "sem-eq", "label": "设备", "chain": "半导体", "aliases": ["光刻机", "刻蚀机", "薄膜沉积", "半导体设备", "光刻设备", "EUV", "DUV", "lithography", "semiconductor equipment"] },
-    { "id": "sem-mat", "label": "材料", "chain": "半导体", "aliases": ["光刻胶", "硅片", "电子特气", "半导体材料", "靶材", "晶圆材料", "photoresist", "silicon wafer", "semiconductor materials"] },
-    { "id": "foundry", "label": "代工", "chain": "半导体", "aliases": ["晶圆代工", "晶圆制造", "代工厂", "晶圆厂", "晶圆", "foundry", "wafer fabrication"] },
-    { "id": "packaging", "label": "封测", "chain": "半导体", "aliases": ["封装测试", "封测", "先进封装", "chip packaging", "advanced packaging", "OSAT"] },
-    { "id": "chip-design", "label": "设计", "chain": "半导体", "aliases": ["芯片设计", "IC设计", "集成电路设计", "chip design", "IC design"] },
-    { "id": "hbm", "label": "存储", "chain": "AI算力", "aliases": ["HBM", "高带宽内存", "存储芯片", "DRAM", "闪存", "high bandwidth memory", "memory chip"] },
-    { "id": "ai-chip", "label": "AI芯片", "chain": "AI算力", "aliases": ["AI芯片", "人工智能芯片", "算力芯片", "GPU", "加速卡", "AI 芯片", "AI chip", "AI chips", "GPU", "accelerator"] },
-    { "id": "server", "label": "服务器", "chain": "AI算力", "aliases": ["AI服务器", "服务器", "算力集群", "AI server", "servers"] },
-    { "id": "datacenter", "label": "数据中心", "chain": "AI算力", "aliases": ["数据中心", "智算中心", "算力中心", "超算中心", "data center", "data centers", "data centre", "data centres"] },
-    { "id": "model", "label": "大模型", "chain": "AI算力", "aliases": ["大模型", "基础模型", "AI模型", "模型训练", "大语言模型", "LLM", "large language model", "foundation model"] },
-    { "id": "ai-app", "label": "AI应用", "chain": "AI算力", "aliases": ["AI应用", "智能体", "具身智能", "人形机器人", "自动驾驶", "AI 应用", "AI agents", "humanoid robot", "autonomous driving"] },
-    { "id": "power", "label": "电力", "chain": "AI算力", "aliases": ["电力", "电网", "供电", "发电", "变电站", "核电", "power grid", "electricity", "power supply"] },
-    { "id": "battery-material", "label": "锂电材料", "chain": "新能源车", "aliases": ["锂矿", "碳酸锂", "锂", "钴", "镍", "正极材料", "负极材料", "隔膜", "电解液", "石墨", "锰矿", "lithium", "cobalt", "nickel", "cathode", "anode", "graphite"] },
-    { "id": "rare-earth", "label": "稀土", "chain": "新能源车", "aliases": ["稀土", "关键矿产", "镓", "锗", "锑", "钨", "永磁材料", "rare earth", "rare earths", "gallium", "germanium", "critical minerals"] },
-    { "id": "battery", "label": "电池", "chain": "新能源车", "aliases": ["动力电池", "电池", "锂电池", "电芯", "储能电池", "battery", "batteries", "battery cell"] },
-    { "id": "motor", "label": "电驱", "chain": "新能源车", "aliases": ["电机", "电驱", "电控", "逆变器", "永磁电机", "electric motor", "inverter"] },
-    { "id": "ev", "label": "整车", "chain": "新能源车", "aliases": ["电动车", "新能源车", "电动汽车", "整车", "车企", "新能源汽车", "electric vehicle", "EV", "EVs", "automaker"] },
-    { "id": "charging", "label": "补能", "chain": "新能源车", "aliases": ["充电桩", "充电站", "换电", "超充", "充电网络", "charging station", "charging network", "battery swapping", "fast charging"] }
+    {
+      "id": "sem-eq",
+      "label": "设备",
+      "chain": "半导体",
+      "aliases": [
+        "光刻机",
+        "刻蚀机",
+        "薄膜沉积",
+        "半导体设备",
+        "光刻设备",
+        "EUV",
+        "DUV",
+        "lithography",
+        "semiconductor equipment"
+      ]
+    },
+    {
+      "id": "sem-mat",
+      "label": "材料",
+      "chain": "半导体",
+      "aliases": [
+        "光刻胶",
+        "硅片",
+        "电子特气",
+        "半导体材料",
+        "靶材",
+        "晶圆材料",
+        "photoresist",
+        "silicon wafer",
+        "semiconductor materials"
+      ]
+    },
+    {
+      "id": "foundry",
+      "label": "代工",
+      "chain": "半导体",
+      "aliases": [
+        "晶圆代工",
+        "晶圆制造",
+        "代工厂",
+        "晶圆厂",
+        "晶圆",
+        "foundry",
+        "wafer fabrication"
+      ]
+    },
+    {
+      "id": "packaging",
+      "label": "封测",
+      "chain": "半导体",
+      "aliases": [
+        "封装测试",
+        "封测",
+        "先进封装",
+        "chip packaging",
+        "advanced packaging",
+        "OSAT"
+      ]
+    },
+    {
+      "id": "chip-design",
+      "label": "设计",
+      "chain": "半导体",
+      "aliases": [
+        "芯片设计",
+        "IC设计",
+        "集成电路设计",
+        "chip design",
+        "IC design"
+      ]
+    },
+    {
+      "id": "hbm",
+      "label": "存储",
+      "chain": "AI算力",
+      "aliases": [
+        "HBM",
+        "高带宽内存",
+        "存储芯片",
+        "DRAM",
+        "闪存",
+        "high bandwidth memory",
+        "memory chip"
+      ]
+    },
+    {
+      "id": "ai-chip",
+      "label": "AI芯片",
+      "chain": "AI算力",
+      "aliases": [
+        "AI芯片",
+        "人工智能芯片",
+        "算力芯片",
+        "GPU",
+        "加速卡",
+        "AI 芯片",
+        "AI chip",
+        "AI chips",
+        "GPU",
+        "accelerator"
+      ]
+    },
+    {
+      "id": "server",
+      "label": "服务器",
+      "chain": "AI算力",
+      "aliases": [
+        "AI服务器",
+        "服务器",
+        "算力集群",
+        "AI server",
+        "servers"
+      ]
+    },
+    {
+      "id": "datacenter",
+      "label": "数据中心",
+      "chain": "AI算力",
+      "aliases": [
+        "数据中心",
+        "智算中心",
+        "算力中心",
+        "超算中心",
+        "data center",
+        "data centers",
+        "data centre",
+        "data centres"
+      ]
+    },
+    {
+      "id": "model",
+      "label": "大模型",
+      "chain": "AI算力",
+      "aliases": [
+        "大模型",
+        "基础模型",
+        "AI模型",
+        "模型训练",
+        "大语言模型",
+        "LLM",
+        "large language model",
+        "foundation model"
+      ]
+    },
+    {
+      "id": "ai-app",
+      "label": "AI应用",
+      "chain": "AI算力",
+      "aliases": [
+        "AI应用",
+        "智能体",
+        "具身智能",
+        "人形机器人",
+        "自动驾驶",
+        "AI 应用",
+        "AI agents",
+        "humanoid robot",
+        "autonomous driving"
+      ]
+    },
+    {
+      "id": "power",
+      "label": "电力",
+      "chain": "AI算力",
+      "aliases": [
+        "电力",
+        "电网",
+        "供电",
+        "发电",
+        "变电站",
+        "核电",
+        "power grid",
+        "electricity",
+        "power supply"
+      ]
+    },
+    {
+      "id": "battery-material",
+      "label": "锂电材料",
+      "chain": "新能源车",
+      "aliases": [
+        "锂矿",
+        "碳酸锂",
+        "锂",
+        "钴",
+        "镍",
+        "正极材料",
+        "负极材料",
+        "隔膜",
+        "电解液",
+        "石墨",
+        "锰矿",
+        "lithium",
+        "cobalt",
+        "nickel",
+        "cathode",
+        "anode",
+        "graphite"
+      ]
+    },
+    {
+      "id": "rare-earth",
+      "label": "稀土",
+      "chain": "新能源车",
+      "aliases": [
+        "稀土",
+        "关键矿产",
+        "镓",
+        "锗",
+        "锑",
+        "钨",
+        "永磁材料",
+        "rare earth",
+        "rare earths",
+        "gallium",
+        "germanium",
+        "critical minerals"
+      ]
+    },
+    {
+      "id": "battery",
+      "label": "电池",
+      "chain": "新能源车",
+      "aliases": [
+        "动力电池",
+        "电池",
+        "锂电池",
+        "电芯",
+        "储能电池",
+        "battery",
+        "batteries",
+        "battery cell"
+      ]
+    },
+    {
+      "id": "motor",
+      "label": "电驱",
+      "chain": "新能源车",
+      "aliases": [
+        "电机",
+        "电驱",
+        "电控",
+        "永磁电机",
+        "驱动电机",
+        "electric motor"
+      ]
+    },
+    {
+      "id": "ev",
+      "label": "整车",
+      "chain": "新能源车",
+      "aliases": [
+        "电动车",
+        "新能源车",
+        "电动汽车",
+        "整车",
+        "车企",
+        "新能源汽车",
+        "electric vehicle",
+        "EV",
+        "EVs",
+        "automaker"
+      ]
+    },
+    {
+      "id": "charging",
+      "label": "补能",
+      "chain": "新能源车",
+      "aliases": [
+        "充电桩",
+        "充电站",
+        "换电",
+        "超充",
+        "充电网络",
+        "charging station",
+        "charging network",
+        "battery swapping",
+        "fast charging"
+      ]
+    },
+    {
+      "id": "pharma-api",
+      "label": "原料药",
+      "chain": "医药医疗",
+      "aliases": [
+        "原料药",
+        "医药中间体",
+        "特色原料药",
+        "active pharmaceutical ingredient"
+      ]
+    },
+    {
+      "id": "pharma-rd",
+      "label": "创新药",
+      "chain": "医药医疗",
+      "aliases": [
+        "创新药",
+        "新药研发",
+        "药物研发",
+        "临床试验",
+        "临床管线",
+        "研发管线",
+        "靶点",
+        "双抗",
+        "ADC药物",
+        "GLP-1",
+        "减肥药",
+        "新药"
+      ]
+    },
+    {
+      "id": "cxo",
+      "label": "研发外包",
+      "chain": "医药医疗",
+      "aliases": [
+        "CXO",
+        "CRO",
+        "CDMO",
+        "研发外包",
+        "临床外包",
+        "医药外包",
+        "contract research"
+      ]
+    },
+    {
+      "id": "formulation",
+      "label": "制剂",
+      "chain": "医药医疗",
+      "aliases": [
+        "制剂",
+        "仿制药",
+        "药品生产",
+        "制药",
+        "药企",
+        "成品药",
+        "generic drug"
+      ]
+    },
+    {
+      "id": "med-device",
+      "label": "医疗器械",
+      "chain": "医药医疗",
+      "aliases": [
+        "医疗器械",
+        "医疗设备",
+        "影像设备",
+        "手术机器人",
+        "内窥镜",
+        "监护仪",
+        "medical device"
+      ]
+    },
+    {
+      "id": "med-consumable",
+      "label": "高值耗材",
+      "chain": "医药医疗",
+      "aliases": [
+        "高值耗材",
+        "骨科耗材",
+        "心血管支架",
+        "植入器械",
+        "医用耗材",
+        "集采耗材"
+      ]
+    },
+    {
+      "id": "ivd",
+      "label": "体外诊断",
+      "chain": "医药医疗",
+      "aliases": [
+        "体外诊断",
+        "IVD",
+        "诊断试剂",
+        "检测试剂",
+        "化学发光"
+      ]
+    },
+    {
+      "id": "pharma-channel",
+      "label": "医药流通",
+      "chain": "医药医疗",
+      "aliases": [
+        "医药流通",
+        "医药商业",
+        "连锁药店",
+        "药店",
+        "医药配送",
+        "医院终端"
+      ]
+    },
+    {
+      "id": "ce-comp",
+      "label": "元器件",
+      "chain": "消费电子",
+      "aliases": [
+        "面板",
+        "显示面板",
+        "屏幕",
+        "摄像头模组",
+        "镜头",
+        "声学器件",
+        "结构件",
+        "连接器",
+        "PCB",
+        "线路板",
+        "散热模组",
+        "被动元件",
+        "玻璃盖板",
+        "CMOS",
+        "图像传感器",
+        "display panel",
+        "camera module",
+        "connector"
+      ]
+    },
+    {
+      "id": "ce-odm",
+      "label": "组装",
+      "chain": "消费电子",
+      "aliases": [
+        "消费电子代工",
+        "电子代工",
+        "整机组装",
+        "EMS",
+        "ODM",
+        "OEM",
+        "果链",
+        "苹果供应链",
+        "electronics manufacturing"
+      ]
+    },
+    {
+      "id": "ce-brand",
+      "label": "终端",
+      "chain": "消费电子",
+      "aliases": [
+        "手机",
+        "智能手机",
+        "PC",
+        "电脑",
+        "平板",
+        "可穿戴",
+        "TWS耳机",
+        "智能眼镜",
+        "XR",
+        "消费电子",
+        "终端品牌",
+        "smartphone",
+        "smartphones",
+        "wearable",
+        "consumer electronics"
+      ]
+    },
+    {
+      "id": "content-ip",
+      "label": "IP版权",
+      "chain": "传媒内容",
+      "aliases": [
+        "IP版权",
+        "版权",
+        "网文",
+        "网络文学",
+        "动漫IP",
+        "漫画",
+        "音乐版权",
+        "著作权",
+        "小说",
+        "阅文",
+        "IP授权"
+      ]
+    },
+    {
+      "id": "content-prod",
+      "label": "内容制作",
+      "chain": "传媒内容",
+      "aliases": [
+        "影视制作",
+        "电影制作",
+        "剧集制作",
+        "综艺",
+        "动画制作",
+        "内容制作",
+        "制作公司",
+        "出品方",
+        "影视公司",
+        "film production"
+      ]
+    },
+    {
+      "id": "game-prod",
+      "label": "游戏研发",
+      "chain": "传媒内容",
+      "aliases": [
+        "游戏研发",
+        "游戏开发",
+        "游戏工作室",
+        "游戏厂商",
+        "手游研发",
+        "游戏公司",
+        "game development",
+        "game studio"
+      ]
+    },
+    {
+      "id": "game-platform",
+      "label": "游戏发行",
+      "chain": "传媒内容",
+      "aliases": [
+        "游戏发行",
+        "游戏渠道",
+        "发行商",
+        "买量",
+        "游戏平台",
+        "应用商店",
+        "游戏版号",
+        "game publishing"
+      ]
+    },
+    {
+      "id": "content-platform",
+      "label": "发行平台",
+      "chain": "传媒内容",
+      "aliases": [
+        "流媒体",
+        "视频平台",
+        "长视频",
+        "院线",
+        "影院",
+        "游戏发行",
+        "播出平台",
+        "票务平台",
+        "streaming platform",
+        "box office chain"
+      ]
+    },
+    {
+      "id": "content-deriv",
+      "label": "衍生开发",
+      "chain": "传媒内容",
+      "aliases": [
+        "衍生品",
+        "潮玩",
+        "谷子",
+        "主题乐园",
+        "周边商品",
+        "IP授权",
+        "联名款",
+        "merchandise"
+      ]
+    },
+    {
+      "id": "pv-si",
+      "label": "硅料",
+      "chain": "光伏储能",
+      "aliases": [
+        "多晶硅",
+        "硅料",
+        "单晶硅",
+        "光伏硅片",
+        "polysilicon"
+      ]
+    },
+    {
+      "id": "pv-cell",
+      "label": "电池片",
+      "chain": "光伏储能",
+      "aliases": [
+        "电池片",
+        "光伏电池",
+        "异质结",
+        "TOPCon",
+        "HJT",
+        "钙钛矿",
+        "solar cell"
+      ]
+    },
+    {
+      "id": "pv-module",
+      "label": "组件",
+      "chain": "光伏储能",
+      "aliases": [
+        "光伏组件",
+        "组件出货",
+        "组件价格",
+        "solar module",
+        "solar modules",
+        "PV module"
+      ]
+    },
+    {
+      "id": "pv-inverter",
+      "label": "逆变器",
+      "chain": "光伏储能",
+      "aliases": [
+        "逆变器",
+        "光伏逆变器",
+        "微逆",
+        "组串式逆变器",
+        "inverter",
+        "inverters"
+      ]
+    },
+    {
+      "id": "ess",
+      "label": "储能",
+      "chain": "光伏储能",
+      "aliases": [
+        "储能系统",
+        "储能电站",
+        "新型储能",
+        "储能装机",
+        "储能项目",
+        "工商业储能",
+        "energy storage"
+      ]
+    },
+    {
+      "id": "pv-station",
+      "label": "光伏电站",
+      "chain": "光伏储能",
+      "aliases": [
+        "光伏电站",
+        "新能源电站",
+        "集中式电站",
+        "分布式光伏",
+        "光伏装机",
+        "电站运营",
+        "solar farm",
+        "solar power plant"
+      ]
+    },
+    {
+      "id": "oil",
+      "label": "原油",
+      "chain": "航运大宗",
+      "aliases": [
+        "原油",
+        "石油",
+        "油价",
+        "欧佩克",
+        "OPEC",
+        "crude oil"
+      ]
+    },
+    {
+      "id": "refining",
+      "label": "炼化",
+      "chain": "航运大宗",
+      "aliases": [
+        "炼化",
+        "炼油",
+        "成品油",
+        "裂解",
+        "炼厂",
+        "refining",
+        "refinery"
+      ]
+    },
+    {
+      "id": "chemicals",
+      "label": "化工",
+      "chain": "航运大宗",
+      "aliases": [
+        "化工",
+        "化学品",
+        "聚烯烃",
+        "化肥",
+        "农药",
+        "涂料",
+        "树脂",
+        "化纤",
+        "chemicals"
+      ]
+    },
+    {
+      "id": "bulk",
+      "label": "大宗商品",
+      "chain": "航运大宗",
+      "aliases": [
+        "铁矿石",
+        "煤炭",
+        "粮食",
+        "铜矿",
+        "铝土矿",
+        "大宗商品",
+        "谷物",
+        "iron ore",
+        "coal",
+        "copper ore"
+      ]
+    },
+    {
+      "id": "tanker",
+      "label": "油运",
+      "chain": "航运大宗",
+      "aliases": [
+        "油运",
+        "油轮",
+        "原油运输",
+        "成品油运",
+        "VLCC",
+        "tanker",
+        "tankers"
+      ]
+    },
+    {
+      "id": "drybulk",
+      "label": "干散货",
+      "chain": "航运大宗",
+      "aliases": [
+        "干散货",
+        "散货船",
+        "干散货运价",
+        "BDI",
+        "dry bulk"
+      ]
+    },
+    {
+      "id": "container",
+      "label": "集运",
+      "chain": "航运大宗",
+      "aliases": [
+        "集运",
+        "集装箱",
+        "集运运价",
+        "运价指数",
+        "SCFI",
+        "货柜",
+        "集装箱船",
+        "container shipping",
+        "containers"
+      ]
+    },
+    {
+      "id": "port",
+      "label": "港口",
+      "chain": "航运大宗",
+      "aliases": [
+        "港口",
+        "码头",
+        "吞吐量",
+        "港务",
+        "集装箱码头",
+        "port throughput",
+        "seaport"
+      ]
+    }
   ],
   "edges": [
-    { "from": "sem-eq", "to": "foundry", "chain": "半导体" },
-    { "from": "sem-mat", "to": "foundry", "chain": "半导体" },
-    { "from": "rare-earth", "to": "sem-mat", "chain": "半导体" },
-    { "from": "chip-design", "to": "foundry", "chain": "半导体" },
-    { "from": "foundry", "to": "packaging", "chain": "半导体" },
-    { "from": "packaging", "to": "ai-chip", "chain": "半导体 → AI算力" },
-    { "from": "hbm", "to": "ai-chip", "chain": "AI算力" },
-    { "from": "ai-chip", "to": "server", "chain": "AI算力" },
-    { "from": "server", "to": "datacenter", "chain": "AI算力" },
-    { "from": "power", "to": "datacenter", "chain": "AI算力" },
-    { "from": "datacenter", "to": "model", "chain": "AI算力" },
-    { "from": "model", "to": "ai-app", "chain": "AI算力" },
-    { "from": "battery-material", "to": "battery", "chain": "新能源车" },
-    { "from": "rare-earth", "to": "motor", "chain": "新能源车" },
-    { "from": "battery", "to": "ev", "chain": "新能源车" },
-    { "from": "motor", "to": "ev", "chain": "新能源车" },
-    { "from": "ev", "to": "charging", "chain": "新能源车" }
+    {
+      "from": "sem-eq",
+      "to": "foundry",
+      "chain": "半导体"
+    },
+    {
+      "from": "sem-mat",
+      "to": "foundry",
+      "chain": "半导体"
+    },
+    {
+      "from": "rare-earth",
+      "to": "sem-mat",
+      "chain": "半导体"
+    },
+    {
+      "from": "chip-design",
+      "to": "foundry",
+      "chain": "半导体"
+    },
+    {
+      "from": "foundry",
+      "to": "packaging",
+      "chain": "半导体"
+    },
+    {
+      "from": "packaging",
+      "to": "ai-chip",
+      "chain": "半导体 → AI算力"
+    },
+    {
+      "from": "hbm",
+      "to": "ai-chip",
+      "chain": "AI算力"
+    },
+    {
+      "from": "ai-chip",
+      "to": "server",
+      "chain": "AI算力"
+    },
+    {
+      "from": "server",
+      "to": "datacenter",
+      "chain": "AI算力"
+    },
+    {
+      "from": "power",
+      "to": "datacenter",
+      "chain": "AI算力"
+    },
+    {
+      "from": "datacenter",
+      "to": "model",
+      "chain": "AI算力"
+    },
+    {
+      "from": "model",
+      "to": "ai-app",
+      "chain": "AI算力"
+    },
+    {
+      "from": "battery-material",
+      "to": "battery",
+      "chain": "新能源车"
+    },
+    {
+      "from": "rare-earth",
+      "to": "motor",
+      "chain": "新能源车"
+    },
+    {
+      "from": "battery",
+      "to": "ev",
+      "chain": "新能源车"
+    },
+    {
+      "from": "motor",
+      "to": "ev",
+      "chain": "新能源车"
+    },
+    {
+      "from": "ev",
+      "to": "charging",
+      "chain": "新能源车"
+    },
+    {
+      "from": "pharma-api",
+      "to": "formulation",
+      "chain": "医药医疗"
+    },
+    {
+      "from": "pharma-rd",
+      "to": "formulation",
+      "chain": "医药医疗"
+    },
+    {
+      "from": "cxo",
+      "to": "pharma-rd",
+      "chain": "医药医疗"
+    },
+    {
+      "from": "formulation",
+      "to": "pharma-channel",
+      "chain": "医药医疗"
+    },
+    {
+      "from": "med-device",
+      "to": "pharma-channel",
+      "chain": "医药医疗"
+    },
+    {
+      "from": "med-consumable",
+      "to": "pharma-channel",
+      "chain": "医药医疗"
+    },
+    {
+      "from": "ivd",
+      "to": "pharma-channel",
+      "chain": "医药医疗"
+    },
+    {
+      "from": "ce-comp",
+      "to": "ce-odm",
+      "chain": "消费电子"
+    },
+    {
+      "from": "ce-odm",
+      "to": "ce-brand",
+      "chain": "消费电子"
+    },
+    {
+      "from": "packaging",
+      "to": "ce-odm",
+      "chain": "半导体 → 消费电子"
+    },
+    {
+      "from": "content-ip",
+      "to": "content-prod",
+      "chain": "传媒内容"
+    },
+    {
+      "from": "content-prod",
+      "to": "content-platform",
+      "chain": "传媒内容"
+    },
+    {
+      "from": "content-platform",
+      "to": "content-deriv",
+      "chain": "传媒内容"
+    },
+    {
+      "from": "pv-si",
+      "to": "pv-cell",
+      "chain": "光伏储能"
+    },
+    {
+      "from": "pv-cell",
+      "to": "pv-module",
+      "chain": "光伏储能"
+    },
+    {
+      "from": "pv-module",
+      "to": "pv-station",
+      "chain": "光伏储能"
+    },
+    {
+      "from": "pv-inverter",
+      "to": "pv-station",
+      "chain": "光伏储能"
+    },
+    {
+      "from": "pv-inverter",
+      "to": "ess",
+      "chain": "光伏储能"
+    },
+    {
+      "from": "ess",
+      "to": "power",
+      "chain": "光伏储能 → AI算力"
+    },
+    {
+      "from": "pv-station",
+      "to": "power",
+      "chain": "光伏储能 → AI算力"
+    },
+    {
+      "from": "oil",
+      "to": "refining",
+      "chain": "航运大宗"
+    },
+    {
+      "from": "refining",
+      "to": "chemicals",
+      "chain": "航运大宗"
+    },
+    {
+      "from": "oil",
+      "to": "tanker",
+      "chain": "航运大宗"
+    },
+    {
+      "from": "tanker",
+      "to": "port",
+      "chain": "航运大宗"
+    },
+    {
+      "from": "bulk",
+      "to": "drybulk",
+      "chain": "航运大宗"
+    },
+    {
+      "from": "bulk",
+      "to": "chemicals",
+      "chain": "航运大宗"
+    },
+    {
+      "from": "drybulk",
+      "to": "port",
+      "chain": "航运大宗"
+    },
+    {
+      "from": "container",
+      "to": "port",
+      "chain": "航运大宗"
+    },
+    {
+      "from": "content-ip",
+      "to": "game-prod",
+      "chain": "传媒内容"
+    },
+    {
+      "from": "game-prod",
+      "to": "game-platform",
+      "chain": "传媒内容"
+    },
+    {
+      "from": "game-platform",
+      "to": "content-deriv",
+      "chain": "传媒内容"
+    }
   ]
 }

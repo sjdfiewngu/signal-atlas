@@ -1,34 +1,2160 @@
 {
-  "note": "公司—供应链词典（最小可验证版）：node 指向 chains.json 的环节；suppliers/customers/competitors 写公司 id。同一公司 →「同一主体」；suppliers→customers →「供货·X→Y」；competitors →「竞争·X↔Y」。",
+  "note": "公司—供应链词典：node 指向 chains.json 的环节；suppliers/customers/competitors 写公司 id。同一公司 →「同一主体」；suppliers→customers →「供货·X→Y」；competitors →「竞争·X↔Y」。",
   "companies": [
-    { "id": "nvidia", "label": "英伟达", "node": "ai-chip", "aliases": ["英伟达", "Nvidia"], "suppliers": ["tsmc", "sk-hynix", "micron", "foxconn"], "customers": ["microsoft", "google", "amazon", "meta", "openai", "tesla", "oracle"], "competitors": ["amd", "intel", "huawei"] },
-    { "id": "amd", "label": "AMD", "node": "ai-chip", "aliases": ["AMD", "超威"], "suppliers": ["tsmc"], "customers": ["microsoft", "meta"], "competitors": ["nvidia", "intel"] },
-    { "id": "intel", "label": "英特尔", "node": "ai-chip", "aliases": ["英特尔", "Intel"], "suppliers": ["asml"], "customers": ["microsoft", "google", "amazon", "oracle"], "competitors": ["nvidia", "amd", "tsmc"] },
-    { "id": "broadcom", "label": "博通", "node": "ai-chip", "aliases": ["博通", "Broadcom"], "suppliers": ["tsmc"], "customers": ["google", "meta", "openai"], "competitors": ["nvidia"] },
-    { "id": "tsmc", "label": "台积电", "node": "foundry", "aliases": ["台积电", "TSMC"], "suppliers": ["asml"], "customers": ["nvidia", "amd", "apple", "qualcomm", "broadcom", "intel"], "competitors": ["samsung", "smic"] },
-    { "id": "samsung", "label": "三星", "node": "hbm", "aliases": ["三星电子", "三星", "Samsung"], "customers": ["nvidia", "amd"], "competitors": ["sk-hynix", "micron"] },
-    { "id": "sk-hynix", "label": "SK海力士", "node": "hbm", "aliases": ["SK海力士", "海力士", "SK hynix"], "customers": ["nvidia"], "competitors": ["samsung", "micron"] },
-    { "id": "micron", "label": "美光", "node": "hbm", "aliases": ["美光", "Micron"], "customers": ["nvidia"], "competitors": ["samsung", "sk-hynix"] },
-    { "id": "asml", "label": "阿斯麦", "node": "sem-eq", "aliases": ["阿斯麦", "ASML"], "customers": ["tsmc", "samsung", "intel"] },
-    { "id": "arm", "label": "Arm", "node": "chip-design", "aliases": ["Arm", "安谋"], "customers": ["qualcomm", "apple", "nvidia"] },
-    { "id": "qualcomm", "label": "高通", "node": "chip-design", "aliases": ["高通", "Qualcomm"], "suppliers": ["tsmc"], "competitors": ["apple", "huawei"] },
-    { "id": "huawei", "label": "华为", "node": "chip-design", "aliases": ["华为", "Huawei", "昇腾"], "suppliers": ["smic"], "competitors": ["nvidia", "qualcomm", "apple"] },
-    { "id": "smic", "label": "中芯国际", "node": "foundry", "aliases": ["中芯国际", "SMIC"], "customers": ["huawei"], "competitors": ["tsmc", "samsung"] },
-    { "id": "foxconn", "label": "富士康", "node": "packaging", "aliases": ["富士康", "鸿海", "Foxconn"], "customers": ["apple", "nvidia"] },
-    { "id": "apple", "label": "苹果", "node": "ai-app", "aliases": ["苹果公司", "苹果", "Apple"], "suppliers": ["tsmc", "foxconn", "arm"], "competitors": ["qualcomm", "huawei"] },
-    { "id": "microsoft", "label": "微软", "node": "datacenter", "aliases": ["微软", "Microsoft"], "suppliers": ["nvidia"], "customers": ["openai"] },
-    { "id": "google", "label": "谷歌", "node": "model", "aliases": ["谷歌", "Google", "Alphabet"], "suppliers": ["nvidia", "broadcom"], "competitors": ["openai", "anthropic", "meta"] },
-    { "id": "amazon", "label": "亚马逊", "node": "datacenter", "aliases": ["亚马逊", "Amazon", "AWS"], "suppliers": ["nvidia"], "competitors": ["microsoft", "oracle"] },
-    { "id": "oracle", "label": "甲骨文", "node": "datacenter", "aliases": ["甲骨文", "Oracle"], "suppliers": ["nvidia"], "customers": ["openai"], "competitors": ["microsoft", "amazon"] },
-    { "id": "meta", "label": "Meta", "node": "model", "aliases": ["Meta", "Facebook"], "suppliers": ["nvidia"], "competitors": ["openai", "google"] },
-    { "id": "openai", "label": "OpenAI", "node": "model", "aliases": ["OpenAI"], "suppliers": ["nvidia", "microsoft", "oracle"], "competitors": ["anthropic", "google", "meta"] },
-    { "id": "anthropic", "label": "Anthropic", "node": "model", "aliases": ["Anthropic", "Claude"], "suppliers": ["nvidia", "amazon"], "competitors": ["openai", "google"] },
-    { "id": "baidu", "label": "百度", "node": "model", "aliases": ["百度", "文心"], "competitors": ["openai", "google"] },
-    { "id": "tesla", "label": "特斯拉", "node": "ev", "aliases": ["特斯拉", "Tesla"], "suppliers": ["catl", "nvidia", "ganfeng"], "competitors": ["byd", "xpeng", "nio"] },
-    { "id": "byd", "label": "比亚迪", "node": "ev", "aliases": ["比亚迪", "BYD"], "suppliers": ["catl"], "competitors": ["tesla", "xpeng", "nio"] },
-    { "id": "xpeng", "label": "小鹏汽车", "node": "ev", "aliases": ["小鹏汽车", "小鹏", "XPeng"], "suppliers": ["catl", "nvidia"], "competitors": ["tesla", "byd", "nio"] },
-    { "id": "nio", "label": "蔚来", "node": "ev", "aliases": ["蔚来", "NIO"], "suppliers": ["catl"], "competitors": ["tesla", "byd", "xpeng"] },
-    { "id": "catl", "label": "宁德时代", "node": "battery", "aliases": ["宁德时代", "CATL"], "suppliers": ["ganfeng"], "customers": ["tesla", "byd", "xpeng", "nio"] },
-    { "id": "ganfeng", "label": "赣锋锂业", "node": "battery-material", "aliases": ["赣锋锂业", "赣锋"], "customers": ["catl"] }
+    {
+      "id": "nvidia",
+      "label": "英伟达",
+      "node": "ai-chip",
+      "aliases": [
+        "英伟达",
+        "Nvidia"
+      ],
+      "suppliers": [
+        "tsmc",
+        "sk-hynix",
+        "micron",
+        "foxconn"
+      ],
+      "customers": [
+        "microsoft",
+        "google",
+        "amazon",
+        "meta",
+        "openai",
+        "tesla",
+        "oracle"
+      ],
+      "competitors": [
+        "amd",
+        "intel",
+        "huawei"
+      ]
+    },
+    {
+      "id": "amd",
+      "label": "AMD",
+      "node": "ai-chip",
+      "aliases": [
+        "AMD",
+        "超威"
+      ],
+      "suppliers": [
+        "tsmc"
+      ],
+      "customers": [
+        "microsoft",
+        "meta"
+      ],
+      "competitors": [
+        "nvidia",
+        "intel"
+      ]
+    },
+    {
+      "id": "intel",
+      "label": "英特尔",
+      "node": "ai-chip",
+      "aliases": [
+        "英特尔",
+        "Intel"
+      ],
+      "suppliers": [
+        "asml"
+      ],
+      "customers": [
+        "microsoft",
+        "google",
+        "amazon",
+        "oracle"
+      ],
+      "competitors": [
+        "nvidia",
+        "amd",
+        "tsmc"
+      ]
+    },
+    {
+      "id": "broadcom",
+      "label": "博通",
+      "node": "ai-chip",
+      "aliases": [
+        "博通",
+        "Broadcom"
+      ],
+      "suppliers": [
+        "tsmc"
+      ],
+      "customers": [
+        "google",
+        "meta",
+        "openai"
+      ],
+      "competitors": [
+        "nvidia"
+      ]
+    },
+    {
+      "id": "tsmc",
+      "label": "台积电",
+      "node": "foundry",
+      "aliases": [
+        "台积电",
+        "TSMC"
+      ],
+      "suppliers": [
+        "asml"
+      ],
+      "customers": [
+        "nvidia",
+        "amd",
+        "apple",
+        "qualcomm",
+        "broadcom",
+        "intel"
+      ],
+      "competitors": [
+        "samsung",
+        "smic"
+      ]
+    },
+    {
+      "id": "samsung",
+      "label": "三星",
+      "node": "hbm",
+      "aliases": [
+        "三星电子",
+        "三星",
+        "Samsung"
+      ],
+      "customers": [
+        "nvidia",
+        "amd"
+      ],
+      "competitors": [
+        "sk-hynix",
+        "micron"
+      ]
+    },
+    {
+      "id": "sk-hynix",
+      "label": "SK海力士",
+      "node": "hbm",
+      "aliases": [
+        "SK海力士",
+        "海力士",
+        "SK hynix"
+      ],
+      "customers": [
+        "nvidia"
+      ],
+      "competitors": [
+        "samsung",
+        "micron"
+      ]
+    },
+    {
+      "id": "micron",
+      "label": "美光",
+      "node": "hbm",
+      "aliases": [
+        "美光",
+        "Micron"
+      ],
+      "customers": [
+        "nvidia"
+      ],
+      "competitors": [
+        "samsung",
+        "sk-hynix"
+      ]
+    },
+    {
+      "id": "asml",
+      "label": "阿斯麦",
+      "node": "sem-eq",
+      "aliases": [
+        "阿斯麦",
+        "ASML"
+      ],
+      "customers": [
+        "tsmc",
+        "samsung",
+        "intel"
+      ]
+    },
+    {
+      "id": "arm",
+      "label": "Arm",
+      "node": "chip-design",
+      "aliases": [
+        "Arm",
+        "安谋"
+      ],
+      "customers": [
+        "qualcomm",
+        "apple",
+        "nvidia"
+      ]
+    },
+    {
+      "id": "qualcomm",
+      "label": "高通",
+      "node": "chip-design",
+      "aliases": [
+        "高通",
+        "Qualcomm"
+      ],
+      "suppliers": [
+        "tsmc"
+      ],
+      "competitors": [
+        "apple",
+        "huawei"
+      ]
+    },
+    {
+      "id": "huawei",
+      "label": "华为",
+      "node": "chip-design",
+      "aliases": [
+        "华为",
+        "Huawei",
+        "昇腾"
+      ],
+      "suppliers": [
+        "smic"
+      ],
+      "competitors": [
+        "nvidia",
+        "qualcomm",
+        "apple"
+      ]
+    },
+    {
+      "id": "smic",
+      "label": "中芯国际",
+      "node": "foundry",
+      "aliases": [
+        "中芯国际",
+        "SMIC"
+      ],
+      "customers": [
+        "huawei"
+      ],
+      "competitors": [
+        "tsmc",
+        "samsung"
+      ]
+    },
+    {
+      "id": "foxconn",
+      "label": "富士康",
+      "node": "packaging",
+      "aliases": [
+        "富士康",
+        "鸿海",
+        "Foxconn"
+      ],
+      "customers": [
+        "apple",
+        "nvidia"
+      ]
+    },
+    {
+      "id": "apple",
+      "label": "苹果",
+      "node": "ai-app",
+      "aliases": [
+        "苹果公司",
+        "苹果",
+        "Apple"
+      ],
+      "suppliers": [
+        "tsmc",
+        "foxconn",
+        "arm"
+      ],
+      "competitors": [
+        "qualcomm",
+        "huawei"
+      ]
+    },
+    {
+      "id": "microsoft",
+      "label": "微软",
+      "node": "datacenter",
+      "aliases": [
+        "微软",
+        "Microsoft"
+      ],
+      "suppliers": [
+        "nvidia"
+      ],
+      "customers": [
+        "openai"
+      ]
+    },
+    {
+      "id": "google",
+      "label": "谷歌",
+      "node": "model",
+      "aliases": [
+        "谷歌",
+        "Google",
+        "Alphabet"
+      ],
+      "suppliers": [
+        "nvidia",
+        "broadcom"
+      ],
+      "competitors": [
+        "openai",
+        "anthropic",
+        "meta"
+      ]
+    },
+    {
+      "id": "amazon",
+      "label": "亚马逊",
+      "node": "datacenter",
+      "aliases": [
+        "亚马逊",
+        "Amazon",
+        "AWS"
+      ],
+      "suppliers": [
+        "nvidia"
+      ],
+      "competitors": [
+        "microsoft",
+        "oracle"
+      ]
+    },
+    {
+      "id": "oracle",
+      "label": "甲骨文",
+      "node": "datacenter",
+      "aliases": [
+        "甲骨文",
+        "Oracle"
+      ],
+      "suppliers": [
+        "nvidia"
+      ],
+      "customers": [
+        "openai"
+      ],
+      "competitors": [
+        "microsoft",
+        "amazon"
+      ]
+    },
+    {
+      "id": "meta",
+      "label": "Meta",
+      "node": "model",
+      "aliases": [
+        "Meta",
+        "Facebook"
+      ],
+      "suppliers": [
+        "nvidia"
+      ],
+      "competitors": [
+        "openai",
+        "google"
+      ]
+    },
+    {
+      "id": "openai",
+      "label": "OpenAI",
+      "node": "model",
+      "aliases": [
+        "OpenAI"
+      ],
+      "suppliers": [
+        "nvidia",
+        "microsoft",
+        "oracle"
+      ],
+      "competitors": [
+        "anthropic",
+        "google",
+        "meta"
+      ]
+    },
+    {
+      "id": "anthropic",
+      "label": "Anthropic",
+      "node": "model",
+      "aliases": [
+        "Anthropic",
+        "Claude"
+      ],
+      "suppliers": [
+        "nvidia",
+        "amazon"
+      ],
+      "competitors": [
+        "openai",
+        "google"
+      ]
+    },
+    {
+      "id": "baidu",
+      "label": "百度",
+      "node": "model",
+      "aliases": [
+        "百度",
+        "文心"
+      ],
+      "competitors": [
+        "openai",
+        "google"
+      ]
+    },
+    {
+      "id": "tesla",
+      "label": "特斯拉",
+      "node": "ev",
+      "aliases": [
+        "特斯拉",
+        "Tesla"
+      ],
+      "suppliers": [
+        "catl",
+        "nvidia",
+        "ganfeng"
+      ],
+      "competitors": [
+        "byd",
+        "xpeng",
+        "nio"
+      ]
+    },
+    {
+      "id": "byd",
+      "label": "比亚迪",
+      "node": "ev",
+      "aliases": [
+        "比亚迪",
+        "BYD"
+      ],
+      "suppliers": [
+        "catl"
+      ],
+      "competitors": [
+        "tesla",
+        "xpeng",
+        "nio"
+      ]
+    },
+    {
+      "id": "xpeng",
+      "label": "小鹏汽车",
+      "node": "ev",
+      "aliases": [
+        "小鹏汽车",
+        "小鹏",
+        "XPeng"
+      ],
+      "suppliers": [
+        "catl",
+        "nvidia"
+      ],
+      "competitors": [
+        "tesla",
+        "byd",
+        "nio"
+      ]
+    },
+    {
+      "id": "nio",
+      "label": "蔚来",
+      "node": "ev",
+      "aliases": [
+        "蔚来",
+        "NIO"
+      ],
+      "suppliers": [
+        "catl"
+      ],
+      "competitors": [
+        "tesla",
+        "byd",
+        "xpeng"
+      ]
+    },
+    {
+      "id": "catl",
+      "label": "宁德时代",
+      "node": "battery",
+      "aliases": [
+        "宁德时代",
+        "CATL"
+      ],
+      "suppliers": [
+        "ganfeng"
+      ],
+      "customers": [
+        "tesla",
+        "byd",
+        "xpeng",
+        "nio"
+      ]
+    },
+    {
+      "id": "ganfeng",
+      "label": "赣锋锂业",
+      "node": "battery-material",
+      "aliases": [
+        "赣锋锂业",
+        "赣锋"
+      ],
+      "customers": [
+        "catl"
+      ]
+    },
+    {
+      "id": "cambricon",
+      "label": "寒武纪",
+      "node": "ai-chip",
+      "aliases": [
+        "寒武纪",
+        "Cambricon"
+      ],
+      "suppliers": [
+        "tsmc"
+      ],
+      "competitors": [
+        "nvidia",
+        "huawei",
+        "moore-threads"
+      ]
+    },
+    {
+      "id": "moore-threads",
+      "label": "摩尔线程",
+      "node": "ai-chip",
+      "aliases": [
+        "摩尔线程",
+        "Moore Threads"
+      ],
+      "competitors": [
+        "nvidia",
+        "cambricon",
+        "huawei"
+      ]
+    },
+    {
+      "id": "hua-hong",
+      "label": "华虹半导体",
+      "node": "foundry",
+      "aliases": [
+        "华虹半导体",
+        "华虹",
+        "Hua Hong"
+      ],
+      "customers": [
+        "huawei",
+        "cambricon"
+      ],
+      "competitors": [
+        "tsmc",
+        "smic"
+      ]
+    },
+    {
+      "id": "cxmt",
+      "label": "长鑫存储",
+      "node": "hbm",
+      "aliases": [
+        "长鑫存储",
+        "长鑫",
+        "CXMT"
+      ],
+      "competitors": [
+        "samsung",
+        "sk-hynix",
+        "micron"
+      ]
+    },
+    {
+      "id": "inspur",
+      "label": "浪潮信息",
+      "node": "server",
+      "aliases": [
+        "浪潮信息",
+        "浪潮",
+        "Inspur"
+      ],
+      "suppliers": [
+        "nvidia",
+        "cambricon"
+      ],
+      "competitors": [
+        "sugon",
+        "dell",
+        "hp"
+      ]
+    },
+    {
+      "id": "sugon",
+      "label": "中科曙光",
+      "node": "server",
+      "aliases": [
+        "中科曙光",
+        "曙光",
+        "Sugon"
+      ],
+      "suppliers": [
+        "cambricon",
+        "huawei"
+      ],
+      "competitors": [
+        "inspur"
+      ]
+    },
+    {
+      "id": "alibaba",
+      "label": "阿里巴巴",
+      "node": "model",
+      "aliases": [
+        "阿里巴巴",
+        "阿里云",
+        "通义",
+        "Qwen",
+        "Alibaba"
+      ],
+      "suppliers": [
+        "nvidia"
+      ],
+      "competitors": [
+        "openai",
+        "google",
+        "meta",
+        "baidu",
+        "deepseek"
+      ]
+    },
+    {
+      "id": "deepseek",
+      "label": "深度求索",
+      "node": "model",
+      "aliases": [
+        "深度求索",
+        "DeepSeek"
+      ],
+      "suppliers": [
+        "huawei",
+        "cambricon"
+      ],
+      "competitors": [
+        "openai",
+        "anthropic",
+        "alibaba"
+      ]
+    },
+    {
+      "id": "zhipu",
+      "label": "智谱",
+      "node": "model",
+      "aliases": [
+        "智谱",
+        "Zhipu",
+        "GLM"
+      ],
+      "suppliers": [
+        "huawei",
+        "cambricon"
+      ],
+      "competitors": [
+        "deepseek",
+        "baidu",
+        "moonshot"
+      ]
+    },
+    {
+      "id": "moonshot",
+      "label": "月之暗面",
+      "node": "model",
+      "aliases": [
+        "月之暗面",
+        "Kimi",
+        "Moonshot"
+      ],
+      "competitors": [
+        "deepseek",
+        "zhipu",
+        "alibaba"
+      ]
+    },
+    {
+      "id": "pfizer",
+      "label": "辉瑞",
+      "node": "pharma-rd",
+      "aliases": [
+        "辉瑞",
+        "Pfizer"
+      ],
+      "competitors": [
+        "merck",
+        "lilly",
+        "novartis",
+        "roche",
+        "astrazeneca"
+      ]
+    },
+    {
+      "id": "merck",
+      "label": "默沙东",
+      "node": "pharma-rd",
+      "aliases": [
+        "默沙东",
+        "Merck"
+      ],
+      "competitors": [
+        "pfizer",
+        "lilly",
+        "roche",
+        "astrazeneca"
+      ]
+    },
+    {
+      "id": "lilly",
+      "label": "礼来",
+      "node": "pharma-rd",
+      "aliases": [
+        "礼来",
+        "Eli Lilly"
+      ],
+      "competitors": [
+        "novo",
+        "pfizer",
+        "merck"
+      ]
+    },
+    {
+      "id": "novo",
+      "label": "诺和诺德",
+      "node": "pharma-rd",
+      "aliases": [
+        "诺和诺德",
+        "Novo Nordisk"
+      ],
+      "competitors": [
+        "lilly"
+      ]
+    },
+    {
+      "id": "roche",
+      "label": "罗氏",
+      "node": "pharma-rd",
+      "aliases": [
+        "罗氏",
+        "Roche"
+      ],
+      "competitors": [
+        "novartis",
+        "pfizer",
+        "abbvie"
+      ]
+    },
+    {
+      "id": "novartis",
+      "label": "诺华",
+      "node": "pharma-rd",
+      "aliases": [
+        "诺华",
+        "Novartis"
+      ],
+      "competitors": [
+        "roche",
+        "pfizer",
+        "astrazeneca"
+      ]
+    },
+    {
+      "id": "astrazeneca",
+      "label": "阿斯利康",
+      "node": "pharma-rd",
+      "aliases": [
+        "阿斯利康",
+        "AstraZeneca"
+      ],
+      "competitors": [
+        "pfizer",
+        "merck",
+        "roche"
+      ]
+    },
+    {
+      "id": "wuxi-apptec",
+      "label": "药明康德",
+      "node": "cxo",
+      "aliases": [
+        "药明康德",
+        "WuXi AppTec"
+      ],
+      "customers": [
+        "pfizer",
+        "merck",
+        "lilly",
+        "novartis",
+        "roche",
+        "astrazeneca"
+      ],
+      "competitors": [
+        "wuxi-bio",
+        "pharmaron"
+      ]
+    },
+    {
+      "id": "wuxi-bio",
+      "label": "药明生物",
+      "node": "cxo",
+      "aliases": [
+        "药明生物",
+        "WuXi Biologics"
+      ],
+      "customers": [
+        "lilly",
+        "pfizer",
+        "roche"
+      ],
+      "competitors": [
+        "wuxi-apptec",
+        "pharmaron"
+      ]
+    },
+    {
+      "id": "pharmaron",
+      "label": "康龙化成",
+      "node": "cxo",
+      "aliases": [
+        "康龙化成",
+        "Pharmaron"
+      ],
+      "customers": [
+        "pfizer",
+        "merck"
+      ],
+      "competitors": [
+        "wuxi-apptec",
+        "wuxi-bio"
+      ]
+    },
+    {
+      "id": "hengrui",
+      "label": "恒瑞医药",
+      "node": "pharma-rd",
+      "aliases": [
+        "恒瑞医药",
+        "恒瑞"
+      ],
+      "suppliers": [
+        "wuxi-apptec"
+      ],
+      "competitors": [
+        "beigene",
+        "innovent",
+        "cspc"
+      ]
+    },
+    {
+      "id": "beigene",
+      "label": "百济神州",
+      "node": "pharma-rd",
+      "aliases": [
+        "百济神州",
+        "BeOne",
+        "BeiGene"
+      ],
+      "suppliers": [
+        "wuxi-apptec",
+        "wuxi-bio"
+      ],
+      "competitors": [
+        "hengrui",
+        "innovent"
+      ]
+    },
+    {
+      "id": "innovent",
+      "label": "信达生物",
+      "node": "pharma-rd",
+      "aliases": [
+        "信达生物",
+        "Innovent"
+      ],
+      "suppliers": [
+        "wuxi-bio"
+      ],
+      "competitors": [
+        "hengrui",
+        "beigene"
+      ]
+    },
+    {
+      "id": "cspc",
+      "label": "石药集团",
+      "node": "formulation",
+      "aliases": [
+        "石药集团",
+        "石药",
+        "CSPC"
+      ],
+      "competitors": [
+        "sino-biopharm"
+      ]
+    },
+    {
+      "id": "sino-biopharm",
+      "label": "中国生物制药",
+      "node": "formulation",
+      "aliases": [
+        "中国生物制药",
+        "中生制药"
+      ],
+      "competitors": [
+        "cspc"
+      ]
+    },
+    {
+      "id": "mindray",
+      "label": "迈瑞医疗",
+      "node": "med-device",
+      "aliases": [
+        "迈瑞医疗",
+        "迈瑞",
+        "Mindray"
+      ],
+      "competitors": [
+        "united-imaging",
+        "microport"
+      ]
+    },
+    {
+      "id": "united-imaging",
+      "label": "联影医疗",
+      "node": "med-device",
+      "aliases": [
+        "联影医疗",
+        "联影",
+        "United Imaging"
+      ],
+      "competitors": [
+        "mindray"
+      ]
+    },
+    {
+      "id": "microport",
+      "label": "微创医疗",
+      "node": "med-consumable",
+      "aliases": [
+        "微创医疗",
+        "微创",
+        "MicroPort"
+      ],
+      "competitors": [
+        "mindray",
+        "lepu"
+      ]
+    },
+    {
+      "id": "lepu",
+      "label": "乐普医疗",
+      "node": "med-consumable",
+      "aliases": [
+        "乐普医疗",
+        "乐普"
+      ],
+      "competitors": [
+        "microport"
+      ]
+    },
+    {
+      "id": "sinopharm",
+      "label": "国药控股",
+      "node": "pharma-channel",
+      "aliases": [
+        "国药控股",
+        "国药"
+      ],
+      "customers": [
+        "mindray",
+        "hengrui"
+      ],
+      "competitors": [
+        "shanghai-pharma",
+        "jointown"
+      ]
+    },
+    {
+      "id": "shanghai-pharma",
+      "label": "上海医药",
+      "node": "pharma-channel",
+      "aliases": [
+        "上海医药",
+        "上药"
+      ],
+      "competitors": [
+        "sinopharm",
+        "jointown"
+      ]
+    },
+    {
+      "id": "jointown",
+      "label": "九州通",
+      "node": "pharma-channel",
+      "aliases": [
+        "九州通",
+        "Jointown"
+      ],
+      "competitors": [
+        "sinopharm",
+        "shanghai-pharma"
+      ]
+    },
+    {
+      "id": "xiaomi",
+      "label": "小米",
+      "node": "ce-brand",
+      "aliases": [
+        "小米",
+        "Xiaomi"
+      ],
+      "suppliers": [
+        "luxshare",
+        "goertek",
+        "boe",
+        "qualcomm",
+        "mediatek"
+      ],
+      "competitors": [
+        "apple",
+        "huawei",
+        "samsung",
+        "oppo",
+        "vivo"
+      ]
+    },
+    {
+      "id": "honor",
+      "label": "荣耀",
+      "node": "ce-brand",
+      "aliases": [
+        "荣耀",
+        "Honor"
+      ],
+      "suppliers": [
+        "luxshare",
+        "boe"
+      ],
+      "competitors": [
+        "xiaomi",
+        "huawei",
+        "oppo",
+        "vivo"
+      ]
+    },
+    {
+      "id": "oppo",
+      "label": "OPPO",
+      "node": "ce-brand",
+      "aliases": [
+        "OPPO",
+        "欧珀"
+      ],
+      "suppliers": [
+        "sunny",
+        "mediatek",
+        "boe"
+      ],
+      "competitors": [
+        "vivo",
+        "xiaomi",
+        "honor",
+        "apple"
+      ]
+    },
+    {
+      "id": "vivo",
+      "label": "vivo",
+      "node": "ce-brand",
+      "aliases": [
+        "vivo"
+      ],
+      "suppliers": [
+        "sunny",
+        "mediatek",
+        "boe"
+      ],
+      "competitors": [
+        "oppo",
+        "xiaomi",
+        "honor"
+      ]
+    },
+    {
+      "id": "lenovo",
+      "label": "联想",
+      "node": "ce-brand",
+      "aliases": [
+        "联想",
+        "Lenovo"
+      ],
+      "suppliers": [
+        "quanta",
+        "foxconn",
+        "boe"
+      ],
+      "competitors": [
+        "dell",
+        "hp",
+        "apple"
+      ]
+    },
+    {
+      "id": "dell",
+      "label": "戴尔",
+      "node": "ce-brand",
+      "aliases": [
+        "戴尔",
+        "Dell"
+      ],
+      "suppliers": [
+        "quanta",
+        "foxconn"
+      ],
+      "competitors": [
+        "hp",
+        "lenovo",
+        "apple"
+      ]
+    },
+    {
+      "id": "hp",
+      "label": "惠普",
+      "node": "ce-brand",
+      "aliases": [
+        "惠普",
+        "HP"
+      ],
+      "suppliers": [
+        "quanta",
+        "foxconn"
+      ],
+      "competitors": [
+        "dell",
+        "lenovo",
+        "apple"
+      ]
+    },
+    {
+      "id": "luxshare",
+      "label": "立讯精密",
+      "node": "ce-odm",
+      "aliases": [
+        "立讯精密",
+        "立讯",
+        "Luxshare"
+      ],
+      "customers": [
+        "apple",
+        "xiaomi",
+        "huawei"
+      ],
+      "competitors": [
+        "foxconn",
+        "goertek"
+      ]
+    },
+    {
+      "id": "goertek",
+      "label": "歌尔股份",
+      "node": "ce-comp",
+      "aliases": [
+        "歌尔股份",
+        "歌尔",
+        "Goertek"
+      ],
+      "customers": [
+        "apple",
+        "xiaomi",
+        "huawei"
+      ],
+      "competitors": [
+        "luxshare",
+        "aac"
+      ]
+    },
+    {
+      "id": "aac",
+      "label": "瑞声科技",
+      "node": "ce-comp",
+      "aliases": [
+        "瑞声科技",
+        "瑞声",
+        "AAC"
+      ],
+      "customers": [
+        "apple",
+        "xiaomi",
+        "samsung"
+      ],
+      "competitors": [
+        "goertek"
+      ]
+    },
+    {
+      "id": "boe",
+      "label": "京东方",
+      "node": "ce-comp",
+      "aliases": [
+        "京东方",
+        "BOE"
+      ],
+      "customers": [
+        "apple",
+        "huawei",
+        "xiaomi",
+        "samsung"
+      ],
+      "competitors": [
+        "tcl-csot",
+        "tianma"
+      ]
+    },
+    {
+      "id": "tcl-csot",
+      "label": "TCL华星",
+      "node": "ce-comp",
+      "aliases": [
+        "TCL华星",
+        "华星光电"
+      ],
+      "customers": [
+        "xiaomi",
+        "samsung",
+        "lenovo"
+      ],
+      "competitors": [
+        "boe",
+        "tianma"
+      ]
+    },
+    {
+      "id": "tianma",
+      "label": "深天马",
+      "node": "ce-comp",
+      "aliases": [
+        "深天马",
+        "天马微电子"
+      ],
+      "customers": [
+        "xiaomi",
+        "huawei"
+      ],
+      "competitors": [
+        "boe",
+        "tcl-csot"
+      ]
+    },
+    {
+      "id": "sunny",
+      "label": "舜宇光学",
+      "node": "ce-comp",
+      "aliases": [
+        "舜宇光学",
+        "舜宇",
+        "Sunny Optical"
+      ],
+      "customers": [
+        "xiaomi",
+        "huawei",
+        "samsung",
+        "oppo",
+        "vivo"
+      ],
+      "competitors": [
+        "aac"
+      ]
+    },
+    {
+      "id": "mediatek",
+      "label": "联发科",
+      "node": "chip-design",
+      "aliases": [
+        "联发科",
+        "MediaTek"
+      ],
+      "suppliers": [
+        "tsmc"
+      ],
+      "customers": [
+        "xiaomi",
+        "oppo",
+        "vivo",
+        "samsung"
+      ],
+      "competitors": [
+        "qualcomm"
+      ]
+    },
+    {
+      "id": "quanta",
+      "label": "广达",
+      "node": "ce-odm",
+      "aliases": [
+        "广达",
+        "Quanta"
+      ],
+      "customers": [
+        "apple",
+        "hp",
+        "dell",
+        "lenovo"
+      ],
+      "competitors": [
+        "foxconn",
+        "pegatron"
+      ]
+    },
+    {
+      "id": "pegatron",
+      "label": "和硕",
+      "node": "ce-odm",
+      "aliases": [
+        "和硕",
+        "Pegatron"
+      ],
+      "customers": [
+        "apple"
+      ],
+      "competitors": [
+        "foxconn",
+        "quanta"
+      ]
+    },
+    {
+      "id": "disney",
+      "label": "迪士尼",
+      "node": "content-platform",
+      "aliases": [
+        "迪士尼",
+        "Disney",
+        "Disney+"
+      ],
+      "competitors": [
+        "netflix",
+        "warner",
+        "comcast"
+      ]
+    },
+    {
+      "id": "warner",
+      "label": "华纳兄弟探索",
+      "node": "content-prod",
+      "aliases": [
+        "华纳兄弟",
+        "Warner Bros",
+        "Warner Bros. Discovery"
+      ],
+      "competitors": [
+        "disney",
+        "comcast"
+      ]
+    },
+    {
+      "id": "comcast",
+      "label": "康卡斯特",
+      "node": "content-platform",
+      "aliases": [
+        "康卡斯特",
+        "Comcast",
+        "NBCUniversal"
+      ],
+      "competitors": [
+        "disney",
+        "netflix",
+        "warner"
+      ]
+    },
+    {
+      "id": "netease",
+      "label": "网易",
+      "node": "game-prod",
+      "aliases": [
+        "网易",
+        "NetEase"
+      ],
+      "competitors": [
+        "tencent",
+        "mihoyo"
+      ]
+    },
+    {
+      "id": "tencent",
+      "label": "腾讯",
+      "node": "game-platform",
+      "aliases": [
+        "腾讯",
+        "Tencent"
+      ],
+      "suppliers": [
+        "china-literature"
+      ],
+      "competitors": [
+        "netease",
+        "mihoyo",
+        "netflix",
+        "disney",
+        "bilibili"
+      ]
+    },
+    {
+      "id": "mihoyo",
+      "label": "米哈游",
+      "node": "game-prod",
+      "aliases": [
+        "米哈游",
+        "miHoYo"
+      ],
+      "competitors": [
+        "tencent",
+        "netease"
+      ]
+    },
+    {
+      "id": "bilibili",
+      "label": "哔哩哔哩",
+      "node": "content-platform",
+      "aliases": [
+        "哔哩哔哩",
+        "B站",
+        "Bilibili"
+      ],
+      "suppliers": [
+        "china-literature",
+        "huace"
+      ],
+      "competitors": [
+        "iqiyi",
+        "tencent"
+      ]
+    },
+    {
+      "id": "iqiyi",
+      "label": "爱奇艺",
+      "node": "content-platform",
+      "aliases": [
+        "爱奇艺",
+        "iQiyi"
+      ],
+      "suppliers": [
+        "huace",
+        "china-literature"
+      ],
+      "competitors": [
+        "bilibili",
+        "tencent"
+      ]
+    },
+    {
+      "id": "china-literature",
+      "label": "阅文集团",
+      "node": "content-ip",
+      "aliases": [
+        "阅文集团",
+        "阅文",
+        "China Literature"
+      ],
+      "customers": [
+        "tencent",
+        "iqiyi",
+        "bilibili"
+      ]
+    },
+    {
+      "id": "huace",
+      "label": "华策影视",
+      "node": "content-prod",
+      "aliases": [
+        "华策影视",
+        "华策"
+      ],
+      "customers": [
+        "iqiyi",
+        "tencent",
+        "bilibili"
+      ],
+      "competitors": [
+        "enlight",
+        "wanda-film"
+      ]
+    },
+    {
+      "id": "enlight",
+      "label": "光线传媒",
+      "node": "content-prod",
+      "aliases": [
+        "光线传媒",
+        "光线"
+      ],
+      "customers": [
+        "wanda-film",
+        "china-film"
+      ],
+      "competitors": [
+        "huace"
+      ]
+    },
+    {
+      "id": "wanda-film",
+      "label": "万达电影",
+      "node": "content-platform",
+      "aliases": [
+        "万达电影",
+        "万达院线"
+      ],
+      "suppliers": [
+        "enlight",
+        "huace"
+      ],
+      "competitors": [
+        "china-film"
+      ]
+    },
+    {
+      "id": "china-film",
+      "label": "中国电影",
+      "node": "content-platform",
+      "aliases": [
+        "中国电影",
+        "中影"
+      ],
+      "suppliers": [
+        "enlight"
+      ],
+      "competitors": [
+        "wanda-film"
+      ]
+    },
+    {
+      "id": "popmart",
+      "label": "泡泡玛特",
+      "node": "content-deriv",
+      "aliases": [
+        "泡泡玛特",
+        "Pop Mart"
+      ]
+    },
+    {
+      "id": "longi",
+      "label": "隆基绿能",
+      "node": "pv-module",
+      "aliases": [
+        "隆基绿能",
+        "隆基",
+        "LONGi"
+      ],
+      "suppliers": [
+        "tongwei"
+      ],
+      "competitors": [
+        "jinko",
+        "trina",
+        "ja-solar"
+      ]
+    },
+    {
+      "id": "tongwei",
+      "label": "通威股份",
+      "node": "pv-si",
+      "aliases": [
+        "通威股份",
+        "通威"
+      ],
+      "customers": [
+        "longi",
+        "jinko",
+        "trina"
+      ],
+      "competitors": [
+        "daqo",
+        "gcl"
+      ]
+    },
+    {
+      "id": "daqo",
+      "label": "大全能源",
+      "node": "pv-si",
+      "aliases": [
+        "大全能源",
+        "大全"
+      ],
+      "customers": [
+        "longi",
+        "jinko"
+      ],
+      "competitors": [
+        "tongwei",
+        "gcl"
+      ]
+    },
+    {
+      "id": "gcl",
+      "label": "协鑫科技",
+      "node": "pv-si",
+      "aliases": [
+        "协鑫科技",
+        "协鑫"
+      ],
+      "customers": [
+        "longi",
+        "jinko",
+        "trina"
+      ],
+      "competitors": [
+        "tongwei",
+        "daqo"
+      ]
+    },
+    {
+      "id": "jinko",
+      "label": "晶科能源",
+      "node": "pv-module",
+      "aliases": [
+        "晶科能源",
+        "晶科",
+        "JinkoSolar"
+      ],
+      "suppliers": [
+        "tongwei"
+      ],
+      "competitors": [
+        "longi",
+        "trina",
+        "ja-solar"
+      ]
+    },
+    {
+      "id": "trina",
+      "label": "天合光能",
+      "node": "pv-module",
+      "aliases": [
+        "天合光能",
+        "天合",
+        "Trina"
+      ],
+      "suppliers": [
+        "tongwei"
+      ],
+      "competitors": [
+        "longi",
+        "jinko",
+        "ja-solar"
+      ]
+    },
+    {
+      "id": "ja-solar",
+      "label": "晶澳科技",
+      "node": "pv-module",
+      "aliases": [
+        "晶澳科技",
+        "晶澳",
+        "JA Solar"
+      ],
+      "suppliers": [
+        "tongwei"
+      ],
+      "competitors": [
+        "longi",
+        "jinko",
+        "trina"
+      ]
+    },
+    {
+      "id": "sungrow",
+      "label": "阳光电源",
+      "node": "pv-inverter",
+      "aliases": [
+        "阳光电源",
+        "Sungrow"
+      ],
+      "customers": [
+        "longi",
+        "jinko",
+        "trina"
+      ],
+      "competitors": [
+        "huawei",
+        "goodwe",
+        "ginlong"
+      ]
+    },
+    {
+      "id": "goodwe",
+      "label": "固德威",
+      "node": "pv-inverter",
+      "aliases": [
+        "固德威",
+        "GoodWe"
+      ],
+      "competitors": [
+        "sungrow",
+        "ginlong",
+        "enphase"
+      ]
+    },
+    {
+      "id": "ginlong",
+      "label": "锦浪科技",
+      "node": "pv-inverter",
+      "aliases": [
+        "锦浪科技",
+        "锦浪",
+        "Ginlong"
+      ],
+      "competitors": [
+        "sungrow",
+        "goodwe"
+      ]
+    },
+    {
+      "id": "first-solar",
+      "label": "First Solar",
+      "node": "pv-module",
+      "aliases": [
+        "First Solar"
+      ],
+      "competitors": [
+        "longi",
+        "jinko",
+        "trina"
+      ]
+    },
+    {
+      "id": "enphase",
+      "label": "Enphase",
+      "node": "pv-inverter",
+      "aliases": [
+        "Enphase"
+      ],
+      "competitors": [
+        "sungrow",
+        "solaredge"
+      ]
+    },
+    {
+      "id": "solaredge",
+      "label": "SolarEdge",
+      "node": "pv-inverter",
+      "aliases": [
+        "SolarEdge"
+      ],
+      "competitors": [
+        "enphase",
+        "sungrow"
+      ]
+    },
+    {
+      "id": "maersk",
+      "label": "马士基",
+      "node": "container",
+      "aliases": [
+        "马士基",
+        "Maersk"
+      ],
+      "competitors": [
+        "msc",
+        "cma-cgm",
+        "cosco",
+        "evergreen",
+        "hapag"
+      ]
+    },
+    {
+      "id": "msc",
+      "label": "地中海航运",
+      "node": "container",
+      "aliases": [
+        "地中海航运",
+        "MSC"
+      ],
+      "competitors": [
+        "maersk",
+        "cma-cgm",
+        "cosco"
+      ]
+    },
+    {
+      "id": "cma-cgm",
+      "label": "达飞轮船",
+      "node": "container",
+      "aliases": [
+        "达飞轮船",
+        "达飞",
+        "CMA CGM"
+      ],
+      "competitors": [
+        "maersk",
+        "msc",
+        "cosco"
+      ]
+    },
+    {
+      "id": "cosco",
+      "label": "中远海控",
+      "node": "container",
+      "aliases": [
+        "中远海控",
+        "中远海运"
+      ],
+      "competitors": [
+        "maersk",
+        "msc",
+        "evergreen",
+        "hapag"
+      ]
+    },
+    {
+      "id": "evergreen",
+      "label": "长荣海运",
+      "node": "container",
+      "aliases": [
+        "长荣海运",
+        "长荣",
+        "Evergreen Marine"
+      ],
+      "competitors": [
+        "maersk",
+        "cosco",
+        "hapag"
+      ]
+    },
+    {
+      "id": "hapag",
+      "label": "赫伯罗特",
+      "node": "container",
+      "aliases": [
+        "赫伯罗特",
+        "Hapag-Lloyd"
+      ],
+      "competitors": [
+        "maersk",
+        "cosco",
+        "evergreen"
+      ]
+    },
+    {
+      "id": "bhp",
+      "label": "必和必拓",
+      "node": "bulk",
+      "aliases": [
+        "必和必拓",
+        "BHP"
+      ],
+      "competitors": [
+        "rio-tinto",
+        "vale"
+      ]
+    },
+    {
+      "id": "rio-tinto",
+      "label": "力拓",
+      "node": "bulk",
+      "aliases": [
+        "力拓",
+        "Rio Tinto"
+      ],
+      "competitors": [
+        "bhp",
+        "vale"
+      ]
+    },
+    {
+      "id": "vale",
+      "label": "淡水河谷",
+      "node": "bulk",
+      "aliases": [
+        "淡水河谷",
+        "Vale"
+      ],
+      "competitors": [
+        "bhp",
+        "rio-tinto"
+      ]
+    },
+    {
+      "id": "sinopec",
+      "label": "中国石化",
+      "node": "refining",
+      "aliases": [
+        "中国石化",
+        "中石化",
+        "Sinopec"
+      ],
+      "suppliers": [
+        "saudi-aramco",
+        "cnooc"
+      ],
+      "competitors": [
+        "petrochina",
+        "exxon",
+        "shell"
+      ]
+    },
+    {
+      "id": "petrochina",
+      "label": "中国石油",
+      "node": "refining",
+      "aliases": [
+        "中国石油",
+        "中石油",
+        "PetroChina"
+      ],
+      "suppliers": [
+        "saudi-aramco",
+        "cnooc"
+      ],
+      "competitors": [
+        "sinopec",
+        "exxon"
+      ]
+    },
+    {
+      "id": "cnooc",
+      "label": "中国海油",
+      "node": "oil",
+      "aliases": [
+        "中国海油",
+        "中海油",
+        "CNOOC"
+      ],
+      "competitors": [
+        "petrochina",
+        "sinopec",
+        "exxon"
+      ]
+    },
+    {
+      "id": "exxon",
+      "label": "埃克森美孚",
+      "node": "oil",
+      "aliases": [
+        "埃克森美孚",
+        "埃克森",
+        "Exxon"
+      ],
+      "competitors": [
+        "chevron",
+        "shell",
+        "bp"
+      ]
+    },
+    {
+      "id": "chevron",
+      "label": "雪佛龙",
+      "node": "oil",
+      "aliases": [
+        "雪佛龙",
+        "Chevron"
+      ],
+      "competitors": [
+        "exxon",
+        "shell"
+      ]
+    },
+    {
+      "id": "shell",
+      "label": "壳牌",
+      "node": "refining",
+      "aliases": [
+        "壳牌",
+        "Shell"
+      ],
+      "competitors": [
+        "bp",
+        "total",
+        "exxon"
+      ]
+    },
+    {
+      "id": "bp",
+      "label": "英国石油",
+      "node": "refining",
+      "aliases": [
+        "英国石油",
+        "BP"
+      ],
+      "competitors": [
+        "shell",
+        "total",
+        "exxon"
+      ]
+    },
+    {
+      "id": "total",
+      "label": "道达尔能源",
+      "node": "refining",
+      "aliases": [
+        "道达尔",
+        "TotalEnergies"
+      ],
+      "competitors": [
+        "shell",
+        "bp",
+        "exxon"
+      ]
+    },
+    {
+      "id": "saudi-aramco",
+      "label": "沙特阿美",
+      "node": "oil",
+      "aliases": [
+        "沙特阿美",
+        "Saudi Aramco"
+      ],
+      "customers": [
+        "sinopec",
+        "petrochina"
+      ],
+      "competitors": [
+        "adnoc",
+        "cnooc"
+      ]
+    },
+    {
+      "id": "adnoc",
+      "label": "阿布扎比国家石油",
+      "node": "oil",
+      "aliases": [
+        "阿布扎比国家石油",
+        "ADNOC"
+      ],
+      "competitors": [
+        "saudi-aramco"
+      ]
+    },
+    {
+      "id": "wanhua",
+      "label": "万华化学",
+      "node": "chemicals",
+      "aliases": [
+        "万华化学",
+        "万华"
+      ],
+      "competitors": [
+        "basf",
+        "dow"
+      ]
+    },
+    {
+      "id": "basf",
+      "label": "巴斯夫",
+      "node": "chemicals",
+      "aliases": [
+        "巴斯夫",
+        "BASF"
+      ],
+      "competitors": [
+        "dow",
+        "wanhua"
+      ]
+    },
+    {
+      "id": "dow",
+      "label": "陶氏化学",
+      "node": "chemicals",
+      "aliases": [
+        "陶氏化学",
+        "陶氏",
+        "Dow Chemical"
+      ],
+      "competitors": [
+        "basf",
+        "wanhua"
+      ]
+    },
+    {
+      "id": "shanghai-port",
+      "label": "上港集团",
+      "node": "port",
+      "aliases": [
+        "上港集团",
+        "上海港",
+        "Shanghai Port"
+      ],
+      "competitors": [
+        "ningbo-port"
+      ]
+    },
+    {
+      "id": "ningbo-port",
+      "label": "宁波港",
+      "node": "port",
+      "aliases": [
+        "宁波港",
+        "宁波舟山港"
+      ],
+      "competitors": [
+        "shanghai-port"
+      ]
+    },
+    {
+      "id": "cosco-energy",
+      "label": "中远海能",
+      "node": "tanker",
+      "aliases": [
+        "中远海能",
+        "Cosco Shipping Energy"
+      ],
+      "competitors": [
+        "frontline"
+      ]
+    },
+    {
+      "id": "frontline",
+      "label": "前线海运",
+      "node": "tanker",
+      "aliases": [
+        "前线海运",
+        "Frontline"
+      ],
+      "competitors": [
+        "cosco-energy"
+      ]
+    },
+    {
+      "id": "netflix",
+      "label": "Netflix",
+      "node": "content-platform",
+      "aliases": [
+        "Netflix",
+        "奈飞"
+      ],
+      "competitors": [
+        "disney",
+        "warner",
+        "comcast",
+        "tencent",
+        "bilibili"
+      ]
+    },
+    {
+      "id": "abbvie",
+      "label": "艾伯维",
+      "node": "pharma-rd",
+      "aliases": [
+        "艾伯维",
+        "AbbVie"
+      ],
+      "competitors": [
+        "roche",
+        "pfizer"
+      ]
+    }
   ]
 }

@@ -21,16 +21,18 @@ const ok = (name, cond, detail = '') => {
 
 /* ---------- 词典完整性 ---------- */
 const nodeIds = new Set(chains.nodes.map((n) => n.id));
-ok('chains: 18 nodes / 17 edges', chains.nodes.length === 18 && chains.edges.length === 17, `${chains.nodes.length}/${chains.edges.length}`);
+const chainNames = [...new Set(chains.nodes.map((n) => n.chain))];
+ok('chains: 8 条产业链 / 49 节点 / 48 边', chainNames.length === 8 && chains.nodes.length === 49 && chains.edges.length === 48, `${chainNames.length} 链 ${chains.nodes.length} 节点 ${chains.edges.length} 边`);
+ok('chains: 覆盖 半导体/AI算力/新能源车/医药医疗/消费电子/传媒内容/光伏储能/航运大宗', ['半导体', 'AI算力', '新能源车', '医药医疗', '消费电子', '传媒内容', '光伏储能', '航运大宗'].every((c) => chainNames.includes(c)), chainNames.join('/'));
 ok('chains: edges 引用存在的节点', chains.edges.every((e) => nodeIds.has(e.from) && nodeIds.has(e.to)));
 ok('chains: 节点 id 不重复', nodeIds.size === chains.nodes.length);
 const companyIds = new Set(companies.companies.map((c) => c.id));
-ok('companies: 29 家', companies.companies.length === 29, String(companies.companies.length));
+ok('companies: 133 家', companies.companies.length === 133, String(companies.companies.length));
 ok('companies: 公司 id 不重复', companyIds.size === companies.companies.length);
 ok('companies: node / suppliers / customers / competitors 引用有效', companies.companies.every((c) => (!c.node || nodeIds.has(c.node))
   && [...(c.suppliers || []), ...(c.customers || []), ...(c.competitors || [])].every((x) => companyIds.has(x))));
-ok('policy-targets: 10 条规则，actions 在动作表内', policies.rules.length === 10);
-const actions = new Set(['hike', 'cut', 'fiscal_expand', 'fiscal_tighten', 'invest', 'regulate', 'restrict', 'support', 'cyber_defend', 'cyber_threat', 'settle', 'localize', 'tariff', 'launch', 'grow', 'decline', 'year_review']);
+ok('policy-targets: 21 条规则', policies.rules.length === 21, String(policies.rules.length));
+const actions = new Set(['hike', 'cut', 'fiscal_expand', 'fiscal_tighten', 'invest', 'regulate', 'restrict', 'support', 'cyber_defend', 'cyber_threat', 'settle', 'localize', 'tariff', 'procurement', 'reimbursement', 'license', 'supply_cut', 'launch', 'grow', 'decline', 'year_review']);
 ok('policy-targets: 动作 / 节点引用有效', policies.rules.every((r) => (r.actions || []).every((a) => actions.has(a))
   && [...(r.objectNodes || []), ...(r.targetNodes || [])].every((n) => nodeIds.has(n))));
 
@@ -52,6 +54,7 @@ function edgeOf(a, b) {
 }
 
 const cases = [
+  // 第一批：半导体 / AI 算力 / 新能源车 / 原有政策规则
   ['供货：台积电 ↔ 英伟达', sig('台积电3纳米产能满载', '晶圆代工龙头台积电产能被AI客户预订一空。'), sig('英伟达新一代GPU开始交付', '英伟达宣布新一代GPU批量出货。'), '供货·台积电→英伟达', 2],
   ['政策：光刻机出口管制 ↔ 晶圆代工', sig('阿斯麦光刻机出口管制升级', '新规限制先进光刻机对华出口。', 'politics'), sig('中芯国际晶圆代工扩产', '晶圆厂新增产能爬坡。'), '设备材料管制→制造', 2],
   ['政策：石墨出口管制 ↔ 动力电池', sig('石墨出口管制落地', '关键锂电材料纳入出口许可管理。', 'politics'), sig('动力电池成本面临上行压力', '电芯厂开始与车企重谈价格。'), '锂电材料管制→电池', 2],
@@ -63,7 +66,28 @@ const cases = [
   ['产业链 1 跳：数据中心 ↔ 大模型（微软节点）', sig('谷歌发布Gemini新模型', '谷歌推出新一代大语言模型。'), sig('微软推出自研大模型', '微软发布自研基础模型。'), '上游·数据中心→大模型', 2],
   ['政策：电动车关税 ↔ 比亚迪', sig('欧盟对华电动车加征关税', '新关税税率落地。', 'politics'), sig('比亚迪欧洲销量创新高', '整车出口保持增长。'), '关税→整车/电池成本', 2],
   ['政策：加息 ↔ 加密资产', sig('美联储会议纪要指向继续加息', '官员预计进一步收紧货币政策。', 'politics'), sig('比特币单日大跌', '加密资产纷纷回调。'), '加息→风险资产估值', 2],
-  ['同一主体：英伟达', sig('英伟达财报超预期', '数据中心业务收入创纪录。', 'economy'), sig('英伟达发布新一代AI芯片', '新芯片明年量产。'), '同一主体·英伟达', 2]
+  ['同一主体：英伟达', sig('英伟达财报超预期', '数据中心业务收入创纪录。', 'economy'), sig('英伟达发布新一代AI芯片', '新芯片明年量产。'), '同一主体·英伟达', 2],
+  // 第二批：医药医疗
+  ['医药 1 跳：原料药 → 制剂', sig('原料药价格持续上行', '特色原料药供给偏紧。'), sig('制剂企业成本上升', '仿制药厂商毛利承压。'), '上游·原料药→制剂', 2],
+  ['供货：药明康德 → 恒瑞医药', sig('药明康德获大额订单', '研发外包订单排期饱满。'), sig('恒瑞医药创新药进展', '恒瑞医药公布新药临床数据。'), '供货·药明康德→恒瑞医药', 2],
+  ['竞争：辉瑞 ↔ 礼来', sig('辉瑞新药获批上市', '辉瑞公布新药三期数据。'), sig('礼来减肥药数据亮眼', '礼来上调新药销售预期。'), '竞争·辉瑞↔礼来', 2],
+  ['政策：药品集采 ↔ 仿制药', sig('第十批国家药品集采结果公布', '带量采购中选价格下降。', 'politics'), sig('仿制药企业利润承压', '制剂厂商以价换量。'), '集采→仿制药/耗材', 2],
+  ['政策：医保谈判 ↔ 创新药', sig('医保谈判结果公布', '多款新药纳入医保目录。', 'politics'), sig('恒瑞医药创新药放量', '创新药入院进程加快。'), '医保谈判→创新药放量', 1],
+  // 第二批：消费电子
+  ['消费电子 1 跳：元器件 → 组装', sig('面板价格续涨', '显示面板报价上调。'), sig('消费电子代工毛利承压', '整机组装厂成本上行。'), '上游·元器件→组装', 2],
+  ['供货：立讯精密 → 苹果', sig('立讯精密拿下新品订单', '消费电子代工份额提升。'), sig('苹果发布新机', '苹果召开新品发布会。'), '供货·立讯精密→苹果', 2],
+  ['政策：消费补贴 ↔ 组装', sig('手机以旧换新补贴加码', '消费电子补贴范围扩大。', 'politics'), sig('立讯精密订单大增', '消费电子代工排产上调。'), '消费补贴→换机链', 2],
+  // 第二批：传媒内容
+  ['传媒 1 跳：内容制作 → 发行平台', sig('影视制作公司开机新剧', '多家影视制作公司公布片单。'), sig('流媒体平台抢购剧集', '长视频平台加大内容投入。'), '上游·内容制作→发行平台', 2],
+  ['游戏 1 跳：游戏研发 → 游戏发行', sig('游戏研发商新作上线', '多家游戏研发公司公布新游。'), sig('游戏发行商拿下代理权', '游戏发行渠道加大买量。'), '上游·游戏研发→游戏发行', 2],
+  ['政策：游戏版号 ↔ 游戏研发', sig('12月国产游戏版号发放', '游戏审批数量创年内新高。', 'politics'), sig('网易加大游戏研发投入', '网易扩充游戏开发团队。'), '版号发放→游戏研发/发行', 2],
+  // 第二批：光伏储能
+  ['光伏 2 跳：硅料 → 组件', sig('多晶硅价格反弹', '硅料库存下降。'), sig('光伏组件涨价', '组件出货价格上调。'), '链条·硅料→组件', 1],
+  ['政策：光伏关税 ↔ 组件', sig('美国对华光伏组件加征关税', '新关税税率落地。', 'politics'), sig('组件出口承压', '光伏组件海外订单放缓。'), '光伏关税→组件/电池片', 2],
+  ['政策：储能支持 ↔ 电池', sig('新型储能支持政策出台', '储能装机目标上调。', 'politics'), sig('宁德时代储能系统订单大增', '储能项目招标放量。'), '储能支持→电池/逆变器', 2],
+  // 第二批：航运大宗
+  ['航运 1 跳：集运 → 港口', sig('马士基上调运价', '集运运价指数走高。'), sig('上港集团吞吐量增长', '港口集装箱吞吐量创新高。'), '上游·集运→港口', 2],
+  ['政策：原油减产 ↔ 油运', sig('欧佩克+宣布减产', '原油减产协议延长。', 'politics'), sig('油运运价上涨', '油轮运价指数走高。'), '原油减产→炼化/油运', 2]
 ];
 
 for (const [name, a, b, expectLabel, expectStrength] of cases) {

@@ -1,15 +1,360 @@
 {
   "note": "政策—作用对象：actions 命中左栏动作、objectNodes 命中左栏具体环节（可留空表示不限对象）、右栏 targetNodes / targetThemes 命中另一条资讯时连边。",
   "rules": [
-    { "id": "rare-earth-restrict", "actions": ["restrict"], "objectNodes": ["rare-earth"], "targetNodes": ["sem-mat", "motor", "ev", "battery"], "label": "稀土管制→材料/电驱", "strength": 2 },
-    { "id": "battery-material-restrict", "actions": ["restrict"], "objectNodes": ["battery-material"], "targetNodes": ["battery", "ev"], "label": "锂电材料管制→电池", "strength": 2 },
-    { "id": "semi-equip-restrict", "actions": ["restrict"], "objectNodes": ["sem-eq", "sem-mat"], "targetNodes": ["foundry", "chip-design", "ai-chip"], "label": "设备材料管制→制造", "strength": 2 },
-    { "id": "ai-chip-restrict", "actions": ["restrict"], "objectNodes": ["ai-chip"], "targetNodes": ["server", "datacenter", "model", "ai-app"], "label": "AI芯片管制→算力链", "strength": 2 },
-    { "id": "ai-subsidy", "actions": ["fiscal_expand", "support"], "objectNodes": ["ai-chip", "server", "datacenter", "model"], "targetNodes": ["server", "datacenter", "power"], "label": "AI补贴→算力基建", "strength": 2 },
-    { "id": "ev-subsidy", "actions": ["support", "fiscal_expand"], "objectNodes": ["battery", "ev", "charging"], "targetNodes": ["battery", "ev", "charging", "battery-material"], "label": "新能源补贴→整车链", "strength": 2 },
-    { "id": "ev-tariff", "actions": ["tariff", "restrict"], "objectNodes": ["ev", "battery"], "targetNodes": ["ev", "battery", "battery-material"], "label": "关税→整车/电池成本", "strength": 2 },
-    { "id": "hike-risk-assets", "actions": ["hike"], "targetThemes": ["market", "crypto", "vc"], "label": "加息→风险资产估值", "strength": 2 },
-    { "id": "ai-regulate", "actions": ["regulate"], "objectNodes": ["ai-app", "server", "datacenter", "model"], "targetNodes": ["ai-chip", "server", "datacenter", "model", "ai-app"], "label": "AI监管→算力合规", "strength": 1 },
-    { "id": "fiscal-tighten-ev", "actions": ["fiscal_tighten"], "targetNodes": ["charging", "ev", "battery"], "label": "财政紧缩→补贴退坡", "strength": 1 }
+    {
+      "id": "rare-earth-restrict",
+      "actions": [
+        "restrict"
+      ],
+      "objectNodes": [
+        "rare-earth"
+      ],
+      "targetNodes": [
+        "sem-mat",
+        "motor",
+        "ev",
+        "battery"
+      ],
+      "label": "稀土管制→材料/电驱",
+      "strength": 2
+    },
+    {
+      "id": "battery-material-restrict",
+      "actions": [
+        "restrict"
+      ],
+      "objectNodes": [
+        "battery-material"
+      ],
+      "targetNodes": [
+        "battery",
+        "ev"
+      ],
+      "label": "锂电材料管制→电池",
+      "strength": 2
+    },
+    {
+      "id": "semi-equip-restrict",
+      "actions": [
+        "restrict"
+      ],
+      "objectNodes": [
+        "sem-eq",
+        "sem-mat"
+      ],
+      "targetNodes": [
+        "foundry",
+        "chip-design",
+        "ai-chip"
+      ],
+      "label": "设备材料管制→制造",
+      "strength": 2
+    },
+    {
+      "id": "ai-chip-restrict",
+      "actions": [
+        "restrict"
+      ],
+      "objectNodes": [
+        "ai-chip"
+      ],
+      "targetNodes": [
+        "server",
+        "datacenter",
+        "model",
+        "ai-app"
+      ],
+      "label": "AI芯片管制→算力链",
+      "strength": 2
+    },
+    {
+      "id": "ai-subsidy",
+      "actions": [
+        "fiscal_expand",
+        "support"
+      ],
+      "objectNodes": [
+        "ai-chip",
+        "server",
+        "datacenter",
+        "model"
+      ],
+      "targetNodes": [
+        "server",
+        "datacenter",
+        "power"
+      ],
+      "label": "AI补贴→算力基建",
+      "strength": 2
+    },
+    {
+      "id": "ev-subsidy",
+      "actions": [
+        "support",
+        "fiscal_expand"
+      ],
+      "objectNodes": [
+        "battery",
+        "ev",
+        "charging"
+      ],
+      "targetNodes": [
+        "battery",
+        "ev",
+        "charging",
+        "battery-material"
+      ],
+      "label": "新能源补贴→整车链",
+      "strength": 2
+    },
+    {
+      "id": "ev-tariff",
+      "actions": [
+        "tariff",
+        "restrict"
+      ],
+      "objectNodes": [
+        "ev",
+        "battery"
+      ],
+      "targetNodes": [
+        "ev",
+        "battery",
+        "battery-material"
+      ],
+      "label": "关税→整车/电池成本",
+      "strength": 2
+    },
+    {
+      "id": "hike-risk-assets",
+      "actions": [
+        "hike"
+      ],
+      "targetThemes": [
+        "market",
+        "crypto",
+        "vc"
+      ],
+      "label": "加息→风险资产估值",
+      "strength": 2
+    },
+    {
+      "id": "ai-regulate",
+      "actions": [
+        "regulate"
+      ],
+      "objectNodes": [
+        "ai-app",
+        "server",
+        "datacenter",
+        "model"
+      ],
+      "targetNodes": [
+        "ai-chip",
+        "server",
+        "datacenter",
+        "model",
+        "ai-app"
+      ],
+      "label": "AI监管→算力合规",
+      "strength": 1
+    },
+    {
+      "id": "fiscal-tighten-ev",
+      "actions": [
+        "fiscal_tighten"
+      ],
+      "targetNodes": [
+        "charging",
+        "ev",
+        "battery"
+      ],
+      "label": "财政紧缩→补贴退坡",
+      "strength": 1
+    },
+    {
+      "id": "procurement-generic",
+      "actions": [
+        "procurement"
+      ],
+      "targetNodes": [
+        "formulation",
+        "med-consumable",
+        "med-device",
+        "ivd"
+      ],
+      "label": "集采→仿制药/耗材",
+      "strength": 2
+    },
+    {
+      "id": "reimbursement-innovative",
+      "actions": [
+        "reimbursement"
+      ],
+      "targetNodes": [
+        "pharma-rd",
+        "cxo"
+      ],
+      "label": "医保谈判→创新药放量",
+      "strength": 1
+    },
+    {
+      "id": "game-license",
+      "actions": [
+        "license"
+      ],
+      "targetNodes": [
+        "game-prod",
+        "game-platform"
+      ],
+      "label": "版号发放→游戏研发/发行",
+      "strength": 2
+    },
+    {
+      "id": "pv-tariff",
+      "actions": [
+        "tariff",
+        "restrict"
+      ],
+      "objectNodes": [
+        "pv-cell",
+        "pv-module"
+      ],
+      "targetNodes": [
+        "pv-module",
+        "pv-cell",
+        "pv-si",
+        "pv-station"
+      ],
+      "label": "光伏关税→组件/电池片",
+      "strength": 2
+    },
+    {
+      "id": "pv-install-support",
+      "actions": [
+        "support",
+        "fiscal_expand"
+      ],
+      "objectNodes": [
+        "pv-station",
+        "pv-module"
+      ],
+      "targetNodes": [
+        "pv-module",
+        "pv-cell",
+        "pv-si",
+        "pv-station",
+        "pv-inverter",
+        "ess"
+      ],
+      "label": "装机支持→光伏链",
+      "strength": 2
+    },
+    {
+      "id": "ess-support",
+      "actions": [
+        "support",
+        "fiscal_expand"
+      ],
+      "objectNodes": [
+        "ess"
+      ],
+      "targetNodes": [
+        "battery",
+        "pv-inverter",
+        "ess",
+        "power"
+      ],
+      "label": "储能支持→电池/逆变器",
+      "strength": 2
+    },
+    {
+      "id": "innovative-drug-support",
+      "actions": [
+        "support",
+        "fiscal_expand"
+      ],
+      "objectNodes": [
+        "pharma-rd"
+      ],
+      "targetNodes": [
+        "cxo",
+        "pharma-rd"
+      ],
+      "label": "创新药支持→CXO/研发",
+      "strength": 1
+    },
+    {
+      "id": "consumer-subsidy",
+      "actions": [
+        "support",
+        "fiscal_expand"
+      ],
+      "objectNodes": [
+        "ce-brand"
+      ],
+      "targetNodes": [
+        "ce-odm",
+        "ce-comp",
+        "ce-brand"
+      ],
+      "label": "消费补贴→换机链",
+      "strength": 2
+    },
+    {
+      "id": "trade-barrier-shipping",
+      "actions": [
+        "tariff",
+        "restrict"
+      ],
+      "targetNodes": [
+        "container",
+        "port",
+        "drybulk"
+      ],
+      "label": "贸易壁垒→航运需求",
+      "strength": 1,
+      "objectNodes": [
+        "container",
+        "port",
+        "drybulk",
+        "bulk"
+      ]
+    },
+    {
+      "id": "oil-output-cut",
+      "actions": [
+        "supply_cut"
+      ],
+      "objectNodes": [
+        "oil"
+      ],
+      "targetNodes": [
+        "oil",
+        "refining",
+        "tanker",
+        "chemicals"
+      ],
+      "label": "原油减产→炼化/油运",
+      "strength": 2
+    },
+    {
+      "id": "content-regulate",
+      "actions": [
+        "regulate"
+      ],
+      "objectNodes": [
+        "content-prod",
+        "content-platform"
+      ],
+      "targetNodes": [
+        "content-prod",
+        "content-platform",
+        "content-ip",
+        "content-deriv"
+      ],
+      "label": "内容监管→制作/平台",
+      "strength": 1
+    }
   ]
 }
