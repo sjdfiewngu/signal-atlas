@@ -2,45 +2,46 @@
   "meta": {
     "brand": "SIGNAL ATLAS",
     "title": "全球战略资讯地图",
-    "snapshot": "2026-12-31T16:10:47+08:00",
-    "snapshotLabel": "快照 16:10 (UTC+8)",
+    "snapshot": "2026-12-31T16:26:14+08:00",
+    "snapshotLabel": "快照 16:26 (UTC+8)",
     "nextUpdate": "2027-01-01T08:17:00+08:00",
     "cadenceHours": 24,
     "updateWindowLabel": "每日 08:17 (UTC+8)",
-    "scheduleNote": "每日 08:17 (UTC+8) 自动抓取（09:17 / 10:32 补跑）· 最近运行 2026-12-31 16:10",
+    "scheduleNote": "每日 08:17 (UTC+8) 自动抓取（09:17 / 10:32 补跑）· 最近运行 2026-12-31 16:26",
     "previousSnapshotLabel": "上一快照 2026-12-30 15:58 (UTC+8)",
     "isSampleData": false,
     "verified": true,
-    "verifiedAt": "2026-12-31T16:10:47+08:00",
+    "verifiedAt": "2026-12-31T16:26:14+08:00",
     "autoCollected": true,
     "collectionMode": "rss",
     "sourceFeeds": [
       "中国新闻网",
-      "Bloomberg",
       "South China Morning Post",
       "德国之声",
+      "Bloomberg",
       "虎嗅",
       "IT之家",
-      "BBC 中文",
+      "钛媒体",
+      "半岛电视台",
       "The Japan Times",
       "机核",
       "少数派",
       "Variety",
       "TIME"
     ],
-    "sourceCount": 12,
+    "sourceCount": 13,
     "sourceRegions": [
       "中国大陆",
-      "美国",
       "中国香港",
       "德国",
-      "英国",
+      "美国",
+      "卡塔尔",
       "日本"
     ],
-    "translatedCount": 8,
+    "translatedCount": 9,
     "followUpCount": 2,
     "failedFeeds": [],
-    "dataNote": "本轮 18 条（16 条主名额 + 2 条事件线后续进展）由 GitHub Actions 每日 08:17 (UTC+8) 起从 12 家媒体（中国大陆、美国、中国香港、德国、英国等 6 个地区）的 RSS 自动抓取；其中 8 条英文来源的标题与摘要是机器翻译，原文标题、原文摘要与链接可在详情中核对；后续进展只收录能挂到近 30 天事件线上的报道，不占每日 16 条主名额；权重、关联与领域热度按既定锚点与规则自动估算，未逐条人工复核，不构成投资建议。",
+    "dataNote": "本轮 18 条（16 条主名额 + 2 条事件线后续进展）由 GitHub Actions 每日 08:17 (UTC+8) 起从 13 家媒体（中国大陆、中国香港、德国、美国、卡塔尔等 6 个地区）的 RSS 自动抓取；其中 9 条英文来源的标题与摘要是机器翻译，原文标题、原文摘要与链接可在详情中核对；后续进展只收录能挂到近 30 天事件线上的报道，不占每日 16 条主名额；权重、关联与领域热度按既定锚点与规则自动估算，未逐条人工复核，不构成投资建议。",
     "scoring": {
       "formula": "权重 = 信源充分度(/40) + 政策影响(/35) + 市场敏感度(/25)，满分 100",
       "note": "信源充分度由 source.evidence 按规则算出；政策影响与市场敏感度由抓取脚本按关键词规则自动估算（锚点不变），均为编辑部口径下的自动判断，不是来源网站的事实。",
@@ -231,66 +232,13 @@
   },
   "signals": [
     {
-      "id": "20261231-politics-2",
-      "domain": "politics",
-      "title": "2027年“两新”政策发布 首批资金已经下达",
-      "shortTitle": "政策发布",
-      "summary": "央视网消息(新闻联播)：国家发展改革委和财政部日前联合发布2027年大规模设备更新和消费品以旧换新政策，明确“两新”政策支持范围、补助标准和实施方式，目前，首批资金已经下达。",
-      "weight": 88,
-      "previousWeight": 81,
-      "time": "11:06",
-      "publishedAt": "2026-12-31T11:06:59+08:00",
-      "location": {
-        "name": "北京",
-        "region": "东亚",
-        "lat": 39.9042,
-        "lon": 116.4074,
-        "labelSide": "left"
-      },
-      "source": {
-        "name": "中国新闻网",
-        "region": "中国大陆",
-        "lang": "zh",
-        "url": "https://www.chinanews.com.cn/gn/2026/12-31/10757735.shtml",
-        "verified": true,
-        "articleTitle": "2027年“两新”政策发布 首批资金已经下达",
-        "evidence": {
-          "tier": "wire",
-          "material": "primary",
-          "granularity": "detailed",
-          "basis": "中国新闻网·时政 RSS 自动抓取（2026-12-31 11:06 发布），摘要取自 RSS 描述。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 37,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 32,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 19,
-          "max": 25
-        }
-      ],
-      "related": []
-    },
-    {
       "id": "20261231-politics-1",
       "domain": "politics",
       "title": "美出口管制法案损人害己",
       "shortTitle": "出口管制",
       "summary": "美国东部时间12月21日，美国国会审议通过《2026年出口管制现代化法案》。这项法案，整合了《硬件技术控制多边协同法案》《人工智能监管法案》《芯片安全法案》《阻止美国人工智能被窃取法案》以及《2018年出口管制改革法》修订法案等内容。",
       "weight": 76,
-      "previousWeight": 69,
+      "previousWeight": 74,
       "time": "14:35",
       "publishedAt": "2026-12-31T14:35:22+08:00",
       "location": {
@@ -356,70 +304,9 @@
           "label": "AI产业链↔芯片"
         },
         {
-          "id": "20261231-tech-3",
-          "strength": 1,
-          "label": "同题·AI产业"
-        }
-      ]
-    },
-    {
-      "id": "20261231-economy-3",
-      "domain": "economy",
-      "title": "美国将对进口精炼铜征收15%的关税",
-      "shortTitle": "美国进口关税",
-      "summary": "特朗普政府将从1月1日起对进口精炼铜征收15%的关税。白宫在一份情况说明书中表示，该关税（包括铜合金）将于一年后的2028年1月1日上调至30%。（来源：彭博社）",
-      "weight": 71,
-      "previousWeight": 68,
-      "time": "13:40",
-      "publishedAt": "2026-12-31T13:40:29+08:00",
-      "location": {
-        "name": "华盛顿",
-        "region": "北美",
-        "lat": 38.9072,
-        "lon": -77.0369,
-        "labelSide": "left"
-      },
-      "source": {
-        "name": "Bloomberg",
-        "region": "美国",
-        "lang": "en",
-        "url": "https://www.bloomberg.com/news/videos/2026-12-31/us-to-impose-15-tariff-on-refined-copper-imports-video",
-        "verified": true,
-        "articleTitle": "US to Impose 15% Tariff on Refined Copper Imports",
-        "originalSummary": "The Trump administration will impose a 15% tariff on imports of refined copper from Jan. 1. The tariff, which includes copper alloys, is set to rise to 30% a year later on Jan. 1, 2028, the White House said in a fact sheet. (Source: Bloomberg)",
-        "translated": true,
-        "evidence": {
-          "tier": "original",
-          "material": "secondary",
-          "granularity": "detailed",
-          "basis": "Bloomberg·Markets RSS 自动抓取（2026-12-31 13:40 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 29,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 24,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 18,
-          "max": 25
-        }
-      ],
-      "related": [
-        {
-          "id": "20261231-politics-3",
+          "id": "20261231-tech-2",
           "strength": 2,
-          "label": "同一主体·特朗普"
+          "label": "AI产业链↔芯片"
         }
       ]
     },
@@ -430,7 +317,7 @@
       "shortTitle": "加密资产报告规则",
       "summary": "随着全球监管机构采取行动以加强数字资产的透明度，一项新的税务申报框架将于周五在香港生效，该框架将使监管机构能够更清楚地了解加密货币交易情况。",
       "weight": 70,
-      "previousWeight": 67,
+      "previousWeight": 68,
       "time": "15:00",
       "publishedAt": "2026-12-31T15:00:37+08:00",
       "location": {
@@ -479,13 +366,66 @@
       "related": []
     },
     {
+      "id": "20261231-politics-2",
+      "domain": "politics",
+      "title": "澜湄合作铸就区域合作的“金色样板”",
+      "shortTitle": "澜湄合作铸就区域",
+      "summary": "2026年，澜沧江—湄公河合作机制迈过成果丰硕的“金色十年”，正式踏上2.0新征程。在2026年11月举行的澜湄合作第十一次外长会上，中共中央政治局委员、外交部长王毅指出，澜湄合作已成为最具活力和最具潜力的区域合作“金色样板”。第五次澜湄领导人会议更是广受瞩目，澜湄合作的“金色样板”备受期待。",
+      "weight": 70,
+      "previousWeight": 68,
+      "time": "15:17",
+      "publishedAt": "2026-12-31T15:17:57+08:00",
+      "location": {
+        "name": "北京",
+        "region": "东亚",
+        "lat": 39.9042,
+        "lon": 116.4074,
+        "labelSide": "left"
+      },
+      "source": {
+        "name": "中国新闻网",
+        "region": "中国大陆",
+        "lang": "zh",
+        "url": "https://www.chinanews.com.cn/gn/2026/12-31/10757919.shtml",
+        "verified": true,
+        "articleTitle": "澜湄合作铸就区域合作的“金色样板”",
+        "evidence": {
+          "tier": "wire",
+          "material": "primary",
+          "granularity": "detailed",
+          "basis": "中国新闻网·时政 RSS 自动抓取（2026-12-31 15:17 发布），摘要取自 RSS 描述。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 37,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 22,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 11,
+          "max": 25
+        }
+      ],
+      "related": []
+    },
+    {
       "id": "20261231-politics-4",
       "domain": "politics",
       "title": "中国新的反间谍法规针对人工智能和无人机，并对检查金融资产的权力进行了规范。",
       "shortTitle": "人工智能",
-      "summary": "中国发布了一部详细的规则手册，阐明如何实施其全面的反间谍法，明确了执法程序，并扩大了其最高情报机构的法定工具箱。根据周三由国家通讯社新华社发布的报道和包含46条全文的文本，李强总理于周一签署了《国务院令》第855号，颁布了《……实施条例》。",
+      "summary": "中国发布了一份详细的规则手册，阐明如何实施其全面的反间谍法，明确了执法程序，并扩大了其最高情报机构的法定工具箱。根据周三由国家通讯社新华社发布的报道和包含46条全文的文本，李强总理于周一签署了《国务院令》第855号，颁布了《……实施条例》。",
       "weight": 69,
-      "previousWeight": 63,
+      "previousWeight": 67,
       "time": "16:01",
       "publishedAt": "2026-12-31T16:01:45+08:00",
       "location": {
@@ -543,6 +483,11 @@
           "label": "安全监管→技术自主"
         },
         {
+          "id": "20261231-tech-4",
+          "strength": 1,
+          "label": "同题·AI产业"
+        },
+        {
           "id": "20261231-culture-4",
           "strength": 1,
           "label": "同题·AI产业"
@@ -557,9 +502,9 @@
     {
       "id": "20261231-economy-x2",
       "domain": "economy",
-      "title": "“AI对抗AI”：随着金融安全威胁加剧，香港计划开展网络防御试验",
+      "title": "“AI对战AI”：随着金融安全威胁加剧，香港计划开展网络防御试验",
       "shortTitle": "网络防御",
-      "summary": "香港金融管理局（金管局）计划明年测试使用人工智能工具来应对日益复杂的人工智能驱动的在线威胁，因为它正寻求在发生一系列网络安全事件之际加强金融行业的防御。",
+      "summary": "香港金融管理局（金管局）计划明年测试使用人工智能工具来应对日益复杂的由人工智能驱动的网络威胁，以期在经历一系列网络安全事件后加强金融行业的防御能力。",
       "weight": 69,
       "previousWeight": 69,
       "time": "15:00",
@@ -670,13 +615,74 @@
       "related": []
     },
     {
+      "id": "20261231-economy-3",
+      "domain": "economy",
+      "title": "欧洲电力价格在年底达到能源危机以来的最高水平",
+      "shortTitle": "欧洲电力能源",
+      "summary": "欧洲正以2022年能源危机以来最昂贵的电价结束本年度，因为创纪录的太阳能和风能发电未能打破该地区对天然气的长期依赖。",
+      "weight": 67,
+      "previousWeight": 66,
+      "time": "15:59",
+      "publishedAt": "2026-12-31T15:59:01+08:00",
+      "location": {
+        "name": "纽约",
+        "region": "北美",
+        "lat": 40.7128,
+        "lon": -74.006,
+        "labelSide": "right"
+      },
+      "source": {
+        "name": "Bloomberg",
+        "region": "美国",
+        "lang": "en",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-31/european-power-prices-ending-year-at-highest-since-energy-crisis",
+        "verified": true,
+        "articleTitle": "European Power Prices Ending Year at Highest Since Energy Crisis",
+        "originalSummary": "Europe is ending the year with the most expensive electricity since the energy crisis of 2022, as record solar and wind generation fail to break the region’s enduring reliance on gas.",
+        "translated": true,
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "Bloomberg·Markets RSS 自动抓取（2026-12-31 15:59 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 29,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 21,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 17,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20261231-tech-1",
+          "strength": 2,
+          "label": "上游·电力→数据中心"
+        }
+      ]
+    },
+    {
       "id": "20261231-politics-3",
       "domain": "politics",
       "title": "特朗普签署中国汽车禁令法案，给贸易关系带来新的风险",
       "shortTitle": "特朗普汽车",
       "summary": "唐纳德·特朗普总统签署了一项法案，禁止中国汽车进入美国市场，即使在两大经济超级大国同意将贸易休战期延长六个月之后，仍对与中国的经济关系施加了新的压力。",
       "weight": 66,
-      "previousWeight": 60,
+      "previousWeight": 64,
       "time": "12:01",
       "publishedAt": "2026-12-31T12:01:50+08:00",
       "location": {
@@ -732,11 +738,6 @@
           "id": "20261231-tech-x1",
           "strength": 3,
           "label": "技术管制→国产替代"
-        },
-        {
-          "id": "20261231-economy-3",
-          "strength": 2,
-          "label": "同一主体·特朗普"
         }
       ]
     },
@@ -747,7 +748,7 @@
       "shortTitle": "腾讯投资",
       "summary": "对于不少养宠人士而言，张延忠的名字或许有些陌生，但瑞鹏、芭比堂、宠颐生、美联众合、安安宠医、艾贝尔、佳雯等遍布全国各地的宠物医院品牌，均隶属于他生前掌舵的新瑞鹏宠物医院集团。",
       "weight": 65,
-      "previousWeight": 63,
+      "previousWeight": 64,
       "time": "13:53",
       "publishedAt": "2026-12-31T13:53:15+08:00",
       "location": {
@@ -800,7 +801,7 @@
       "shortTitle": "美国数据中心",
       "summary": "据英国《金融时报》当地时间今日报道，随着美国各地反对 AI 基础设施建设的声浪日益高涨，数据中心开发商正投入数百万美元改善与当地社区的关系，甚至直接向居民发放现金，以争取他们对项目建设的支持。",
       "weight": 65,
-      "previousWeight": 66,
+      "previousWeight": 68,
       "time": "15:43",
       "publishedAt": "2026-12-31T15:43:25+08:00",
       "location": {
@@ -856,73 +857,9 @@
           "label": "AI产业链↔芯片"
         },
         {
-          "id": "20261231-tech-4",
+          "id": "20261231-economy-3",
           "strength": 2,
-          "label": "上游·数据中心→大模型"
-        }
-      ]
-    },
-    {
-      "id": "20261231-tech-4",
-      "domain": "tech",
-      "title": "洩露錄音稱人類「愚蠢」並使用侮辱性言辭 Meta AI 主管致歉",
-      "shortTitle": "Meta",
-      "summary": "Meta首席AI主管汪滔在私下場合稱人類「愚蠢」並使用侮辱性詞彙，錄音外洩後道歉但他表示言論被斷章取義，原意是在探討AI未來的挑釁性情景。",
-      "weight": 63,
-      "previousWeight": 64,
-      "time": "13:41",
-      "publishedAt": "2026-12-31T13:41:10+08:00",
-      "location": {
-        "name": "旧金山",
-        "region": "北美",
-        "lat": 37.7749,
-        "lon": -122.4194,
-        "labelSide": "left"
-      },
-      "source": {
-        "name": "BBC 中文",
-        "region": "英国",
-        "lang": "zh",
-        "url": "https://www.bbc.com/zhongwen/articles/cwdrrg3dd2leo/trad?at_medium=RSS&at_campaign=rss",
-        "verified": true,
-        "articleTitle": "洩露錄音稱人類「愚蠢」並使用侮辱性言辭 Meta AI 主管致歉",
-        "evidence": {
-          "tier": "original",
-          "material": "secondary",
-          "granularity": "detailed",
-          "basis": "BBC 中文 RSS 自动抓取（2026-12-31 13:41 发布），摘要取自 RSS 描述。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 29,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 20,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 14,
-          "max": 25
-        }
-      ],
-      "related": [
-        {
-          "id": "20261231-tech-1",
-          "strength": 2,
-          "label": "上游·数据中心→大模型"
-        },
-        {
-          "id": "20261231-tech-x1",
-          "strength": 2,
-          "label": "上游·大模型→AI应用"
+          "label": "上游·电力→数据中心"
         }
       ]
     },
@@ -995,27 +932,27 @@
           "label": "上游·数据中心→大模型"
         },
         {
+          "id": "20261231-tech-2",
+          "strength": 2,
+          "label": "AI产业链↔芯片"
+        },
+        {
           "id": "20261231-politics-4",
           "strength": 2,
           "label": "安全监管→技术自主"
-        },
-        {
-          "id": "20261231-tech-4",
-          "strength": 2,
-          "label": "上游·大模型→AI应用"
         }
       ]
     },
     {
       "id": "20261231-tech-2",
       "domain": "tech",
-      "title": "马大为院士：以源头创新突破内卷困局，差异化竞争是新药研发重要路径",
-      "shortTitle": "新药研发",
-      "summary": "编者按：12月30日，中国科学院院士、中国科学院上海有机化学研究所研究员马大为围绕“我国新药研发的机遇和挑战”主题做了精彩演讲，并与来自企业、投资、高校、科研院所等领域的百余位精英人士进行了现场交流。",
-      "weight": 63,
-      "previousWeight": 64,
-      "time": "10:21",
-      "publishedAt": "2026-12-31T10:21:26+08:00",
+      "title": "AI算力的下一个瓶颈在网络建设丨ToB产业观察",
+      "shortTitle": "算力产业",
+      "summary": "如今，网络从算力基础设施背后的“管道”，变成决定算力能否被真正用起来的“发动机”之一。",
+      "weight": 59,
+      "previousWeight": 62,
+      "time": "16:13",
+      "publishedAt": "2026-12-31T16:13:03+08:00",
       "location": {
         "name": "北京",
         "region": "东亚",
@@ -1024,24 +961,24 @@
         "labelSide": "left"
       },
       "source": {
-        "name": "虎嗅",
+        "name": "钛媒体",
         "region": "中国大陆",
         "lang": "zh",
-        "url": "https://www.huxiu.com/article/4918690.html",
+        "url": "https://www.tmtpost.com/8259245.html",
         "verified": true,
-        "articleTitle": "马大为院士：以源头创新突破内卷困局，差异化竞争是新药研发重要路径",
+        "articleTitle": "AI算力的下一个瓶颈在网络建设丨ToB产业观察",
         "evidence": {
-          "tier": "repost",
+          "tier": "original",
           "material": "secondary",
-          "granularity": "detailed",
-          "basis": "虎嗅 RSS 自动抓取（2026-12-31 10:21 发布），摘要取自 RSS 描述。"
+          "granularity": "partial",
+          "basis": "钛媒体 RSS 自动抓取（2026-12-31 16:13 发布），摘要取自 RSS 描述。"
         }
       },
       "weightBreakdown": [
         {
           "key": "source",
           "label": "信源充分度",
-          "score": 27,
+          "score": 25,
           "max": 40
         },
         {
@@ -1053,20 +990,97 @@
         {
           "key": "market",
           "label": "市场敏感度",
-          "score": 16,
+          "score": 14,
           "max": 25
         }
       ],
-      "related": []
+      "related": [
+        {
+          "id": "20261231-tech-x1",
+          "strength": 2,
+          "label": "AI产业链↔芯片"
+        },
+        {
+          "id": "20261231-politics-1",
+          "strength": 2,
+          "label": "AI产业链↔芯片"
+        }
+      ]
     },
     {
       "id": "20261231-tech-3",
       "domain": "tech",
-      "title": "随着日本在人工智能应用方面落后，生成式人工智能认证考试日益普及",
+      "title": "随着网络侦探开始搜寻由人工智能生成的作品，文学界掀起轩然大波",
+      "shortTitle": "人工智能",
+      "summary": "人工智能检测工具正在标记大量短篇小说和诗歌，引发了文学界的分歧。",
+      "weight": 59,
+      "previousWeight": 62,
+      "time": "15:55",
+      "publishedAt": "2026-12-31T15:55:36+08:00",
+      "location": {
+        "name": "多哈",
+        "region": "中东",
+        "lat": 25.2854,
+        "lon": 51.531,
+        "labelSide": "right"
+      },
+      "source": {
+        "name": "半岛电视台",
+        "region": "卡塔尔",
+        "lang": "en",
+        "url": "https://www.aljazeera.com/economy/2026/12/31/upheaval-in-literary-world-as-online-sleuths-hunt-for-ai-generated-works?traffic_source=rss",
+        "verified": true,
+        "articleTitle": "Upheaval in literary world as online sleuths hunt for AI-generated works",
+        "originalSummary": "AI-detection tools are flagging numerous short stories and poems, prompting divisions within literary circles.",
+        "translated": true,
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "partial",
+          "basis": "Al Jazeera RSS 自动抓取（2026-12-31 15:55 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 25,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 20,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 14,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20261231-culture-1",
+          "strength": 1,
+          "label": "链条·IP版权→游戏发行"
+        },
+        {
+          "id": "20261231-culture-3",
+          "strength": 1,
+          "label": "链条·IP版权→发行平台"
+        }
+      ]
+    },
+    {
+      "id": "20261231-tech-4",
+      "domain": "tech",
+      "title": "随着日本在人工智能应用方面落后，生成式人工智能认证考试越来越受欢迎",
       "shortTitle": "日本人工智能",
       "summary": "随着人工智能技能被认为在职场中越来越必不可少，更多人希望证明自己的资质。",
       "weight": 59,
-      "previousWeight": 60,
+      "previousWeight": 62,
       "time": "13:47",
       "publishedAt": "2026-12-31T13:47:00+08:00",
       "location": {
@@ -1114,7 +1128,7 @@
       ],
       "related": [
         {
-          "id": "20261231-politics-1",
+          "id": "20261231-politics-4",
           "strength": 1,
           "label": "同题·AI产业"
         }
@@ -1171,7 +1185,13 @@
           "max": 25
         }
       ],
-      "related": []
+      "related": [
+        {
+          "id": "20261231-tech-3",
+          "strength": 1,
+          "label": "链条·IP版权→游戏发行"
+        }
+      ]
     },
     {
       "id": "20261231-culture-2",
@@ -1229,9 +1249,9 @@
     {
       "id": "20261231-culture-3",
       "domain": "culture",
-      "title": "Netflix 播出的圣诞节比尔斯队与野马队比赛创下 3600 万美国观众的收视纪录",
+      "title": "Netflix 播出的圣诞节比尔斯队对野马队比赛创下 3600 万美国观众的收视纪录",
       "shortTitle": "Netflix",
-      "summary": "Netflix 播出的水牛城比尔队在圣诞节战胜丹佛野马队的比赛，正式成为流媒体平台上观看人数最多的 NFL 比赛。据Netflix称，比尔队以24-20上演逆转好戏，这场比赛的美国观众平均人数为3600万，如果将全球流媒体观众人数计入在内，则增至4000万。这超过了流媒体创下的纪录",
+      "summary": "Netflix 播出的水牛城比尔队在圣诞节战胜丹佛野马队的比赛正式成为流媒体平台上观看人数最多的 NFL 比赛。据Netflix称，比尔队以24-20逆转取胜的比赛平均有3600万美国观众观看，如果将全球流媒体观看人数计入在内，则增至4000万观众。这超过了流媒体创下的纪录",
       "weight": 51,
       "previousWeight": 49,
       "time": "06:40",
@@ -1279,12 +1299,18 @@
           "max": 25
         }
       ],
-      "related": []
+      "related": [
+        {
+          "id": "20261231-tech-3",
+          "strength": 1,
+          "label": "链条·IP版权→发行平台"
+        }
+      ]
     },
     {
       "id": "20261231-culture-4",
       "domain": "culture",
-      "title": "中国的宠物主人会为他们的狗举办精心策划的婚礼，并为已故宠物焚烧冥纸零食，而有些人则转向不太传统的伴侣，如人工智能，甚至砖头。",
+      "title": "中国的宠物主人会为他们的狗举办盛大的婚礼，并为已故宠物焚烧冥纸，而有些人则转向人工智能甚至砖块等不太传统的伴侣。",
       "shortTitle": "人工智能",
       "summary": "中国的宠物主人会为他们的狗举办盛大的婚礼，并为已故宠物焚烧冥纸，而有些人则转向人工智能甚至砖块等不太传统的伴侣。",
       "weight": 51,

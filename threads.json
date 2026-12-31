@@ -1,11 +1,11 @@
 {
   "meta": {
-    "updatedAt": "2026-12-31T08:23:45Z",
+    "updatedAt": "2026-12-31T16:26:14+08:00",
     "windowDays": 30,
     "note": "事件线由 scripts/crawl.mjs 依据「同一主体（机构/公司）+ 同一具体议题」在 30 天内自动归并；只记录首次/最近出现、覆盖天数、证据条数与阶段标签（仅原文出现明确字眼时标注），不做因果推断，也不代表已证实的影响。",
-    "threads": 18,
+    "threads": 15,
     "multiItemThreads": 3,
-    "items": 22
+    "items": 19
   },
   "threads": [
     {
@@ -127,63 +127,11 @@
           "date": "2026-12-31",
           "signalId": "20261231-economy-x2",
           "shortTitle": "网络防御",
-          "title": "“AI对抗AI”：随着金融安全威胁加剧，香港计划开展网络防御试验",
+          "title": "“AI对战AI”：随着金融安全威胁加剧，香港计划开展网络防御试验",
           "domain": "economy",
           "weight": 69,
           "stage": "followup",
           "stageLabel": "后续进展"
-        }
-      ]
-    },
-    {
-      "id": "th-20261231-politics-2",
-      "title": "“两新”政策",
-      "anchors": [
-        "pol:liangxin"
-      ],
-      "themes": [],
-      "stage": "adopted",
-      "stageLabel": "通过/签署",
-      "firstSeen": "2026-12-31",
-      "lastSeen": "2026-12-31",
-      "coverageDays": 1,
-      "evidenceCount": 1,
-      "items": [
-        {
-          "date": "2026-12-31",
-          "signalId": "20261231-politics-2",
-          "shortTitle": "政策发布",
-          "title": "2027年“两新”政策发布 首批资金已经下达",
-          "domain": "politics",
-          "weight": 88,
-          "stage": "adopted",
-          "stageLabel": "通过/签署"
-        }
-      ]
-    },
-    {
-      "id": "th-20261231-economy-3",
-      "title": "美国进口关税",
-      "anchors": [
-        "trump"
-      ],
-      "themes": [],
-      "stage": "ongoing",
-      "stageLabel": "持续跟踪",
-      "firstSeen": "2026-12-31",
-      "lastSeen": "2026-12-31",
-      "coverageDays": 1,
-      "evidenceCount": 1,
-      "items": [
-        {
-          "date": "2026-12-31",
-          "signalId": "20261231-economy-3",
-          "shortTitle": "美国进口关税",
-          "title": "美国将对进口精炼铜征收15%的关税",
-          "domain": "economy",
-          "weight": 71,
-          "stage": "ongoing",
-          "stageLabel": "持续跟踪"
         }
       ]
     },
@@ -273,34 +221,6 @@
       ]
     },
     {
-      "id": "th-20261231-tech-4",
-      "title": "Meta · AI产业",
-      "anchors": [
-        "meta"
-      ],
-      "themes": [
-        "ai"
-      ],
-      "stage": "ongoing",
-      "stageLabel": "持续跟踪",
-      "firstSeen": "2026-12-31",
-      "lastSeen": "2026-12-31",
-      "coverageDays": 1,
-      "evidenceCount": 1,
-      "items": [
-        {
-          "date": "2026-12-31",
-          "signalId": "20261231-tech-4",
-          "shortTitle": "Meta",
-          "title": "洩露錄音稱人類「愚蠢」並使用侮辱性言辭 Meta AI 主管致歉",
-          "domain": "tech",
-          "weight": 63,
-          "stage": "ongoing",
-          "stageLabel": "持续跟踪"
-        }
-      ]
-    },
-    {
       "id": "th-20261231-culture-3",
       "title": "Netflix · 流媒体",
       "anchors": [
@@ -321,7 +241,7 @@
           "date": "2026-12-31",
           "signalId": "20261231-culture-3",
           "shortTitle": "Netflix",
-          "title": "Netflix 播出的圣诞节比尔斯队与野马队比赛创下 3600 万美国观众的收视纪录",
+          "title": "Netflix 播出的圣诞节比尔斯队对野马队比赛创下 3600 万美国观众的收视纪录",
           "domain": "culture",
           "weight": 51,
           "stage": "ongoing",
