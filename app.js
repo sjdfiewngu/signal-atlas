@@ -288,6 +288,11 @@
 
   function stageClass(stage) { return `stage-${stage || 'ongoing'}`; }
 
+  // 事件线后续进展标记：不占每日 16 条主名额，只挂在跨日事件线上
+  function followUpBadge(s) {
+    return s?.followUp ? `<span class="tag tag-followup" title="事件线后续进展：不占每日 16 条主名额">事件线进展</span>` : '';
+  }
+
   // 事件线的事实摘要：只有一条时直接说明「待追踪」，不硬写覆盖 1 天 / 证据 1 条
   function threadFactsText(th) {
     if ((th.evidenceCount || 1) <= 1) return `仅 ${String(th.lastSeen || '').slice(5)} 一条 · 待追踪`;
@@ -1000,7 +1005,7 @@
     const d = domainOf(s);
     return `<article class="panel selected-card domain-${s.domain}" id="map-selected-card">
       <div class="selected-top">
-        <span class="tag">${esc(d.label)} · ${esc(d.en)}</span>
+        <span class="tag-row"><span class="tag">${esc(d.label)} · ${esc(d.en)}</span>${followUpBadge(s)}</span>
         ${weightInline(s.weight)}
       </div>
       <h2 class="selected-title">${esc(s.title)}</h2>
@@ -1431,7 +1436,7 @@
     return `
       <div class="detail-head"><span>SELECTED SIGNAL / 已选节点</span><span>${degreeOf(s.id)} 条路径</span></div>
       <div class="selected-top">
-        <span class="tag">${esc(d.label)} · ${esc(d.en)}</span>
+        <span class="tag-row"><span class="tag">${esc(d.label)} · ${esc(d.en)}</span>${followUpBadge(s)}</span>
         ${weightInline(s.weight)}
       </div>
       <h2 class="detail-title">${esc(s.title)}</h2>
@@ -1843,7 +1848,7 @@
     const related = Array.isArray(sig.related) ? sig.related.length : 0;
     return `<article class="history-card domain-${esc(sig.domain)}" aria-label="${esc(sig.title)}">
       <div class="hc-top">
-        <span class="tag">${esc(d.label)} · ${esc(d.en || '')}</span>
+        <span class="tag">${esc(d.label)} · ${esc(d.en || '')}</span>${followUpBadge(sig)}
         <span class="hc-index">${pad2(index + 1)}</span>
         <span class="hc-weight">权重 <strong>${sig.weight}</strong></span>
       </div>
@@ -2109,7 +2114,7 @@
     return `<article class="brief-hero domain-${s.domain}${selected ? ' is-selected' : ''}" data-brief-id="${esc(s.id)}" tabindex="0" role="button" aria-label="${esc(s.title)}，权重 ${s.weight}，点击查看详情">
       <div class="hero-main">
         <div class="hero-meta">
-          <span class="tag">${esc(d.label)} · ${esc(d.en)}</span>
+          <span class="tag">${esc(d.label)} · ${esc(d.en)}</span>${followUpBadge(s)}
           <span class="hero-rank">${pad2(rankOf(s.id))}</span>
           <span class="hero-time">${esc(s.time)} 发布 · 权重 ${s.weight}</span>
         </div>
@@ -2141,7 +2146,7 @@
     const selected = s.id === state.selectedId;
     return `<button type="button" class="brief-card domain-${s.domain}${selected ? ' is-selected' : ''}" data-brief-id="${esc(s.id)}" aria-label="${esc(s.title)}，权重 ${s.weight}，点击查看详情">
       <span class="card-top">
-        <span class="tag">${esc(d.label)} · ${esc(d.en)}</span>
+        <span class="tag">${esc(d.label)} · ${esc(d.en)}</span>${followUpBadge(s)}
         <span class="card-rank">${pad2(rankOf(s.id))}</span>
         <span class="card-time">${esc(s.time)} 发布</span>
       </span>
@@ -2268,7 +2273,7 @@
       const rel = relatedOf(s.id).map((r) => `${r.signal.shortTitle}（${r.label}，强度 ${r.strength}）`).join('；') || '无';
       lines.push(`## ${pad2(i + 1)} · ${s.title}`);
       lines.push('');
-      lines.push(`- 领域：${d.label} / ${d.en}`);
+      lines.push(`- 领域：${d.label} / ${d.en}${s.followUp ? ' · 事件线后续进展（不占每日 16 条主名额）' : ''}`);
       lines.push(`- 权重：${s.weight} / 100`);
       lines.push(`- 权重构成：${(s.weightBreakdown || []).map((f) => `${f.label} ${f.score}/${f.max}`).join(' · ')}`);
       if (s._sourceParts) lines.push(`- 信源评估：${s._sourceParts.map((x) => `${x.label}·${x.anchorLabel} +${x.points}`).join('；')}`);
@@ -2351,7 +2356,7 @@
           <button type="button" class="modal-close" id="drawer-close" aria-label="关闭详情">${ICONS.close}</button>
         </div>
         <div class="selected-top">
-          <span class="tag">${esc(d.label)} · ${esc(d.en)}</span>
+          <span class="tag-row"><span class="tag">${esc(d.label)} · ${esc(d.en)}</span>${followUpBadge(s)}</span>
           ${weightInline(s.weight)}
         </div>
         <h2 class="drawer-title" id="drawer-title">${esc(s.title)}</h2>

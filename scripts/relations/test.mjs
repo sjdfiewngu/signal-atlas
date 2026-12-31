@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { buildRelations, buildThreads } from '../crawl.mjs';
+import { buildRelations, buildThreads, pickFollowUps } from '../crawl.mjs';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const load = (f) => JSON.parse(readFileSync(path.join(DIR, f), 'utf8'));
@@ -129,6 +129,24 @@ const L1 = sig('台积电发布2纳米芯片工艺', '台积电推出新一代�
 const L2 = sig('台积电芯片代工订单增长', '台积电晶圆代工产能满载。', 'tech');
 ths = buildThreads([day('2026-12-29', [L1]), day('2026-12-30', [L2])]);
 ok('threads: 产品发布不套用政策阶段', ths.length === 1 && ths[0].stage === 'ongoing' && ths[0].items.every((i) => i.stage === 'ongoing' || i.stage === 'followup'), ths.map((t) => t.stage + ':' + t.items.map((i) => i.stage).join(',')).join(' | '));
+
+/* ---------- 事件线后续进展名额（不占 16 条主名额） ---------- */
+const prior = [day('2026-12-29', [T1])];
+const cand = (title, desc, link, score, lang = 'zh') => ({ title, desc, link, score, lang });
+const pool = [
+  cand('华为AI芯片出货大增', '华为公布AI芯片出货与昇腾进展。', 'https://x/1', 80),
+  cand('城市咖啡节周末开幕', '市民品尝手冲咖啡。', 'https://x/2', 99),
+  cand('华为AI芯片新品发布', '华为发布新一代AI芯片。', 'https://x/3', 70)
+];
+let fu = pickFollowUps(pool, [pool[2]], prior, '2026-12-30');
+ok('followUp: 只挑能挂到历史事件线的候选', fu.length === 1 && fu[0].link === 'https://x/1' && fu[0].followUp === true, fu.map((c) => c.link).join(','));
+ok('followUp: 已进主名额的不重复追加', !fu.some((c) => c.link === 'https://x/3'));
+fu = pickFollowUps(pool, [], prior, '2026-12-30');
+ok('followUp: 同一条线同一天最多 1 条', fu.length === 1, String(fu.length));
+fu = pickFollowUps(pool, [], [], '2026-12-30');
+ok('followUp: 没有历史事件线时不追加', fu.length === 0);
+fu = pickFollowUps(pool, [], prior, '2027-03-01');
+ok('followUp: 超过 30 天窗口不追加', fu.length === 0, String(fu.length));
 
 console.log(`\n${total - failed}/${total} passed`);
 if (failed) process.exit(1);

@@ -132,12 +132,14 @@ if (existsSync(historyPath)) {
 const STAGE_LABELS = { proposed: '提出/酝酿', adopted: '通过/签署', effective: '生效/实施', ended: '中止/废止', followup: '后续进展', ongoing: '持续跟踪' };
 let threadCount = 0;
 let multiThreadCount = 0;
+let threadList = [];
 const threadsPath = new URL('./threads.json', import.meta.url);
 if (!existsSync(threadsPath)) {
   fail('缺少 threads.json（事件线），请运行 node scripts/rebuild-threads.mjs');
 } else {
   const doc = JSON.parse(readFileSync(threadsPath, 'utf8'));
   const list = Array.isArray(doc.threads) ? doc.threads : [];
+  threadList = list;
   const allSignals = new Map();
   for (const s of data.signals) allSignals.set(s.id, { ...s, day: data.meta?.snapshot ? new Date(new Date(data.meta.snapshot).getTime() + 8 * 3600000).toISOString().slice(0, 10) : null });
   if (existsSync(historyPath)) {
@@ -182,6 +184,26 @@ if (!existsSync(threadsPath)) {
   }
   threadCount = list.length;
   multiThreadCount = list.filter((t) => t.evidenceCount > 1).length;
+}
+
+// 6) 事件线后续进展名额：16 条主名额（4 领域 × 4）+ 最多 4 条 followUp，且 followUp 必须挂在跨日事件线上
+{
+  const FOLLOWUP_MAX = 4;
+  const followUps = data.signals.filter((s) => s.followUp);
+  if (followUps.length > FOLLOWUP_MAX) fail(`followUp: 后续进展 ${followUps.length} 条超过上限 ${FOLLOWUP_MAX}`);
+  if (data.meta?.followUpCount !== undefined && data.meta.followUpCount !== followUps.length) fail(`followUp: meta.followUpCount ${data.meta.followUpCount} ≠ ${followUps.length}`);
+  for (const d of ['politics', 'economy', 'tech', 'culture']) {
+    const main = data.signals.filter((s) => s.domain === d && !s.followUp);
+    if (main.length !== 4) fail(`followUp: 领域 ${d} 主名额 ${main.length} 条（应为 4 条）`);
+  }
+  const mainTotal = data.signals.filter((s) => !s.followUp).length;
+  if (mainTotal !== 16) fail(`followUp: 主名额合计 ${mainTotal} 条（应为 16 条）`);
+  const inMultiThread = new Set();
+  for (const th of threadList) if ((th.evidenceCount || 0) > 1) th.items.forEach((it) => inMultiThread.add(it.signalId));
+  for (const s of followUps) {
+    if (!inMultiThread.has(s.id)) fail(`followUp: ${s.id} 标记为后续进展但不在任何跨日事件线里`);
+    if (!s.source?.evidence?.basis?.includes('后续进展')) fail(`followUp: ${s.id} 的 evidence.basis 缺少后续进展说明`);
+  }
 }
 
 // 输出摘要

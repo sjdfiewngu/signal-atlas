@@ -1409,6 +1409,64 @@ function anchorLabelOf(anchor) {
   return ENTITY_LABEL[anchor] || COMPANY_BY_ID[anchor]?.label || CHAIN_NODE_BY_ID[anchor]?.label || anchor;
 }
 
+// 一条资讯的主体 / 议题画像：主体优先取标题里出现的，标题没提就退回全部主体
+function threadProfile(sig, title) {
+  const allAnchors = [...sig.entities, ...sig.companies];
+  const titleAnchors = allAnchors.filter((a) => anchorInText(a, title || ''));
+  return {
+    anchors: titleAnchors.length ? titleAnchors : allAnchors,
+    titleAnchors,
+    themes: [...sig.themes].filter((t) => !THREAD_BROAD_THEMES.has(t))
+  };
+}
+
+// 判断一条资讯能否挂到已有事件线：同主体 + 至少一个相同具体议题 + 在 30 天窗口内
+function matchThread(sig, title, thread, dateKey) {
+  const p = threadProfile(sig, title);
+  if (!p.anchors.length) return null;
+  const gap = (Date.parse(dateKey) - Date.parse(thread.lastSeen)) / 86400000;
+  if (!(gap <= THREAD_WINDOW_DAYS)) return null;
+  const sharedAnchors = p.anchors.filter((a) => thread.anchors.includes(a));
+  if (!sharedAnchors.length) return null;
+  const sharedThemes = p.themes.filter((t) => thread.themes.includes(t));
+  if (!sharedThemes.length) return null;
+  return { score: sharedAnchors.length * 2 + sharedThemes.length, ...p };
+}
+
+// 事件线后续进展名额：不占每日 16 条（4 领域 × 4）主名额，单独最多追加 4 条，
+// 且只收录「能挂到历史事件线上」的候选（同主体 + 同具体议题），同一条线同一天最多 1 条。
+const FOLLOWUP_MAX = 4;
+const FOLLOWUP_PER_THREAD = 1;
+
+function pickFollowUps(candidates, picked, priorDays, dateKey, limit = FOLLOWUP_MAX) {
+  const threads = buildThreads(priorDays);
+  if (!threads.length) return [];
+  const pickedLinks = new Set(picked.map((c) => c.link));
+  const usedPerThread = new Map();
+  const out = [];
+  const pool = candidates.filter((c) => !pickedLinks.has(c.link)).sort((a, b) => (b.score || 0) - (a.score || 0));
+  for (const c of pool) {
+    if (out.length >= limit) break;
+    const sig = extractSignature({
+      title: c.title,
+      summary: c.desc,
+      source: { lang: c.lang, articleTitle: c.title, originalSummary: c.desc }
+    });
+    let best = null;
+    for (const th of threads) {
+      const hit = matchThread(sig, c.title, th, dateKey);
+      if (!hit) continue;
+      if (!best || hit.score > best.score || (hit.score === best.score && th.lastSeen > best.thread.lastSeen)) best = { thread: th, score: hit.score };
+    }
+    if (!best) continue;
+    if ((usedPerThread.get(best.thread.id) || 0) >= FOLLOWUP_PER_THREAD) continue;
+    usedPerThread.set(best.thread.id, (usedPerThread.get(best.thread.id) || 0) + 1);
+    c.followUp = true;
+    out.push(c);
+  }
+  return out;
+}
+
 // days: [{ date: 'YYYY-MM-DD', signals: [...] }]，按日期升序处理；返回事件线数组（按最近更新倒序）。
 function buildThreads(days) {
   const ordered = [...(days || [])].filter((d) => d && d.date && Array.isArray(d.signals))
@@ -1418,25 +1476,16 @@ function buildThreads(days) {
     const list = [...day.signals].sort((a, b) => (b.weight || 0) - (a.weight || 0) || String(a.id).localeCompare(String(b.id)));
     for (const s of list) {
       const sig = extractSignature(s);
-      const allAnchors = [...sig.entities, ...sig.companies];
-      if (!allAnchors.length) continue; // 没有机构 / 公司主体就不建线，避免用泛议题凑出「伪事件线」
-      // 主体优先取标题里明确出现的；标题没提（例如只写「出口管制法案」）才退回全部主体
-      const titleAnchors = allAnchors.filter((a) => anchorInText(a, s.title || ''));
-      const anchors = titleAnchors.length ? titleAnchors : allAnchors;
-      const themes = [...sig.themes].filter((t) => !THREAD_BROAD_THEMES.has(t));
+      const { anchors, titleAnchors, themes } = threadProfile(sig, s.title);
+      if (!anchors.length) continue; // 没有机构 / 公司主体就不建线，避免用泛议题凑出「伪事件线」
       const explicit = stageOfSignal(s, sig);
       // 只和「线创建时冻结的画像」比对：同一主体 + 至少一个相同具体议题，30 天内
       let best = null;
       let bestScore = 0;
       for (const th of threads) {
-        const gap = (Date.parse(day.date) - Date.parse(th.lastSeen)) / 86400000;
-        if (gap > THREAD_WINDOW_DAYS) continue;
-        const sharedAnchors = anchors.filter((a) => th.anchors.includes(a));
-        if (!sharedAnchors.length) continue;
-        const sharedThemes = themes.filter((t) => th.themes.includes(t));
-        if (!sharedThemes.length) continue;
-        const sc = sharedAnchors.length * 2 + sharedThemes.length;
-        if (sc > bestScore) { best = th; bestScore = sc; }
+        const hit = matchThread(sig, s.title, th, day.date);
+        if (!hit) continue;
+        if (hit.score > bestScore) { best = th; bestScore = hit.score; }
       }
       const stage = explicit || (best ? 'followup' : 'ongoing');
       const item = { date: day.date, signalId: s.id, shortTitle: s.shortTitle, title: s.title, domain: s.domain, weight: s.weight, stage };
@@ -1634,9 +1683,20 @@ async function main() {
   // 每个领域选 4 条：至少 2 条中文来源；同领域不重复同一 RSS 源、单一媒体全站最多 2 条、中国大陆来源每领域最多 2 条
   const pickedByDomain = pickByDomain(candidates);
 
-  // 英文条目：标题与摘要机器翻译为中文（保留英文原文）
   const pickedAll = DOMAINS.flatMap((d) => pickedByDomain[d]);
-  const enItems = pickedAll.filter((c) => c.lang === 'en');
+
+  // 事件线后续进展：从剩余候选里挑能挂到历史事件线上的，最多 4 条，不占 16 条主名额
+  const priorDays = history.days
+    .filter((d) => d && d.date && d.date !== today.dateKey)
+    .map((d) => ({ date: d.date, signals: d.signals || [] }));
+  const followUps = pickFollowUps(candidates, pickedAll, priorDays, today.dateKey);
+  if (followUps.length) {
+    console.log(`\n事件线后续进展 ${followUps.length} 条（不占 16 条主名额）：`);
+    followUps.forEach((c) => console.log(`  [${c.domain.padEnd(8)}] ${c.score} | ${c.feed.label} | ${c.title.slice(0, 44)}`));
+  }
+
+  // 英文条目：标题与摘要机器翻译为中文（保留英文原文）
+  const enItems = [...pickedAll, ...followUps].filter((c) => c.lang === 'en');
   console.log(`\n英文条目 ${enItems.length} 条，开始机器翻译…`);
   await mapLimit(enItems, 4, async (c) => {
     c.rawSummary = cleanSummaryEn(c.desc);
@@ -1648,78 +1708,80 @@ async function main() {
   const translatedCount = enItems.filter((c) => c.zhTitle).length;
   console.log(`翻译完成：${translatedCount}/${enItems.length} 条英文标题译为中文`);
 
-  // 组装 16 条信号
+  // 组装信号：16 条主名额 + 最多 4 条事件线后续进展
   const compactDate = today.dateKey.replace(/-/g, '');
+  const makeSignal = (c, domain, id, followUp) => {
+    const p = tzParts(c.date);
+    const lang = c.lang;
+    let title = c.title;
+    let summary;
+    let translated = false;
+    let enSummary = '';
+    if (lang === 'en') {
+      enSummary = c.rawSummary || cleanSummaryEn(c.desc);
+      translated = !!c.zhTitle;
+      title = c.zhTitle || c.title;
+      summary = c.zhSummary ? truncateAtSentence(c.zhSummary, 150) : truncateAtSentenceEn(enSummary || c.title, 220);
+    } else {
+      summary = cleanSummary(c.desc, c.title);
+    }
+    const granularity = lang === 'en'
+      ? (c.zhSummary
+        ? (c.zhSummary.length >= 55 ? 'detailed' : c.zhSummary.length >= 30 ? 'partial' : 'qualitative')
+        : (enSummary.length >= 160 ? 'detailed' : enSummary.length >= 70 ? 'partial' : 'qualitative'))
+      : (c.desc.length >= 55 ? 'detailed' : 'partial');
+    const tier = c.feed.tier;
+    const evidence = { tier, material: (tier === 'wire' || tier === 'first-hand') ? 'primary' : 'secondary', granularity };
+    const sourceScore = sourceScoreFromEvidence(evidence, scoring);
+    if (sourceScore === null) throw new Error(`无法按 evidence 计算信源充分度：${c.title}`);
+    const textZh = `${title} ${summary}`;
+    const textEn = lang === 'en' ? `${c.title} ${c.desc}` : '';
+    const policy = scorePolicy(textEn || textZh, domain, lang);
+    const market = scoreMarket(textEn || textZh, domain, lang);
+    const weight = sourceScore + policy + market;
+    let shortTitle = lang === 'en' ? (c.zhTitle ? makeShortTitle(c.zhTitle) : makeShortTitleEn(c.title)) : makeShortTitle(c.title);
+    if (shortTitle.length > 8) shortTitle = shortTitle.slice(0, 8);
+    const enText = lang === 'en' ? `${c.title} ${c.desc}` : '';
+    return {
+      id,
+      domain,
+      title,
+      shortTitle,
+      summary,
+      weight,
+      previousWeight: weight,
+      time: p.time,
+      publishedAt: isoUTC8(c.date),
+      location: detectLocation(title, summary, enText, c.feed.home),
+      ...(followUp ? { followUp: true } : {}),
+      source: {
+        name: c.feed.source,
+        region: c.feed.region,
+        lang,
+        url: c.link,
+        verified: true,
+        articleTitle: c.title,
+        ...(lang === 'en' ? { originalSummary: enSummary || truncateAtSentenceEn(c.desc, 220), translated } : {}),
+        evidence: {
+          tier: evidence.tier,
+          material: evidence.material,
+          granularity: evidence.granularity,
+          basis: `${c.feed.label} RSS 自动抓取（${p.dateKey} ${p.time} 发布），摘要取自 RSS 描述${lang === 'en' ? (translated ? '；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要' : '；未取得机器翻译，保留英文原文') : ''}${followUp ? '；作为事件线后续进展额外收录（不占每日 16 条主名额）' : ''}。`
+        }
+      },
+      weightBreakdown: [
+        { key: 'source', label: '信源充分度', score: sourceScore, max: 40 },
+        { key: 'policy', label: '政策影响', score: policy, max: 35 },
+        { key: 'market', label: '市场敏感度', score: market, max: 25 }
+      ],
+      related: []
+    };
+  };
   const signals = [];
   for (const domain of DOMAINS) {
-    pickedByDomain[domain].forEach((c, idx) => {
-      const p = tzParts(c.date);
-      const lang = c.lang;
-      let title = c.title;
-      let summary;
-      let translated = false;
-      let enSummary = '';
-      if (lang === 'en') {
-        enSummary = c.rawSummary || cleanSummaryEn(c.desc);
-        translated = !!c.zhTitle;
-        title = c.zhTitle || c.title;
-        summary = c.zhSummary ? truncateAtSentence(c.zhSummary, 150) : truncateAtSentenceEn(enSummary || c.title, 220);
-      } else {
-        summary = cleanSummary(c.desc, c.title);
-      }
-      const granularity = lang === 'en'
-        ? (c.zhSummary
-          ? (c.zhSummary.length >= 55 ? 'detailed' : c.zhSummary.length >= 30 ? 'partial' : 'qualitative')
-          : (enSummary.length >= 160 ? 'detailed' : enSummary.length >= 70 ? 'partial' : 'qualitative'))
-        : (c.desc.length >= 55 ? 'detailed' : 'partial');
-      const tier = c.feed.tier;
-      const evidence = { tier, material: (tier === 'wire' || tier === 'first-hand') ? 'primary' : 'secondary', granularity };
-      const sourceScore = sourceScoreFromEvidence(evidence, scoring);
-      if (sourceScore === null) throw new Error(`无法按 evidence 计算信源充分度：${c.title}`);
-      const textZh = `${title} ${summary}`;
-      const textEn = lang === 'en' ? `${c.title} ${c.desc}` : '';
-      const policy = scorePolicy(textEn || textZh, domain, lang);
-      const market = scoreMarket(textEn || textZh, domain, lang);
-      const weight = sourceScore + policy + market;
-      const id = `${compactDate}-${domain}-${idx + 1}`;
-      let shortTitle = lang === 'en' ? (c.zhTitle ? makeShortTitle(c.zhTitle) : makeShortTitleEn(c.title)) : makeShortTitle(c.title);
-      if (shortTitle.length > 8) shortTitle = shortTitle.slice(0, 8);
-      const enText = lang === 'en' ? `${c.title} ${c.desc}` : '';
-      signals.push({
-        id,
-        domain,
-        title,
-        shortTitle,
-        summary,
-        weight,
-        previousWeight: weight,
-        time: p.time,
-        publishedAt: isoUTC8(c.date),
-        location: detectLocation(title, summary, enText, c.feed.home),
-        source: {
-          name: c.feed.source,
-          region: c.feed.region,
-          lang,
-          url: c.link,
-          verified: true,
-          articleTitle: c.title,
-          ...(lang === 'en' ? { originalSummary: enSummary || truncateAtSentenceEn(c.desc, 220), translated } : {}),
-          evidence: {
-            tier: evidence.tier,
-            material: evidence.material,
-            granularity: evidence.granularity,
-            basis: `${c.feed.label} RSS 自动抓取（${p.dateKey} ${p.time} 发布），摘要取自 RSS 描述${lang === 'en' ? (translated ? '；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要' : '；未取得机器翻译，保留英文原文') : ''}。`
-          }
-        },
-        weightBreakdown: [
-          { key: 'source', label: '信源充分度', score: sourceScore, max: 40 },
-          { key: 'policy', label: '政策影响', score: policy, max: 35 },
-          { key: 'market', label: '市场敏感度', score: market, max: 25 }
-        ],
-        related: []
-      });
-    });
+    pickedByDomain[domain].forEach((c, idx) => signals.push(makeSignal(c, domain, `${compactDate}-${domain}-${idx + 1}`, false)));
   }
+  followUps.forEach((c, k) => signals.push(makeSignal(c, c.domain, `${compactDate}-${c.domain}-x${k + 1}`, true)));
 
   // 归档上一份快照（同一天强制重抓时只覆盖当天快照，不把当天写进历史）
   history.days = history.days.filter((d) => d.date !== today.dateKey);
@@ -1740,8 +1802,9 @@ async function main() {
   // 领域热度较上一快照：把领域总分差按权重分摊到 4 条信号上
   const prevSignals = archivedDay?.signals || history.days.find((d) => d.date !== today.dateKey)?.signals || [];
   for (const domain of DOMAINS) {
-    const list = signals.filter((s) => s.domain === domain);
-    const prevTotal = prevSignals.filter((s) => s.domain === domain).reduce((n, s) => n + (Number(s.weight) || 0), 0);
+    // 领域热度只按 16 条主名额对比，后续进展不参与（否则会凭空抬高领域总分）
+    const list = signals.filter((s) => s.domain === domain && !s.followUp);
+    const prevTotal = prevSignals.filter((s) => s.domain === domain && !s.followUp).reduce((n, s) => n + (Number(s.weight) || 0), 0);
     const newTotal = list.reduce((n, s) => n + s.weight, 0);
     const delta = prevTotal ? newTotal - prevTotal : 0;
     const base = Math.trunc(delta / list.length);
@@ -1810,8 +1873,9 @@ async function main() {
     sourceCount: sourceNames.length,
     sourceRegions,
     translatedCount: translatedTotal,
+    followUpCount: signals.filter((s) => s.followUp).length,
     failedFeeds,
-    dataNote: `本轮 ${signals.length} 条由 GitHub Actions 每日 08:17 (UTC+8) 起从 ${sourceNames.length} 家媒体（${regionText}）的 RSS 自动抓取；${translatedTotal ? `其中 ${translatedTotal} 条英文来源的标题与摘要是机器翻译，原文标题、原文摘要与链接可在详情中核对；` : ''}权重、关联与领域热度按既定锚点与规则自动估算，未逐条人工复核，不构成投资建议。`,
+    dataNote: `本轮 ${signals.length} 条（${signals.filter((s) => !s.followUp).length} 条主名额 + ${signals.filter((s) => s.followUp).length} 条事件线后续进展）由 GitHub Actions 每日 08:17 (UTC+8) 起从 ${sourceNames.length} 家媒体（${regionText}）的 RSS 自动抓取；${translatedTotal ? `其中 ${translatedTotal} 条英文来源的标题与摘要是机器翻译，原文标题、原文摘要与链接可在详情中核对；` : ''}后续进展只收录能挂到近 30 天事件线上的报道，不占每日 16 条主名额；权重、关联与领域热度按既定锚点与规则自动估算，未逐条人工复核，不构成投资建议。`,
     scoring: {
       ...scoring,
       note: '信源充分度由 source.evidence 按规则算出；政策影响与市场敏感度由抓取脚本按关键词规则自动估算（锚点不变），均为编辑部口径下的自动判断，不是来源网站的事实。'
@@ -1831,7 +1895,7 @@ async function main() {
     console.log(`  [${s.domain.padEnd(8)}] ${String(s.weight).padStart(2)} | ${s.shortTitle} | ${s.source.name}（${s.source.region}${s.source.lang === 'en' ? (s.source.translated ? '·译' : '·未译') : ''}） | ${s.title.slice(0, 34)} | ${s.location.name} ${s.time}`);
     if (VERBOSE) console.log(`      summary: ${s.summary}`);
   }
-  console.log(`\n来源：${sourceNames.length} 家 / ${sourceRegions.length} 个地区；关联边：${signals.reduce((n, s) => n + s.related.length, 0) / 2} 条；历史归档天数：${history.days.length}`);
+  console.log(`\n来源：${sourceNames.length} 家 / ${sourceRegions.length} 个地区；信号 ${signals.length} 条（后续进展 ${signals.filter((s) => s.followUp).length} 条）；关联边：${signals.reduce((n, s) => n + s.related.length, 0) / 2} 条；历史归档天数：${history.days.length}`);
   if (failedFeeds.length) console.log(`失败源（${failedFeeds.length}）：${failedFeeds.join('、')}`);
 
   if (DRY) {
@@ -1851,4 +1915,4 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   });
 }
 
-export { buildRelations, extractSignature, buildThreads, detectStage, STAGE_LABEL, THREAD_BROAD_THEMES, THREAD_WINDOW_DAYS };
+export { buildRelations, extractSignature, buildThreads, detectStage, STAGE_LABEL, THREAD_BROAD_THEMES, THREAD_WINDOW_DAYS, pickFollowUps, matchThread, FOLLOWUP_MAX };

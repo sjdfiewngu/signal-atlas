@@ -1553,7 +1553,7 @@ body.brief-light .drawer-overlay { background: rgba(30, 36, 28, 0.42); }
 }
 .history-card::before { content: ""; position: absolute; left: 0; top: 16px; bottom: 16px; width: 3px; border-radius: 0 3px 3px 0; background: var(--dom); opacity: 0.9; }
 .history-card:hover { border-color: color-mix(in srgb, var(--dom) 36%, var(--line)); background: var(--panel-2); transform: translateY(-1px); }
-.hc-top { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.hc-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
 .hc-index { font-family: var(--font-num); font-size: 12px; font-weight: 500; color: var(--text-3); letter-spacing: 0.04em; }
 .hc-weight { margin-left: auto; font-size: 12px; color: var(--text-3); white-space: nowrap; }
 .hc-weight strong { margin-left: 3px; font-family: var(--font-num); font-size: 15px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
@@ -1883,4 +1883,18 @@ a.hc-source:hover { text-decoration: underline; }
   .graph-toolbar-right { width: 100%; }
   .thread-list { grid-template-columns: 1fr; }
   .thread-step.is-current .tl-title { font-size: 12.5px; }
+}
+
+/* 事件线后续进展标记（不占每日 16 条主名额） */
+.tag-row { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.tag.tag-followup {
+  color: var(--focus);
+  background: color-mix(in srgb, var(--focus) 12%, transparent);
+  border-color: color-mix(in srgb, var(--focus) 34%, transparent);
+}
+.tag.tag-followup::before { background: var(--focus); }
+body.brief-light .tag.tag-followup {
+  color: var(--focus);
+  background: color-mix(in srgb, var(--focus) 10%, #fff);
+  border-color: color-mix(in srgb, var(--focus) 30%, #fff);
 }
