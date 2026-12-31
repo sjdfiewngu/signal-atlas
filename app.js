@@ -80,8 +80,9 @@
     threads: [],
     threadsMeta: {},
     threadBySignal: new Map(),
-    graphMode: 'today',
-    threadSelId: null
+    threadSelId: null,
+    threadWindow: 7,
+    threadShowSingles: false
   };
 
   /* ------------------------------------------------------------------------
@@ -269,21 +270,30 @@
     return `${dt.getUTCFullYear()}-${pad2(dt.getUTCMonth() + 1)}-${pad2(dt.getUTCDate())}`;
   }
 
-  const THREAD_WINDOW_DAYS = 14;
+  // 时间梯度：7 / 14 / 30 天（含今天）
+  const THREAD_WINDOWS = [7, 14, 30];
 
   function baseDateKey() {
     const snap = state.data?.meta?.snapshot;
     return snap ? dateKeyUTC8(snap) : todayKeyUTC8();
   }
 
-  // 近 N 天内仍有更新的事件线：多证据优先，其次按最近更新
-  function activeThreads(days = THREAD_WINDOW_DAYS) {
+  // 近 N 天（含今天）内仍有更新的事件线
+  function threadsInWindow(days) {
     const cutoff = dateKeyShift(baseDateKey(), -(days - 1));
-    return state.threads
-      .filter((t) => t.lastSeen >= cutoff)
-      .sort((a, b) => (b.evidenceCount || 0) - (a.evidenceCount || 0)
-        || String(b.lastSeen).localeCompare(String(a.lastSeen))
-        || ((b.items?.[0]?.weight) || 0) - ((a.items?.[0]?.weight) || 0));
+    return state.threads.filter((t) => t.lastSeen >= cutoff);
+  }
+
+  // 持续强度排序：覆盖天数（有证据的不同日期数）→ 证据条数 → 最近更新 → 首条权重
+  function sortByStrength(list) {
+    return [...list].sort((a, b) => (b.coverageDays || 0) - (a.coverageDays || 0)
+      || (b.evidenceCount || 0) - (a.evidenceCount || 0)
+      || String(b.lastSeen).localeCompare(String(a.lastSeen))
+      || ((b.items?.[0]?.weight) || 0) - ((a.items?.[0]?.weight) || 0));
+  }
+
+  function strengthText(th) {
+    return `持续 ${th.coverageDays || 1} 天 · 证据 ${th.evidenceCount || 1} 条 · 最近 ${String(th.lastSeen || '').slice(5)}`;
   }
 
   function stageClass(stage) { return `stage-${stage || 'ongoing'}`; }
@@ -299,14 +309,11 @@
     return `首次 ${String(th.firstSeen || '').slice(5)} · 最近 ${String(th.lastSeen || '').slice(5)} · 覆盖 ${th.coverageDays} 天 · 证据 ${th.evidenceCount} 条`;
   }
 
-  // 事件线时间表：当前节点高亮；过去的节点可跳到当天归档（今日模式）或切到该节点（事件线模式）
-  function renderThreadSection(th, currentId, mode = 'today') {
+  // 02 今日详情 / 抽屉里的「事件线」时间表：当前节点高亮，过去的节点可跳到当天归档
+  function renderThreadSection(th, currentId, opts = {}) {
     const steps = th.items.map((it) => {
       const body = `<span class="tl-date">${esc(String(it.date || '').slice(5))}</span><span class="tl-title">${esc(it.shortTitle || '')}</span><span class="tl-stage ${stageClass(it.stage)}">${esc(it.stageLabel || '')}</span>`;
       if (it.signalId === currentId) return `<li class="thread-step is-current" aria-current="true">${body}</li>`;
-      if (mode === 'threads') {
-        return `<li class="thread-step"><button type="button" class="thread-step-btn" data-thread-node="${esc(it.signalId)}" title="查看这条证据">${body}</button></li>`;
-      }
       return `<li class="thread-step"><button type="button" class="thread-step-btn" data-action="open-history-day" data-id="${esc(it.date)}" title="查看 ${esc(it.date)} 当天快讯">${body}</button></li>`;
     }).join('');
     return `<div class="detail-section thread-section">
@@ -318,7 +325,8 @@
         <span><i>证据</i>${th.evidenceCount} 条</span>
       </div>
       <ol class="thread-timeline">${steps}</ol>
-      <p class="thread-note">按「同一主体 + 同一具体议题」在 30 天内自动归并；阶段标签仅在原文出现明确字眼时标注，不代表已证实的影响。</p>
+      ${opts.link ? `<button type="button" class="thread-link-btn" data-action="open-thread" data-id="${esc(th.id)}">在事件线视图中查看整条链 ${ICONS.arrowRight}</button>` : ''}
+      <p class="thread-note">按「同一主体 / 同一具名政策 + 同一具体议题」在 30 天内自动归并；阶段标签仅在原文出现明确字眼时标注，不代表已证实的影响。</p>
     </div>`;
   }
 
@@ -391,7 +399,7 @@
   }
 
   function setView(view, opts = {}) {
-    if (!['map', 'graph', 'brief', 'history'].includes(view)) return;
+    if (!['map', 'graph', 'brief', 'history', 'threads'].includes(view)) return;
     if (state.view !== view) {
       state.hoveredMapId = null;
       state.pinnedMapCardId = null;
@@ -409,7 +417,7 @@
   }
 
   function viewLabel(view) {
-    return { map: '态势地图', graph: '关系图谱', brief: '情报简报', history: '历史讯息' }[view] || view;
+    return { map: '态势地图', graph: '关系图谱', brief: '情报简报', history: '历史讯息', threads: '事件线' }[view] || view;
   }
 
   function selectSignal(id, opts = {}) {
@@ -563,7 +571,7 @@
      ------------------------------------------------------------------------ */
 
   function renderLoading(view) {
-    const labels = { map: ['GLOBAL SIGNAL MAP', '全球战略态势'], graph: ['RELATION GRAPH', '信号关系图谱'], brief: ['DAILY INTELLIGENCE BRIEF', '今日情报简报'], history: ['ARCHIVE / 历史讯息', '历史讯息'] }[view];
+    const labels = { map: ['GLOBAL SIGNAL MAP', '全球战略态势'], graph: ['RELATION GRAPH', '信号关系图谱'], brief: ['DAILY INTELLIGENCE BRIEF', '今日情报简报'], history: ['ARCHIVE / 历史讯息', '历史讯息'], threads: ['EVENT THREADS', '事件线'] }[view];
     const body = view === 'brief'
       ? `<div class="skeleton skeleton-panel" style="height:220px"></div><div class="skeleton-grid">${Array.from({ length: 4 }).map(() => '<div class="skeleton skeleton-card"></div>').join('')}</div>`
       : view === 'history'
@@ -1290,88 +1298,158 @@
     const meta = state.data.meta;
     const stats = snapshotStats();
     const counts = domainCounts();
-    const mode = state.graphMode === 'threads' ? 'threads' : 'today';
-    const threadList = activeThreads();
-    if (mode === 'threads' && (!state.threadSelId || !threadList.some((t) => t.items.some((it) => it.signalId === state.threadSelId)))) {
-      const first = threadList[0];
-      state.threadSelId = first ? first.items[first.items.length - 1].signalId : null;
-    }
     const filterBtns = [`<button type="button" class="chip-btn" data-graph-filter="all" aria-pressed="${state.graphFilter === 'all'}">全部 <span class="chip-count">${state.signals.length}</span></button>`]
       .concat(DOMAIN_KEYS.map((k) => {
         const d = state.data.domains[k];
         return `<button type="button" class="chip-btn domain-${k}" data-graph-filter="${k}" aria-pressed="${state.graphFilter === k}"><span class="chip-dot"></span>${esc(d.label)} <span class="chip-count">${counts[k]}</span></button>`;
       })).join('');
-    const statsItems = mode === 'threads'
-      ? [
-          { value: pad2(threadList.length), label: '事件线' },
-          { value: pad2(threadList.filter((t) => t.evidenceCount > 1).length), label: '跨日事件线' },
-          { value: pad2(threadList.reduce((n, t) => n + (t.evidenceCount || 0), 0)), label: '证据条数', accent: true }
-        ]
-      : [
-          { value: pad2(stats.signals), label: '信号节点' },
-          { value: pad2(stats.edges), label: '关联路径' },
-          { value: pad2(degreeOf(s.id)), label: '当前选中关联', accent: true }
-        ];
-    const stageLegend = `<span class="tl-legend">阶段 <span class="tl-stage stage-proposed">提出/酝酿</span><span class="tl-stage stage-adopted">通过/签署</span><span class="tl-stage stage-effective">生效/实施</span><span class="tl-stage stage-ended">中止/废止</span><span class="tl-stage stage-followup">后续进展</span></span>`;
 
     root.innerHTML = `
       ${pageHead({
         title: '信号关系图谱',
-        right: statsBlock(statsItems)
+        right: statsBlock([
+          { value: pad2(stats.signals), label: '信号节点' },
+          { value: pad2(stats.edges), label: '关联路径' },
+          { value: pad2(degreeOf(s.id)), label: '当前选中关联', accent: true }
+        ])
       })}
-      <div class="graph-layout${mode === 'threads' ? ' is-threads' : ''}">
-        <section class="panel graph-panel" id="graph-panel" aria-label="${mode === 'threads' ? '事件线泳道' : '信号关系网络'}">
+      <div class="graph-layout">
+        <section class="panel graph-panel" id="graph-panel" aria-label="信号关系网络">
           <div class="graph-toolbar">
             <div class="graph-toolbar-title">
-              <h2>${mode === 'threads' ? '事件线' : '关联网络'}</h2>
+              <h2>关联网络</h2>
               <span class="snapshot-chip">${esc(meta.snapshotLabel)}</span>
             </div>
-            <div class="graph-toolbar-right">
-              <div class="graph-mode" role="group" aria-label="图谱范围">
-                <button type="button" class="chip-btn" data-graph-mode="today" aria-pressed="${mode === 'today'}">今日网络 <span class="chip-count">${state.signals.length}</span></button>
-                <button type="button" class="chip-btn" data-graph-mode="threads" aria-pressed="${mode === 'threads'}">近 14 天事件线 <span class="chip-count">${threadList.length}</span></button>
-              </div>
-              ${mode === 'today' ? `<div class="graph-filter" role="group" aria-label="按领域筛选图谱">${filterBtns}</div>` : ''}
-            </div>
+            <div class="graph-filter" role="group" aria-label="按领域筛选图谱">${filterBtns}</div>
           </div>
-          ${mode === 'threads' ? threadBoardHtml(threadList) : `
           <div class="graph-stage domain-${s.domain}" id="graph-stage" aria-label="关系图谱画布">
             <svg class="graph-links" id="graph-links" aria-hidden="true"></svg>
             <div class="graph-labels" id="graph-labels" aria-hidden="true"></div>
             <div class="graph-nodes" id="graph-nodes"></div>
           </div>
-          <div class="graph-mobile-picker" id="graph-mobile-picker" role="group" aria-label="选择要聚焦的信号"></div>`}
+          <div class="graph-mobile-picker" id="graph-mobile-picker" role="group" aria-label="选择要聚焦的信号"></div>
           <div class="graph-foot">
-            ${mode === 'threads' ? `<div class="graph-legend">
-              <span>每条泳道是一条事件线：同一机构 / 公司在同一具体议题上的多天报道，按日期从左到右串起来</span>
-              ${stageLegend}
-              <span class="graph-legend-note">只记录可核实的事实：首次 / 最近出现、覆盖天数、证据条数，以及原文出现明确字眼时的阶段标签；不做因果推断，也不是「影响力指数」。跨日归并依赖每天 16 条的抓取覆盖，线索少是正常的。</span>
-            </div>` : `<div class="graph-legend">
+            <div class="graph-legend">
               <span>节点越大，权重越高</span>
               <span class="line-legend" aria-label="连线宽度分 3 档：细为强度 1，中为强度 2，粗为强度 3">关联强度 <span class="line-sample s1"></span>1 <span class="line-sample s2"></span>2 <span class="line-sample s3"></span>3</span>
               <span class="graph-legend-note">连线标签是规则推断的关联机制：3 = 直接传导/攻防，2 = 政策或产业传导、产业链上下游/供货/竞争、取向对照，1 = 同题延伸；没有可说明的机制就不连边</span>
-            </div>`}
+            </div>
           </div>
         </section>
         <aside class="panel graph-detail" id="graph-detail" aria-label="当前选中信号详情">
-          ${mode === 'threads' ? renderThreadDetail(threadList) : renderGraphDetail(s)}
+          ${renderGraphDetail(s)}
         </aside>
       </div>`;
 
     bindGraph(root);
-    if (mode === 'today') layoutGraph();
+    layoutGraph();
+  }
+
+  /* ------------------------------------------------------------------------
+     EVENT THREADS VIEW (05 · 事件线)
+     独立视图：时间梯度（7 / 14 / 30 天）内成链的事件按持续强度排序，
+     只有一条证据的未成链线索默认折叠。
+     ------------------------------------------------------------------------ */
+
+  function renderThreads() {
+    stopGraphFloat();
+    const root = $('#view-threads');
+    if (!state.signals.length) { root.innerHTML = statePage(state.status === 'empty' ? 'empty' : 'error'); bindStateActions(root); return; }
+    const meta = state.data.meta;
+    const win = THREAD_WINDOWS.includes(state.threadWindow) ? state.threadWindow : 7;
+    const inWindow = threadsInWindow(win);
+    const chains = sortByStrength(inWindow.filter((t) => (t.evidenceCount || 1) > 1));
+    const singles = inWindow.filter((t) => (t.evidenceCount || 1) <= 1)
+      .sort((a, b) => String(b.lastSeen).localeCompare(String(a.lastSeen)) || ((b.items?.[0]?.weight) || 0) - ((a.items?.[0]?.weight) || 0));
+    const visible = state.threadShowSingles ? [...chains, ...singles] : chains;
+    let selected = null;
+    if (state.threadSelId) selected = visible.find((t) => t.items.some((it) => it.signalId === state.threadSelId)) || null;
+    if (!selected && visible.length) selected = visible[0];
+    state.threadSelId = selected ? selected.items[selected.items.length - 1].signalId : null;
+
+    const totalEvidence = chains.reduce((n, t) => n + (t.evidenceCount || 0), 0);
+    const winBtns = THREAD_WINDOWS.map((d) => {
+      const n = threadsInWindow(d).filter((t) => (t.evidenceCount || 1) > 1).length;
+      return `<button type="button" class="chip-btn" data-thread-window="${d}" aria-pressed="${win === d}">近 ${d} 天 <span class="chip-count">${n}</span></button>`;
+    }).join('');
+    const stageLegend = `<span class="tl-legend">阶段 <span class="tl-stage stage-proposed">提出/酝酿</span><span class="tl-stage stage-adopted">通过/签署</span><span class="tl-stage stage-effective">生效/实施</span><span class="tl-stage stage-ended">中止/废止</span><span class="tl-stage stage-followup">后续进展</span></span>`;
+
+    let boardHtml;
+    if (chains.length) {
+      boardHtml = threadBoardHtml(chains);
+    } else if (singles.length) {
+      boardHtml = `<div class="thread-empty is-compact">
+        <h3 class="thread-empty-title">近 ${win} 天内还没有成链事件</h3>
+        <p class="thread-empty-text">窗口内有 ${singles.length} 条单日线索（每条只有 1 条证据），已折叠在下方；也可以把时间梯度放宽到近 14 / 30 天看看。</p>
+      </div>`;
+    } else {
+      boardHtml = `<div class="thread-empty">
+        <span class="state-icon">${ICONS.empty}</span>
+        <h3 class="thread-empty-title">近 ${win} 天内还没有可追踪的事件线</h3>
+        <p class="thread-empty-text">事件线只在「同一机构 / 公司 / 具名政策 + 同一具体议题」被多天报道时生成；把时间梯度放宽到近 14 / 30 天，或等归档积累几天再看。</p>
+      </div>`;
+    }
+
+    const singlesHtml = `
+      <div class="thread-singles">
+        <button type="button" class="singles-toggle" data-thread-toggle-singles aria-expanded="${state.threadShowSingles}" aria-controls="singles-list">
+          <span class="singles-toggle-label">未成链线索 <span class="chip-count">${singles.length}</span></span>
+          <span class="singles-toggle-hint">${singles.length ? (state.threadShowSingles ? '点击收起' : '窗口内只有一条证据 · 默认折叠，点击展开') : '窗口内没有单日线索'}</span>
+          <span class="singles-toggle-icon${state.threadShowSingles ? ' is-open' : ''}" aria-hidden="true">${ICONS.chevronRight}</span>
+        </button>
+        ${state.threadShowSingles && singles.length ? `<div class="singles-list" id="singles-list">${singles.map(singleItemHtml).join('')}</div>` : ''}
+      </div>`;
+
+    root.innerHTML = `
+      ${pageHead({
+        eyebrow: `EVENT THREADS / 事件线 / 时间梯度 ${win} 天`,
+        title: '事件线',
+        subtitle: '把同一主体或同一具名政策的多天报道串成证据链：窗口内成链的事件按「持续天数 → 证据条数 → 最近更新」排序；只有一条证据的未成链线索默认折叠。',
+        right: statsBlock([
+          { value: pad2(chains.length), label: '成链事件', accent: true },
+          { value: pad2(totalEvidence), label: '链上证据' },
+          { value: pad2(singles.length), label: '折叠线索' }
+        ])
+      })}
+      <div class="threads-layout">
+        <div class="threads-main">
+          <section class="panel threads-board-panel" aria-label="事件链">
+            <div class="graph-toolbar">
+              <div class="graph-toolbar-title">
+                <h2>事件链</h2>
+                <span class="snapshot-chip">${esc(meta.snapshotLabel)}</span>
+              </div>
+              <div class="thread-window" role="group" aria-label="时间梯度">${winBtns}</div>
+            </div>
+            <p class="threads-hint">排序：持续天数（有证据的不同日期数）→ 证据条数 → 最近更新；每条泳道从左到右按日期串起证据，点击标题可聚焦。</p>
+            ${boardHtml}
+            ${singlesHtml}
+          </section>
+          <div class="graph-foot threads-foot">
+            <div class="graph-legend">
+              <span>每条泳道是一条事件线：同一主体 / 同一具名政策在同一具体议题上的多天报道，按日期串起来</span>
+              ${stageLegend}
+              <span class="graph-legend-note">只记录可核实的事实：首次 / 最近出现、覆盖天数、证据条数，以及原文出现明确字眼时的阶段标签；「持续强度」= 覆盖天数 → 证据条数 → 最近更新，不做因果推断，也不是「影响力指数」。</span>
+            </div>
+          </div>
+        </div>
+        <aside class="panel thread-detail" id="thread-detail" aria-label="选中事件线详情">
+          ${selected ? renderThreadDetailPanel(selected) : renderThreadDetailEmpty(win)}
+        </aside>
+      </div>`;
+
+    bindThreads(root);
+  }
+
+  function renderThreadDetailEmpty(win) {
+    return `<div class="detail-head"><span>EVENT THREAD / 事件线</span><span>0 条</span></div>
+      <p class="detail-summary">近 ${win} 天内还没有可查看的事件线。把时间梯度放宽到近 14 / 30 天，或展开下方的未成链线索。</p>`;
   }
 
   function threadBoardHtml(list) {
-    if (!list.length) {
-      return `<div class="thread-empty">
-        <span class="state-icon">${ICONS.empty}</span>
-        <h3 class="thread-empty-title">近 14 天内还没有可追踪的事件线</h3>
-        <p class="thread-empty-text">事件线只在「同一机构 / 公司在同一具体议题上被多天报道」时生成；目前积累的归档还少，过几天再看，或切回「今日网络」。</p>
-      </div>`;
-    }
     const selId = state.threadSelId;
-    const lanes = list.map((th) => {
+    const lanes = list.map((th, i) => {
+      const active = th.items.some((it) => it.signalId === selId);
       const steps = th.items.map((it, idx) => {
         const sel = it.signalId === selId;
         const last = idx === th.items.length - 1;
@@ -1383,47 +1461,113 @@
           </button>
         </li>`;
       }).join('');
-      return `<article class="thread-lane" data-thread-id="${esc(th.id)}">
+      return `<article class="thread-lane${active ? ' is-active' : ''}" data-thread-id="${esc(th.id)}" role="listitem">
         <header class="thread-lane-head">
-          <h3>${esc(th.title)}</h3>
+          <span class="lane-rank" title="持续强度排名">${pad2(i + 1)}</span>
+          <button type="button" class="lane-title-btn" data-thread-focus="${esc(th.id)}" aria-label="聚焦事件线：${esc(th.title)}">${esc(th.title)}</button>
           <span class="thread-stage ${stageClass(th.stage)}">${esc(th.stageLabel || '')}</span>
-          <span class="thread-lane-meta">${esc(threadFactsText(th))}</span>
+          <span class="thread-lane-meta">${esc(strengthText(th))}</span>
         </header>
         <ol class="thread-chain">${steps}</ol>
       </article>`;
     }).join('');
-    return `<div class="thread-board" id="thread-board" role="list" aria-label="近 14 天事件线">${lanes}</div>`;
+    return `<div class="thread-board" id="thread-board" role="list" aria-label="按持续强度排序的事件链">${lanes}</div>`;
   }
 
-  function renderThreadDetail(list) {
-    const pool = new Map();
-    list.forEach((th) => th.items.forEach((it) => pool.set(it.signalId, { it, th })));
-    const entry = pool.get(state.threadSelId);
-    if (!entry) {
-      return `<div class="detail-head"><span>EVENT THREADS / 事件线</span><span>0 条</span></div>
-        <p class="detail-summary">近 14 天内还没有事件线。事件线需要同一机构 / 公司在同一具体议题上被连续报道，积累几天后会出现。</p>`;
-    }
-    const { it, th } = entry;
-    const sig = threadSignal(it.signalId);
-    const d = state.data.domains[it.domain] || { label: it.domain, en: '' };
-    const url = sig?.source?.url || '';
-    const linkHtml = /^https?:\/\//i.test(url)
-      ? `<a class="meta-val is-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="${esc(url)}">打开原文 ${ICONS.external}</a>`
-      : `<span class="meta-val is-warn">${esc(url || '待补充')}</span>`;
+  function singleItemHtml(th) {
+    const it = th.items[0];
+    const sel = it.signalId === state.threadSelId;
+    return `<button type="button" class="single-item domain-${esc(it.domain)}${sel ? ' is-selected' : ''}" data-thread-node="${esc(it.signalId)}" aria-pressed="${sel}" aria-label="${esc(th.title)}，${esc(it.date)}，${esc(th.stageLabel || '')}，未成链">
+      <span class="single-date">${esc(String(it.date || '').slice(5))}</span>
+      <span class="single-title">${esc(th.title)}</span>
+      <span class="tl-stage ${stageClass(th.stage)}">${esc(th.stageLabel || '')}</span>
+      <span class="single-weight">${it.weight}</span>
+    </button>`;
+  }
+
+  function renderThreadDetailPanel(th) {
+    const isChain = (th.evidenceCount || 1) > 1;
+    const cards = th.items.map((it) => {
+      const sig = threadSignal(it.signalId);
+      const url = sig?.source?.url || '';
+      const isCur = it.signalId === state.threadSelId;
+      return `<li class="te-card domain-${esc(it.domain)}${isCur ? ' is-current' : ''}">
+        <div class="te-top">
+          <span class="te-date">${esc(it.date)}</span>
+          <span class="tl-stage ${stageClass(it.stage)}">${esc(it.stageLabel || '')}</span>
+          <span class="te-weight">权重 ${it.weight}</span>
+        </div>
+        <h3 class="te-title">${esc(it.title)}</h3>
+        ${sig?.summary ? `<p class="te-summary">${esc(sig.summary)}</p>` : ''}
+        <div class="te-foot">
+          <span class="te-source">${esc(sig?.source?.name || '来源待补充')}${sig?.source?.region ? ` · ${esc(sig.source.region)}` : ''}</span>
+          ${/^https?:\/\//i.test(url) ? `<a class="te-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">打开原文 ${ICONS.external}</a>` : ''}
+          <button type="button" class="te-archive" data-action="open-history-day" data-id="${esc(it.date)}">查看当天归档</button>
+        </div>
+      </li>`;
+    }).join('');
     return `
-      <div class="detail-head"><span>EVENT THREAD / 事件线</span><span>${th.evidenceCount} 条证据 · 覆盖 ${th.coverageDays} 天</span></div>
-      <div class="selected-top">
-        <span class="tag">${esc(d.label)} · ${esc(d.en || '')}</span>
-        ${weightInline(it.weight)}
+      <div class="detail-head"><span>EVENT THREAD / 事件线</span><span>${isChain ? `证据 ${th.evidenceCount} 条 · 覆盖 ${th.coverageDays} 天` : '单日线索 · 未成链'}</span></div>
+      <div class="thread-detail-head">
+        <h2 class="thread-detail-title">${esc(th.title)}</h2>
+        <span class="thread-stage ${stageClass(th.stage)}">${esc(th.stageLabel || '')}</span>
       </div>
-      <h2 class="detail-title">${esc(it.title)}</h2>
-      ${sig?.summary ? `<p class="detail-summary">${esc(sig.summary)}</p>` : ''}
-      <div class="meta-list" style="padding:0;border-top:0;border-bottom:0">
-        <div class="meta-row"><span class="meta-key">日期</span><span class="meta-val">${esc(it.date)}</span></div>
-        ${sig?.source?.name ? `<div class="meta-row"><span class="meta-key">来源</span><span class="meta-val">${esc(sig.source.name)}${sig.source.region ? ` · ${esc(sig.source.region)}` : ''}</span></div>` : ''}
-        <div class="meta-row"><span class="meta-key">原文链接</span>${linkHtml}</div>
+      <div class="thread-facts">
+        <span><i>首次</i>${esc(String(th.firstSeen || '').slice(5))}</span>
+        <span><i>最近</i>${esc(String(th.lastSeen || '').slice(5))}</span>
+        <span><i>覆盖</i>${th.coverageDays || 1} 天</span>
+        <span><i>证据</i>${th.evidenceCount || 1} 条</span>
       </div>
-      ${renderThreadSection(th, it.signalId, 'threads')}`;
+      ${isChain ? `<div class="thread-strength"><span>持续强度</span><b>${th.coverageDays || 1} 天 / ${th.evidenceCount || 1} 条</b><span class="thread-strength-note">排序：覆盖天数 → 证据条数 → 最近更新</span></div>` : ''}
+      <ol class="te-list">${cards}</ol>
+      <p class="thread-note">按「同一主体 / 同一具名政策 + 同一具体议题」在 30 天内自动归并；阶段标签仅在原文出现明确字眼时标注，不代表已证实的影响。</p>`;
+  }
+
+  function bindThreads(root) {
+    const wrap = $('.threads-layout', root);
+    if (!wrap) return;
+    wrap.addEventListener('click', (e) => {
+      const winBtn = e.target.closest('[data-thread-window]');
+      if (winBtn) {
+        const d = Number(winBtn.dataset.threadWindow);
+        if (!THREAD_WINDOWS.includes(d)) return;
+        state.threadWindow = d;
+        renderThreads();
+        announce(`时间梯度切换为近 ${d} 天`);
+        return;
+      }
+      const toggle = e.target.closest('[data-thread-toggle-singles]');
+      if (toggle) {
+        state.threadShowSingles = !state.threadShowSingles;
+        renderThreads();
+        requestAnimationFrame(() => {
+          const again = $('[data-thread-toggle-singles]', root);
+          if (again) again.focus({ preventScroll: true });
+        });
+        return;
+      }
+      const focusBtn = e.target.closest('[data-thread-focus]');
+      if (focusBtn) {
+        const th = state.threads.find((t) => t.id === focusBtn.dataset.threadFocus);
+        if (th) {
+          state.threadSelId = th.items[th.items.length - 1].signalId;
+          renderThreads();
+        }
+        return;
+      }
+      const node = e.target.closest('[data-thread-node]');
+      if (node) {
+        state.threadSelId = node.dataset.threadNode;
+        renderThreads();
+        requestAnimationFrame(() => {
+          const again = root.querySelector(`[data-thread-node="${CSS.escape(state.threadSelId)}"]`);
+          if (again) again.focus({ preventScroll: true });
+        });
+        return;
+      }
+      const act = e.target.closest('[data-action]');
+      if (act) handleAction(act.dataset.action, act.dataset.id);
+    });
   }
 
   function renderGraphDetail(s) {
@@ -1447,7 +1591,7 @@
         <div class="meta-row"><span class="meta-key">来源</span><span class="meta-val ${verified ? '' : 'is-warn'}">${esc(sourceLabel(s))} · ${verifyLabel(s)}</span></div>
         <div class="meta-row"><span class="meta-key">原文链接</span>${linkHtml}</div>
       </div>
-      ${threadOfSignal(s.id) && threadOfSignal(s.id).evidenceCount > 1 ? renderThreadSection(threadOfSignal(s.id), s.id, 'today') : ''}
+      ${threadOfSignal(s.id) && threadOfSignal(s.id).evidenceCount > 1 ? renderThreadSection(threadOfSignal(s.id), s.id, { link: true }) : ''}
       <div class="detail-section">
         <div class="detail-section-head"><h3>直接关联</h3><span>${degreeOf(s.id)} 条 · 规则推断的机制（3 强 / 2 中 / 1 弱）</span></div>
         ${relatedRows(s, 'buttons')}
@@ -1467,10 +1611,6 @@
     const panel = $('#graph-panel', root);
     if (panel) {
       panel.addEventListener('click', (e) => {
-        const modeBtn = e.target.closest('[data-graph-mode]');
-        if (modeBtn) { setGraphMode(modeBtn.dataset.graphMode); return; }
-        const tnode = e.target.closest('[data-thread-node]');
-        if (tnode) { state.threadSelId = tnode.dataset.threadNode; renderGraph(); return; }
         const node = e.target.closest('[data-node-id]');
         if (node) {
           const id = node.dataset.nodeId;
@@ -1492,21 +1632,12 @@
     const detail = $('#graph-detail', root);
     if (detail) {
       detail.addEventListener('click', (e) => {
-        const tnode = e.target.closest('[data-thread-node]');
-        if (tnode) { state.threadSelId = tnode.dataset.threadNode; renderGraph(); return; }
         const rel = e.target.closest('[data-select-id]');
         if (rel) { selectSignal(rel.dataset.selectId); return; }
         const act = e.target.closest('[data-action]');
         if (act) handleAction(act.dataset.action, act.dataset.id);
       });
     }
-  }
-
-  function setGraphMode(mode) {
-    if (!['today', 'threads'].includes(mode)) return;
-    state.graphMode = mode;
-    renderGraph();
-    announce(mode === 'threads' ? '已切换到近 14 天事件线' : '已切换到今日网络');
   }
 
   function setGraphFilter(key) {
@@ -1971,25 +2102,25 @@
 
   // 进行中的事件线：跨日「同一事件」的线索列表，点击跳到关系图谱的「近 14 天事件线」
   function renderHistoryThreads() {
-    const all = activeThreads();
-    const list = all.filter((t) => (t.evidenceCount || 1) > 1);
+    const all = threadsInWindow(14);
+    const list = sortByStrength(all.filter((t) => (t.evidenceCount || 1) > 1));
     const singles = all.length - list.length;
     const items = list.map((th) => {
       const last = th.items[th.items.length - 1];
-      return `<button type="button" class="thread-item" data-thread-jump="${esc(th.id)}" title="在关系图谱中查看这条事件线">
+      return `<button type="button" class="thread-item" data-thread-jump="${esc(th.id)}" title="在事件线视图中查看这条事件线">
         <span class="thread-item-top"><strong>${esc(th.title)}</strong><span class="tl-stage ${stageClass(th.stage)}">${esc(th.stageLabel || '')}</span></span>
         <span class="thread-item-meta">${esc(threadFactsText(th))}</span>
         <span class="thread-item-latest">最新：${esc(last.shortTitle || '')}</span>
       </button>`;
     }).join('');
-    const extra = singles ? `另有 ${singles} 条单日线索（尚未跨日）可在关系图谱的「近 14 天事件线」查看。` : '';
+    const extra = singles ? `另有 ${singles} 条单日线索（尚未跨日）可在「05 事件线」展开查看。` : '';
     return `<section class="panel history-threads" aria-label="进行中的事件线">
       <div class="section-card-head">
         <h3>进行中的事件线</h3>
         <span>近 14 天 · 同一主体 + 同一具体议题 · 跨日 ${list.length} 条${singles ? ` · 单日 ${singles} 条` : ''}</span>
       </div>
       ${list.length ? `<div class="thread-list">${items}</div>` : `<p class="thread-empty-text">还没有跨日事件线：同一机构 / 公司在同一具体议题上被多天报道时才会生成。${extra}</p>`}
-      <p class="thread-note">事件线只记录可核实的事实（首次 / 最近出现、覆盖天数、证据条数、原文明确出现的阶段字眼），不做因果推断；点击可在关系图谱中查看整条链。${list.length && extra ? extra : ''}</p>
+      <p class="thread-note">事件线只记录可核实的事实（首次 / 最近出现、覆盖天数、证据条数、原文明确出现的阶段字眼），不做因果推断；点击可跳到「05 事件线」查看整条链。${list.length && extra ? extra : ''}</p>
     </section>`;
   }
 
@@ -2250,9 +2381,12 @@
       if (!th) return;
       const last = th.items[th.items.length - 1];
       state.threadSelId = last.signalId;
-      state.graphMode = 'threads';
+      // 让时间梯度覆盖到这条线，避免跳过去却看不到
+      const gap = (Date.parse(baseDateKey()) - Date.parse(th.lastSeen)) / 86400000;
+      if (!(gap <= state.threadWindow - 1)) state.threadWindow = THREAD_WINDOWS.find((d) => gap <= d - 1) || 30;
+      if ((th.evidenceCount || 1) <= 1) state.threadShowSingles = true;
       closeDrawer(false);
-      setView('graph');
+      setView('threads');
       return;
     }
   }
@@ -2288,7 +2422,7 @@
       lines.push(s.summary);
       lines.push('');
     });
-    const chainThreads = activeThreads(30).filter((t) => t.evidenceCount > 1);
+    const chainThreads = sortByStrength(threadsInWindow(30).filter((t) => t.evidenceCount > 1));
     if (chainThreads.length) {
       lines.push('## 事件线（跨日同一事件）');
       lines.push('');
@@ -2369,7 +2503,7 @@
           <div class="drawer-cell"><span>关联路径</span><strong>${degreeOf(s.id)} 条</strong></div>
           <div class="drawer-cell"><span>来源 / 状态</span><strong style="${verified ? '' : 'color:var(--warn)'}">${esc(sourceLabel(s))} / ${verifyLabel(s)}</strong></div>
         </div>
-        ${threadOfSignal(s.id) && threadOfSignal(s.id).evidenceCount > 1 ? renderThreadSection(threadOfSignal(s.id), s.id, 'today') : ''}
+        ${threadOfSignal(s.id) && threadOfSignal(s.id).evidenceCount > 1 ? renderThreadSection(threadOfSignal(s.id), s.id, { link: true }) : ''}
         <div class="drawer-section">
           <h3>来源与链接</h3>
           <div class="source-box${verified ? ' is-verified' : ''}">
@@ -2647,6 +2781,7 @@
     else if (state.view === 'graph') renderGraph();
     else if (state.view === 'brief') renderBrief();
     else if (state.view === 'history') renderHistory();
+    else if (state.view === 'threads') renderThreads();
   }
 
   function bindStateActions(root) {
@@ -2715,7 +2850,7 @@
     });
     window.addEventListener('hashchange', () => {
       const v = location.hash.replace('#', '');
-      if (['map', 'graph', 'brief', 'history'].includes(v) && v !== state.view) setView(v, { hash: false });
+      if (['map', 'graph', 'brief', 'history', 'threads'].includes(v) && v !== state.view) setView(v, { hash: false });
     });
     let resizeTimer = null;
     window.addEventListener('resize', () => {
@@ -2735,7 +2870,7 @@
     state.preview = params.get('preview');
     if (params.get('theme') === 'light') state.briefTheme = 'light';
     const hashView = location.hash.replace('#', '');
-    if (['map', 'graph', 'brief', 'history'].includes(hashView)) state.view = hashView;
+    if (['map', 'graph', 'brief', 'history', 'threads'].includes(hashView)) state.view = hashView;
     syncBodyTheme();
     bindGlobalEvents();
     loadData();
