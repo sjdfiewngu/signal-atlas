@@ -2,45 +2,45 @@
   "meta": {
     "brand": "SIGNAL ATLAS",
     "title": "全球战略资讯地图",
-    "snapshot": "2026-12-31T09:18:24+08:00",
-    "snapshotLabel": "快照 09:18 (UTC+8)",
+    "snapshot": "2026-12-31T09:19:49+08:00",
+    "snapshotLabel": "快照 09:19 (UTC+8)",
     "nextUpdate": "2027-01-01T08:17:00+08:00",
     "cadenceHours": 24,
     "updateWindowLabel": "每日 08:17 (UTC+8)",
-    "scheduleNote": "每日 08:17 (UTC+8) 自动抓取（09:17 / 10:32 补跑）· 最近运行 2026-12-31 09:18",
+    "scheduleNote": "每日 08:17 (UTC+8) 自动抓取（09:17 / 10:32 补跑）· 最近运行 2026-12-31 09:19",
     "previousSnapshotLabel": "上一快照 2026-12-30 15:58 (UTC+8)",
     "isSampleData": false,
     "verified": true,
-    "verifiedAt": "2026-12-31T09:18:24+08:00",
+    "verifiedAt": "2026-12-31T09:19:49+08:00",
     "autoCollected": true,
     "collectionMode": "rss",
     "sourceFeeds": [
-      "Bloomberg",
       "中国新闻网",
-      "虎嗅",
+      "Bloomberg",
       "South China Morning Post",
       "法国国际广播电台",
       "钛媒体",
+      "Euronews",
+      "虎嗅",
       "IT之家",
-      "Semafor",
+      "The Information",
+      "纽约时报中文网",
       "机核",
       "少数派",
       "Variety",
-      "CNA"
+      "BBC News"
     ],
-    "sourceCount": 12,
+    "sourceCount": 14,
     "sourceRegions": [
-      "美国",
       "中国大陆",
+      "美国",
       "中国香港",
       "法国",
-      "新加坡"
+      "英国"
     ],
     "translatedCount": 7,
-    "failedFeeds": [
-      "Euronews"
-    ],
-    "dataNote": "本轮 16 条由 GitHub Actions 每日 08:17 (UTC+8) 起从 12 家媒体（美国、中国大陆、中国香港、法国、新加坡）的 RSS 自动抓取；其中 7 条英文来源的标题与摘要是机器翻译，原文标题、原文摘要与链接可在详情中核对；权重、关联与领域热度按既定锚点与规则自动估算，未逐条人工复核，不构成投资建议。",
+    "failedFeeds": [],
+    "dataNote": "本轮 16 条由 GitHub Actions 每日 08:17 (UTC+8) 起从 14 家媒体（中国大陆、美国、中国香港、法国、英国）的 RSS 自动抓取；其中 7 条英文来源的标题与摘要是机器翻译，原文标题、原文摘要与链接可在详情中核对；权重、关联与领域热度按既定锚点与规则自动估算，未逐条人工复核，不构成投资建议。",
     "scoring": {
       "formula": "权重 = 信源充分度(/40) + 政策影响(/35) + 市场敏感度(/25)，满分 100",
       "note": "信源充分度由 source.evidence 按规则算出；政策影响与市场敏感度由抓取脚本按关键词规则自动估算（锚点不变），均为编辑部口径下的自动判断，不是来源网站的事实。",
@@ -231,158 +231,13 @@
   },
   "signals": [
     {
-      "id": "20261231-economy-3",
-      "domain": "economy",
-      "title": "美联储会议纪要显示所有官员均支持12月加息",
-      "shortTitle": "美联储加息",
-      "summary": "在12月的政策会议上，所有美联储官员都支持加息，几乎所有人都认为，根据他们的基线展望，有必要进一步加息。联邦公开市场委员会12月会议纪要显示，“几乎所有与会者都认为，根据他们的基线展望，进一步上调联邦基金利率目标区间很可能是合适的。”",
-      "weight": 78,
-      "previousWeight": 73,
-      "time": "04:42",
-      "publishedAt": "2026-12-31T04:42:12+08:00",
-      "location": {
-        "name": "华盛顿",
-        "region": "北美",
-        "lat": 38.9072,
-        "lon": -77.0369,
-        "labelSide": "left"
-      },
-      "source": {
-        "name": "Bloomberg",
-        "region": "美国",
-        "lang": "en",
-        "url": "https://www.bloomberg.com/news/videos/2026-12-30/fed-minutes-show-all-officials-supported-dec-rate-hike-video",
-        "verified": true,
-        "articleTitle": "Fed Minutes Show All Officials Supported December Rate Hike",
-        "originalSummary": "All Federal Reserve officials supported raising interest rates at their December policy meeting, and almost all agreed that additional increases would be necessary in their base-case outlooks. “Almost all participants judged that further increases in the target range for the federal funds rate would likely be appropriate under their baseline outlooks,” minutes of the Federal Open Market Committee’s Dec.",
-        "translated": true,
-        "evidence": {
-          "tier": "original",
-          "material": "secondary",
-          "granularity": "detailed",
-          "basis": "Bloomberg·Markets RSS 自动抓取（2026-12-31 04:42 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 29,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 25,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 24,
-          "max": 25
-        }
-      ],
-      "related": [
-        {
-          "id": "20261231-economy-1",
-          "strength": 3,
-          "label": "宏观政策"
-        },
-        {
-          "id": "20261231-economy-4",
-          "strength": 3,
-          "label": "宏观政策"
-        },
-        {
-          "id": "20261231-politics-1",
-          "strength": 3,
-          "label": "宏观政策"
-        },
-        {
-          "id": "20261231-politics-2",
-          "strength": 2,
-          "label": "政策协同"
-        },
-        {
-          "id": "20261231-economy-2",
-          "strength": 1,
-          "label": "市场联动"
-        }
-      ]
-    },
-    {
-      "id": "20261231-politics-4",
-      "domain": "politics",
-      "title": "李强签署国务院令 公布《中华人民共和国反间谍法实施条例》",
-      "shortTitle": "李强签署国务院令",
-      "summary": "新华社北京12月30日电 国务院总理李强日前签署国务院令，公布《中华人民共和国反间谍法实施条例》(以下简称《条例》)，自2027年2月1日起施行。《条例》共6章46条，主要规定了以下内容。",
-      "weight": 75,
-      "previousWeight": 72,
-      "time": "19:40",
-      "publishedAt": "2026-12-30T19:40:16+08:00",
-      "location": {
-        "name": "北京",
-        "region": "东亚",
-        "lat": 39.9042,
-        "lon": 116.4074,
-        "labelSide": "left"
-      },
-      "source": {
-        "name": "中国新闻网",
-        "region": "中国大陆",
-        "lang": "zh",
-        "url": "https://www.chinanews.com.cn/gn/2026/12-30/10757474.shtml",
-        "verified": true,
-        "articleTitle": "李强签署国务院令 公布《中华人民共和国反间谍法实施条例》",
-        "evidence": {
-          "tier": "wire",
-          "material": "primary",
-          "granularity": "detailed",
-          "basis": "中国新闻网·时政 RSS 自动抓取（2026-12-30 19:40 发布），摘要取自 RSS 描述。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 37,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 27,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 11,
-          "max": 25
-        }
-      ],
-      "related": [
-        {
-          "id": "20261231-politics-2",
-          "strength": 2,
-          "label": "政策协同"
-        },
-        {
-          "id": "20261231-politics-1",
-          "strength": 2,
-          "label": "政策协同"
-        }
-      ]
-    },
-    {
       "id": "20261231-politics-1",
       "domain": "politics",
       "title": "美联储会议纪要：几乎所有官员预计未来将继续加息",
       "shortTitle": "美联储加息",
       "summary": "美国联邦储备委员会12月30日公布的2026年12月货币政策会议纪要显示，几乎所有与会官员均认为，进一步提高联邦基金利率目标区间可能是“合适的”。",
       "weight": 75,
-      "previousWeight": 71,
+      "previousWeight": 74,
       "time": "06:44",
       "publishedAt": "2026-12-31T06:44:00+08:00",
       "location": {
@@ -428,17 +283,12 @@
       ],
       "related": [
         {
+          "id": "20261231-politics-4",
+          "strength": 3,
+          "label": "宏观政策"
+        },
+        {
           "id": "20261231-politics-3",
-          "strength": 3,
-          "label": "宏观政策"
-        },
-        {
-          "id": "20261231-economy-1",
-          "strength": 3,
-          "label": "宏观政策"
-        },
-        {
-          "id": "20261231-economy-3",
           "strength": 3,
           "label": "宏观政策"
         },
@@ -448,99 +298,150 @@
           "label": "宏观政策"
         },
         {
-          "id": "20261231-politics-4",
-          "strength": 2,
-          "label": "政策协同"
+          "id": "20261231-tech-2",
+          "strength": 3,
+          "label": "宏观政策"
         }
       ]
     },
     {
       "id": "20261231-economy-1",
       "domain": "economy",
-      "title": "美联储几乎所有官员，都预计2027年将继续加息",
-      "shortTitle": "美联储加息",
-      "summary": "美联储当地时间周三公布的12月货币政策会议纪要显示，几乎所有美联储官员都认为，在基准经济情景下，2027年仍有必要进一步加息。部分官员甚至认为，如果通胀未能明显向2%的政策目标回落，不排除采取幅度超过25个基点的加息行动。",
-      "weight": 69,
-      "previousWeight": 64,
-      "time": "07:22",
-      "publishedAt": "2026-12-31T07:22:40+08:00",
+      "title": "人民币跨境支付系统在莱索托启动",
+      "shortTitle": "人民币系统",
+      "summary": "本报约翰内斯堡电(记者郑翔)马塞卢消息：莱索托标准银行近日举行人民币跨境支付系统启动仪式，成为莱索托首家直接接入该系统的银行。中国驻莱索托大使杨晓坤表示，依托该系统开展人民币结算业务，为中莱两国企业和金融机构新增一条跨境支付结算渠道。",
+      "weight": 75,
+      "previousWeight": 71,
+      "time": "08:26",
+      "publishedAt": "2026-12-31T08:26:17+08:00",
       "location": {
-        "name": "华盛顿",
-        "region": "北美",
-        "lat": 38.9072,
-        "lon": -77.0369,
-        "labelSide": "left"
+        "name": "约翰内斯堡",
+        "region": "南非",
+        "lat": -26.2041,
+        "lon": 28.0473,
+        "labelSide": "bottom"
       },
       "source": {
-        "name": "虎嗅",
+        "name": "中国新闻网",
         "region": "中国大陆",
         "lang": "zh",
-        "url": "https://www.huxiu.com/article/4918620.html",
+        "url": "https://www.chinanews.com.cn/cj/2026/12-31/10757655.shtml",
         "verified": true,
-        "articleTitle": "美联储几乎所有官员，都预计2027年将继续加息",
+        "articleTitle": "人民币跨境支付系统在莱索托启动",
         "evidence": {
-          "tier": "repost",
-          "material": "secondary",
+          "tier": "wire",
+          "material": "primary",
           "granularity": "detailed",
-          "basis": "虎嗅 RSS 自动抓取（2026-12-31 07:22 发布），摘要取自 RSS 描述。"
+          "basis": "中国新闻网·财经 RSS 自动抓取（2026-12-31 08:26 发布），摘要取自 RSS 描述。"
         }
       },
       "weightBreakdown": [
         {
           "key": "source",
           "label": "信源充分度",
-          "score": 27,
+          "score": 37,
           "max": 40
         },
         {
           "key": "policy",
           "label": "政策影响",
-          "score": 24,
+          "score": 23,
           "max": 35
         },
         {
           "key": "market",
           "label": "市场敏感度",
-          "score": 18,
+          "score": 15,
           "max": 25
         }
       ],
       "related": [
         {
-          "id": "20261231-economy-3",
-          "strength": 3,
-          "label": "宏观政策"
+          "id": "20261231-politics-2",
+          "strength": 2,
+          "label": "政策协同"
         },
         {
           "id": "20261231-economy-4",
-          "strength": 3,
-          "label": "宏观政策"
+          "strength": 2,
+          "label": "政策协同"
+        }
+      ]
+    },
+    {
+      "id": "20261231-economy-3",
+      "domain": "economy",
+      "title": "随着人工智能热潮消退、支出滞后，中国股市迎来了惨痛的一年",
+      "shortTitle": "人工智能",
+      "summary": "中国股市以低迷的态势结束本年度，此前由人工智能驱动的涨势所带来的乐观情绪让位于经济低迷、地缘政治担忧以及其他亚洲市场激烈竞争所带来的压力。",
+      "weight": 70,
+      "previousWeight": 66,
+      "time": "08:00",
+      "publishedAt": "2026-12-31T08:00:00+08:00",
+      "location": {
+        "name": "北京",
+        "region": "东亚",
+        "lat": 39.9042,
+        "lon": 116.4074,
+        "labelSide": "left"
+      },
+      "source": {
+        "name": "Bloomberg",
+        "region": "美国",
+        "lang": "en",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-31/chinese-stocks-cap-bruising-year-as-ai-boom-fades-spending-lags",
+        "verified": true,
+        "articleTitle": "Chinese Stocks Cap Bruising Year as AI Boom Fades, Spending Lags",
+        "originalSummary": "Chinese stocks are ending the year on a dour note, as early optimism fueled by AI-driven gains gave way to pressure from a sluggish economy, geopolitical concerns, and stiff competition from other Asian markets.",
+        "translated": true,
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "Bloomberg·Markets RSS 自动抓取（2026-12-31 08:00 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 29,
+          "max": 40
         },
         {
-          "id": "20261231-politics-1",
-          "strength": 3,
-          "label": "宏观政策"
+          "key": "policy",
+          "label": "政策影响",
+          "score": 21,
+          "max": 35
         },
         {
-          "id": "20261231-politics-3",
-          "strength": 3,
-          "label": "宏观政策"
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 20,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20261231-politics-2",
+          "strength": 2,
+          "label": "智能算力"
         },
         {
-          "id": "20261231-economy-2",
-          "strength": 1,
-          "label": "市场联动"
+          "id": "20261231-tech-4",
+          "strength": 2,
+          "label": "智能算力"
         }
       ]
     },
     {
       "id": "20261231-economy-4",
       "domain": "economy",
-      "title": "“AI对抗AI”：随着金融安全威胁的加剧，香港计划开展网络防御试验",
+      "title": "“AI对抗AI”：随着金融安全威胁加剧，香港计划开展网络防御试验",
       "shortTitle": "网络防御",
-      "summary": "香港金融管理局（金管局）计划明年测试使用人工智能工具来应对日益复杂的人工智能驱动的在线威胁，因为该局正寻求在经历一系列网络安全事件后加强金融行业的防御能力。",
+      "summary": "香港金融管理局（HKMA）计划明年测试使用人工智能工具来应对日益复杂的人工智能驱动的在线威胁，因为该局正寻求在发生一系列网络安全事件之际加强金融行业的防御。",
       "weight": 69,
-      "previousWeight": 64,
+      "previousWeight": 65,
       "time": "15:00",
       "publishedAt": "2026-12-30T15:00:08+08:00",
       "location": {
@@ -593,12 +494,12 @@
           "label": "智能算力"
         },
         {
-          "id": "20261231-economy-1",
+          "id": "20261231-politics-4",
           "strength": 3,
-          "label": "宏观政策"
+          "label": "智能算力"
         },
         {
-          "id": "20261231-economy-3",
+          "id": "20261231-economy-2",
           "strength": 3,
           "label": "宏观政策"
         },
@@ -606,6 +507,11 @@
           "id": "20261231-politics-1",
           "strength": 3,
           "label": "宏观政策"
+        },
+        {
+          "id": "20261231-economy-1",
+          "strength": 2,
+          "label": "政策协同"
         }
       ]
     },
@@ -616,7 +522,7 @@
       "shortTitle": "人工智能",
       "summary": "中国国务院周三公布《中华人民共和国反间谍法实施条例》，进一步细化2023年修订的《反间谍法》，将人工智能、无人机、网络数据及利用宗教危害国家安全等行为纳入监管范围，并扩大国家安全机关的调查权限。条例将于2027年2月1日起正式实施。",
       "weight": 68,
-      "previousWeight": 65,
+      "previousWeight": 67,
       "time": "23:37",
       "publishedAt": "2026-12-30T23:37:37+08:00",
       "location": {
@@ -667,14 +573,14 @@
           "label": "智能算力"
         },
         {
-          "id": "20261231-politics-4",
+          "id": "20261231-economy-1",
           "strength": 2,
           "label": "政策协同"
         },
         {
           "id": "20261231-economy-3",
           "strength": 2,
-          "label": "政策协同"
+          "label": "智能算力"
         },
         {
           "id": "20261231-tech-1",
@@ -688,9 +594,9 @@
       "domain": "politics",
       "title": "英国被敦促放松财政规则，并以190亿美元的建设资金支持人工智能",
       "shortTitle": "英国财政美元",
-      "summary": "公共政策研究所智库表示，英国政府应为自己提供更多借款空间，以便为人工智能投资释放150亿英镑（190亿美元）的资金。",
+      "summary": "公共政策研究所智库表示，英国政府应为自己留出更多借款空间，以便为人工智能投资释放150亿英镑（190亿美元）的资金。",
       "weight": 68,
-      "previousWeight": 65,
+      "previousWeight": 67,
       "time": "08:01",
       "publishedAt": "2026-12-31T08:01:00+08:00",
       "location": {
@@ -738,6 +644,11 @@
       ],
       "related": [
         {
+          "id": "20261231-politics-4",
+          "strength": 3,
+          "label": "智能算力"
+        },
+        {
           "id": "20261231-economy-4",
           "strength": 3,
           "label": "智能算力"
@@ -751,75 +662,6 @@
           "id": "20261231-politics-2",
           "strength": 3,
           "label": "智能算力"
-        },
-        {
-          "id": "20261231-economy-1",
-          "strength": 3,
-          "label": "宏观政策"
-        }
-      ]
-    },
-    {
-      "id": "20261231-economy-2",
-      "domain": "economy",
-      "title": "因将古驰顶级客户比作“可不断挤奶的奶牛”，开云集团CEO公开道歉",
-      "shortTitle": "因将古驰顶级客户",
-      "summary": "法国奢侈品集团开云（Kering）首席执行官卢卡·德梅奥（Luca de Meo）周三就此前将古驰（Gucci）最富有的客户称为“疯子”，并称可以像“挤奶牛一样”从他们身上榨取利润的言论公开道歉。",
-      "weight": 67,
-      "previousWeight": 63,
-      "time": "04:02",
-      "publishedAt": "2026-12-31T04:02:53+08:00",
-      "location": {
-        "name": "巴黎",
-        "region": "欧洲",
-        "lat": 48.8566,
-        "lon": 2.3522,
-        "labelSide": "left"
-      },
-      "source": {
-        "name": "法国国际广播电台",
-        "region": "法国",
-        "lang": "zh",
-        "url": "https://www.rfi.fr/cn/%E7%A4%BE%E4%BC%9A/20261230-%E5%9B%A0%E5%B0%86%E5%8F%A4%E9%A9%B0%E9%A1%B6%E7%BA%A7%E5%AE%A2%E6%88%B7%E6%AF%94%E4%BD%9C-%E5%8F%AF%E4%B8%8D%E6%96%AD%E6%8C%A4%E5%A5%B6%E7%9A%84%E5%A5%B6%E7%89%9B-%EF%BC%8C%E5%BC%80%E4%BA%91%E9%9B%86%E5%9B%A2ceo%E5%85%AC%E5%BC%80%E9%81%93%E6%AD%89",
-        "verified": true,
-        "articleTitle": "因将古驰顶级客户比作“可不断挤奶的奶牛”，开云集团CEO公开道歉",
-        "evidence": {
-          "tier": "original",
-          "material": "secondary",
-          "granularity": "detailed",
-          "basis": "法国国际广播电台·中文 RSS 自动抓取（2026-12-31 04:02 发布），摘要取自 RSS 描述。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 29,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 21,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 17,
-          "max": 25
-        }
-      ],
-      "related": [
-        {
-          "id": "20261231-economy-1",
-          "strength": 1,
-          "label": "市场联动"
-        },
-        {
-          "id": "20261231-economy-3",
-          "strength": 1,
-          "label": "市场联动"
         }
       ]
     },
@@ -876,24 +718,164 @@
       ],
       "related": [
         {
-          "id": "20261231-tech-3",
+          "id": "20261231-politics-4",
           "strength": 3,
           "label": "智能算力"
+        },
+        {
+          "id": "20261231-tech-4",
+          "strength": 3,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261231-politics-1",
+          "strength": 3,
+          "label": "宏观政策"
         },
         {
           "id": "20261231-tech-1",
           "strength": 2,
           "label": "智能算力"
+        }
+      ]
+    },
+    {
+      "id": "20261231-politics-4",
+      "domain": "politics",
+      "title": "2026年的哈萨克斯坦：新宪法、数十亿投资和不断增长的经济",
+      "shortTitle": "投资增长",
+      "summary": "从重大的宪法改革和与国际合作伙伴达成的数十亿美元投资协议，到新的交通枢纽和人工智能发展，哈萨克斯坦在2026年致力于提升其国际地位和实现经济多元化。",
+      "weight": 65,
+      "previousWeight": 65,
+      "time": "23:04",
+      "publishedAt": "2026-12-30T23:04:31+08:00",
+      "location": {
+        "name": "巴黎",
+        "region": "欧洲",
+        "lat": 48.8566,
+        "lon": 2.3522,
+        "labelSide": "left"
+      },
+      "source": {
+        "name": "Euronews",
+        "region": "法国",
+        "lang": "en",
+        "url": "https://www.euronews.com/2026/12/30/kazakhstan-in-2026-new-constitution-billions-in-investment-and-a-growing-economy",
+        "verified": true,
+        "articleTitle": "Kazakhstan in 2026: New Constitution, billions in investment and a growing economy",
+        "originalSummary": "From a major constitutional overhaul and billions in investment agreements with international partners to new transport links and AI development, Kazakhstan's 2026 was marked by efforts to strengthen its international standing and diversify its economy.",
+        "translated": true,
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "Euronews RSS 自动抓取（2026-12-30 23:04 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 29,
+          "max": 40
         },
         {
-          "id": "20261231-tech-4",
-          "strength": 2,
+          "key": "policy",
+          "label": "政策影响",
+          "score": 23,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 13,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20261231-politics-1",
+          "strength": 3,
+          "label": "宏观政策"
+        },
+        {
+          "id": "20261231-politics-3",
+          "strength": 3,
           "label": "智能算力"
         },
         {
-          "id": "20261231-culture-3",
+          "id": "20261231-economy-4",
+          "strength": 3,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261231-tech-2",
+          "strength": 3,
+          "label": "智能算力"
+        }
+      ]
+    },
+    {
+      "id": "20261231-economy-2",
+      "domain": "economy",
+      "title": "广西高考状元，50岁敲钟了",
+      "shortTitle": "广西高考状元50",
+      "summary": "二十多年前，新浪科技在一个半小时里，先后发了两条新闻。 2000年1月18日，上午10点41分，新浪科技发布了一条新闻，标题叫《中国互联网用户已达890万》。中午12点10分，新浪又转发了一条中新社的消息，《大学生停学创办的网站获风险投资660万》。",
+      "weight": 65,
+      "previousWeight": 62,
+      "time": "08:22",
+      "publishedAt": "2026-12-31T08:22:58+08:00",
+      "location": {
+        "name": "南宁",
+        "region": "华南",
+        "lat": 22.817,
+        "lon": 108.3665,
+        "labelSide": "bottom"
+      },
+      "source": {
+        "name": "虎嗅",
+        "region": "中国大陆",
+        "lang": "zh",
+        "url": "https://www.huxiu.com/article/4918642.html",
+        "verified": true,
+        "articleTitle": "广西高考状元，50岁敲钟了",
+        "evidence": {
+          "tier": "repost",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "虎嗅 RSS 自动抓取（2026-12-31 08:22 发布），摘要取自 RSS 描述。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 27,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 21,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 17,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20261231-economy-4",
+          "strength": 3,
+          "label": "宏观政策"
+        },
+        {
+          "id": "20261231-tech-3",
           "strength": 2,
-          "label": "国际联动"
+          "label": "技术落地"
         }
       ]
     },
@@ -950,14 +932,14 @@
       ],
       "related": [
         {
-          "id": "20261231-tech-3",
-          "strength": 3,
-          "label": "智能算力"
-        },
-        {
           "id": "20261231-tech-2",
           "strength": 2,
           "label": "智能算力"
+        },
+        {
+          "id": "20261231-tech-3",
+          "strength": 2,
+          "label": "技术落地"
         },
         {
           "id": "20261231-tech-4",
@@ -974,34 +956,34 @@
     {
       "id": "20261231-tech-3",
       "domain": "tech",
-      "title": "中国着眼于芯片设计方面的人工智能突破，但美国模型仍然对进展至关重要",
-      "shortTitle": "芯片人工智能",
-      "summary": "中国研究人员正越来越多地转向人工智能代理来编写芯片设计软件，以期绕过日益严苛的美国技术限制。尽管有新研究表明，中国的AI模型在处理最艰巨的任务时仍依赖于能力更强的美国竞争对手。",
+      "title": "Snap就青少年使用问题与各州达成和解，赔偿金额高达5亿美元",
+      "shortTitle": "Snap就青少年",
+      "summary": "Snap周三在一份文件中表示，该公司已同意支付约3.5亿美元，以和解一项多州调查。该调查指控Snap旗下热门社交媒体应用Snapchat包含一些让年轻用户上瘾的功能。Snap 解决了由 38 个……发起的调查。",
       "weight": 63,
       "previousWeight": 63,
-      "time": "17:00",
-      "publishedAt": "2026-12-30T17:00:09+08:00",
+      "time": "08:51",
+      "publishedAt": "2026-12-31T08:51:17+08:00",
       "location": {
-        "name": "北京",
-        "region": "东亚",
-        "lat": 39.9042,
-        "lon": 116.4074,
+        "name": "旧金山",
+        "region": "北美",
+        "lat": 37.7749,
+        "lon": -122.4194,
         "labelSide": "left"
       },
       "source": {
-        "name": "South China Morning Post",
-        "region": "中国香港",
+        "name": "The Information",
+        "region": "美国",
         "lang": "en",
-        "url": "https://www.scmp.com/tech/tech-war/article/3379765/china-eyes-ai-breakthrough-chip-design-us-models-remain-crucial-progress",
+        "url": "https://www.theinformation.com/briefings/snap-settles-states-lawsuit-teen-use-500-million",
         "verified": true,
-        "articleTitle": "China eyes AI breakthrough in chip design, but US models remain crucial to progress",
-        "originalSummary": "Chinese researchers are increasingly turning to artificial intelligence agents to write chip-design software in a push to work around tightening US tech curbs, even as new studies reveal that domestic AI models still depend on more capable American rivals to tackle the most demanding tasks.",
+        "articleTitle": "Snap Settles States’ Lawsuit Over Teen Use For Up to $500 Million",
+        "originalSummary": "Snap, which makes popular social media app Snapchat, agreed to pay approximately $350 million and settle a multistate investigation accusing the app of including features that made it addictive to young users, the company said in a filing on Wednesday. Snap settled an investigation brought by 38 ...",
         "translated": true,
         "evidence": {
           "tier": "original",
           "material": "secondary",
           "granularity": "detailed",
-          "basis": "SCMP·Economy RSS 自动抓取（2026-12-30 17:00 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+          "basis": "The Information RSS 自动抓取（2026-12-31 08:51 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
         }
       },
       "weightBreakdown": [
@@ -1027,16 +1009,80 @@
       "related": [
         {
           "id": "20261231-tech-1",
-          "strength": 3,
-          "label": "智能算力"
+          "strength": 2,
+          "label": "技术落地"
         },
+        {
+          "id": "20261231-economy-2",
+          "strength": 2,
+          "label": "技术落地"
+        }
+      ]
+    },
+    {
+      "id": "20261231-tech-4",
+      "domain": "tech",
+      "title": "一段婚外情的开始：黄仁勋、黄乐与中国获取芯片的渠道",
+      "shortTitle": "黄仁勋芯片",
+      "summary": "内部文件显示，Megaspeed高管黄乐在黄仁勋及其他人的协助下，将这家此前不为人熟知的新加坡公司变成了美国人工智能芯片输往中国的一个渠道。 Matt Rota",
+      "weight": 63,
+      "previousWeight": 63,
+      "time": "08:37",
+      "publishedAt": "2026-12-31T08:37:16+08:00",
+      "location": {
+        "name": "北京",
+        "region": "东亚",
+        "lat": 39.9042,
+        "lon": 116.4074,
+        "labelSide": "left"
+      },
+      "source": {
+        "name": "纽约时报中文网",
+        "region": "美国",
+        "lang": "zh",
+        "url": "https://cn.nytimes.com/business/20261231/nvidia-jensen-huang-megaspeed-china-ai-chips/?utm_source=RSS",
+        "verified": true,
+        "articleTitle": "一段婚外情的开始：黄仁勋、黄乐与中国获取芯片的渠道",
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "纽约时报中文网 RSS 自动抓取（2026-12-31 08:37 发布），摘要取自 RSS 描述。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 29,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 20,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 14,
+          "max": 25
+        }
+      ],
+      "related": [
         {
           "id": "20261231-tech-2",
           "strength": 3,
           "label": "智能算力"
         },
         {
-          "id": "20261231-tech-4",
+          "id": "20261231-tech-1",
+          "strength": 2,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261231-economy-3",
           "strength": 2,
           "label": "智能算力"
         },
@@ -1048,84 +1094,13 @@
       ]
     },
     {
-      "id": "20261231-tech-4",
-      "domain": "tech",
-      "title": "SpaceX 被指控使用 Anthropic 的 Claude 训练 AI 模型",
-      "shortTitle": "Anthropi",
-      "summary": "据《纽约时报》报道，上个月，Anthropic在确定埃隆·马斯克的工程师正在通过一种称为“蒸馏”的做法在Claude上训练其人工智能后，暂停了SpaceX对其模型的访问权限。",
-      "weight": 63,
-      "previousWeight": 63,
-      "time": "06:32",
-      "publishedAt": "2026-12-31T06:32:01+08:00",
-      "location": {
-        "name": "旧金山",
-        "region": "北美",
-        "lat": 37.7749,
-        "lon": -122.4194,
-        "labelSide": "left"
-      },
-      "source": {
-        "name": "Semafor",
-        "region": "美国",
-        "lang": "en",
-        "url": "https://www.semafor.com/article/12/30/2026/spacex-accused-training-ai-model-on-anthropics-claude",
-        "verified": true,
-        "articleTitle": "SpaceX accused of training AI model on Anthropic's Claude",
-        "originalSummary": "Anthropic suspended access to its models at SpaceX last month after determining that Elon Musk’s engineers were training their AI on Claude in a practice known as distillation, The New York Times reported.",
-        "translated": true,
-        "evidence": {
-          "tier": "original",
-          "material": "secondary",
-          "granularity": "detailed",
-          "basis": "Semafor RSS 自动抓取（2026-12-31 06:32 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 29,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 20,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 14,
-          "max": 25
-        }
-      ],
-      "related": [
-        {
-          "id": "20261231-tech-1",
-          "strength": 2,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261231-tech-2",
-          "strength": 2,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261231-tech-3",
-          "strength": 2,
-          "label": "智能算力"
-        }
-      ]
-    },
-    {
       "id": "20261231-culture-1",
       "domain": "culture",
       "title": "《超级变色龙》2026年度销量超2200万，开发者正在开发新对战游戏",
       "shortTitle": "销量游戏",
       "summary": "游戏开发者 LEMORION 近日宣布，《超级变色龙》2026年度销量超越2200万份。LEMORION 确认，2027年本作将登陆更多平台，还计划举办多场活动。此外，他正在开发一款新的对战游戏，期待能早日向大家展示新作。 《超级变色龙》是一款于2026年6月10日发售的在线对战游戏。",
       "weight": 53,
-      "previousWeight": 50,
+      "previousWeight": 51,
       "time": "09:15",
       "publishedAt": "2026-12-31T09:15:00+08:00",
       "location": {
@@ -1194,7 +1169,7 @@
       "shortTitle": "抄了五条咖啡冠军",
       "summary": "Matrix首页推荐Matrix是少数派的写作社区，我们主张分享真实的产品体验，有实用价值的经验与思考。我们会不定期挑选Matrix最优质的文章，展示来自用户的最真实的体验和观点。文章代表作者个人观点 ... 查看全文",
       "weight": 51,
-      "previousWeight": 48,
+      "previousWeight": 49,
       "time": "17:00",
       "publishedAt": "2026-12-30T17:00:14+08:00",
       "location": {
@@ -1254,11 +1229,11 @@
     {
       "id": "20261231-culture-3",
       "domain": "culture",
-      "title": "Netflix 播出的圣诞节比尔斯队对阵野马队的比赛创下 3600 万美国观众的收视纪录",
+      "title": "Netflix 播出的圣诞节比尔斯队与野马队比赛创下 3600 万美国观众的收视纪录",
       "shortTitle": "Netflix",
-      "summary": "Netflix 播出的水牛城比尔队在圣诞节战胜丹佛野马队的比赛，正式成为流媒体平台上观看人数最多的 NFL 比赛。据Netflix称，比尔队以24-20上演逆转好戏，这场比赛的美国观众平均人数为3600万，如果将全球流媒体观众人数计入在内，则增至4000万。这超过了流媒体创下的纪录",
+      "summary": "Netflix 播出的水牛城比尔队在圣诞节战胜丹佛野马队的比赛，正式成为流媒体平台上观看人数最多的 NFL 比赛。据Netflix称，比尔队以24-20上演大逆转的这场胜利平均有3600万美国观众观看，如果将全球流媒体观看人数计入在内，则增至4000万观众。这超过了流媒体创下的纪录",
       "weight": 51,
-      "previousWeight": 48,
+      "previousWeight": 49,
       "time": "06:40",
       "publishedAt": "2026-12-31T06:40:00+08:00",
       "location": {
@@ -1316,12 +1291,7 @@
           "label": "文化消费"
         },
         {
-          "id": "20261231-tech-2",
-          "strength": 2,
-          "label": "国际联动"
-        },
-        {
-          "id": "20261231-tech-3",
+          "id": "20261231-tech-4",
           "strength": 2,
           "label": "国际联动"
         },
@@ -1335,41 +1305,41 @@
     {
       "id": "20261231-culture-4",
       "domain": "culture",
-      "title": "研究表明，创建自己的健身播放列表是一个明智的建议",
-      "shortTitle": "研究表明创建自己",
-      "summary": "研究表明，自行选择的音乐可以提高锻炼的动力、感知到的强度和表现，而节奏欢快的歌曲（每分钟超过120拍）最适合高强度锻炼。",
-      "weight": 51,
-      "previousWeight": 48,
-      "time": "07:46",
-      "publishedAt": "2026-12-31T07:46:03+08:00",
+      "title": "2023 年大放异彩的“低调”印度电影",
+      "shortTitle": "印度电影",
+      "summary": "今年，印度电影界出现了许多以意想不到的方式赢得观众青睐的小成本电影。",
+      "weight": 47,
+      "previousWeight": 45,
+      "time": "07:17",
+      "publishedAt": "2026-12-31T07:17:53+08:00",
       "location": {
-        "name": "新加坡",
-        "region": "东南亚",
-        "lat": 1.3521,
-        "lon": 103.8198,
+        "name": "新德里",
+        "region": "南亚",
+        "lat": 28.6139,
+        "lon": 77.209,
         "labelSide": "right"
       },
       "source": {
-        "name": "CNA",
-        "region": "新加坡",
+        "name": "BBC News",
+        "region": "英国",
         "lang": "en",
-        "url": "https://www.channelnewsasia.com/lifestyle/wellness/exercise-playlist-research-6743261",
+        "url": "https://www.bbc.co.uk/news/articles/c9vgg16xdmm1o?at_medium=RSS&at_campaign=rss",
         "verified": true,
-        "articleTitle": "Building your own exercise playlist is sound advice, research shows",
-        "originalSummary": "Research suggests self-selected music can improve exercise motivation, perceived effort and performance, with upbeat songs above 120 beats per minute best for rigorous workouts.",
+        "articleTitle": "The 'quiet' Indian films that made a mark in 2026",
+        "originalSummary": "Indian cinema saw many smaller films win over audiences in unexpected ways this year.",
         "translated": true,
         "evidence": {
           "tier": "original",
           "material": "secondary",
-          "granularity": "detailed",
-          "basis": "CNA RSS 自动抓取（2026-12-31 07:46 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+          "granularity": "partial",
+          "basis": "BBC News·World RSS 自动抓取（2026-12-31 07:17 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
         }
       },
       "weightBreakdown": [
         {
           "key": "source",
           "label": "信源充分度",
-          "score": 29,
+          "score": 25,
           "max": 40
         },
         {
