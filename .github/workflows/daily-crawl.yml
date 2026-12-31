@@ -1,9 +1,13 @@
 name: Daily crawl
 
-# 每天 00:00 UTC（北京时间 08:00）自动抓取一次；也支持在 Actions 页面手动触发。
+# 每天北京时间 08:17 自动抓取一次；09:17 / 10:32 各补跑一次（当天已有快照时脚本会自动跳过，幂等）。
+# GitHub 的定时任务在整点（00:00 UTC）负载最高，容易延迟甚至被丢弃，所以错开整点并加两次补跑。
+# 也支持在 Actions 页面手动触发。
 on:
   schedule:
-    - cron: '0 0 * * *'
+    - cron: '17 0 * * *'
+    - cron: '17 1 * * *'
+    - cron: '32 2 * * *'
   workflow_dispatch:
     inputs:
       force:

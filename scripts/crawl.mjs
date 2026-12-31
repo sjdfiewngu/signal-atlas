@@ -1268,8 +1268,8 @@ async function main() {
     || bd(b, 'source') - bd(a, 'source')
     || bd(b, 'market') - bd(a, 'market'));
 
-  // 下一次 08:00（UTC+8）= 当天 00:00 UTC
-  const next = new Date(Date.UTC(today.y, today.m - 1, today.d, 0, 0, 0));
+  // 下一次 08:17（UTC+8）= 当天 00:17 UTC（与工作流 cron 对齐）
+  const next = new Date(Date.UTC(today.y, today.m - 1, today.d, 0, 17, 0));
   const nextRun = next.getTime() <= now.getTime() ? new Date(next.getTime() + 24 * 3600000) : next;
 
   const sourceNames = [...new Set(signals.map((s) => s.source.name))];
@@ -1284,8 +1284,8 @@ async function main() {
     snapshotLabel: `快照 ${today.time} (UTC+8)`,
     nextUpdate: isoUTC8(nextRun),
     cadenceHours: 24,
-    updateWindowLabel: '每日 08:00 (UTC+8)',
-    scheduleNote: `每日 08:00 (UTC+8) 自动抓取 · 最近运行 ${today.dateKey} ${today.time}`,
+    updateWindowLabel: '每日 08:17 (UTC+8)',
+    scheduleNote: `每日 08:17 (UTC+8) 自动抓取（09:17 / 10:32 补跑）· 最近运行 ${today.dateKey} ${today.time}`,
     previousSnapshotLabel: (archivedDay || history.days[0]) ? `上一快照 ${(archivedDay || history.days[0]).date} ${tzParts(new Date((archivedDay || history.days[0]).snapshot)).time} (UTC+8)` : '上一快照',
     isSampleData: false,
     verified: true,
@@ -1297,7 +1297,7 @@ async function main() {
     sourceRegions,
     translatedCount: translatedTotal,
     failedFeeds,
-    dataNote: `本轮 ${signals.length} 条由 GitHub Actions 每日 08:00 (UTC+8) 从 ${sourceNames.length} 家媒体（${regionText}）的 RSS 自动抓取；${translatedTotal ? `其中 ${translatedTotal} 条英文来源的标题与摘要是机器翻译，原文标题、原文摘要与链接可在详情中核对；` : ''}权重、关联与领域热度按既定锚点与规则自动估算，未逐条人工复核，不构成投资建议。`,
+    dataNote: `本轮 ${signals.length} 条由 GitHub Actions 每日 08:17 (UTC+8) 起从 ${sourceNames.length} 家媒体（${regionText}）的 RSS 自动抓取；${translatedTotal ? `其中 ${translatedTotal} 条英文来源的标题与摘要是机器翻译，原文标题、原文摘要与链接可在详情中核对；` : ''}权重、关联与领域热度按既定锚点与规则自动估算，未逐条人工复核，不构成投资建议。`,
     scoring: {
       ...scoring,
       note: '信源充分度由 source.evidence 按规则算出；政策影响与市场敏感度由抓取脚本按关键词规则自动估算（锚点不变），均为编辑部口径下的自动判断，不是来源网站的事实。'
