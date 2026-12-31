@@ -2,42 +2,45 @@
   "meta": {
     "brand": "SIGNAL ATLAS",
     "title": "全球战略资讯地图",
-    "snapshot": "2026-12-31T15:50:34+08:00",
-    "snapshotLabel": "快照 15:50 (UTC+8)",
+    "snapshot": "2026-12-31T16:10:47+08:00",
+    "snapshotLabel": "快照 16:10 (UTC+8)",
     "nextUpdate": "2027-01-01T08:17:00+08:00",
     "cadenceHours": 24,
     "updateWindowLabel": "每日 08:17 (UTC+8)",
-    "scheduleNote": "每日 08:17 (UTC+8) 自动抓取（09:17 / 10:32 补跑）· 最近运行 2026-12-31 15:50",
+    "scheduleNote": "每日 08:17 (UTC+8) 自动抓取（09:17 / 10:32 补跑）· 最近运行 2026-12-31 16:10",
     "previousSnapshotLabel": "上一快照 2026-12-30 15:58 (UTC+8)",
     "isSampleData": false,
     "verified": true,
-    "verifiedAt": "2026-12-31T15:50:34+08:00",
+    "verifiedAt": "2026-12-31T16:10:47+08:00",
     "autoCollected": true,
     "collectionMode": "rss",
     "sourceFeeds": [
       "中国新闻网",
-      "South China Morning Post",
       "Bloomberg",
-      "法国国际广播电台",
+      "South China Morning Post",
       "德国之声",
-      "IT之家",
       "虎嗅",
+      "IT之家",
+      "BBC 中文",
+      "The Japan Times",
       "机核",
       "少数派",
       "Variety",
       "TIME"
     ],
-    "sourceCount": 11,
+    "sourceCount": 12,
     "sourceRegions": [
       "中国大陆",
-      "中国香港",
       "美国",
-      "法国",
-      "德国"
+      "中国香港",
+      "德国",
+      "英国",
+      "日本"
     ],
-    "translatedCount": 7,
+    "translatedCount": 8,
+    "followUpCount": 2,
     "failedFeeds": [],
-    "dataNote": "本轮 16 条由 GitHub Actions 每日 08:17 (UTC+8) 起从 11 家媒体（中国大陆、中国香港、美国、法国、德国）的 RSS 自动抓取；其中 7 条英文来源的标题与摘要是机器翻译，原文标题、原文摘要与链接可在详情中核对；权重、关联与领域热度按既定锚点与规则自动估算，未逐条人工复核，不构成投资建议。",
+    "dataNote": "本轮 18 条（16 条主名额 + 2 条事件线后续进展）由 GitHub Actions 每日 08:17 (UTC+8) 起从 12 家媒体（中国大陆、美国、中国香港、德国、英国等 6 个地区）的 RSS 自动抓取；其中 8 条英文来源的标题与摘要是机器翻译，原文标题、原文摘要与链接可在详情中核对；后续进展只收录能挂到近 30 天事件线上的报道，不占每日 16 条主名额；权重、关联与领域热度按既定锚点与规则自动估算，未逐条人工复核，不构成投资建议。",
     "scoring": {
       "formula": "权重 = 信源充分度(/40) + 政策影响(/35) + 市场敏感度(/25)，满分 100",
       "note": "信源充分度由 source.evidence 按规则算出；政策影响与市场敏感度由抓取脚本按关键词规则自动估算（锚点不变），均为编辑部口径下的自动判断，不是来源网站的事实。",
@@ -287,7 +290,7 @@
       "shortTitle": "出口管制",
       "summary": "美国东部时间12月21日，美国国会审议通过《2026年出口管制现代化法案》。这项法案，整合了《硬件技术控制多边协同法案》《人工智能监管法案》《芯片安全法案》《阻止美国人工智能被窃取法案》以及《2018年出口管制改革法》修订法案等内容。",
       "weight": 76,
-      "previousWeight": 70,
+      "previousWeight": 69,
       "time": "14:35",
       "publishedAt": "2026-12-31T14:35:22+08:00",
       "location": {
@@ -333,7 +336,7 @@
       ],
       "related": [
         {
-          "id": "20261231-tech-3",
+          "id": "20261231-tech-x1",
           "strength": 3,
           "label": "技术管制→国产替代"
         },
@@ -353,9 +356,70 @@
           "label": "AI产业链↔芯片"
         },
         {
-          "id": "20261231-tech-4",
+          "id": "20261231-tech-3",
           "strength": 1,
           "label": "同题·AI产业"
+        }
+      ]
+    },
+    {
+      "id": "20261231-economy-3",
+      "domain": "economy",
+      "title": "美国将对进口精炼铜征收15%的关税",
+      "shortTitle": "美国进口关税",
+      "summary": "特朗普政府将从1月1日起对进口精炼铜征收15%的关税。白宫在一份情况说明书中表示，该关税（包括铜合金）将于一年后的2028年1月1日上调至30%。（来源：彭博社）",
+      "weight": 71,
+      "previousWeight": 68,
+      "time": "13:40",
+      "publishedAt": "2026-12-31T13:40:29+08:00",
+      "location": {
+        "name": "华盛顿",
+        "region": "北美",
+        "lat": 38.9072,
+        "lon": -77.0369,
+        "labelSide": "left"
+      },
+      "source": {
+        "name": "Bloomberg",
+        "region": "美国",
+        "lang": "en",
+        "url": "https://www.bloomberg.com/news/videos/2026-12-31/us-to-impose-15-tariff-on-refined-copper-imports-video",
+        "verified": true,
+        "articleTitle": "US to Impose 15% Tariff on Refined Copper Imports",
+        "originalSummary": "The Trump administration will impose a 15% tariff on imports of refined copper from Jan. 1. The tariff, which includes copper alloys, is set to rise to 30% a year later on Jan. 1, 2028, the White House said in a fact sheet. (Source: Bloomberg)",
+        "translated": true,
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "Bloomberg·Markets RSS 自动抓取（2026-12-31 13:40 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 29,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 24,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 18,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20261231-politics-3",
+          "strength": 2,
+          "label": "同一主体·特朗普"
         }
       ]
     },
@@ -366,7 +430,7 @@
       "shortTitle": "加密资产报告规则",
       "summary": "随着全球监管机构采取行动以加强数字资产的透明度，一项新的税务申报框架将于周五在香港生效，该框架将使监管机构能够更清楚地了解加密货币交易情况。",
       "weight": 70,
-      "previousWeight": 68,
+      "previousWeight": 67,
       "time": "15:00",
       "publishedAt": "2026-12-31T15:00:37+08:00",
       "location": {
@@ -415,15 +479,15 @@
       "related": []
     },
     {
-      "id": "20261231-economy-3",
-      "domain": "economy",
-      "title": "中国根据与卡尼达的协议延长对加拿大的关税减免",
-      "shortTitle": "加拿大关税",
-      "summary": "继11月旨在促进两国贸易的协议之后，中国将对部分加拿大农产品进口的关税减免措施再延长两年。",
+      "id": "20261231-politics-4",
+      "domain": "politics",
+      "title": "中国新的反间谍法规针对人工智能和无人机，并对检查金融资产的权力进行了规范。",
+      "shortTitle": "人工智能",
+      "summary": "中国发布了一部详细的规则手册，阐明如何实施其全面的反间谍法，明确了执法程序，并扩大了其最高情报机构的法定工具箱。根据周三由国家通讯社新华社发布的报道和包含46条全文的文本，李强总理于周一签署了《国务院令》第855号，颁布了《……实施条例》。",
       "weight": 69,
-      "previousWeight": 67,
-      "time": "12:52",
-      "publishedAt": "2026-12-31T12:52:25+08:00",
+      "previousWeight": 63,
+      "time": "16:01",
+      "publishedAt": "2026-12-31T16:01:45+08:00",
       "location": {
         "name": "北京",
         "region": "东亚",
@@ -432,72 +496,19 @@
         "labelSide": "left"
       },
       "source": {
-        "name": "Bloomberg",
-        "region": "美国",
+        "name": "South China Morning Post",
+        "region": "中国香港",
         "lang": "en",
-        "url": "https://www.bloomberg.com/news/articles/2026-12-31/china-extends-tariff-relief-on-canada-under-deal-with-carney",
+        "url": "https://www.scmp.com/news/china/politics/article/3379931/chinas-new-anti-spy-rules-target-ai-and-drones-codify-powers-inspect-financial-assets",
         "verified": true,
-        "articleTitle": "China Extends Tariff Relief on Canada Under Deal With Carney",
-        "originalSummary": "China extended tariff relief on some Canadian agricultural imports for another two years, following through on a November agreement aimed at promoting trade between the two nations.",
+        "articleTitle": "China’s new anti-spy rules target AI and drones, codify powers to inspect financial assets",
+        "originalSummary": "China has unveiled a detailed rule book for how to enforce its sweeping anti-spying law, clarifying enforcement procedures and expanding the statutory toolkit of its top intelligence agency. According to a report and the full 46-article text published by the state Xinhua News Agency on Wednesday, Premier Li Qiang signed State Council Decree No 855 on Monday to promulgate the Regulations on the Implementation of the…",
         "translated": true,
         "evidence": {
           "tier": "original",
           "material": "secondary",
-          "granularity": "partial",
-          "basis": "Bloomberg·Markets RSS 自动抓取（2026-12-31 12:52 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 25,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 26,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 18,
-          "max": 25
-        }
-      ],
-      "related": []
-    },
-    {
-      "id": "20261231-politics-4",
-      "domain": "politics",
-      "title": "中国公布《反间谍法实施条例》 纳入人工智能、无人机及宗教活动 明年2月实施",
-      "shortTitle": "人工智能",
-      "summary": "中国国务院周三公布《中华人民共和国反间谍法实施条例》，进一步细化2023年修订的《反间谍法》，将人工智能、无人机、网络数据及利用宗教危害国家安全等行为纳入监管范围，并扩大国家安全机关的调查权限。条例将于2027年2月1日起正式实施。",
-      "weight": 68,
-      "previousWeight": 62,
-      "time": "23:37",
-      "publishedAt": "2026-12-30T23:37:37+08:00",
-      "location": {
-        "name": "北京",
-        "region": "东亚",
-        "lat": 39.9042,
-        "lon": 116.4074,
-        "labelSide": "left"
-      },
-      "source": {
-        "name": "法国国际广播电台",
-        "region": "法国",
-        "lang": "zh",
-        "url": "https://www.rfi.fr/cn/%E4%BA%9A%E6%B4%B2/20261230-%E4%B8%AD%E5%9B%BD%E5%85%AC%E5%B8%83-%E5%8F%8D%E9%97%B4%E8%B0%8D%E6%B3%95%E5%AE%9E%E6%96%BD%E6%9D%A1%E4%BE%8B-%E7%BA%B3%E5%85%A5%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD-%E6%97%A0%E4%BA%BA%E6%9C%BA%E5%8F%8A%E5%AE%97%E6%95%99%E6%B4%BB%E5%8A%A8-%E6%98%8E%E5%B9%B42%E6%9C%88%E5%AE%9E%E6%96%BD",
-        "verified": true,
-        "articleTitle": "中国公布《反间谍法实施条例》 纳入人工智能、无人机及宗教活动 明年2月实施",
-        "evidence": {
-          "tier": "original",
-          "material": "secondary",
           "granularity": "detailed",
-          "basis": "法国国际广播电台·中文 RSS 自动抓取（2026-12-30 23:37 发布），摘要取自 RSS 描述。"
+          "basis": "SCMP·China RSS 自动抓取（2026-12-31 16:01 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
         }
       },
       "weightBreakdown": [
@@ -510,7 +521,7 @@
         {
           "key": "policy",
           "label": "政策影响",
-          "score": 28,
+          "score": 29,
           "max": 35
         },
         {
@@ -527,12 +538,79 @@
           "label": "安全监管→技术自主"
         },
         {
-          "id": "20261231-tech-3",
+          "id": "20261231-tech-x1",
           "strength": 2,
           "label": "安全监管→技术自主"
         },
         {
           "id": "20261231-culture-4",
+          "strength": 1,
+          "label": "同题·AI产业"
+        },
+        {
+          "id": "20261231-economy-x2",
+          "strength": 1,
+          "label": "同题·AI产业"
+        }
+      ]
+    },
+    {
+      "id": "20261231-economy-x2",
+      "domain": "economy",
+      "title": "“AI对抗AI”：随着金融安全威胁加剧，香港计划开展网络防御试验",
+      "shortTitle": "网络防御",
+      "summary": "香港金融管理局（金管局）计划明年测试使用人工智能工具来应对日益复杂的人工智能驱动的在线威胁，因为它正寻求在发生一系列网络安全事件之际加强金融行业的防御。",
+      "weight": 69,
+      "previousWeight": 69,
+      "time": "15:00",
+      "publishedAt": "2026-12-30T15:00:08+08:00",
+      "location": {
+        "name": "香港",
+        "region": "东亚",
+        "lat": 22.3193,
+        "lon": 114.1694,
+        "labelSide": "bottom"
+      },
+      "followUp": true,
+      "source": {
+        "name": "South China Morning Post",
+        "region": "中国香港",
+        "lang": "en",
+        "url": "https://www.scmp.com/business/banking-finance/article/3379776/ai-vs-ai-hong-kong-plans-cyber-defence-trials-financial-security-threats-grow",
+        "verified": true,
+        "articleTitle": "‘AI vs AI’: Hong Kong plans cyber defence trials as financial security threats grow",
+        "originalSummary": "The Hong Kong Monetary Authority (HKMA) plans to test the use of artificial intelligence tools to counter increasingly sophisticated AI-powered online threats next year as it seeks to bolster the financial sector’s defences amid a series of cybersecurity incidents.",
+        "translated": true,
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "SCMP·Economy RSS 自动抓取（2026-12-30 15:00 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要；作为事件线后续进展额外收录（不占每日 16 条主名额）。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 29,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 23,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 17,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20261231-politics-4",
           "strength": 1,
           "label": "同题·AI产业"
         }
@@ -651,73 +729,14 @@
           "label": "技术管制→国产替代"
         },
         {
-          "id": "20261231-tech-3",
+          "id": "20261231-tech-x1",
           "strength": 3,
           "label": "技术管制→国产替代"
-        }
-      ]
-    },
-    {
-      "id": "20261231-tech-1",
-      "domain": "tech",
-      "title": "LG 将在 CES 2027 推出 LG Onspire，打造原生 AI 整车解决方案",
-      "shortTitle": "LG将在CES2",
-      "summary": "LG 电子于美东时间 2026 年 12 月 30 日通过美通社（PR Newswire）发布新闻稿宣布， 将在 CES 2027 上推出旗下 AI 原生出行解决方案（AI Native Mobility Solutions）的全新统一品牌“LG Onspire”，旨在帮助车企从“在车内叠加 AI…",
-      "weight": 65,
-      "previousWeight": 65,
-      "time": "15:09",
-      "publishedAt": "2026-12-31T15:09:42+08:00",
-      "location": {
-        "name": "北京",
-        "region": "东亚",
-        "lat": 39.9042,
-        "lon": 116.4074,
-        "labelSide": "left"
-      },
-      "source": {
-        "name": "IT之家",
-        "region": "中国大陆",
-        "lang": "zh",
-        "url": "https://www.ithome.com/1/050/367.htm",
-        "verified": true,
-        "articleTitle": "LG 将在 CES 2027 推出 LG Onspire，打造原生 AI 整车解决方案",
-        "evidence": {
-          "tier": "original",
-          "material": "secondary",
-          "granularity": "detailed",
-          "basis": "IT之家 RSS 自动抓取（2026-12-31 15:09 发布），摘要取自 RSS 描述。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 29,
-          "max": 40
         },
         {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 22,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 14,
-          "max": 25
-        }
-      ],
-      "related": [
-        {
-          "id": "20261231-politics-1",
+          "id": "20261231-economy-3",
           "strength": 2,
-          "label": "AI产业链↔芯片"
-        },
-        {
-          "id": "20261231-tech-3",
-          "strength": 2,
-          "label": "AI产业链↔芯片"
+          "label": "同一主体·特朗普"
         }
       ]
     },
@@ -775,15 +794,148 @@
       "related": []
     },
     {
-      "id": "20261231-tech-3",
+      "id": "20261231-tech-1",
       "domain": "tech",
-      "title": "中国期待在芯片设计方面取得人工智能突破，但美国模型对于取得进展仍然至关重要",
-      "shortTitle": "芯片人工智能",
-      "summary": "中国研究人员正越来越多地转向人工智能代理来编写芯片设计软件，以期绕过日益严苛的美国技术限制。尽管有新研究表明，对于最艰巨的任务，中国本土的人工智能模型仍依赖于能力更强的美国竞争对手。",
+      "title": "从发现金到雇居民当说客，美国数据中心开发商想方设法化解建设阻力",
+      "shortTitle": "美国数据中心",
+      "summary": "据英国《金融时报》当地时间今日报道，随着美国各地反对 AI 基础设施建设的声浪日益高涨，数据中心开发商正投入数百万美元改善与当地社区的关系，甚至直接向居民发放现金，以争取他们对项目建设的支持。",
+      "weight": 65,
+      "previousWeight": 66,
+      "time": "15:43",
+      "publishedAt": "2026-12-31T15:43:25+08:00",
+      "location": {
+        "name": "华盛顿",
+        "region": "北美",
+        "lat": 38.9072,
+        "lon": -77.0369,
+        "labelSide": "left"
+      },
+      "source": {
+        "name": "IT之家",
+        "region": "中国大陆",
+        "lang": "zh",
+        "url": "https://www.ithome.com/1/050/391.htm",
+        "verified": true,
+        "articleTitle": "从发现金到雇居民当说客，美国数据中心开发商想方设法化解建设阻力",
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "IT之家 RSS 自动抓取（2026-12-31 15:43 发布），摘要取自 RSS 描述。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 29,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 20,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 16,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20261231-tech-x1",
+          "strength": 2,
+          "label": "上游·数据中心→大模型"
+        },
+        {
+          "id": "20261231-politics-1",
+          "strength": 2,
+          "label": "AI产业链↔芯片"
+        },
+        {
+          "id": "20261231-tech-4",
+          "strength": 2,
+          "label": "上游·数据中心→大模型"
+        }
+      ]
+    },
+    {
+      "id": "20261231-tech-4",
+      "domain": "tech",
+      "title": "洩露錄音稱人類「愚蠢」並使用侮辱性言辭 Meta AI 主管致歉",
+      "shortTitle": "Meta",
+      "summary": "Meta首席AI主管汪滔在私下場合稱人類「愚蠢」並使用侮辱性詞彙，錄音外洩後道歉但他表示言論被斷章取義，原意是在探討AI未來的挑釁性情景。",
+      "weight": 63,
+      "previousWeight": 64,
+      "time": "13:41",
+      "publishedAt": "2026-12-31T13:41:10+08:00",
+      "location": {
+        "name": "旧金山",
+        "region": "北美",
+        "lat": 37.7749,
+        "lon": -122.4194,
+        "labelSide": "left"
+      },
+      "source": {
+        "name": "BBC 中文",
+        "region": "英国",
+        "lang": "zh",
+        "url": "https://www.bbc.com/zhongwen/articles/cwdrrg3dd2leo/trad?at_medium=RSS&at_campaign=rss",
+        "verified": true,
+        "articleTitle": "洩露錄音稱人類「愚蠢」並使用侮辱性言辭 Meta AI 主管致歉",
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "BBC 中文 RSS 自动抓取（2026-12-31 13:41 发布），摘要取自 RSS 描述。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 29,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 20,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 14,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20261231-tech-1",
+          "strength": 2,
+          "label": "上游·数据中心→大模型"
+        },
+        {
+          "id": "20261231-tech-x1",
+          "strength": 2,
+          "label": "上游·大模型→AI应用"
+        }
+      ]
+    },
+    {
+      "id": "20261231-tech-x1",
+      "domain": "tech",
+      "title": "8192 张昇腾芯片练出 285B AI 大模型：中国电信开源 Xing4.1-Flash，智能指数超 DeepSeek-V4.1-Flash-1017",
+      "shortTitle": "DeepSeek",
+      "summary": "中国电信人工智能科技（北京）有限公司星辰 AGI 实验室昨日（12 月 30 日）开源星辰语义大模型 Xing4.1-Flash， 在国产算力与框架上训练，主打智能体与编程场景。",
       "weight": 63,
       "previousWeight": 63,
-      "time": "17:00",
-      "publishedAt": "2026-12-30T17:00:09+08:00",
+      "time": "12:25",
+      "publishedAt": "2026-12-31T12:25:13+08:00",
       "location": {
         "name": "北京",
         "region": "东亚",
@@ -791,20 +943,19 @@
         "lon": 116.4074,
         "labelSide": "left"
       },
+      "followUp": true,
       "source": {
-        "name": "South China Morning Post",
-        "region": "中国香港",
-        "lang": "en",
-        "url": "https://www.scmp.com/tech/tech-war/article/3379765/china-eyes-ai-breakthrough-chip-design-us-models-remain-crucial-progress",
+        "name": "IT之家",
+        "region": "中国大陆",
+        "lang": "zh",
+        "url": "https://www.ithome.com/1/050/221.htm",
         "verified": true,
-        "articleTitle": "China eyes AI breakthrough in chip design, but US models remain crucial to progress",
-        "originalSummary": "Chinese researchers are increasingly turning to artificial intelligence agents to write chip-design software in a push to work around tightening US tech curbs, even as new studies reveal that domestic AI models still depend on more capable American rivals to tackle the most demanding tasks.",
-        "translated": true,
+        "articleTitle": "8192 张昇腾芯片练出 285B AI 大模型：中国电信开源 Xing4.1-Flash，智能指数超 DeepSeek-V4.1-Flash-1017",
         "evidence": {
           "tier": "original",
           "material": "secondary",
           "granularity": "detailed",
-          "basis": "SCMP·Economy RSS 自动抓取（2026-12-30 17:00 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+          "basis": "IT之家 RSS 自动抓取（2026-12-31 12:25 发布），摘要取自 RSS 描述；作为事件线后续进展额外收录（不占每日 16 条主名额）。"
         }
       },
       "weightBreakdown": [
@@ -839,75 +990,19 @@
           "label": "技术管制→国产替代"
         },
         {
+          "id": "20261231-tech-1",
+          "strength": 2,
+          "label": "上游·数据中心→大模型"
+        },
+        {
           "id": "20261231-politics-4",
           "strength": 2,
           "label": "安全监管→技术自主"
         },
         {
-          "id": "20261231-tech-1",
+          "id": "20261231-tech-4",
           "strength": 2,
-          "label": "AI产业链↔芯片"
-        }
-      ]
-    },
-    {
-      "id": "20261231-tech-4",
-      "domain": "tech",
-      "title": "腾讯誓言在2027年进行全公司范围的人工智能大改造，以跟上竞争对手的步伐",
-      "shortTitle": "腾讯人工智能",
-      "summary": "腾讯控股已承诺在2027年将所有核心业务移至人工智能的“前沿”，并承诺打破内部壁垒，重塑其运营模式。这家中国科技巨头正面临着与快速演变的格局保持同步的日益严峻的压力。",
-      "weight": 63,
-      "previousWeight": 63,
-      "time": "15:47",
-      "publishedAt": "2026-12-31T15:47:37+08:00",
-      "location": {
-        "name": "深圳",
-        "region": "华南",
-        "lat": 22.5431,
-        "lon": 114.0579,
-        "labelSide": "bottom"
-      },
-      "source": {
-        "name": "South China Morning Post",
-        "region": "中国香港",
-        "lang": "en",
-        "url": "https://www.scmp.com/tech/tech-trends/article/3379927/tencent-vows-company-wide-ai-overhaul-2027-keep-pace-rivals",
-        "verified": true,
-        "articleTitle": "Tencent vows company-wide AI overhaul in 2027 to keep pace with rivals",
-        "originalSummary": "Tencent Holdings has vowed to move all core businesses to the “front lines” of artificial intelligence in 2027, pledging to tear down internal silos and reinvent its operations as the Chinese tech giant faces mounting pressure to keep pace with a rapidly evolving landscape.",
-        "translated": true,
-        "evidence": {
-          "tier": "original",
-          "material": "secondary",
-          "granularity": "detailed",
-          "basis": "SCMP·Tech RSS 自动抓取（2026-12-31 15:47 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 29,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 20,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 14,
-          "max": 25
-        }
-      ],
-      "related": [
-        {
-          "id": "20261231-politics-1",
-          "strength": 1,
-          "label": "同题·AI产业"
+          "label": "上游·大模型→AI应用"
         }
       ]
     },
@@ -918,7 +1013,7 @@
       "shortTitle": "新药研发",
       "summary": "编者按：12月30日，中国科学院院士、中国科学院上海有机化学研究所研究员马大为围绕“我国新药研发的机遇和挑战”主题做了精彩演讲，并与来自企业、投资、高校、科研院所等领域的百余位精英人士进行了现场交流。",
       "weight": 63,
-      "previousWeight": 63,
+      "previousWeight": 64,
       "time": "10:21",
       "publishedAt": "2026-12-31T10:21:26+08:00",
       "location": {
@@ -963,6 +1058,67 @@
         }
       ],
       "related": []
+    },
+    {
+      "id": "20261231-tech-3",
+      "domain": "tech",
+      "title": "随着日本在人工智能应用方面落后，生成式人工智能认证考试日益普及",
+      "shortTitle": "日本人工智能",
+      "summary": "随着人工智能技能被认为在职场中越来越必不可少，更多人希望证明自己的资质。",
+      "weight": 59,
+      "previousWeight": 60,
+      "time": "13:47",
+      "publishedAt": "2026-12-31T13:47:00+08:00",
+      "location": {
+        "name": "东京",
+        "region": "东亚",
+        "lat": 35.6762,
+        "lon": 139.6503,
+        "labelSide": "right"
+      },
+      "source": {
+        "name": "The Japan Times",
+        "region": "日本",
+        "lang": "en",
+        "url": "https://www.japantimes.co.jp/news/2026/12/31/japan/science-health/ai-certification-test-japan/",
+        "verified": true,
+        "articleTitle": "Generative AI certification test gains popularity as Japan lags in AI adoption",
+        "originalSummary": "More are looking to prove their qualifications as artificial intelligence skills are seen as increasingly necessary to keep up in the workplace.",
+        "translated": true,
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "partial",
+          "basis": "The Japan Times RSS 自动抓取（2026-12-31 13:47 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 25,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 20,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 14,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20261231-politics-1",
+          "strength": 1,
+          "label": "同题·AI产业"
+        }
+      ]
     },
     {
       "id": "20261231-culture-1",
@@ -1073,9 +1229,9 @@
     {
       "id": "20261231-culture-3",
       "domain": "culture",
-      "title": "Netflix 播出的圣诞节比尔斯队对野马队比赛创下 3600 万美国观众的收视纪录",
+      "title": "Netflix 播出的圣诞节比尔斯队与野马队比赛创下 3600 万美国观众的收视纪录",
       "shortTitle": "Netflix",
-      "summary": "Netflix 在圣诞节播出的布法罗比尔队战胜丹佛野马队的比赛正式成为流媒体平台上观看人数最多的NFL比赛。据Netflix称，比尔队以24-20的比分上演大逆转，这场比赛的美国观众平均人数为3600万，如果将全球流媒体观众人数计入在内，则增至4000万。这超过了流媒体创下的纪录。",
+      "summary": "Netflix 播出的水牛城比尔队在圣诞节战胜丹佛野马队的比赛，正式成为流媒体平台上观看人数最多的 NFL 比赛。据Netflix称，比尔队以24-20上演逆转好戏，这场比赛的美国观众平均人数为3600万，如果将全球流媒体观众人数计入在内，则增至4000万。这超过了流媒体创下的纪录",
       "weight": 51,
       "previousWeight": 49,
       "time": "06:40",
@@ -1128,9 +1284,9 @@
     {
       "id": "20261231-culture-4",
       "domain": "culture",
-      "title": "中国的宠物主人会为他们的狗举办精心筹备的婚礼，为已故宠物焚烧冥纸，而有些人则转向人工智能甚至砖块等不太传统的伴侣。",
+      "title": "中国的宠物主人会为他们的狗举办精心策划的婚礼，并为已故宠物焚烧冥纸零食，而有些人则转向不太传统的伴侣，如人工智能，甚至砖头。",
       "shortTitle": "人工智能",
-      "summary": "中国的宠物主人会为他们的狗举办盛大的婚礼，并为已故宠物焚烧冥纸，而有些人则转向人工智能甚至砖块等不那么传统的伴侣。",
+      "summary": "中国的宠物主人会为他们的狗举办盛大的婚礼，并为已故宠物焚烧冥纸，而有些人则转向人工智能甚至砖块等不太传统的伴侣。",
       "weight": 51,
       "previousWeight": 49,
       "time": "15:00",
