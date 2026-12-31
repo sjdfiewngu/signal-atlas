@@ -2,16 +2,16 @@
   "meta": {
     "brand": "SIGNAL ATLAS",
     "title": "全球战略资讯地图",
-    "snapshot": "2026-12-31T10:14:38+08:00",
-    "snapshotLabel": "快照 10:14 (UTC+8)",
+    "snapshot": "2026-12-31T10:52:16+08:00",
+    "snapshotLabel": "快照 10:52 (UTC+8)",
     "nextUpdate": "2027-01-01T08:17:00+08:00",
     "cadenceHours": 24,
     "updateWindowLabel": "每日 08:17 (UTC+8)",
-    "scheduleNote": "每日 08:17 (UTC+8) 自动抓取（09:17 / 10:32 补跑）· 最近运行 2026-12-31 10:14",
+    "scheduleNote": "每日 08:17 (UTC+8) 自动抓取（09:17 / 10:32 补跑）· 最近运行 2026-12-31 10:52",
     "previousSnapshotLabel": "上一快照 2026-12-30 15:58 (UTC+8)",
     "isSampleData": false,
     "verified": true,
-    "verifiedAt": "2026-12-31T10:14:38+08:00",
+    "verifiedAt": "2026-12-31T10:52:16+08:00",
     "autoCollected": true,
     "collectionMode": "rss",
     "sourceFeeds": [
@@ -20,9 +20,8 @@
       "IT之家",
       "法国国际广播电台",
       "德国之声",
-      "钛媒体",
-      "Mint",
       "虎嗅",
+      "Mint",
       "South China Morning Post",
       "The Information",
       "机核",
@@ -30,7 +29,7 @@
       "少数派",
       "BBC News"
     ],
-    "sourceCount": 14,
+    "sourceCount": 13,
     "sourceRegions": [
       "中国大陆",
       "美国",
@@ -41,8 +40,11 @@
       "英国"
     ],
     "translatedCount": 7,
-    "failedFeeds": [],
-    "dataNote": "本轮 16 条由 GitHub Actions 每日 08:17 (UTC+8) 起从 14 家媒体（中国大陆、美国、法国、德国、印度等 7 个地区）的 RSS 自动抓取；其中 7 条英文来源的标题与摘要是机器翻译，原文标题、原文摘要与链接可在详情中核对；权重、关联与领域热度按既定锚点与规则自动估算，未逐条人工复核，不构成投资建议。",
+    "failedFeeds": [
+      "Euronews",
+      "RNZ·World"
+    ],
+    "dataNote": "本轮 16 条由 GitHub Actions 每日 08:17 (UTC+8) 起从 13 家媒体（中国大陆、美国、法国、德国、印度等 7 个地区）的 RSS 自动抓取；其中 7 条英文来源的标题与摘要是机器翻译，原文标题、原文摘要与链接可在详情中核对；权重、关联与领域热度按既定锚点与规则自动估算，未逐条人工复核，不构成投资建议。",
     "scoring": {
       "formula": "权重 = 信源充分度(/40) + 政策影响(/35) + 市场敏感度(/25)，满分 100",
       "note": "信源充分度由 source.evidence 按规则算出；政策影响与市场敏感度由抓取脚本按关键词规则自动估算（锚点不变），均为编辑部口径下的自动判断，不是来源网站的事实。",
@@ -354,7 +356,7 @@
       "domain": "economy",
       "title": "随着人工智能热潮消退、消费滞后，中国股市结束了艰难的一年",
       "shortTitle": "人工智能",
-      "summary": "中国股市以低迷的态势收官，此前由人工智能驱动的涨势所带来的乐观情绪让位于经济低迷、地缘政治担忧以及其他亚洲市场激烈竞争所带来的压力。",
+      "summary": "中国股市以低迷的态势收官，此前由人工智能驱动的涨势所带来的乐观情绪让位于经济低迷、地缘政治担忧以及来自其他亚洲市场的激烈竞争所带来的压力。",
       "weight": 70,
       "previousWeight": 69,
       "time": "08:00",
@@ -414,11 +416,6 @@
           "label": "利率↑→股市估值"
         },
         {
-          "id": "20261231-tech-2",
-          "strength": 2,
-          "label": "AI资本开支↔市场预期"
-        },
-        {
           "id": "20261231-economy-3",
           "strength": 2,
           "label": "AI产业链↔芯片"
@@ -437,7 +434,7 @@
       "shortTitle": "平台经济",
       "summary": "市场监管总局 12 月 30 日对外发布《网络交易平台履行主体资质审核公示义务基本要求》强制性国家标准，此项标准为 我国平台经济领域第一个强制性国家标准。 核验方面，标准要求平台内经营者 须通过入驻核验并完成信息公示，方可上架商品或服务。",
       "weight": 69,
-      "previousWeight": 67,
+      "previousWeight": 68,
       "time": "09:40",
       "publishedAt": "2026-12-31T09:40:20+08:00",
       "location": {
@@ -557,7 +554,7 @@
       "domain": "politics",
       "title": "英国被敦促放松财政规则，并以190亿美元的建设资金支持人工智能",
       "shortTitle": "英国财政规则",
-      "summary": "公共政策研究所智库表示，英国政府应为自己留出更多借款空间，以便为人工智能投资释放150亿英镑（190亿美元）的资金。",
+      "summary": "公共政策研究所智库表示，英国政府应为自己提供更多借贷空间，以便为人工智能投资释放150亿英镑（190亿美元）的资金。",
       "weight": 68,
       "previousWeight": 66,
       "time": "08:01",
@@ -608,11 +605,6 @@
       "related": [
         {
           "id": "20261231-economy-4",
-          "strength": 3,
-          "label": "财政支持↔AI投资"
-        },
-        {
-          "id": "20261231-tech-2",
           "strength": 3,
           "label": "财政支持↔AI投资"
         },
@@ -687,87 +679,66 @@
       "related": []
     },
     {
-      "id": "20261231-tech-2",
-      "domain": "tech",
-      "title": "硅谷NEX-T 2026峰会聚焦AI下一轮变革及投资机遇",
-      "shortTitle": "峰会投资",
-      "summary": "NEX-T峰会由总部位于硅谷的NextFin.AI和钛媒体集团联合主办，汇聚了科技和风险投资领域的多位领军人物，包括谷歌创新实验室Google X的创始人、自动驾驶之父Sebastian Thrun；投资于埃隆·马斯克旗下特斯拉和SpaceX的知名风险投资人Steve Jurvetson；",
-      "weight": 66,
+      "id": "20261231-economy-1",
+      "domain": "economy",
+      "title": "“没有蔡总就没有飞鹤的今天”，业绩承压之年，掌舵飞鹤13年的总裁辞职了",
+      "shortTitle": "没有蔡总就没有飞",
+      "summary": "2026年年末，快消行业再迎重大人事变动。12月30日上午，飞鹤发公告称蔡方良因个人身体原因，自12月29日起辞任公司总裁，继续担任执行董事，并出任集团战略顾问。",
+      "weight": 65,
       "previousWeight": 64,
-      "time": "22:18",
-      "publishedAt": "2026-12-30T22:18:18+08:00",
+      "time": "10:42",
+      "publishedAt": "2026-12-31T10:42:55+08:00",
       "location": {
-        "name": "旧金山",
-        "region": "北美",
-        "lat": 37.7749,
-        "lon": -122.4194,
+        "name": "北京",
+        "region": "东亚",
+        "lat": 39.9042,
+        "lon": 116.4074,
         "labelSide": "left"
       },
       "source": {
-        "name": "钛媒体",
+        "name": "虎嗅",
         "region": "中国大陆",
         "lang": "zh",
-        "url": "https://www.tmtpost.com/8258506.html",
+        "url": "https://www.huxiu.com/article/4918697.html",
         "verified": true,
-        "articleTitle": "硅谷NEX-T 2026峰会聚焦AI下一轮变革及投资机遇",
+        "articleTitle": "“没有蔡总就没有飞鹤的今天”，业绩承压之年，掌舵飞鹤13年的总裁辞职了",
         "evidence": {
-          "tier": "original",
+          "tier": "repost",
           "material": "secondary",
           "granularity": "detailed",
-          "basis": "钛媒体 RSS 自动抓取（2026-12-30 22:18 发布），摘要取自 RSS 描述。"
+          "basis": "虎嗅 RSS 自动抓取（2026-12-31 10:42 发布），摘要取自 RSS 描述。"
         }
       },
       "weightBreakdown": [
         {
           "key": "source",
           "label": "信源充分度",
-          "score": 29,
+          "score": 27,
           "max": 40
         },
         {
           "key": "policy",
           "label": "政策影响",
-          "score": 21,
+          "score": 23,
           "max": 35
         },
         {
           "key": "market",
           "label": "市场敏感度",
-          "score": 16,
+          "score": 15,
           "max": 25
         }
       ],
-      "related": [
-        {
-          "id": "20261231-politics-3",
-          "strength": 3,
-          "label": "财政支持↔AI投资"
-        },
-        {
-          "id": "20261231-economy-3",
-          "strength": 3,
-          "label": "AI投资→芯片需求"
-        },
-        {
-          "id": "20261231-tech-3",
-          "strength": 3,
-          "label": "AI投资→芯片需求"
-        },
-        {
-          "id": "20261231-economy-4",
-          "strength": 2,
-          "label": "AI资本开支↔市场预期"
-        }
-      ]
+      "related": []
     },
     {
       "id": "20261231-economy-3",
       "domain": "economy",
-      "title": "特朗普的新人工智能芯片法案引发中国的愤怒——北京为何考虑限制稀土出口：我们所知道的信息",
+      "title": "特朗普的新人工智能芯片法案引发中国的愤怒——北京为何考虑限制稀土出口：我们所知道的情况",
       "shortTitle": "特朗普人工智能",
-      "summary": "芯片出口限制有可能破坏美国总统唐纳德·特朗普今年与中国国家主席习近平频繁举行峰会所达成的脆弱贸易休战。",
+      "summary": "芯片出口限制可能会破坏美国总统唐纳德·特朗普今年与中国领导人习近平频繁举行峰会而维持的脆弱贸易休战。",
       "weight": 65,
-      "previousWeight": 65,
+      "previousWeight": 64,
       "time": "09:45",
       "publishedAt": "2026-12-31T09:45:52+08:00",
       "location": {
@@ -815,19 +786,14 @@
       ],
       "related": [
         {
-          "id": "20261231-tech-3",
-          "strength": 3,
-          "label": "技术管制→国产替代"
-        },
-        {
           "id": "20261231-politics-3",
           "strength": 3,
           "label": "AI投资→芯片需求"
         },
         {
-          "id": "20261231-tech-2",
-          "strength": 3,
-          "label": "AI投资→芯片需求"
+          "id": "20261231-tech-3",
+          "strength": 2,
+          "label": "AI芯片管制→算力链"
         },
         {
           "id": "20261231-economy-4",
@@ -842,66 +808,13 @@
       ]
     },
     {
-      "id": "20261231-economy-1",
-      "domain": "economy",
-      "title": "新瑞鹏创始成员张延忠逝世，他打造了中国最大的连锁宠物医院",
-      "shortTitle": "新瑞鹏创始成员张",
-      "summary": "黄华 12月30日，界面新闻从新瑞鹏宠物医疗集团（下简称“新瑞鹏”）获悉，集团副总裁、新瑞鹏宠物医院集团总裁张延忠于2026年12月14日在深圳逝世，享年48岁。 新瑞鹏是国内宠物医疗连锁行业的头部企业。巅峰时期，它旗下的宠物医院数量能超过中国排名第二至第十的竞争对手宠物医院总和的两倍多。",
-      "weight": 63,
-      "previousWeight": 63,
-      "time": "09:42",
-      "publishedAt": "2026-12-31T09:42:38+08:00",
-      "location": {
-        "name": "北京",
-        "region": "东亚",
-        "lat": 39.9042,
-        "lon": 116.4074,
-        "labelSide": "left"
-      },
-      "source": {
-        "name": "虎嗅",
-        "region": "中国大陆",
-        "lang": "zh",
-        "url": "https://www.huxiu.com/article/4918671.html",
-        "verified": true,
-        "articleTitle": "新瑞鹏创始成员张延忠逝世，他打造了中国最大的连锁宠物医院",
-        "evidence": {
-          "tier": "repost",
-          "material": "secondary",
-          "granularity": "detailed",
-          "basis": "虎嗅 RSS 自动抓取（2026-12-31 09:42 发布），摘要取自 RSS 描述。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 27,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 21,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 15,
-          "max": 25
-        }
-      ],
-      "related": []
-    },
-    {
       "id": "20261231-tech-3",
       "domain": "tech",
       "title": "中国期待在芯片设计方面取得人工智能突破，但美国模型对于取得进展仍然至关重要",
       "shortTitle": "芯片人工智能",
-      "summary": "中国研究人员正越来越多地转向人工智能代理来编写芯片设计软件，以期绕过美国日益严苛的技术限制。尽管如此，新的研究表明，对于最艰巨的任务，中国本土的人工智能模型仍依赖于能力更强的美国竞争对手。",
+      "summary": "中国研究人员正越来越多地转向人工智能代理来编写芯片设计软件，以期绕过日益严苛的美国技术限制，尽管有新研究表明，中国的AI模型在处理最艰巨的任务时仍依赖于能力更强的美国竞争对手。",
       "weight": 63,
-      "previousWeight": 61,
+      "previousWeight": 62,
       "time": "17:00",
       "publishedAt": "2026-12-30T17:00:09+08:00",
       "location": {
@@ -949,19 +862,14 @@
       ],
       "related": [
         {
-          "id": "20261231-economy-3",
-          "strength": 3,
-          "label": "技术管制→国产替代"
-        },
-        {
           "id": "20261231-politics-3",
           "strength": 3,
           "label": "AI投资→芯片需求"
         },
         {
-          "id": "20261231-tech-2",
-          "strength": 3,
-          "label": "AI投资→芯片需求"
+          "id": "20261231-economy-3",
+          "strength": 2,
+          "label": "AI芯片管制→算力链"
         },
         {
           "id": "20261231-economy-4",
@@ -980,7 +888,7 @@
       "domain": "tech",
       "title": "美国国家安全局建议紧急弃用最易受人工智能攻击的加密方法",
       "shortTitle": "美国人工智能",
-      "summary": "美国国家安全局和其他机构周三敦促各公司更加紧迫地停止使用某些加密方法，称这些方法特别容易受到人工智能密码学研究结果的威胁。人工智能公司已使用其前沿模型发现了……中的新漏洞。",
+      "summary": "美国国家安全局和其他机构周三敦促各公司更加紧迫地停止使用某些特定的加密方法，称这些方法特别容易受到人工智能密码学研究结果的威胁。人工智能公司已使用其前沿模型发现了……中的新漏洞。",
       "weight": 63,
       "previousWeight": 62,
       "time": "10:04",
@@ -1035,6 +943,59 @@
           "label": "同题·AI安全"
         }
       ]
+    },
+    {
+      "id": "20261231-tech-2",
+      "domain": "tech",
+      "title": "马大为院士：以源头创新突破内卷困局，差异化竞争是新药研发重要路径",
+      "shortTitle": "突破研发",
+      "summary": "编者按：12月30日，中国科学院院士、中国科学院上海有机化学研究所研究员马大为围绕“我国新药研发的机遇和挑战”主题做了精彩演讲，并与来自企业、投资、高校、科研院所等领域的百余位精英人士进行了现场交流。",
+      "weight": 63,
+      "previousWeight": 62,
+      "time": "10:21",
+      "publishedAt": "2026-12-31T10:21:26+08:00",
+      "location": {
+        "name": "北京",
+        "region": "东亚",
+        "lat": 39.9042,
+        "lon": 116.4074,
+        "labelSide": "left"
+      },
+      "source": {
+        "name": "虎嗅",
+        "region": "中国大陆",
+        "lang": "zh",
+        "url": "https://www.huxiu.com/article/4918690.html",
+        "verified": true,
+        "articleTitle": "马大为院士：以源头创新突破内卷困局，差异化竞争是新药研发重要路径",
+        "evidence": {
+          "tier": "repost",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "虎嗅 RSS 自动抓取（2026-12-31 10:21 发布），摘要取自 RSS 描述。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 27,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 20,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 16,
+          "max": 25
+        }
+      ],
+      "related": []
     },
     {
       "id": "20261231-culture-1",
@@ -1098,9 +1059,9 @@
     {
       "id": "20261231-culture-3",
       "domain": "culture",
-      "title": "Netflix 播出的圣诞节比尔斯队对野马队的比赛创下 3600 万美国观众的收视纪录",
+      "title": "Netflix 播出的圣诞节比尔斯队对野马队比赛创下 3600 万美国观众的收视纪录",
       "shortTitle": "Netflix",
-      "summary": "Netflix 在圣诞节播出的布法罗比尔队战胜丹佛野马队的比赛，正式成为流媒体平台上观看人数最多的NFL比赛。据Netflix透露，比尔队以24-20上演逆转好戏的这场胜利平均吸引了3600万美国观众观看，如果将全球流媒体观看人数计入在内，则观众人数将达到4000万。这超过了流媒体创下的纪录。",
+      "summary": "Netflix 播出的水牛城比尔队在圣诞节战胜丹佛野马队的比赛正式成为流媒体平台上观看人数最多的 NFL 比赛。据Netflix称，比尔队以24-20逆转取胜的比赛平均有3600万美国观众观看，如果将全球流媒体观看人数计入在内，则增至4000万观众。这超过了流媒体创下的纪录",
       "weight": 51,
       "previousWeight": 50,
       "time": "06:40",
