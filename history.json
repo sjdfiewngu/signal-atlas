@@ -1,11 +1,1209 @@
 {
   "meta": {
-    "updatedAt": "2026-12-30T15:58:57+08:00",
+    "updatedAt": "2026-12-31T09:18:24+08:00",
     "note": "每日归档快照，由 scripts/crawl.mjs 自动维护；days 按日期倒序。",
-    "days": 1,
-    "signals": 16
+    "days": 2,
+    "signals": 32
   },
   "days": [
+    {
+      "date": "2026-12-30",
+      "snapshot": "2026-12-30T15:58:57+08:00",
+      "snapshotLabel": "快照 15:58 (UTC+8)",
+      "archivedAt": "2026-12-31T09:18:24+08:00",
+      "signals": [
+        {
+          "id": "20261230-politics-2",
+          "domain": "politics",
+          "title": "到2030年我国抽水蓄能装机规模将达到1.6亿千瓦左右",
+          "shortTitle": "抽水蓄能",
+          "summary": "国家能源局近日印发《关于进一步推动抽水蓄能高质量发展的指导意见》，明确抽水蓄能长时发展定位，提出到2030年全国抽水蓄能装机规模达到1.6亿千瓦左右，一批储能时长8小时以上、具有跨日或周以上调节能力的项目启动实施。",
+          "weight": 75,
+          "previousWeight": 83,
+          "time": "12:11",
+          "publishedAt": "2026-12-30T12:11:12+08:00",
+          "location": {
+            "name": "北京",
+            "region": "东亚",
+            "lat": 39.9042,
+            "lon": 116.4074,
+            "labelSide": "left"
+          },
+          "source": {
+            "name": "中国新闻网",
+            "region": "中国大陆",
+            "lang": "zh",
+            "url": "https://www.chinanews.com.cn/gn/2026/12-30/10757164.shtml",
+            "verified": true,
+            "articleTitle": "到2030年我国抽水蓄能装机规模将达到1.6亿千瓦左右",
+            "evidence": {
+              "tier": "wire",
+              "material": "primary",
+              "granularity": "detailed",
+              "basis": "中国新闻网·时政 RSS 自动抓取（2026-12-30 12:11 发布），摘要取自 RSS 描述。"
+            }
+          },
+          "weightBreakdown": [
+            {
+              "key": "source",
+              "label": "信源充分度",
+              "score": 37,
+              "max": 40
+            },
+            {
+              "key": "policy",
+              "label": "政策影响",
+              "score": 25,
+              "max": 35
+            },
+            {
+              "key": "market",
+              "label": "市场敏感度",
+              "score": 13,
+              "max": 25
+            }
+          ],
+          "related": [
+            {
+              "id": "20261230-politics-3",
+              "strength": 3,
+              "label": "能源转型"
+            },
+            {
+              "id": "20261230-politics-1",
+              "strength": 2,
+              "label": "能源转型"
+            },
+            {
+              "id": "20261230-economy-3",
+              "strength": 2,
+              "label": "能源转型"
+            },
+            {
+              "id": "20261230-economy-4",
+              "strength": 2,
+              "label": "能源转型"
+            },
+            {
+              "id": "20261230-culture-4",
+              "strength": 2,
+              "label": "政策协同"
+            }
+          ]
+        },
+        {
+          "id": "20261230-politics-1",
+          "domain": "politics",
+          "title": "全球持续变暖 超强厄尔尼诺加剧气候风险",
+          "shortTitle": "全球厄尔尼诺",
+          "summary": "由中国社科院生态文明研究所和中国气象局国家气候中心联合编写的《应对气候变化报告(2026)》29日在北京发布。《报告》 指出，受全球气候变暖叠加超强厄尔尼诺影响，当前极端气候事件频发，全球气候治理面临系统性挑战。",
+          "weight": 70,
+          "previousWeight": 78,
+          "time": "13:51",
+          "publishedAt": "2026-12-30T13:51:51+08:00",
+          "location": {
+            "name": "北京",
+            "region": "东亚",
+            "lat": 39.9042,
+            "lon": 116.4074,
+            "labelSide": "left"
+          },
+          "source": {
+            "name": "中国新闻网",
+            "region": "中国大陆",
+            "lang": "zh",
+            "url": "https://www.chinanews.com.cn/gj/2026/12-30/10757206.shtml",
+            "verified": true,
+            "articleTitle": "全球持续变暖 超强厄尔尼诺加剧气候风险",
+            "evidence": {
+              "tier": "wire",
+              "material": "primary",
+              "granularity": "detailed",
+              "basis": "中国新闻网·国际 RSS 自动抓取（2026-12-30 13:51 发布），摘要取自 RSS 描述。"
+            }
+          },
+          "weightBreakdown": [
+            {
+              "key": "source",
+              "label": "信源充分度",
+              "score": 37,
+              "max": 40
+            },
+            {
+              "key": "policy",
+              "label": "政策影响",
+              "score": 22,
+              "max": 35
+            },
+            {
+              "key": "market",
+              "label": "市场敏感度",
+              "score": 11,
+              "max": 25
+            }
+          ],
+          "related": [
+            {
+              "id": "20261230-politics-3",
+              "strength": 3,
+              "label": "能源转型"
+            },
+            {
+              "id": "20261230-economy-3",
+              "strength": 3,
+              "label": "能源转型"
+            },
+            {
+              "id": "20261230-economy-4",
+              "strength": 3,
+              "label": "能源转型"
+            },
+            {
+              "id": "20261230-politics-2",
+              "strength": 2,
+              "label": "能源转型"
+            },
+            {
+              "id": "20261230-culture-1",
+              "strength": 2,
+              "label": "技术落地"
+            }
+          ]
+        },
+        {
+          "id": "20261230-economy-2",
+          "domain": "economy",
+          "title": "“人工智能 vs 人工智能”：随着金融安全威胁的增加，香港计划进行网络防御试验",
+          "shortTitle": "人工智能",
+          "summary": "香港金融管理局（金管局）计划明年测试使用人工智能工具来应对日益复杂的人工智能在线威胁，以加强金融部门在一系列网络安全事件中的防御能力。",
+          "weight": 69,
+          "previousWeight": 81,
+          "time": "15:00",
+          "publishedAt": "2026-12-30T15:00:08+08:00",
+          "location": {
+            "name": "香港",
+            "region": "东亚",
+            "lat": 22.3193,
+            "lon": 114.1694,
+            "labelSide": "bottom"
+          },
+          "source": {
+            "name": "South China Morning Post",
+            "region": "中国香港",
+            "lang": "en",
+            "url": "https://www.scmp.com/business/banking-finance/article/3379776/ai-vs-ai-hong-kong-plans-cyber-defence-trials-financial-security-threats-grow",
+            "verified": true,
+            "articleTitle": "‘AI vs AI’: Hong Kong plans cyber defence trials as financial security threats grow",
+            "originalSummary": "The Hong Kong Monetary Authority (HKMA) plans to test the use of artificial intelligence tools to counter increasingly sophisticated AI-powered online threats next year as it seeks to bolster the financial sector’s defences amid a series of cybersecurity incidents.",
+            "translated": true,
+            "evidence": {
+              "tier": "original",
+              "material": "secondary",
+              "granularity": "detailed",
+              "basis": "SCMP·Economy RSS 自动抓取（2026-12-30 15:00 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+            }
+          },
+          "weightBreakdown": [
+            {
+              "key": "source",
+              "label": "信源充分度",
+              "score": 29,
+              "max": 40
+            },
+            {
+              "key": "policy",
+              "label": "政策影响",
+              "score": 23,
+              "max": 35
+            },
+            {
+              "key": "market",
+              "label": "市场敏感度",
+              "score": 17,
+              "max": 25
+            }
+          ],
+          "related": [
+            {
+              "id": "20261230-economy-1",
+              "strength": 3,
+              "label": "智能算力"
+            },
+            {
+              "id": "20261230-politics-3",
+              "strength": 3,
+              "label": "政策协同"
+            },
+            {
+              "id": "20261230-politics-4",
+              "strength": 3,
+              "label": "智能算力"
+            },
+            {
+              "id": "20261230-tech-1",
+              "strength": 3,
+              "label": "智能算力"
+            }
+          ]
+        },
+        {
+          "id": "20261230-economy-3",
+          "domain": "economy",
+          "title": "1月至3月电费和燃气费上涨",
+          "shortTitle": "电费燃气费",
+          "summary": "能源市场管理局表示，由于中东地缘政治发展的不确定性，全球燃料价格可能会继续波动。",
+          "weight": 68,
+          "previousWeight": 79,
+          "time": "12:32",
+          "publishedAt": "2026-12-30T12:32:00+08:00",
+          "location": {
+            "name": "新加坡",
+            "region": "东南亚",
+            "lat": 1.3521,
+            "lon": 103.8198,
+            "labelSide": "right"
+          },
+          "source": {
+            "name": "CNA",
+            "region": "新加坡",
+            "lang": "en",
+            "url": "https://www.channelnewsasia.com/singapore/electricity-gas-tariff-q1-2027-jan-march-6742426",
+            "verified": true,
+            "articleTitle": "Higher electricity and gas tariffs from January to March",
+            "originalSummary": "Global fuel prices may continue to fluctuate in response to uncertain geopolitical developments in the Middle East, the Energy Market Authority said.",
+            "translated": true,
+            "evidence": {
+              "tier": "original",
+              "material": "secondary",
+              "granularity": "partial",
+              "basis": "CNA RSS 自动抓取（2026-12-30 12:32 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+            }
+          },
+          "weightBreakdown": [
+            {
+              "key": "source",
+              "label": "信源充分度",
+              "score": 25,
+              "max": 40
+            },
+            {
+              "key": "policy",
+              "label": "政策影响",
+              "score": 23,
+              "max": 35
+            },
+            {
+              "key": "market",
+              "label": "市场敏感度",
+              "score": 20,
+              "max": 25
+            }
+          ],
+          "related": [
+            {
+              "id": "20261230-economy-4",
+              "strength": 3,
+              "label": "能源转型"
+            },
+            {
+              "id": "20261230-politics-1",
+              "strength": 3,
+              "label": "能源转型"
+            },
+            {
+              "id": "20261230-politics-2",
+              "strength": 2,
+              "label": "能源转型"
+            },
+            {
+              "id": "20261230-tech-4",
+              "strength": 2,
+              "label": "贸易往来"
+            }
+          ]
+        },
+        {
+          "id": "20261230-tech-1",
+          "domain": "tech",
+          "title": "“AI 黑客”威胁日益严峻，曝印度央行下令要求各银行开展网络攻防演练",
+          "shortTitle": "印度央行",
+          "summary": "今天（30 日）下午，路透社援引三名直接知情人士消息称，印度央行将要求各银行模拟超过 24 种网络攻击和欺诈场景，检验自身防御能力。全球金融机构正面临黑客利用先进 AI 工具发动攻击的威胁。",
+          "weight": 66,
+          "previousWeight": 82,
+          "time": "15:45",
+          "publishedAt": "2026-12-30T15:45:37+08:00",
+          "location": {
+            "name": "新德里",
+            "region": "南亚",
+            "lat": 28.6139,
+            "lon": 77.209,
+            "labelSide": "right"
+          },
+          "source": {
+            "name": "IT之家",
+            "region": "中国大陆",
+            "lang": "zh",
+            "url": "https://www.ithome.com/1/049/805.htm",
+            "verified": true,
+            "articleTitle": "“AI 黑客”威胁日益严峻，曝印度央行下令要求各银行开展网络攻防演练",
+            "evidence": {
+              "tier": "original",
+              "material": "secondary",
+              "granularity": "detailed",
+              "basis": "IT之家 RSS 自动抓取（2026-12-30 15:45 发布），摘要取自 RSS 描述。"
+            }
+          },
+          "weightBreakdown": [
+            {
+              "key": "source",
+              "label": "信源充分度",
+              "score": 29,
+              "max": 40
+            },
+            {
+              "key": "policy",
+              "label": "政策影响",
+              "score": 21,
+              "max": 35
+            },
+            {
+              "key": "market",
+              "label": "市场敏感度",
+              "score": 16,
+              "max": 25
+            }
+          ],
+          "related": [
+            {
+              "id": "20261230-tech-3",
+              "strength": 3,
+              "label": "智能算力"
+            },
+            {
+              "id": "20261230-politics-4",
+              "strength": 3,
+              "label": "智能算力"
+            },
+            {
+              "id": "20261230-economy-1",
+              "strength": 3,
+              "label": "智能算力"
+            },
+            {
+              "id": "20261230-economy-2",
+              "strength": 3,
+              "label": "智能算力"
+            }
+          ]
+        },
+        {
+          "id": "20261230-economy-1",
+          "domain": "economy",
+          "title": "华尔街：明年AI赢家要变",
+          "shortTitle": "华尔街",
+          "summary": "在连续多年重仓押注AI基础设施建设企业之后，不少华尔街投资人正准备在2027年打破原有的思维定式——他们中的一些人正将目光投向科技板块之外，积极寻找那些能够借助AI削减成本、提升生产率并增厚利润的实体企业。",
+          "weight": 66,
+          "previousWeight": 77,
+          "time": "14:45",
+          "publishedAt": "2026-12-30T14:45:30+08:00",
+          "location": {
+            "name": "纽约",
+            "region": "北美",
+            "lat": 40.7128,
+            "lon": -74.006,
+            "labelSide": "right"
+          },
+          "source": {
+            "name": "虎嗅",
+            "region": "中国大陆",
+            "lang": "zh",
+            "url": "https://www.huxiu.com/article/4918386.html",
+            "verified": true,
+            "articleTitle": "华尔街：明年AI赢家要变",
+            "evidence": {
+              "tier": "repost",
+              "material": "secondary",
+              "granularity": "detailed",
+              "basis": "虎嗅 RSS 自动抓取（2026-12-30 14:45 发布），摘要取自 RSS 描述。"
+            }
+          },
+          "weightBreakdown": [
+            {
+              "key": "source",
+              "label": "信源充分度",
+              "score": 27,
+              "max": 40
+            },
+            {
+              "key": "policy",
+              "label": "政策影响",
+              "score": 21,
+              "max": 35
+            },
+            {
+              "key": "market",
+              "label": "市场敏感度",
+              "score": 18,
+              "max": 25
+            }
+          ],
+          "related": [
+            {
+              "id": "20261230-economy-2",
+              "strength": 3,
+              "label": "智能算力"
+            },
+            {
+              "id": "20261230-tech-1",
+              "strength": 3,
+              "label": "智能算力"
+            },
+            {
+              "id": "20261230-tech-3",
+              "strength": 3,
+              "label": "智能算力"
+            },
+            {
+              "id": "20261230-tech-2",
+              "strength": 2,
+              "label": "智能算力"
+            }
+          ]
+        },
+        {
+          "id": "20261230-tech-3",
+          "domain": "tech",
+          "title": "华为公布销售记录和巨大的人工智能芯片需求",
+          "shortTitle": "华为人工智能",
+          "summary": "华为技术有限公司2026年销售额达到1万亿元人民币（1500亿美元），再创新高，并致力于投资克服人工智能时代的供应瓶颈。",
+          "weight": 66,
+          "previousWeight": 82,
+          "time": "12:03",
+          "publishedAt": "2026-12-30T12:03:05+08:00",
+          "location": {
+            "name": "深圳",
+            "region": "华南",
+            "lat": 22.5431,
+            "lon": 114.0579,
+            "labelSide": "bottom"
+          },
+          "source": {
+            "name": "Bloomberg",
+            "region": "美国",
+            "lang": "en",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-30/huawei-touts-sales-record-and-massive-ai-chip-demand",
+            "verified": true,
+            "articleTitle": "Huawei Touts Sales Record and Massive AI Chip Demand",
+            "originalSummary": "Huawei Technologies Co. reached a new high with 1 trillion yuan ($150 billion) in sales in 2026 and committed to investing to overcome supply bottlenecks in the AI era.",
+            "translated": true,
+            "evidence": {
+              "tier": "original",
+              "material": "secondary",
+              "granularity": "detailed",
+              "basis": "Bloomberg·Technology RSS 自动抓取（2026-12-30 12:03 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+            }
+          },
+          "weightBreakdown": [
+            {
+              "key": "source",
+              "label": "信源充分度",
+              "score": 29,
+              "max": 40
+            },
+            {
+              "key": "policy",
+              "label": "政策影响",
+              "score": 20,
+              "max": 35
+            },
+            {
+              "key": "market",
+              "label": "市场敏感度",
+              "score": 17,
+              "max": 25
+            }
+          ],
+          "related": [
+            {
+              "id": "20261230-tech-1",
+              "strength": 3,
+              "label": "智能算力"
+            },
+            {
+              "id": "20261230-economy-1",
+              "strength": 3,
+              "label": "智能算力"
+            },
+            {
+              "id": "20261230-tech-2",
+              "strength": 2,
+              "label": "智能算力"
+            },
+            {
+              "id": "20261230-tech-4",
+              "strength": 2,
+              "label": "智能算力"
+            }
+          ]
+        },
+        {
+          "id": "20261230-politics-3",
+          "domain": "politics",
+          "title": "具有里程碑意义的欧盟反森林砍伐法生效",
+          "shortTitle": "欧盟反森林砍伐",
+          "summary": "一项具有里程碑意义的欧盟法律禁止销售在森林砍伐的土地上种植的几种商品，该法律在拖延了几年之后于周三生效。该立法于 2023 年通过，被绿色团体誉为保护自然和应对气候变化斗争的突破。",
+          "weight": 65,
+          "previousWeight": 73,
+          "time": "15:43",
+          "publishedAt": "2026-12-30T15:43:40+08:00",
+          "location": {
+            "name": "布鲁塞尔",
+            "region": "欧洲",
+            "lat": 50.8503,
+            "lon": 4.3517,
+            "labelSide": "top"
+          },
+          "source": {
+            "name": "France 24",
+            "region": "法国",
+            "lang": "en",
+            "url": "https://www.france24.com/en/europe/20261230-landmark-eu-anti-deforestation-law-takes-effect",
+            "verified": true,
+            "articleTitle": "Landmark EU anti-deforestation law takes effect",
+            "originalSummary": "A landmark EU law banning the sale of several goods cultivated on deforested lands came into force Wednesday after several years of delay. Adopted in 2023, the legislation has been hailed by green groups as a breakthrough in the fight to protect nature and combat climate change.",
+            "translated": true,
+            "evidence": {
+              "tier": "original",
+              "material": "secondary",
+              "granularity": "detailed",
+              "basis": "France 24 RSS 自动抓取（2026-12-30 15:43 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+            }
+          },
+          "weightBreakdown": [
+            {
+              "key": "source",
+              "label": "信源充分度",
+              "score": 29,
+              "max": 40
+            },
+            {
+              "key": "policy",
+              "label": "政策影响",
+              "score": 25,
+              "max": 35
+            },
+            {
+              "key": "market",
+              "label": "市场敏感度",
+              "score": 11,
+              "max": 25
+            }
+          ],
+          "related": [
+            {
+              "id": "20261230-politics-1",
+              "strength": 3,
+              "label": "能源转型"
+            },
+            {
+              "id": "20261230-politics-2",
+              "strength": 3,
+              "label": "能源转型"
+            },
+            {
+              "id": "20261230-politics-4",
+              "strength": 3,
+              "label": "政策协同"
+            },
+            {
+              "id": "20261230-economy-2",
+              "strength": 3,
+              "label": "政策协同"
+            },
+            {
+              "id": "20261230-culture-4",
+              "strength": 2,
+              "label": "政策协同"
+            }
+          ]
+        },
+        {
+          "id": "20261230-politics-4",
+          "domain": "politics",
+          "title": "美国民主党拟加强AI监管 马斯克等五大科技巨头掌门人将出席国会听证会",
+          "shortTitle": "美国监管马斯克",
+          "summary": "美国一名国会议员宣布，脸书母公司Meta首席执行官扎克伯格、人工智能公司Anthropic首席执行官达里奥、OpenAI首席执行官奥尔特曼、SpaceX首席执行官埃隆·马斯克，以及谷歌母公司Alphabet首席执行官皮查伊，将于明年2月9日出席美国国会听证会，讨论人工智能（AI）监管问题。",
+          "weight": 63,
+          "previousWeight": 70,
+          "time": "05:36",
+          "publishedAt": "2026-12-30T05:36:29+08:00",
+          "location": {
+            "name": "华盛顿",
+            "region": "北美",
+            "lat": 38.9072,
+            "lon": -77.0369,
+            "labelSide": "left"
+          },
+          "source": {
+            "name": "法国国际广播电台",
+            "region": "法国",
+            "lang": "zh",
+            "url": "https://www.rfi.fr/cn/%E7%BE%8E%E6%B4%B2/20261229-%E7%BE%8E%E5%9B%BD%E6%B0%91%E4%B8%BB%E5%85%9A%E6%8B%9F%E5%8A%A0%E5%BC%BAai%E7%9B%91%E7%AE%A1-%E9%A9%AC%E6%96%AF%E5%85%8B%E7%AD%89%E4%BA%94%E5%A4%A7%E7%A7%91%E6%8A%80%E5%B7%A8%E5%A4%B4%E6%8E%8C%E9%97%A8%E4%BA%BA%E5%B0%86%E5%87%BA%E5%B8%AD%E5%9B%BD%E4%BC%9A%E5%90%AC%E8%AF%81%E4%BC%9A",
+            "verified": true,
+            "articleTitle": "美国民主党拟加强AI监管 马斯克等五大科技巨头掌门人将出席国会听证会",
+            "evidence": {
+              "tier": "original",
+              "material": "secondary",
+              "granularity": "detailed",
+              "basis": "法国国际广播电台·中文 RSS 自动抓取（2026-12-30 05:36 发布），摘要取自 RSS 描述。"
+            }
+          },
+          "weightBreakdown": [
+            {
+              "key": "source",
+              "label": "信源充分度",
+              "score": 29,
+              "max": 40
+            },
+            {
+              "key": "policy",
+              "label": "政策影响",
+              "score": 23,
+              "max": 35
+            },
+            {
+              "key": "market",
+              "label": "市场敏感度",
+              "score": 11,
+              "max": 25
+            }
+          ],
+          "related": [
+            {
+              "id": "20261230-politics-3",
+              "strength": 3,
+              "label": "政策协同"
+            },
+            {
+              "id": "20261230-economy-2",
+              "strength": 3,
+              "label": "智能算力"
+            },
+            {
+              "id": "20261230-tech-1",
+              "strength": 3,
+              "label": "智能算力"
+            },
+            {
+              "id": "20261230-culture-3",
+              "strength": 3,
+              "label": "智能算力"
+            }
+          ]
+        },
+        {
+          "id": "20261230-tech-2",
+          "domain": "tech",
+          "title": "近万篇论文中被筛出明确疑点125篇，涉及89所高校，AI开始反查教授了",
+          "shortTitle": "论文高校",
+          "summary": "从Blacklight检查随机数序列，到耿同学利用数据文件中的细节提出质疑，再到杨柒将筛查方法迁移到人文社科，AI正在改变学术成果接受检验的方式。",
+          "weight": 63,
+          "previousWeight": 79,
+          "time": "15:30",
+          "publishedAt": "2026-12-30T15:30:45+08:00",
+          "location": {
+            "name": "北京",
+            "region": "东亚",
+            "lat": 39.9042,
+            "lon": 116.4074,
+            "labelSide": "left"
+          },
+          "source": {
+            "name": "钛媒体",
+            "region": "中国大陆",
+            "lang": "zh",
+            "url": "https://www.tmtpost.com/8257785.html",
+            "verified": true,
+            "articleTitle": "近万篇论文中被筛出明确疑点125篇，涉及89所高校，AI开始反查教授了",
+            "evidence": {
+              "tier": "original",
+              "material": "secondary",
+              "granularity": "detailed",
+              "basis": "钛媒体 RSS 自动抓取（2026-12-30 15:30 发布），摘要取自 RSS 描述。"
+            }
+          },
+          "weightBreakdown": [
+            {
+              "key": "source",
+              "label": "信源充分度",
+              "score": 29,
+              "max": 40
+            },
+            {
+              "key": "policy",
+              "label": "政策影响",
+              "score": 20,
+              "max": 35
+            },
+            {
+              "key": "market",
+              "label": "市场敏感度",
+              "score": 14,
+              "max": 25
+            }
+          ],
+          "related": [
+            {
+              "id": "20261230-tech-3",
+              "strength": 2,
+              "label": "智能算力"
+            },
+            {
+              "id": "20261230-tech-4",
+              "strength": 2,
+              "label": "智能算力"
+            },
+            {
+              "id": "20261230-economy-1",
+              "strength": 2,
+              "label": "智能算力"
+            },
+            {
+              "id": "20261230-culture-3",
+              "strength": 2,
+              "label": "智能算力"
+            }
+          ]
+        },
+        {
+          "id": "20261230-economy-4",
+          "domain": "economy",
+          "title": "COP31为印度提供了制定全球气候议程的机会",
+          "shortTitle": "印度全球气候议程",
+          "summary": "专家表示，印度有机会围绕气候正义、公平的能源转型和弹性发展途径制定全球气候议程",
+          "weight": 61,
+          "previousWeight": 72,
+          "time": "10:00",
+          "publishedAt": "2026-12-30T10:00:19+08:00",
+          "location": {
+            "name": "新德里",
+            "region": "南亚",
+            "lat": 28.6139,
+            "lon": 77.209,
+            "labelSide": "right"
+          },
+          "source": {
+            "name": "Mint",
+            "region": "印度",
+            "lang": "en",
+            "url": "https://www.livemint.com/news/cop31-offers-india-a-chance-to-shape-global-climate-agenda-11796625866803.html",
+            "verified": true,
+            "articleTitle": "COP31 offers India a chance to shape global climate agenda",
+            "originalSummary": "Experts say India has an opportunity to shape the global climate agenda around climate justice, equitable energy transitions, and pathways to resilient development",
+            "translated": true,
+            "evidence": {
+              "tier": "original",
+              "material": "secondary",
+              "granularity": "partial",
+              "basis": "Mint RSS 自动抓取（2026-12-30 10:00 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+            }
+          },
+          "weightBreakdown": [
+            {
+              "key": "source",
+              "label": "信源充分度",
+              "score": 25,
+              "max": 40
+            },
+            {
+              "key": "policy",
+              "label": "政策影响",
+              "score": 21,
+              "max": 35
+            },
+            {
+              "key": "market",
+              "label": "市场敏感度",
+              "score": 15,
+              "max": 25
+            }
+          ],
+          "related": [
+            {
+              "id": "20261230-economy-3",
+              "strength": 3,
+              "label": "能源转型"
+            },
+            {
+              "id": "20261230-politics-1",
+              "strength": 3,
+              "label": "能源转型"
+            },
+            {
+              "id": "20261230-politics-2",
+              "strength": 2,
+              "label": "能源转型"
+            },
+            {
+              "id": "20261230-culture-3",
+              "strength": 2,
+              "label": "国际联动"
+            }
+          ]
+        },
+        {
+          "id": "20261230-tech-4",
+          "domain": "tech",
+          "title": "中国的非法 Nvidia 芯片贸易如何与其人工智能产业交叉",
+          "shortTitle": "Nvidia",
+          "summary": "企业关系揭示了销售走私 Nvidia 芯片的公司如何建立合法的科技业务",
+          "weight": 59,
+          "previousWeight": 74,
+          "time": "13:00",
+          "publishedAt": "2026-12-30T13:00:04+08:00",
+          "location": {
+            "name": "北京",
+            "region": "东亚",
+            "lat": 39.9042,
+            "lon": 116.4074,
+            "labelSide": "left"
+          },
+          "source": {
+            "name": "Financial Times",
+            "region": "英国",
+            "lang": "en",
+            "url": "https://www.ft.com/content/57666aba-8ea5-4edf-ae60-21bf45c1bf31?syn-25a6b1a6=1",
+            "verified": true,
+            "articleTitle": "How China’s illicit Nvidia chip trade intersects with its AI industry",
+            "originalSummary": "Corporate ties reveal how companies selling smuggled Nvidia chips are building legitimate technology businesses",
+            "translated": true,
+            "evidence": {
+              "tier": "original",
+              "material": "secondary",
+              "granularity": "partial",
+              "basis": "Financial Times RSS 自动抓取（2026-12-30 13:00 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+            }
+          },
+          "weightBreakdown": [
+            {
+              "key": "source",
+              "label": "信源充分度",
+              "score": 25,
+              "max": 40
+            },
+            {
+              "key": "policy",
+              "label": "政策影响",
+              "score": 20,
+              "max": 35
+            },
+            {
+              "key": "market",
+              "label": "市场敏感度",
+              "score": 14,
+              "max": 25
+            }
+          ],
+          "related": [
+            {
+              "id": "20261230-tech-2",
+              "strength": 2,
+              "label": "智能算力"
+            },
+            {
+              "id": "20261230-tech-3",
+              "strength": 2,
+              "label": "智能算力"
+            },
+            {
+              "id": "20261230-economy-3",
+              "strength": 2,
+              "label": "贸易往来"
+            },
+            {
+              "id": "20261230-culture-3",
+              "strength": 2,
+              "label": "智能算力"
+            }
+          ]
+        },
+        {
+          "id": "20261230-culture-1",
+          "domain": "culture",
+          "title": "2026年Steam新作首次突破3万款，约为去年的1.6倍",
+          "shortTitle": "Steam",
+          "summary": "据 Sensor Tower 旗下 Video Game Insights 的估算数据显示，截至12月20日，2026年 Steam 新作发行量首次突破3万款，达到约3.2万款。相比2025年全年增长约58%，平均每天有90多款新作上架。",
+          "weight": 51,
+          "previousWeight": 78,
+          "time": "09:05",
+          "publishedAt": "2026-12-30T09:05:00+08:00",
+          "location": {
+            "name": "北京",
+            "region": "东亚",
+            "lat": 39.9042,
+            "lon": 116.4074,
+            "labelSide": "left"
+          },
+          "source": {
+            "name": "机核",
+            "region": "中国大陆",
+            "lang": "zh",
+            "url": "https://www.gcores.com/articles/224155",
+            "verified": true,
+            "articleTitle": "2026年Steam新作首次突破3万款，约为去年的1.6倍",
+            "evidence": {
+              "tier": "original",
+              "material": "secondary",
+              "granularity": "detailed",
+              "basis": "机核 RSS 自动抓取（2026-12-30 09:05 发布），摘要取自 RSS 描述。"
+            }
+          },
+          "weightBreakdown": [
+            {
+              "key": "source",
+              "label": "信源充分度",
+              "score": 29,
+              "max": 40
+            },
+            {
+              "key": "policy",
+              "label": "政策影响",
+              "score": 14,
+              "max": 35
+            },
+            {
+              "key": "market",
+              "label": "市场敏感度",
+              "score": 8,
+              "max": 25
+            }
+          ],
+          "related": [
+            {
+              "id": "20261230-politics-1",
+              "strength": 2,
+              "label": "技术落地"
+            },
+            {
+              "id": "20261230-culture-2",
+              "strength": 1,
+              "label": "内容生态"
+            }
+          ]
+        },
+        {
+          "id": "20261230-culture-4",
+          "domain": "culture",
+          "title": "BBC 因声称削减 900 万英镑可能违反威尔士语言标准而面临调查",
+          "shortTitle": "BBC威尔士",
+          "summary": "调查将评估 Cymru 电台节目的削减是否符合威尔士语言标准。",
+          "weight": 49,
+          "previousWeight": 75,
+          "time": "19:00",
+          "publishedAt": "2026-12-29T19:00:35+08:00",
+          "location": {
+            "name": "伦敦",
+            "region": "欧洲",
+            "lat": 51.5074,
+            "lon": -0.1278,
+            "labelSide": "left"
+          },
+          "source": {
+            "name": "BBC News",
+            "region": "英国",
+            "lang": "en",
+            "url": "https://www.bbc.co.uk/news/articles/cxg55y535y61o?at_medium=RSS&at_campaign=rss",
+            "verified": true,
+            "articleTitle": "BBC faces probe over claims £9m cuts could breach Welsh language standards",
+            "originalSummary": "The investigation will assess whether cuts to Radio Cymru programmes comply with Welsh-language standards.",
+            "translated": true,
+            "evidence": {
+              "tier": "original",
+              "material": "secondary",
+              "granularity": "partial",
+              "basis": "BBC News·Culture RSS 自动抓取（2026-12-29 19:00 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+            }
+          },
+          "weightBreakdown": [
+            {
+              "key": "source",
+              "label": "信源充分度",
+              "score": 25,
+              "max": 40
+            },
+            {
+              "key": "policy",
+              "label": "政策影响",
+              "score": 16,
+              "max": 35
+            },
+            {
+              "key": "market",
+              "label": "市场敏感度",
+              "score": 8,
+              "max": 25
+            }
+          ],
+          "related": [
+            {
+              "id": "20261230-politics-2",
+              "strength": 2,
+              "label": "政策协同"
+            },
+            {
+              "id": "20261230-politics-3",
+              "strength": 2,
+              "label": "政策协同"
+            }
+          ]
+        },
+        {
+          "id": "20261230-culture-2",
+          "domain": "culture",
+          "title": "App+1 | TypingVE：用 Vim 或 Emacs 的方式全局移动光标",
+          "shortTitle": "TypingVE",
+          "summary": "你可以像 Vim 一样切换模式后操作操作光标，像 Emacs 一样直接使用组合键快速移动。 查看全文",
+          "weight": 47,
+          "previousWeight": 73,
+          "time": "10:13",
+          "publishedAt": "2026-12-30T10:13:39+08:00",
+          "location": {
+            "name": "深圳",
+            "region": "华南",
+            "lat": 22.5431,
+            "lon": 114.0579,
+            "labelSide": "bottom"
+          },
+          "source": {
+            "name": "少数派",
+            "region": "中国大陆",
+            "lang": "zh",
+            "url": "https://sspai.com/post/121562",
+            "verified": true,
+            "articleTitle": "App+1 | TypingVE：用 Vim 或 Emacs 的方式全局移动光标",
+            "evidence": {
+              "tier": "original",
+              "material": "secondary",
+              "granularity": "partial",
+              "basis": "少数派 RSS 自动抓取（2026-12-30 10:13 发布），摘要取自 RSS 描述。"
+            }
+          },
+          "weightBreakdown": [
+            {
+              "key": "source",
+              "label": "信源充分度",
+              "score": 25,
+              "max": 40
+            },
+            {
+              "key": "policy",
+              "label": "政策影响",
+              "score": 14,
+              "max": 35
+            },
+            {
+              "key": "market",
+              "label": "市场敏感度",
+              "score": 8,
+              "max": 25
+            }
+          ],
+          "related": [
+            {
+              "id": "20261230-culture-1",
+              "strength": 1,
+              "label": "内容生态"
+            },
+            {
+              "id": "20261230-culture-3",
+              "strength": 1,
+              "label": "内容生态"
+            }
+          ]
+        },
+        {
+          "id": "20261230-culture-3",
+          "domain": "culture",
+          "title": "美国大学推动“人工智能优先”教育",
+          "shortTitle": "美国大学人工智能",
+          "summary": "俄亥俄州立大学已转向“人工智能优先”教育，将技术嵌入到课程和课堂中，这可能是美国同类实验中规模最大的。",
+          "weight": 47,
+          "previousWeight": 73,
+          "time": "06:25",
+          "publishedAt": "2026-12-30T06:25:32+08:00",
+          "location": {
+            "name": "华盛顿",
+            "region": "北美",
+            "lat": 38.9072,
+            "lon": -77.0369,
+            "labelSide": "left"
+          },
+          "source": {
+            "name": "Semafor",
+            "region": "美国",
+            "lang": "en",
+            "url": "https://www.semafor.com/article/12/29/2026/ohio-state-university-pushes-ai-first-education",
+            "verified": true,
+            "articleTitle": "US university pushes ‘AI-first’ education",
+            "originalSummary": "Ohio State University has pivoted to “AI-first” education, embedding the technology in curricula and classrooms in what could be the largest experiment of its kind in the US.",
+            "translated": true,
+            "evidence": {
+              "tier": "original",
+              "material": "secondary",
+              "granularity": "partial",
+              "basis": "Semafor RSS 自动抓取（2026-12-30 06:25 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+            }
+          },
+          "weightBreakdown": [
+            {
+              "key": "source",
+              "label": "信源充分度",
+              "score": 25,
+              "max": 40
+            },
+            {
+              "key": "policy",
+              "label": "政策影响",
+              "score": 14,
+              "max": 35
+            },
+            {
+              "key": "market",
+              "label": "市场敏感度",
+              "score": 8,
+              "max": 25
+            }
+          ],
+          "related": [
+            {
+              "id": "20261230-politics-4",
+              "strength": 3,
+              "label": "智能算力"
+            },
+            {
+              "id": "20261230-economy-4",
+              "strength": 2,
+              "label": "国际联动"
+            },
+            {
+              "id": "20261230-tech-2",
+              "strength": 2,
+              "label": "智能算力"
+            },
+            {
+              "id": "20261230-tech-4",
+              "strength": 2,
+              "label": "智能算力"
+            },
+            {
+              "id": "20261230-culture-2",
+              "strength": 1,
+              "label": "内容生态"
+            }
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-29",
       "snapshot": "2026-12-29T18:00:00+08:00",

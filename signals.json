@@ -2,48 +2,45 @@
   "meta": {
     "brand": "SIGNAL ATLAS",
     "title": "全球战略资讯地图",
-    "snapshot": "2026-12-30T15:58:57+08:00",
-    "snapshotLabel": "快照 15:58 (UTC+8)",
-    "nextUpdate": "2026-12-31T08:00:00+08:00",
+    "snapshot": "2026-12-31T09:18:24+08:00",
+    "snapshotLabel": "快照 09:18 (UTC+8)",
+    "nextUpdate": "2027-01-01T08:17:00+08:00",
     "cadenceHours": 24,
-    "updateWindowLabel": "每日 08:00 (UTC+8)",
-    "scheduleNote": "每日 08:00 (UTC+8) 自动抓取 · 最近运行 2026-12-30 15:58",
-    "previousSnapshotLabel": "上一快照 2026-12-29 18:00 (UTC+8)",
+    "updateWindowLabel": "每日 08:17 (UTC+8)",
+    "scheduleNote": "每日 08:17 (UTC+8) 自动抓取（09:17 / 10:32 补跑）· 最近运行 2026-12-31 09:18",
+    "previousSnapshotLabel": "上一快照 2026-12-30 15:58 (UTC+8)",
     "isSampleData": false,
     "verified": true,
-    "verifiedAt": "2026-12-30T15:58:57+08:00",
+    "verifiedAt": "2026-12-31T09:18:24+08:00",
     "autoCollected": true,
     "collectionMode": "rss",
     "sourceFeeds": [
-      "中国新闻网",
-      "South China Morning Post",
-      "CNA",
-      "IT之家",
-      "虎嗅",
       "Bloomberg",
-      "France 24",
+      "中国新闻网",
+      "虎嗅",
+      "South China Morning Post",
       "法国国际广播电台",
       "钛媒体",
-      "Mint",
-      "Financial Times",
+      "IT之家",
+      "Semafor",
       "机核",
-      "BBC News",
       "少数派",
-      "Semafor"
+      "Variety",
+      "CNA"
     ],
-    "sourceCount": 15,
+    "sourceCount": 12,
     "sourceRegions": [
+      "美国",
       "中国大陆",
       "中国香港",
-      "新加坡",
-      "美国",
       "法国",
-      "印度",
-      "英国"
+      "新加坡"
     ],
-    "translatedCount": 8,
-    "failedFeeds": [],
-    "dataNote": "本轮 16 条由 GitHub Actions 每日 08:00 (UTC+8) 从 15 家媒体（中国大陆、中国香港、新加坡、美国、法国等 7 个地区）的 RSS 自动抓取；其中 8 条英文来源的标题与摘要是机器翻译，原文标题、原文摘要与链接可在详情中核对；权重、关联与领域热度按既定锚点与规则自动估算，未逐条人工复核，不构成投资建议。",
+    "translatedCount": 7,
+    "failedFeeds": [
+      "Euronews"
+    ],
+    "dataNote": "本轮 16 条由 GitHub Actions 每日 08:17 (UTC+8) 起从 12 家媒体（美国、中国大陆、中国香港、法国、新加坡）的 RSS 自动抓取；其中 7 条英文来源的标题与摘要是机器翻译，原文标题、原文摘要与链接可在详情中核对；权重、关联与领域热度按既定锚点与规则自动估算，未逐条人工复核，不构成投资建议。",
     "scoring": {
       "formula": "权重 = 信源充分度(/40) + 政策影响(/35) + 市场敏感度(/25)，满分 100",
       "note": "信源充分度由 source.evidence 按规则算出；政策影响与市场敏感度由抓取脚本按关键词规则自动估算（锚点不变），均为编辑部口径下的自动判断，不是来源网站的事实。",
@@ -234,41 +231,43 @@
   },
   "signals": [
     {
-      "id": "20261230-politics-2",
-      "domain": "politics",
-      "title": "到2030年我国抽水蓄能装机规模将达到1.6亿千瓦左右",
-      "shortTitle": "抽水蓄能",
-      "summary": "国家能源局近日印发《关于进一步推动抽水蓄能高质量发展的指导意见》，明确抽水蓄能长时发展定位，提出到2030年全国抽水蓄能装机规模达到1.6亿千瓦左右，一批储能时长8小时以上、具有跨日或周以上调节能力的项目启动实施。",
-      "weight": 75,
-      "previousWeight": 83,
-      "time": "12:11",
-      "publishedAt": "2026-12-30T12:11:12+08:00",
+      "id": "20261231-economy-3",
+      "domain": "economy",
+      "title": "美联储会议纪要显示所有官员均支持12月加息",
+      "shortTitle": "美联储加息",
+      "summary": "在12月的政策会议上，所有美联储官员都支持加息，几乎所有人都认为，根据他们的基线展望，有必要进一步加息。联邦公开市场委员会12月会议纪要显示，“几乎所有与会者都认为，根据他们的基线展望，进一步上调联邦基金利率目标区间很可能是合适的。”",
+      "weight": 78,
+      "previousWeight": 73,
+      "time": "04:42",
+      "publishedAt": "2026-12-31T04:42:12+08:00",
       "location": {
-        "name": "北京",
-        "region": "东亚",
-        "lat": 39.9042,
-        "lon": 116.4074,
+        "name": "华盛顿",
+        "region": "北美",
+        "lat": 38.9072,
+        "lon": -77.0369,
         "labelSide": "left"
       },
       "source": {
-        "name": "中国新闻网",
-        "region": "中国大陆",
-        "lang": "zh",
-        "url": "https://www.chinanews.com.cn/gn/2026/12-30/10757164.shtml",
+        "name": "Bloomberg",
+        "region": "美国",
+        "lang": "en",
+        "url": "https://www.bloomberg.com/news/videos/2026-12-30/fed-minutes-show-all-officials-supported-dec-rate-hike-video",
         "verified": true,
-        "articleTitle": "到2030年我国抽水蓄能装机规模将达到1.6亿千瓦左右",
+        "articleTitle": "Fed Minutes Show All Officials Supported December Rate Hike",
+        "originalSummary": "All Federal Reserve officials supported raising interest rates at their December policy meeting, and almost all agreed that additional increases would be necessary in their base-case outlooks. “Almost all participants judged that further increases in the target range for the federal funds rate would likely be appropriate under their baseline outlooks,” minutes of the Federal Open Market Committee’s Dec.",
+        "translated": true,
         "evidence": {
-          "tier": "wire",
-          "material": "primary",
+          "tier": "original",
+          "material": "secondary",
           "granularity": "detailed",
-          "basis": "中国新闻网·时政 RSS 自动抓取（2026-12-30 12:11 发布），摘要取自 RSS 描述。"
+          "basis": "Bloomberg·Markets RSS 自动抓取（2026-12-31 04:42 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
         }
       },
       "weightBreakdown": [
         {
           "key": "source",
           "label": "信源充分度",
-          "score": 37,
+          "score": 29,
           "max": 40
         },
         {
@@ -280,48 +279,48 @@
         {
           "key": "market",
           "label": "市场敏感度",
-          "score": 13,
+          "score": 24,
           "max": 25
         }
       ],
       "related": [
         {
-          "id": "20261230-politics-3",
+          "id": "20261231-economy-1",
           "strength": 3,
-          "label": "能源转型"
+          "label": "宏观政策"
         },
         {
-          "id": "20261230-politics-1",
-          "strength": 2,
-          "label": "能源转型"
+          "id": "20261231-economy-4",
+          "strength": 3,
+          "label": "宏观政策"
         },
         {
-          "id": "20261230-economy-3",
-          "strength": 2,
-          "label": "能源转型"
+          "id": "20261231-politics-1",
+          "strength": 3,
+          "label": "宏观政策"
         },
         {
-          "id": "20261230-economy-4",
-          "strength": 2,
-          "label": "能源转型"
-        },
-        {
-          "id": "20261230-culture-4",
+          "id": "20261231-politics-2",
           "strength": 2,
           "label": "政策协同"
+        },
+        {
+          "id": "20261231-economy-2",
+          "strength": 1,
+          "label": "市场联动"
         }
       ]
     },
     {
-      "id": "20261230-politics-1",
+      "id": "20261231-politics-4",
       "domain": "politics",
-      "title": "全球持续变暖 超强厄尔尼诺加剧气候风险",
-      "shortTitle": "全球厄尔尼诺",
-      "summary": "由中国社科院生态文明研究所和中国气象局国家气候中心联合编写的《应对气候变化报告(2026)》29日在北京发布。《报告》 指出，受全球气候变暖叠加超强厄尔尼诺影响，当前极端气候事件频发，全球气候治理面临系统性挑战。",
-      "weight": 70,
-      "previousWeight": 78,
-      "time": "13:51",
-      "publishedAt": "2026-12-30T13:51:51+08:00",
+      "title": "李强签署国务院令 公布《中华人民共和国反间谍法实施条例》",
+      "shortTitle": "李强签署国务院令",
+      "summary": "新华社北京12月30日电 国务院总理李强日前签署国务院令，公布《中华人民共和国反间谍法实施条例》(以下简称《条例》)，自2027年2月1日起施行。《条例》共6章46条，主要规定了以下内容。",
+      "weight": 75,
+      "previousWeight": 72,
+      "time": "19:40",
+      "publishedAt": "2026-12-30T19:40:16+08:00",
       "location": {
         "name": "北京",
         "region": "东亚",
@@ -333,14 +332,14 @@
         "name": "中国新闻网",
         "region": "中国大陆",
         "lang": "zh",
-        "url": "https://www.chinanews.com.cn/gj/2026/12-30/10757206.shtml",
+        "url": "https://www.chinanews.com.cn/gn/2026/12-30/10757474.shtml",
         "verified": true,
-        "articleTitle": "全球持续变暖 超强厄尔尼诺加剧气候风险",
+        "articleTitle": "李强签署国务院令 公布《中华人民共和国反间谍法实施条例》",
         "evidence": {
           "tier": "wire",
           "material": "primary",
           "granularity": "detailed",
-          "basis": "中国新闻网·国际 RSS 自动抓取（2026-12-30 13:51 发布），摘要取自 RSS 描述。"
+          "basis": "中国新闻网·时政 RSS 自动抓取（2026-12-30 19:40 发布），摘要取自 RSS 描述。"
         }
       },
       "weightBreakdown": [
@@ -353,7 +352,7 @@
         {
           "key": "policy",
           "label": "政策影响",
-          "score": 22,
+          "score": 27,
           "max": 35
         },
         {
@@ -365,40 +364,183 @@
       ],
       "related": [
         {
-          "id": "20261230-politics-3",
-          "strength": 3,
-          "label": "能源转型"
-        },
-        {
-          "id": "20261230-economy-3",
-          "strength": 3,
-          "label": "能源转型"
-        },
-        {
-          "id": "20261230-economy-4",
-          "strength": 3,
-          "label": "能源转型"
-        },
-        {
-          "id": "20261230-politics-2",
+          "id": "20261231-politics-2",
           "strength": 2,
-          "label": "能源转型"
+          "label": "政策协同"
         },
         {
-          "id": "20261230-culture-1",
+          "id": "20261231-politics-1",
           "strength": 2,
-          "label": "技术落地"
+          "label": "政策协同"
         }
       ]
     },
     {
-      "id": "20261230-economy-2",
+      "id": "20261231-politics-1",
+      "domain": "politics",
+      "title": "美联储会议纪要：几乎所有官员预计未来将继续加息",
+      "shortTitle": "美联储加息",
+      "summary": "美国联邦储备委员会12月30日公布的2026年12月货币政策会议纪要显示，几乎所有与会官员均认为，进一步提高联邦基金利率目标区间可能是“合适的”。",
+      "weight": 75,
+      "previousWeight": 71,
+      "time": "06:44",
+      "publishedAt": "2026-12-31T06:44:00+08:00",
+      "location": {
+        "name": "华盛顿",
+        "region": "北美",
+        "lat": 38.9072,
+        "lon": -77.0369,
+        "labelSide": "left"
+      },
+      "source": {
+        "name": "中国新闻网",
+        "region": "中国大陆",
+        "lang": "zh",
+        "url": "https://www.chinanews.com.cn/gj/2026/12-31/10757626.shtml",
+        "verified": true,
+        "articleTitle": "美联储会议纪要：几乎所有官员预计未来将继续加息",
+        "evidence": {
+          "tier": "wire",
+          "material": "primary",
+          "granularity": "detailed",
+          "basis": "中国新闻网·国际 RSS 自动抓取（2026-12-31 06:44 发布），摘要取自 RSS 描述。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 37,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 24,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 14,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20261231-politics-3",
+          "strength": 3,
+          "label": "宏观政策"
+        },
+        {
+          "id": "20261231-economy-1",
+          "strength": 3,
+          "label": "宏观政策"
+        },
+        {
+          "id": "20261231-economy-3",
+          "strength": 3,
+          "label": "宏观政策"
+        },
+        {
+          "id": "20261231-economy-4",
+          "strength": 3,
+          "label": "宏观政策"
+        },
+        {
+          "id": "20261231-politics-4",
+          "strength": 2,
+          "label": "政策协同"
+        }
+      ]
+    },
+    {
+      "id": "20261231-economy-1",
       "domain": "economy",
-      "title": "“人工智能 vs 人工智能”：随着金融安全威胁的增加，香港计划进行网络防御试验",
-      "shortTitle": "人工智能",
-      "summary": "香港金融管理局（金管局）计划明年测试使用人工智能工具来应对日益复杂的人工智能在线威胁，以加强金融部门在一系列网络安全事件中的防御能力。",
+      "title": "美联储几乎所有官员，都预计2027年将继续加息",
+      "shortTitle": "美联储加息",
+      "summary": "美联储当地时间周三公布的12月货币政策会议纪要显示，几乎所有美联储官员都认为，在基准经济情景下，2027年仍有必要进一步加息。部分官员甚至认为，如果通胀未能明显向2%的政策目标回落，不排除采取幅度超过25个基点的加息行动。",
       "weight": 69,
-      "previousWeight": 81,
+      "previousWeight": 64,
+      "time": "07:22",
+      "publishedAt": "2026-12-31T07:22:40+08:00",
+      "location": {
+        "name": "华盛顿",
+        "region": "北美",
+        "lat": 38.9072,
+        "lon": -77.0369,
+        "labelSide": "left"
+      },
+      "source": {
+        "name": "虎嗅",
+        "region": "中国大陆",
+        "lang": "zh",
+        "url": "https://www.huxiu.com/article/4918620.html",
+        "verified": true,
+        "articleTitle": "美联储几乎所有官员，都预计2027年将继续加息",
+        "evidence": {
+          "tier": "repost",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "虎嗅 RSS 自动抓取（2026-12-31 07:22 发布），摘要取自 RSS 描述。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 27,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 24,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 18,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20261231-economy-3",
+          "strength": 3,
+          "label": "宏观政策"
+        },
+        {
+          "id": "20261231-economy-4",
+          "strength": 3,
+          "label": "宏观政策"
+        },
+        {
+          "id": "20261231-politics-1",
+          "strength": 3,
+          "label": "宏观政策"
+        },
+        {
+          "id": "20261231-politics-3",
+          "strength": 3,
+          "label": "宏观政策"
+        },
+        {
+          "id": "20261231-economy-2",
+          "strength": 1,
+          "label": "市场联动"
+        }
+      ]
+    },
+    {
+      "id": "20261231-economy-4",
+      "domain": "economy",
+      "title": "“AI对抗AI”：随着金融安全威胁的加剧，香港计划开展网络防御试验",
+      "shortTitle": "网络防御",
+      "summary": "香港金融管理局（金管局）计划明年测试使用人工智能工具来应对日益复杂的人工智能驱动的在线威胁，因为该局正寻求在经历一系列网络安全事件后加强金融行业的防御能力。",
+      "weight": 69,
+      "previousWeight": 64,
       "time": "15:00",
       "publishedAt": "2026-12-30T15:00:08+08:00",
       "location": {
@@ -446,132 +588,56 @@
       ],
       "related": [
         {
-          "id": "20261230-economy-1",
+          "id": "20261231-politics-3",
           "strength": 3,
           "label": "智能算力"
         },
         {
-          "id": "20261230-politics-3",
+          "id": "20261231-economy-1",
           "strength": 3,
-          "label": "政策协同"
+          "label": "宏观政策"
         },
         {
-          "id": "20261230-politics-4",
+          "id": "20261231-economy-3",
           "strength": 3,
-          "label": "智能算力"
+          "label": "宏观政策"
         },
         {
-          "id": "20261230-tech-1",
+          "id": "20261231-politics-1",
           "strength": 3,
-          "label": "智能算力"
+          "label": "宏观政策"
         }
       ]
     },
     {
-      "id": "20261230-economy-3",
-      "domain": "economy",
-      "title": "1月至3月电费和燃气费上涨",
-      "shortTitle": "电费燃气费",
-      "summary": "能源市场管理局表示，由于中东地缘政治发展的不确定性，全球燃料价格可能会继续波动。",
+      "id": "20261231-politics-2",
+      "domain": "politics",
+      "title": "中国公布《反间谍法实施条例》 纳入人工智能、无人机及宗教活动 明年2月实施",
+      "shortTitle": "人工智能",
+      "summary": "中国国务院周三公布《中华人民共和国反间谍法实施条例》，进一步细化2023年修订的《反间谍法》，将人工智能、无人机、网络数据及利用宗教危害国家安全等行为纳入监管范围，并扩大国家安全机关的调查权限。条例将于2027年2月1日起正式实施。",
       "weight": 68,
-      "previousWeight": 79,
-      "time": "12:32",
-      "publishedAt": "2026-12-30T12:32:00+08:00",
+      "previousWeight": 65,
+      "time": "23:37",
+      "publishedAt": "2026-12-30T23:37:37+08:00",
       "location": {
-        "name": "新加坡",
-        "region": "东南亚",
-        "lat": 1.3521,
-        "lon": 103.8198,
-        "labelSide": "right"
+        "name": "北京",
+        "region": "东亚",
+        "lat": 39.9042,
+        "lon": 116.4074,
+        "labelSide": "left"
       },
       "source": {
-        "name": "CNA",
-        "region": "新加坡",
-        "lang": "en",
-        "url": "https://www.channelnewsasia.com/singapore/electricity-gas-tariff-q1-2027-jan-march-6742426",
-        "verified": true,
-        "articleTitle": "Higher electricity and gas tariffs from January to March",
-        "originalSummary": "Global fuel prices may continue to fluctuate in response to uncertain geopolitical developments in the Middle East, the Energy Market Authority said.",
-        "translated": true,
-        "evidence": {
-          "tier": "original",
-          "material": "secondary",
-          "granularity": "partial",
-          "basis": "CNA RSS 自动抓取（2026-12-30 12:32 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 25,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 23,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 20,
-          "max": 25
-        }
-      ],
-      "related": [
-        {
-          "id": "20261230-economy-4",
-          "strength": 3,
-          "label": "能源转型"
-        },
-        {
-          "id": "20261230-politics-1",
-          "strength": 3,
-          "label": "能源转型"
-        },
-        {
-          "id": "20261230-politics-2",
-          "strength": 2,
-          "label": "能源转型"
-        },
-        {
-          "id": "20261230-tech-4",
-          "strength": 2,
-          "label": "贸易往来"
-        }
-      ]
-    },
-    {
-      "id": "20261230-tech-1",
-      "domain": "tech",
-      "title": "“AI 黑客”威胁日益严峻，曝印度央行下令要求各银行开展网络攻防演练",
-      "shortTitle": "印度央行",
-      "summary": "今天（30 日）下午，路透社援引三名直接知情人士消息称，印度央行将要求各银行模拟超过 24 种网络攻击和欺诈场景，检验自身防御能力。全球金融机构正面临黑客利用先进 AI 工具发动攻击的威胁。",
-      "weight": 66,
-      "previousWeight": 82,
-      "time": "15:45",
-      "publishedAt": "2026-12-30T15:45:37+08:00",
-      "location": {
-        "name": "新德里",
-        "region": "南亚",
-        "lat": 28.6139,
-        "lon": 77.209,
-        "labelSide": "right"
-      },
-      "source": {
-        "name": "IT之家",
-        "region": "中国大陆",
+        "name": "法国国际广播电台",
+        "region": "法国",
         "lang": "zh",
-        "url": "https://www.ithome.com/1/049/805.htm",
+        "url": "https://www.rfi.fr/cn/%E4%BA%9A%E6%B4%B2/20261230-%E4%B8%AD%E5%9B%BD%E5%85%AC%E5%B8%83-%E5%8F%8D%E9%97%B4%E8%B0%8D%E6%B3%95%E5%AE%9E%E6%96%BD%E6%9D%A1%E4%BE%8B-%E7%BA%B3%E5%85%A5%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD-%E6%97%A0%E4%BA%BA%E6%9C%BA%E5%8F%8A%E5%AE%97%E6%95%99%E6%B4%BB%E5%8A%A8-%E6%98%8E%E5%B9%B42%E6%9C%88%E5%AE%9E%E6%96%BD",
         "verified": true,
-        "articleTitle": "“AI 黑客”威胁日益严峻，曝印度央行下令要求各银行开展网络攻防演练",
+        "articleTitle": "中国公布《反间谍法实施条例》 纳入人工智能、无人机及宗教活动 明年2月实施",
         "evidence": {
           "tier": "original",
           "material": "secondary",
           "granularity": "detailed",
-          "basis": "IT之家 RSS 自动抓取（2026-12-30 15:45 发布），摘要取自 RSS 描述。"
+          "basis": "法国国际广播电台·中文 RSS 自动抓取（2026-12-30 23:37 发布），摘要取自 RSS 描述。"
         }
       },
       "weightBreakdown": [
@@ -584,144 +650,70 @@
         {
           "key": "policy",
           "label": "政策影响",
-          "score": 21,
+          "score": 28,
           "max": 35
         },
         {
           "key": "market",
           "label": "市场敏感度",
-          "score": 16,
+          "score": 11,
           "max": 25
         }
       ],
       "related": [
         {
-          "id": "20261230-tech-3",
+          "id": "20261231-politics-3",
           "strength": 3,
           "label": "智能算力"
         },
         {
-          "id": "20261230-politics-4",
-          "strength": 3,
-          "label": "智能算力"
+          "id": "20261231-politics-4",
+          "strength": 2,
+          "label": "政策协同"
         },
         {
-          "id": "20261230-economy-1",
-          "strength": 3,
-          "label": "智能算力"
+          "id": "20261231-economy-3",
+          "strength": 2,
+          "label": "政策协同"
         },
         {
-          "id": "20261230-economy-2",
-          "strength": 3,
-          "label": "智能算力"
-        }
-      ]
-    },
-    {
-      "id": "20261230-economy-1",
-      "domain": "economy",
-      "title": "华尔街：明年AI赢家要变",
-      "shortTitle": "华尔街",
-      "summary": "在连续多年重仓押注AI基础设施建设企业之后，不少华尔街投资人正准备在2027年打破原有的思维定式——他们中的一些人正将目光投向科技板块之外，积极寻找那些能够借助AI削减成本、提升生产率并增厚利润的实体企业。",
-      "weight": 66,
-      "previousWeight": 77,
-      "time": "14:45",
-      "publishedAt": "2026-12-30T14:45:30+08:00",
-      "location": {
-        "name": "纽约",
-        "region": "北美",
-        "lat": 40.7128,
-        "lon": -74.006,
-        "labelSide": "right"
-      },
-      "source": {
-        "name": "虎嗅",
-        "region": "中国大陆",
-        "lang": "zh",
-        "url": "https://www.huxiu.com/article/4918386.html",
-        "verified": true,
-        "articleTitle": "华尔街：明年AI赢家要变",
-        "evidence": {
-          "tier": "repost",
-          "material": "secondary",
-          "granularity": "detailed",
-          "basis": "虎嗅 RSS 自动抓取（2026-12-30 14:45 发布），摘要取自 RSS 描述。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 27,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 21,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 18,
-          "max": 25
-        }
-      ],
-      "related": [
-        {
-          "id": "20261230-economy-2",
-          "strength": 3,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261230-tech-1",
-          "strength": 3,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261230-tech-3",
-          "strength": 3,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261230-tech-2",
+          "id": "20261231-tech-1",
           "strength": 2,
           "label": "智能算力"
         }
       ]
     },
     {
-      "id": "20261230-tech-3",
-      "domain": "tech",
-      "title": "华为公布销售记录和巨大的人工智能芯片需求",
-      "shortTitle": "华为人工智能",
-      "summary": "华为技术有限公司2026年销售额达到1万亿元人民币（1500亿美元），再创新高，并致力于投资克服人工智能时代的供应瓶颈。",
-      "weight": 66,
-      "previousWeight": 82,
-      "time": "12:03",
-      "publishedAt": "2026-12-30T12:03:05+08:00",
+      "id": "20261231-politics-3",
+      "domain": "politics",
+      "title": "英国被敦促放松财政规则，并以190亿美元的建设资金支持人工智能",
+      "shortTitle": "英国财政美元",
+      "summary": "公共政策研究所智库表示，英国政府应为自己提供更多借款空间，以便为人工智能投资释放150亿英镑（190亿美元）的资金。",
+      "weight": 68,
+      "previousWeight": 65,
+      "time": "08:01",
+      "publishedAt": "2026-12-31T08:01:00+08:00",
       "location": {
-        "name": "深圳",
-        "region": "华南",
-        "lat": 22.5431,
-        "lon": 114.0579,
-        "labelSide": "bottom"
+        "name": "伦敦",
+        "region": "欧洲",
+        "lat": 51.5074,
+        "lon": -0.1278,
+        "labelSide": "left"
       },
       "source": {
         "name": "Bloomberg",
         "region": "美国",
         "lang": "en",
-        "url": "https://www.bloomberg.com/news/articles/2026-12-30/huawei-touts-sales-record-and-massive-ai-chip-demand",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-31/uk-urged-to-ease-fiscal-rules-and-back-ai-with-15-billion-build",
         "verified": true,
-        "articleTitle": "Huawei Touts Sales Record and Massive AI Chip Demand",
-        "originalSummary": "Huawei Technologies Co. reached a new high with 1 trillion yuan ($150 billion) in sales in 2026 and committed to investing to overcome supply bottlenecks in the AI era.",
+        "articleTitle": "UK Urged to Ease Fiscal Rules and Back AI With $19 Billion Build",
+        "originalSummary": "The UK government should give itself more room to borrow in order to unlock £15 billion ($19 billion) for investment in artificial intelligence, the Institute for Public Policy Research think tank said.",
         "translated": true,
         "evidence": {
           "tier": "original",
           "material": "secondary",
           "granularity": "detailed",
-          "basis": "Bloomberg·Technology RSS 自动抓取（2026-12-30 12:03 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+          "basis": "Bloomberg·Politics RSS 自动抓取（2026-12-31 08:01 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
         }
       },
       "weightBreakdown": [
@@ -734,7 +726,81 @@
         {
           "key": "policy",
           "label": "政策影响",
-          "score": 20,
+          "score": 25,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 14,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20261231-economy-4",
+          "strength": 3,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261231-politics-1",
+          "strength": 3,
+          "label": "宏观政策"
+        },
+        {
+          "id": "20261231-politics-2",
+          "strength": 3,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261231-economy-1",
+          "strength": 3,
+          "label": "宏观政策"
+        }
+      ]
+    },
+    {
+      "id": "20261231-economy-2",
+      "domain": "economy",
+      "title": "因将古驰顶级客户比作“可不断挤奶的奶牛”，开云集团CEO公开道歉",
+      "shortTitle": "因将古驰顶级客户",
+      "summary": "法国奢侈品集团开云（Kering）首席执行官卢卡·德梅奥（Luca de Meo）周三就此前将古驰（Gucci）最富有的客户称为“疯子”，并称可以像“挤奶牛一样”从他们身上榨取利润的言论公开道歉。",
+      "weight": 67,
+      "previousWeight": 63,
+      "time": "04:02",
+      "publishedAt": "2026-12-31T04:02:53+08:00",
+      "location": {
+        "name": "巴黎",
+        "region": "欧洲",
+        "lat": 48.8566,
+        "lon": 2.3522,
+        "labelSide": "left"
+      },
+      "source": {
+        "name": "法国国际广播电台",
+        "region": "法国",
+        "lang": "zh",
+        "url": "https://www.rfi.fr/cn/%E7%A4%BE%E4%BC%9A/20261230-%E5%9B%A0%E5%B0%86%E5%8F%A4%E9%A9%B0%E9%A1%B6%E7%BA%A7%E5%AE%A2%E6%88%B7%E6%AF%94%E4%BD%9C-%E5%8F%AF%E4%B8%8D%E6%96%AD%E6%8C%A4%E5%A5%B6%E7%9A%84%E5%A5%B6%E7%89%9B-%EF%BC%8C%E5%BC%80%E4%BA%91%E9%9B%86%E5%9B%A2ceo%E5%85%AC%E5%BC%80%E9%81%93%E6%AD%89",
+        "verified": true,
+        "articleTitle": "因将古驰顶级客户比作“可不断挤奶的奶牛”，开云集团CEO公开道歉",
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "法国国际广播电台·中文 RSS 自动抓取（2026-12-31 04:02 发布），摘要取自 RSS 描述。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 29,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 21,
           "max": 35
         },
         {
@@ -746,211 +812,46 @@
       ],
       "related": [
         {
-          "id": "20261230-tech-1",
-          "strength": 3,
-          "label": "智能算力"
+          "id": "20261231-economy-1",
+          "strength": 1,
+          "label": "市场联动"
         },
         {
-          "id": "20261230-economy-1",
-          "strength": 3,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261230-tech-2",
-          "strength": 2,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261230-tech-4",
-          "strength": 2,
-          "label": "智能算力"
+          "id": "20261231-economy-3",
+          "strength": 1,
+          "label": "市场联动"
         }
       ]
     },
     {
-      "id": "20261230-politics-3",
-      "domain": "politics",
-      "title": "具有里程碑意义的欧盟反森林砍伐法生效",
-      "shortTitle": "欧盟反森林砍伐",
-      "summary": "一项具有里程碑意义的欧盟法律禁止销售在森林砍伐的土地上种植的几种商品，该法律在拖延了几年之后于周三生效。该立法于 2023 年通过，被绿色团体誉为保护自然和应对气候变化斗争的突破。",
-      "weight": 65,
-      "previousWeight": 73,
-      "time": "15:43",
-      "publishedAt": "2026-12-30T15:43:40+08:00",
-      "location": {
-        "name": "布鲁塞尔",
-        "region": "欧洲",
-        "lat": 50.8503,
-        "lon": 4.3517,
-        "labelSide": "top"
-      },
-      "source": {
-        "name": "France 24",
-        "region": "法国",
-        "lang": "en",
-        "url": "https://www.france24.com/en/europe/20261230-landmark-eu-anti-deforestation-law-takes-effect",
-        "verified": true,
-        "articleTitle": "Landmark EU anti-deforestation law takes effect",
-        "originalSummary": "A landmark EU law banning the sale of several goods cultivated on deforested lands came into force Wednesday after several years of delay. Adopted in 2023, the legislation has been hailed by green groups as a breakthrough in the fight to protect nature and combat climate change.",
-        "translated": true,
-        "evidence": {
-          "tier": "original",
-          "material": "secondary",
-          "granularity": "detailed",
-          "basis": "France 24 RSS 自动抓取（2026-12-30 15:43 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 29,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 25,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 11,
-          "max": 25
-        }
-      ],
-      "related": [
-        {
-          "id": "20261230-politics-1",
-          "strength": 3,
-          "label": "能源转型"
-        },
-        {
-          "id": "20261230-politics-2",
-          "strength": 3,
-          "label": "能源转型"
-        },
-        {
-          "id": "20261230-politics-4",
-          "strength": 3,
-          "label": "政策协同"
-        },
-        {
-          "id": "20261230-economy-2",
-          "strength": 3,
-          "label": "政策协同"
-        },
-        {
-          "id": "20261230-culture-4",
-          "strength": 2,
-          "label": "政策协同"
-        }
-      ]
-    },
-    {
-      "id": "20261230-politics-4",
-      "domain": "politics",
-      "title": "美国民主党拟加强AI监管 马斯克等五大科技巨头掌门人将出席国会听证会",
-      "shortTitle": "美国监管马斯克",
-      "summary": "美国一名国会议员宣布，脸书母公司Meta首席执行官扎克伯格、人工智能公司Anthropic首席执行官达里奥、OpenAI首席执行官奥尔特曼、SpaceX首席执行官埃隆·马斯克，以及谷歌母公司Alphabet首席执行官皮查伊，将于明年2月9日出席美国国会听证会，讨论人工智能（AI）监管问题。",
-      "weight": 63,
-      "previousWeight": 70,
-      "time": "05:36",
-      "publishedAt": "2026-12-30T05:36:29+08:00",
-      "location": {
-        "name": "华盛顿",
-        "region": "北美",
-        "lat": 38.9072,
-        "lon": -77.0369,
-        "labelSide": "left"
-      },
-      "source": {
-        "name": "法国国际广播电台",
-        "region": "法国",
-        "lang": "zh",
-        "url": "https://www.rfi.fr/cn/%E7%BE%8E%E6%B4%B2/20261229-%E7%BE%8E%E5%9B%BD%E6%B0%91%E4%B8%BB%E5%85%9A%E6%8B%9F%E5%8A%A0%E5%BC%BAai%E7%9B%91%E7%AE%A1-%E9%A9%AC%E6%96%AF%E5%85%8B%E7%AD%89%E4%BA%94%E5%A4%A7%E7%A7%91%E6%8A%80%E5%B7%A8%E5%A4%B4%E6%8E%8C%E9%97%A8%E4%BA%BA%E5%B0%86%E5%87%BA%E5%B8%AD%E5%9B%BD%E4%BC%9A%E5%90%AC%E8%AF%81%E4%BC%9A",
-        "verified": true,
-        "articleTitle": "美国民主党拟加强AI监管 马斯克等五大科技巨头掌门人将出席国会听证会",
-        "evidence": {
-          "tier": "original",
-          "material": "secondary",
-          "granularity": "detailed",
-          "basis": "法国国际广播电台·中文 RSS 自动抓取（2026-12-30 05:36 发布），摘要取自 RSS 描述。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 29,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 23,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 11,
-          "max": 25
-        }
-      ],
-      "related": [
-        {
-          "id": "20261230-politics-3",
-          "strength": 3,
-          "label": "政策协同"
-        },
-        {
-          "id": "20261230-economy-2",
-          "strength": 3,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261230-tech-1",
-          "strength": 3,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261230-culture-3",
-          "strength": 3,
-          "label": "智能算力"
-        }
-      ]
-    },
-    {
-      "id": "20261230-tech-2",
+      "id": "20261231-tech-2",
       "domain": "tech",
-      "title": "近万篇论文中被筛出明确疑点125篇，涉及89所高校，AI开始反查教授了",
-      "shortTitle": "论文高校",
-      "summary": "从Blacklight检查随机数序列，到耿同学利用数据文件中的细节提出质疑，再到杨柒将筛查方法迁移到人文社科，AI正在改变学术成果接受检验的方式。",
-      "weight": 63,
-      "previousWeight": 79,
-      "time": "15:30",
-      "publishedAt": "2026-12-30T15:30:45+08:00",
+      "title": "硅谷NEX-T 2026峰会聚焦AI下一轮变革及投资机遇",
+      "shortTitle": "峰会投资",
+      "summary": "NEX-T峰会由总部位于硅谷的NextFin.AI和钛媒体集团联合主办，汇聚了科技和风险投资领域的多位领军人物，包括谷歌创新实验室Google X的创始人、自动驾驶之父Sebastian Thrun；投资于埃隆·马斯克旗下特斯拉和SpaceX的知名风险投资人Steve Jurvetson；",
+      "weight": 66,
+      "previousWeight": 65,
+      "time": "22:18",
+      "publishedAt": "2026-12-30T22:18:18+08:00",
       "location": {
-        "name": "北京",
-        "region": "东亚",
-        "lat": 39.9042,
-        "lon": 116.4074,
+        "name": "旧金山",
+        "region": "北美",
+        "lat": 37.7749,
+        "lon": -122.4194,
         "labelSide": "left"
       },
       "source": {
         "name": "钛媒体",
         "region": "中国大陆",
         "lang": "zh",
-        "url": "https://www.tmtpost.com/8257785.html",
+        "url": "https://www.tmtpost.com/8258506.html",
         "verified": true,
-        "articleTitle": "近万篇论文中被筛出明确疑点125篇，涉及89所高校，AI开始反查教授了",
+        "articleTitle": "硅谷NEX-T 2026峰会聚焦AI下一轮变革及投资机遇",
         "evidence": {
           "tier": "original",
           "material": "secondary",
           "granularity": "detailed",
-          "basis": "钛媒体 RSS 自动抓取（2026-12-30 15:30 发布），摘要取自 RSS 描述。"
+          "basis": "钛媒体 RSS 自动抓取（2026-12-30 22:18 发布），摘要取自 RSS 描述。"
         }
       },
       "weightBreakdown": [
@@ -958,82 +859,6 @@
           "key": "source",
           "label": "信源充分度",
           "score": 29,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 20,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 14,
-          "max": 25
-        }
-      ],
-      "related": [
-        {
-          "id": "20261230-tech-3",
-          "strength": 2,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261230-tech-4",
-          "strength": 2,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261230-economy-1",
-          "strength": 2,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261230-culture-3",
-          "strength": 2,
-          "label": "智能算力"
-        }
-      ]
-    },
-    {
-      "id": "20261230-economy-4",
-      "domain": "economy",
-      "title": "COP31为印度提供了制定全球气候议程的机会",
-      "shortTitle": "印度全球气候议程",
-      "summary": "专家表示，印度有机会围绕气候正义、公平的能源转型和弹性发展途径制定全球气候议程",
-      "weight": 61,
-      "previousWeight": 72,
-      "time": "10:00",
-      "publishedAt": "2026-12-30T10:00:19+08:00",
-      "location": {
-        "name": "新德里",
-        "region": "南亚",
-        "lat": 28.6139,
-        "lon": 77.209,
-        "labelSide": "right"
-      },
-      "source": {
-        "name": "Mint",
-        "region": "印度",
-        "lang": "en",
-        "url": "https://www.livemint.com/news/cop31-offers-india-a-chance-to-shape-global-climate-agenda-11796625866803.html",
-        "verified": true,
-        "articleTitle": "COP31 offers India a chance to shape global climate agenda",
-        "originalSummary": "Experts say India has an opportunity to shape the global climate agenda around climate justice, equitable energy transitions, and pathways to resilient development",
-        "translated": true,
-        "evidence": {
-          "tier": "original",
-          "material": "secondary",
-          "granularity": "partial",
-          "basis": "Mint RSS 自动抓取（2026-12-30 10:00 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 25,
           "max": 40
         },
         {
@@ -1045,43 +870,43 @@
         {
           "key": "market",
           "label": "市场敏感度",
-          "score": 15,
+          "score": 16,
           "max": 25
         }
       ],
       "related": [
         {
-          "id": "20261230-economy-3",
+          "id": "20261231-tech-3",
           "strength": 3,
-          "label": "能源转型"
+          "label": "智能算力"
         },
         {
-          "id": "20261230-politics-1",
-          "strength": 3,
-          "label": "能源转型"
-        },
-        {
-          "id": "20261230-politics-2",
+          "id": "20261231-tech-1",
           "strength": 2,
-          "label": "能源转型"
+          "label": "智能算力"
         },
         {
-          "id": "20261230-culture-3",
+          "id": "20261231-tech-4",
+          "strength": 2,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261231-culture-3",
           "strength": 2,
           "label": "国际联动"
         }
       ]
     },
     {
-      "id": "20261230-tech-4",
+      "id": "20261231-tech-1",
       "domain": "tech",
-      "title": "中国的非法 Nvidia 芯片贸易如何与其人工智能产业交叉",
-      "shortTitle": "Nvidia",
-      "summary": "企业关系揭示了销售走私 Nvidia 芯片的公司如何建立合法的科技业务",
-      "weight": 59,
-      "previousWeight": 74,
-      "time": "13:00",
-      "publishedAt": "2026-12-30T13:00:04+08:00",
+      "title": "玉渊潭天：智谱等国产大模型企业正推进国产芯片适配工作，近期会有好消息发布",
+      "shortTitle": "大模型芯片",
+      "summary": "据中央广播电视总台新媒体新闻专栏“玉渊潭天”报道，智谱等国产大模型企业正在推进国产芯片适配工作，并在实际模型开发中取得成效。 近期，就会有好消息发布。 中国国产 AI 芯片的市场格局正在发生显著变化。",
+      "weight": 63,
+      "previousWeight": 63,
+      "time": "23:05",
+      "publishedAt": "2026-12-30T23:05:16+08:00",
       "location": {
         "name": "北京",
         "region": "东亚",
@@ -1090,26 +915,24 @@
         "labelSide": "left"
       },
       "source": {
-        "name": "Financial Times",
-        "region": "英国",
-        "lang": "en",
-        "url": "https://www.ft.com/content/57666aba-8ea5-4edf-ae60-21bf45c1bf31?syn-25a6b1a6=1",
+        "name": "IT之家",
+        "region": "中国大陆",
+        "lang": "zh",
+        "url": "https://www.ithome.com/1/050/053.htm",
         "verified": true,
-        "articleTitle": "How China’s illicit Nvidia chip trade intersects with its AI industry",
-        "originalSummary": "Corporate ties reveal how companies selling smuggled Nvidia chips are building legitimate technology businesses",
-        "translated": true,
+        "articleTitle": "玉渊潭天：智谱等国产大模型企业正推进国产芯片适配工作，近期会有好消息发布",
         "evidence": {
           "tier": "original",
           "material": "secondary",
-          "granularity": "partial",
-          "basis": "Financial Times RSS 自动抓取（2026-12-30 13:00 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+          "granularity": "detailed",
+          "basis": "IT之家 RSS 自动抓取（2026-12-30 23:05 发布），摘要取自 RSS 描述。"
         }
       },
       "weightBreakdown": [
         {
           "key": "source",
           "label": "信源充分度",
-          "score": 25,
+          "score": 29,
           "max": 40
         },
         {
@@ -1127,37 +950,184 @@
       ],
       "related": [
         {
-          "id": "20261230-tech-2",
+          "id": "20261231-tech-3",
+          "strength": 3,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261231-tech-2",
           "strength": 2,
           "label": "智能算力"
         },
         {
-          "id": "20261230-tech-3",
+          "id": "20261231-tech-4",
           "strength": 2,
           "label": "智能算力"
         },
         {
-          "id": "20261230-economy-3",
-          "strength": 2,
-          "label": "贸易往来"
-        },
-        {
-          "id": "20261230-culture-3",
+          "id": "20261231-politics-2",
           "strength": 2,
           "label": "智能算力"
         }
       ]
     },
     {
-      "id": "20261230-culture-1",
+      "id": "20261231-tech-3",
+      "domain": "tech",
+      "title": "中国着眼于芯片设计方面的人工智能突破，但美国模型仍然对进展至关重要",
+      "shortTitle": "芯片人工智能",
+      "summary": "中国研究人员正越来越多地转向人工智能代理来编写芯片设计软件，以期绕过日益严苛的美国技术限制。尽管有新研究表明，中国的AI模型在处理最艰巨的任务时仍依赖于能力更强的美国竞争对手。",
+      "weight": 63,
+      "previousWeight": 63,
+      "time": "17:00",
+      "publishedAt": "2026-12-30T17:00:09+08:00",
+      "location": {
+        "name": "北京",
+        "region": "东亚",
+        "lat": 39.9042,
+        "lon": 116.4074,
+        "labelSide": "left"
+      },
+      "source": {
+        "name": "South China Morning Post",
+        "region": "中国香港",
+        "lang": "en",
+        "url": "https://www.scmp.com/tech/tech-war/article/3379765/china-eyes-ai-breakthrough-chip-design-us-models-remain-crucial-progress",
+        "verified": true,
+        "articleTitle": "China eyes AI breakthrough in chip design, but US models remain crucial to progress",
+        "originalSummary": "Chinese researchers are increasingly turning to artificial intelligence agents to write chip-design software in a push to work around tightening US tech curbs, even as new studies reveal that domestic AI models still depend on more capable American rivals to tackle the most demanding tasks.",
+        "translated": true,
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "SCMP·Economy RSS 自动抓取（2026-12-30 17:00 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 29,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 20,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 14,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20261231-tech-1",
+          "strength": 3,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261231-tech-2",
+          "strength": 3,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261231-tech-4",
+          "strength": 2,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261231-culture-3",
+          "strength": 2,
+          "label": "国际联动"
+        }
+      ]
+    },
+    {
+      "id": "20261231-tech-4",
+      "domain": "tech",
+      "title": "SpaceX 被指控使用 Anthropic 的 Claude 训练 AI 模型",
+      "shortTitle": "Anthropi",
+      "summary": "据《纽约时报》报道，上个月，Anthropic在确定埃隆·马斯克的工程师正在通过一种称为“蒸馏”的做法在Claude上训练其人工智能后，暂停了SpaceX对其模型的访问权限。",
+      "weight": 63,
+      "previousWeight": 63,
+      "time": "06:32",
+      "publishedAt": "2026-12-31T06:32:01+08:00",
+      "location": {
+        "name": "旧金山",
+        "region": "北美",
+        "lat": 37.7749,
+        "lon": -122.4194,
+        "labelSide": "left"
+      },
+      "source": {
+        "name": "Semafor",
+        "region": "美国",
+        "lang": "en",
+        "url": "https://www.semafor.com/article/12/30/2026/spacex-accused-training-ai-model-on-anthropics-claude",
+        "verified": true,
+        "articleTitle": "SpaceX accused of training AI model on Anthropic's Claude",
+        "originalSummary": "Anthropic suspended access to its models at SpaceX last month after determining that Elon Musk’s engineers were training their AI on Claude in a practice known as distillation, The New York Times reported.",
+        "translated": true,
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "Semafor RSS 自动抓取（2026-12-31 06:32 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 29,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 20,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 14,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20261231-tech-1",
+          "strength": 2,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261231-tech-2",
+          "strength": 2,
+          "label": "智能算力"
+        },
+        {
+          "id": "20261231-tech-3",
+          "strength": 2,
+          "label": "智能算力"
+        }
+      ]
+    },
+    {
+      "id": "20261231-culture-1",
       "domain": "culture",
-      "title": "2026年Steam新作首次突破3万款，约为去年的1.6倍",
-      "shortTitle": "Steam",
-      "summary": "据 Sensor Tower 旗下 Video Game Insights 的估算数据显示，截至12月20日，2026年 Steam 新作发行量首次突破3万款，达到约3.2万款。相比2025年全年增长约58%，平均每天有90多款新作上架。",
-      "weight": 51,
-      "previousWeight": 78,
-      "time": "09:05",
-      "publishedAt": "2026-12-30T09:05:00+08:00",
+      "title": "《超级变色龙》2026年度销量超2200万，开发者正在开发新对战游戏",
+      "shortTitle": "销量游戏",
+      "summary": "游戏开发者 LEMORION 近日宣布，《超级变色龙》2026年度销量超越2200万份。LEMORION 确认，2027年本作将登陆更多平台，还计划举办多场活动。此外，他正在开发一款新的对战游戏，期待能早日向大家展示新作。 《超级变色龙》是一款于2026年6月10日发售的在线对战游戏。",
+      "weight": 53,
+      "previousWeight": 50,
+      "time": "09:15",
+      "publishedAt": "2026-12-31T09:15:00+08:00",
       "location": {
         "name": "北京",
         "region": "东亚",
@@ -1169,14 +1139,83 @@
         "name": "机核",
         "region": "中国大陆",
         "lang": "zh",
-        "url": "https://www.gcores.com/articles/224155",
+        "url": "https://www.gcores.com/articles/224206",
         "verified": true,
-        "articleTitle": "2026年Steam新作首次突破3万款，约为去年的1.6倍",
+        "articleTitle": "《超级变色龙》2026年度销量超2200万，开发者正在开发新对战游戏",
         "evidence": {
           "tier": "original",
           "material": "secondary",
           "granularity": "detailed",
-          "basis": "机核 RSS 自动抓取（2026-12-30 09:05 发布），摘要取自 RSS 描述。"
+          "basis": "机核 RSS 自动抓取（2026-12-31 09:15 发布），摘要取自 RSS 描述。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 29,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 14,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 10,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20261231-culture-3",
+          "strength": 2,
+          "label": "文化消费"
+        },
+        {
+          "id": "20261231-culture-4",
+          "strength": 2,
+          "label": "文化消费"
+        },
+        {
+          "id": "20261231-culture-2",
+          "strength": 1,
+          "label": "内容生态"
+        }
+      ]
+    },
+    {
+      "id": "20261231-culture-2",
+      "domain": "culture",
+      "title": "抄了五条咖啡冠军诀窍后，发现降本增效才是普通人喝咖啡的王道",
+      "shortTitle": "抄了五条咖啡冠军",
+      "summary": "Matrix首页推荐Matrix是少数派的写作社区，我们主张分享真实的产品体验，有实用价值的经验与思考。我们会不定期挑选Matrix最优质的文章，展示来自用户的最真实的体验和观点。文章代表作者个人观点 ... 查看全文",
+      "weight": 51,
+      "previousWeight": 48,
+      "time": "17:00",
+      "publishedAt": "2026-12-30T17:00:14+08:00",
+      "location": {
+        "name": "深圳",
+        "region": "华南",
+        "lat": 22.5431,
+        "lon": 114.0579,
+        "labelSide": "bottom"
+      },
+      "source": {
+        "name": "少数派",
+        "region": "中国大陆",
+        "lang": "zh",
+        "url": "https://sspai.com/post/121517",
+        "verified": true,
+        "articleTitle": "抄了五条咖啡冠军诀窍后，发现降本增效才是普通人喝咖啡的王道",
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "少数派 RSS 自动抓取（2026-12-30 17:00 发布），摘要取自 RSS 描述。"
         }
       },
       "weightBreakdown": [
@@ -1201,157 +1240,27 @@
       ],
       "related": [
         {
-          "id": "20261230-politics-1",
-          "strength": 2,
-          "label": "技术落地"
+          "id": "20261231-culture-1",
+          "strength": 1,
+          "label": "内容生态"
         },
         {
-          "id": "20261230-culture-2",
+          "id": "20261231-culture-3",
           "strength": 1,
           "label": "内容生态"
         }
       ]
     },
     {
-      "id": "20261230-culture-4",
+      "id": "20261231-culture-3",
       "domain": "culture",
-      "title": "BBC 因声称削减 900 万英镑可能违反威尔士语言标准而面临调查",
-      "shortTitle": "BBC威尔士",
-      "summary": "调查将评估 Cymru 电台节目的削减是否符合威尔士语言标准。",
-      "weight": 49,
-      "previousWeight": 75,
-      "time": "19:00",
-      "publishedAt": "2026-12-29T19:00:35+08:00",
-      "location": {
-        "name": "伦敦",
-        "region": "欧洲",
-        "lat": 51.5074,
-        "lon": -0.1278,
-        "labelSide": "left"
-      },
-      "source": {
-        "name": "BBC News",
-        "region": "英国",
-        "lang": "en",
-        "url": "https://www.bbc.co.uk/news/articles/cxg55y535y61o?at_medium=RSS&at_campaign=rss",
-        "verified": true,
-        "articleTitle": "BBC faces probe over claims £9m cuts could breach Welsh language standards",
-        "originalSummary": "The investigation will assess whether cuts to Radio Cymru programmes comply with Welsh-language standards.",
-        "translated": true,
-        "evidence": {
-          "tier": "original",
-          "material": "secondary",
-          "granularity": "partial",
-          "basis": "BBC News·Culture RSS 自动抓取（2026-12-29 19:00 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 25,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 16,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 8,
-          "max": 25
-        }
-      ],
-      "related": [
-        {
-          "id": "20261230-politics-2",
-          "strength": 2,
-          "label": "政策协同"
-        },
-        {
-          "id": "20261230-politics-3",
-          "strength": 2,
-          "label": "政策协同"
-        }
-      ]
-    },
-    {
-      "id": "20261230-culture-2",
-      "domain": "culture",
-      "title": "App+1 | TypingVE：用 Vim 或 Emacs 的方式全局移动光标",
-      "shortTitle": "TypingVE",
-      "summary": "你可以像 Vim 一样切换模式后操作操作光标，像 Emacs 一样直接使用组合键快速移动。 查看全文",
-      "weight": 47,
-      "previousWeight": 73,
-      "time": "10:13",
-      "publishedAt": "2026-12-30T10:13:39+08:00",
-      "location": {
-        "name": "深圳",
-        "region": "华南",
-        "lat": 22.5431,
-        "lon": 114.0579,
-        "labelSide": "bottom"
-      },
-      "source": {
-        "name": "少数派",
-        "region": "中国大陆",
-        "lang": "zh",
-        "url": "https://sspai.com/post/121562",
-        "verified": true,
-        "articleTitle": "App+1 | TypingVE：用 Vim 或 Emacs 的方式全局移动光标",
-        "evidence": {
-          "tier": "original",
-          "material": "secondary",
-          "granularity": "partial",
-          "basis": "少数派 RSS 自动抓取（2026-12-30 10:13 发布），摘要取自 RSS 描述。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 25,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 14,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 8,
-          "max": 25
-        }
-      ],
-      "related": [
-        {
-          "id": "20261230-culture-1",
-          "strength": 1,
-          "label": "内容生态"
-        },
-        {
-          "id": "20261230-culture-3",
-          "strength": 1,
-          "label": "内容生态"
-        }
-      ]
-    },
-    {
-      "id": "20261230-culture-3",
-      "domain": "culture",
-      "title": "美国大学推动“人工智能优先”教育",
-      "shortTitle": "美国大学人工智能",
-      "summary": "俄亥俄州立大学已转向“人工智能优先”教育，将技术嵌入到课程和课堂中，这可能是美国同类实验中规模最大的。",
-      "weight": 47,
-      "previousWeight": 73,
-      "time": "06:25",
-      "publishedAt": "2026-12-30T06:25:32+08:00",
+      "title": "Netflix 播出的圣诞节比尔斯队对阵野马队的比赛创下 3600 万美国观众的收视纪录",
+      "shortTitle": "Netflix",
+      "summary": "Netflix 播出的水牛城比尔队在圣诞节战胜丹佛野马队的比赛，正式成为流媒体平台上观看人数最多的 NFL 比赛。据Netflix称，比尔队以24-20上演逆转好戏，这场比赛的美国观众平均人数为3600万，如果将全球流媒体观众人数计入在内，则增至4000万。这超过了流媒体创下的纪录",
+      "weight": 51,
+      "previousWeight": 48,
+      "time": "06:40",
+      "publishedAt": "2026-12-31T06:40:00+08:00",
       "location": {
         "name": "华盛顿",
         "region": "北美",
@@ -1360,26 +1269,26 @@
         "labelSide": "left"
       },
       "source": {
-        "name": "Semafor",
+        "name": "Variety",
         "region": "美国",
         "lang": "en",
-        "url": "https://www.semafor.com/article/12/29/2026/ohio-state-university-pushes-ai-first-education",
+        "url": "https://variety.com/2026/tv/news/bills-broncos-christmas-game-netflix-viewership-record-1236986544/",
         "verified": true,
-        "articleTitle": "US university pushes ‘AI-first’ education",
-        "originalSummary": "Ohio State University has pivoted to “AI-first” education, embedding the technology in curricula and classrooms in what could be the largest experiment of its kind in the US.",
+        "articleTitle": "Netflix’s Bills-Broncos Christmas Day Game Scores Record 36 Million U.S. Viewers",
+        "originalSummary": "The Netflix broadcast of the Buffalo Bills’ victory over the Denver Broncos on Christmas Day is officially the most-watched NFL game ever on streaming. According to Netflix, the Bills’ 24-20 comeback victory averaged 36 million US viewers, rising to 40 million viewers when factoring in worldwide streaming. That surpasses the record set by a streaming",
         "translated": true,
         "evidence": {
           "tier": "original",
           "material": "secondary",
-          "granularity": "partial",
-          "basis": "Semafor RSS 自动抓取（2026-12-30 06:25 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+          "granularity": "detailed",
+          "basis": "Variety RSS 自动抓取（2026-12-31 06:40 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
         }
       },
       "weightBreakdown": [
         {
           "key": "source",
           "label": "信源充分度",
-          "score": 25,
+          "score": 29,
           "max": 40
         },
         {
@@ -1397,29 +1306,95 @@
       ],
       "related": [
         {
-          "id": "20261230-politics-4",
-          "strength": 3,
-          "label": "智能算力"
+          "id": "20261231-culture-1",
+          "strength": 2,
+          "label": "文化消费"
         },
         {
-          "id": "20261230-economy-4",
+          "id": "20261231-culture-4",
+          "strength": 2,
+          "label": "文化消费"
+        },
+        {
+          "id": "20261231-tech-2",
           "strength": 2,
           "label": "国际联动"
         },
         {
-          "id": "20261230-tech-2",
+          "id": "20261231-tech-3",
           "strength": 2,
-          "label": "智能算力"
+          "label": "国际联动"
         },
         {
-          "id": "20261230-tech-4",
-          "strength": 2,
-          "label": "智能算力"
-        },
-        {
-          "id": "20261230-culture-2",
+          "id": "20261231-culture-2",
           "strength": 1,
           "label": "内容生态"
+        }
+      ]
+    },
+    {
+      "id": "20261231-culture-4",
+      "domain": "culture",
+      "title": "研究表明，创建自己的健身播放列表是一个明智的建议",
+      "shortTitle": "研究表明创建自己",
+      "summary": "研究表明，自行选择的音乐可以提高锻炼的动力、感知到的强度和表现，而节奏欢快的歌曲（每分钟超过120拍）最适合高强度锻炼。",
+      "weight": 51,
+      "previousWeight": 48,
+      "time": "07:46",
+      "publishedAt": "2026-12-31T07:46:03+08:00",
+      "location": {
+        "name": "新加坡",
+        "region": "东南亚",
+        "lat": 1.3521,
+        "lon": 103.8198,
+        "labelSide": "right"
+      },
+      "source": {
+        "name": "CNA",
+        "region": "新加坡",
+        "lang": "en",
+        "url": "https://www.channelnewsasia.com/lifestyle/wellness/exercise-playlist-research-6743261",
+        "verified": true,
+        "articleTitle": "Building your own exercise playlist is sound advice, research shows",
+        "originalSummary": "Research suggests self-selected music can improve exercise motivation, perceived effort and performance, with upbeat songs above 120 beats per minute best for rigorous workouts.",
+        "translated": true,
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "CNA RSS 自动抓取（2026-12-31 07:46 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 29,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 14,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 8,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20261231-culture-1",
+          "strength": 2,
+          "label": "文化消费"
+        },
+        {
+          "id": "20261231-culture-3",
+          "strength": 2,
+          "label": "文化消费"
         }
       ]
     }
