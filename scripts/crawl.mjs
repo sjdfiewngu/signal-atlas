@@ -300,7 +300,7 @@ const SOFT_WORDS = [
   '明星', '八卦', '恋情', '绯闻', '穿搭', '美妆', '星座', '段子', '搞笑', '萌宠', '网红', '探店', '食谱', '养生', '运势', '壁纸', '头像',
   '空调', '冰箱', '洗衣机', '电视', '机箱', '鼠标', '键盘', '耳机', '手表', '手环', '路由器', '新品', '开售', '预售', '首销', '众筹',
   '到手价', '元起', '售价', '优惠', '促销', '降价', '限时', '券后', '折合', '补贴后', '逼疯', '对轰', '吐槽', '离谱', '笑死', '绝了', '真香', '翻车',
-  '社区速递', '派友', '开箱', '上手', '图赏', '真机', '渲染图', '徕卡', '周报', '周刊', '播客', '欢迎订阅', '特辑', '订阅', 'App+1', '派早报', '早报', '晚报', '午报'
+  '社区速递', '派友', '开箱', '上手', '图赏', '真机', '渲染图', '徕卡', '周报', '周刊', '播客', '欢迎订阅', '特辑', '订阅', 'App+1', '派早报', '早报', '晚报', '午报', '公开道歉', '咖啡'
 ];
 
 const SOFT_WORDS_EN = [
@@ -312,7 +312,8 @@ const SOFT_WORDS_EN = [
   'ratings', 'finale', 'episode', 'episodes', 'apologizes', 'apologises', 'apology', 'feud', 'wedding', 'engaged', 'pregnant',
   'avengers', 'actor', 'actress', 'fans', 'petition', 'sequel', 'prequel', 'premiere', 'remake', 'reboot', 'cameo', 'sitcom', 'soap opera', 'influencer',
   'slams', 'blasts', 'mom', 'mother', 'wife', 'husband', 'girlfriend', 'boyfriend', 'divorce', 'check out', 'masterpiece', 'masterpieces', 'reality star',
-  'dancers', 'costumes', 'parade', 'carnival', 'hundreds', 'crowds', 'folk festival', 'bearskin', 'festivalgoers'
+  'dancers', 'costumes', 'parade', 'carnival', 'hundreds', 'crowds', 'folk festival', 'bearskin', 'festivalgoers',
+  'playlist', 'fitness', 'workout', 'viewership'
 ];
 
 const CULTURE_STRONG = ['博物馆', '文物', '考古', '非遗', '古琴', '电影院', '电影', '票房', '春晚', '分会场', '展览', '艺术', '音乐', '文学', '图书', '游戏', '动漫', '剧集', '演出', '文旅', '旅游', '遗产', '修复', '玉器', '书画', '戏曲', '民俗', '老字号'];
@@ -421,6 +422,68 @@ function jaccard(a, b) {
   return inter / (a.size + b.size - inter);
 }
 
+// 同一事件常被多家媒体（含中英文）同时报道：用「实体 + 议题」双语概念做跨源去重，
+// 两个候选共享 ≥2 个概念且其中至少一个是实体时，只保留分数更高的一条。
+const CONCEPTS = [
+  { key: 'fed', entity: true, words: ['美联储', 'Fed'] },
+  { key: 'ecb', entity: true, words: ['欧洲央行', 'ECB'] },
+  { key: 'boj', entity: true, words: ['日本央行', 'BOJ'] },
+  { key: 'boe', entity: true, words: ['英国央行', 'BOE'] },
+  { key: 'nvidia', entity: true, words: ['英伟达', 'Nvidia'] },
+  { key: 'openai', entity: true, words: ['OpenAI'] },
+  { key: 'anthropic', entity: true, words: ['Anthropic', 'Claude'] },
+  { key: 'spacex', entity: true, words: ['SpaceX'] },
+  { key: 'tesla', entity: true, words: ['特斯拉', 'Tesla'] },
+  { key: 'apple', entity: true, words: ['苹果', 'Apple'] },
+  { key: 'google', entity: true, words: ['谷歌', 'Google', 'Alphabet'] },
+  { key: 'microsoft', entity: true, words: ['微软', 'Microsoft'] },
+  { key: 'amazon', entity: true, words: ['亚马逊', 'Amazon'] },
+  { key: 'huawei', entity: true, words: ['华为', 'Huawei'] },
+  { key: 'tsmc', entity: true, words: ['台积电', 'TSMC'] },
+  { key: 'samsung', entity: true, words: ['三星', 'Samsung'] },
+  { key: 'byd', entity: true, words: ['比亚迪', 'BYD'] },
+  { key: 'trump', entity: true, words: ['特朗普', 'Trump'] },
+  { key: 'biden', entity: true, words: ['拜登', 'Biden'] },
+  { key: 'musk', entity: true, words: ['马斯克', 'Musk'] },
+  { key: 'eu', entity: true, words: ['欧盟', 'EU', 'European Union'] },
+  { key: 'nato', entity: true, words: ['北约', 'NATO'] },
+  { key: 'imf', entity: true, words: ['IMF', '国际货币基金组织'] },
+  { key: 'rate-hike', words: ['加息', 'rate hike', 'hike rates', 'raise rates'] },
+  { key: 'rate-cut', words: ['降息', 'rate cut', 'cut rates', 'lower rates'] },
+  { key: 'inflation', words: ['通胀', 'inflation'] },
+  { key: 'tariff', words: ['关税', 'tariff'] },
+  { key: 'ai', words: ['人工智能', 'AI', 'artificial intelligence'] },
+  { key: 'chip', words: ['芯片', '半导体', 'chip', 'semiconductor'] },
+  { key: 'oil', words: ['原油', '石油', '油价', 'oil', 'crude'] },
+  { key: 'gold', words: ['黄金', 'gold'] },
+  { key: 'crypto', words: ['比特币', '加密货币', '稳定币', 'bitcoin', 'crypto', 'stablecoin'] },
+  { key: 'ev', words: ['电动车', '新能源车', 'electric vehicle', 'EV'] },
+  { key: 'satellite', words: ['卫星', 'satellite'] },
+  { key: 'robot', words: ['机器人', 'robot', 'robotics'] },
+  { key: 'climate', words: ['气候', 'climate'] },
+  { key: 'museum', words: ['博物馆', '文物', 'museum', 'heritage'] },
+  { key: 'film', words: ['电影', '票房', 'film', 'box office', 'movie'] },
+  { key: 'game', words: ['游戏', 'gaming', 'video game'] },
+  { key: 'education', words: ['教育', '大学', '高校', 'university', 'education'] }
+];
+
+function conceptSet(text) {
+  const set = new Set();
+  if (!text) return set;
+  for (const c of CONCEPTS) {
+    if (c.words.some((w) => (isAcronym(w) ? wordRe(w).test(text) : (text.includes(w) || wordRe(w).test(text))))) set.add(c.key);
+  }
+  return set;
+}
+
+const ENTITY_CONCEPTS = new Set(CONCEPTS.filter((c) => c.entity).map((c) => c.key));
+
+function isSameEvent(a, b) {
+  if (!a.concepts.size || !b.concepts.size) return false;
+  const shared = [...a.concepts].filter((k) => b.concepts.has(k));
+  return shared.length >= 2 && shared.some((k) => ENTITY_CONCEPTS.has(k));
+}
+
 function candidateScore(c, now) {
   const ageH = Math.max(0, (now - c.date) / 3600000);
   let score = ageH <= 6 ? 10 : ageH <= 12 ? 7 : ageH <= 24 ? 4 : 1;
@@ -521,8 +584,8 @@ function makeShortTitle(title) {
     return out;
   };
   const primary = dedupe(collect(SHORT_PRIMARY));
-  const longest = [...primary].sort((a, b) => b.term.length - a.term.length || a.idx - b.idx)[0];
-  if (longest && longest.term.length >= 6) return longest.term.slice(0, 8);
+  const longest = [...primary].filter((m) => m.term.length <= 8).sort((a, b) => b.term.length - a.term.length || a.idx - b.idx)[0];
+  if (longest && longest.term.length >= 6) return longest.term;
   if (primary.length && primary[0].term.length >= 4) return primary[0].term.slice(0, 8);
   const picked = [];
   let len = 0;
@@ -576,6 +639,7 @@ const SHORT_EN_MAP = [
 function makeShortTitleEn(title) {
   const hits = [];
   for (const [re, term] of SHORT_EN_MAP) {
+    if (term.length > 8) continue;
     const m = re.exec(title);
     if (m) hits.push({ term, idx: m.index, len: m[0].length });
   }
@@ -1124,6 +1188,13 @@ async function main() {
       fp
     };
     item.score = candidateScore(item, now);
+    item.concepts = conceptSet(`${item.title} ${item.desc}`);
+    const dupIdx = candidates.findIndex((c) => isSameEvent(c, item));
+    if (dupIdx >= 0) {
+      // 同一事件只保留分数更高的一条（另一家/另一语言的报道不再重复入选）
+      if (item.score > candidates[dupIdx].score) candidates[dupIdx] = item;
+      continue;
+    }
     candidates.push(item);
   }
   console.log(`去重与过滤后候选：${candidates.length} 条`);
