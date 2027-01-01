@@ -448,7 +448,7 @@
           <div class="title-row">
             <h1>${esc(title)}</h1>
             ${sample && state.data?.meta?.isSampleData ? '<span class="sample-badge" title="示例数据，上线前须逐条核实">示例数据</span>' : ''}
-          ${sample && !state.data?.meta?.isSampleData && state.data?.meta?.verified ? `<span class="sample-badge is-verified" title="${state.data.meta.autoCollected ? '每日 08:17 (UTC+8) 自动抓取自官方 RSS（09:17 / 10:32 补跑）' : '新闻事实、摘要与来源链接已核验'}">${state.data.meta.autoCollected ? '定时抓取' : '来源已核验'}</span>` : ''}
+          ${sample && !state.data?.meta?.isSampleData && state.data?.meta?.verified ? `<span class="sample-badge is-verified" title="${state.data.meta.autoCollected ? '每日 08:17 (UTC+8) 自动抓取自官方 RSS（此后约每 2 小时兜底补跑一次）' : '新闻事实、摘要与来源链接已核验'}">${state.data.meta.autoCollected ? '定时抓取' : '来源已核验'}</span>` : ''}
           </div>
           ${subtitle ? `<p class="subtitle">${esc(subtitle)}</p>` : ''}
         </div>
@@ -2052,7 +2052,7 @@
       dayHtml = `<section class="panel state-panel history-empty">
         <span class="state-icon">${ICONS.empty}</span>
         <h2 class="state-title">${state.historyDate ? `${esc(state.historyDate)} 暂无历史快讯` : '暂无历史讯息'}</h2>
-        <p class="state-text">选择日历中带圆点的日期查看当天的历史资讯卡片；历史快讯每日 08:17 (UTC+8) 自动归档（09:17 / 10:32 补跑）。</p>
+        <p class="state-text">选择日历中带圆点的日期查看当天的历史资讯卡片；历史快讯每日 08:17 (UTC+8) 自动归档（此后约每 2 小时兜底补跑一次）。</p>
         ${latest ? `<div class="state-actions"><button type="button" class="btn btn-primary" data-history-latest>查看最近一天（${esc(latest.date)}）</button></div>` : ''}
       </section>`;
     }
@@ -2061,7 +2061,7 @@
       ${pageHead({
         eyebrow: `ARCHIVE / 历史讯息 / ${meta.updateWindowLabel || '每日 08:17 (UTC+8)'}`,
         title: '历史讯息',
-        subtitle: '每日 08:17 (UTC+8) 定时抓取新快照（09:17 / 10:32 补跑），上一份快照自动归档；点击日历中的任意日期，下方即显示当天的历史资讯卡片。',
+        subtitle: '每日 08:17 (UTC+8) 定时抓取新快照（此后约每 2 小时兜底补跑一次，当天已有快照则自动跳过），上一份快照自动归档；点击日历中的任意日期，下方即显示当天的历史资讯卡片。',
         right: statsBlock([
           { value: pad2(days.length), label: '归档天数', accent: true },
           { value: pad2(totalSignals), label: '累计快讯' },
@@ -2229,7 +2229,7 @@
       ${content}
       <footer class="brief-foot">
         <span class="brief-foot-note">${esc(dataNote())}</span>
-        <span>${esc(meta.scheduleNote || '每日 08:17 (UTC+8) 自动抓取（09:17 / 10:32 补跑）')} · ${allVerified() ? (meta.autoCollected ? '来源来自官方 RSS' : '来源已核验') : '来源待核验'}</span>
+        <span>${esc(meta.scheduleNote || '每日 08:17 (UTC+8) 自动抓取 · 约每 2 小时兜底补跑')} · ${allVerified() ? (meta.autoCollected ? '来源来自官方 RSS' : '来源已核验') : '来源待核验'}</span>
       </footer>`;
 
     bindBrief(root);

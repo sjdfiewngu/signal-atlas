@@ -1918,7 +1918,7 @@ async function main() {
     threads
   };
 
-  // 下一次 08:17（UTC+8）= 当天 00:17 UTC（与工作流 cron 对齐）
+  // 下一次 08:17（UTC+8）= 次日 00:17 UTC（与工作流首个 cron 对齐）
   const next = new Date(Date.UTC(today.y, today.m - 1, today.d, 0, 17, 0));
   const nextRun = next.getTime() <= now.getTime() ? new Date(next.getTime() + 24 * 3600000) : next;
 
@@ -1935,7 +1935,7 @@ async function main() {
     nextUpdate: isoUTC8(nextRun),
     cadenceHours: 24,
     updateWindowLabel: '每日 08:17 (UTC+8)',
-    scheduleNote: `每日 08:17 (UTC+8) 自动抓取（09:17 / 10:32 补跑）· 最近运行 ${today.dateKey} ${today.time}`,
+    scheduleNote: `每日 08:17 (UTC+8) 自动抓取，此后约每 2 小时兜底补跑（当天已有快照则自动跳过）· 最近运行 ${today.dateKey} ${today.time}`,
     previousSnapshotLabel: (archivedDay || history.days[0]) ? `上一快照 ${(archivedDay || history.days[0]).date} ${tzParts(new Date((archivedDay || history.days[0]).snapshot)).time} (UTC+8)` : '上一快照',
     isSampleData: false,
     verified: true,
