@@ -139,6 +139,13 @@
     const t = new Date(d.getTime() + 8 * 3600 * 1000);
     return `${t.getUTCFullYear()}-${pad2(t.getUTCMonth() + 1)}-${pad2(t.getUTCDate())}`;
   }
+  // 调度说明：兼容早期快照里「（09:17 / 10:32 补跑）」的旧文案，统一改成全天兜底补跑的说法
+  function scheduleNoteText(meta) {
+    const fallback = '每日 08:17 (UTC+8) 自动抓取，此后约每 2 小时兜底补跑（当天已有快照则自动跳过）';
+    const raw = meta?.scheduleNote || fallback;
+    return raw.replace('每日 08:17 (UTC+8) 自动抓取（09:17 / 10:32 补跑）', '每日 08:17 (UTC+8) 自动抓取，此后约每 2 小时兜底补跑（当天已有快照则自动跳过）');
+  }
+
   function dataNote() { return state.data?.meta?.dataNote || state.data?.meta?.sampleNotice || ''; }
   function allVerified() { return state.signals.length > 0 && state.signals.every((s) => s.source?.verified); }
   function sourceLabel(signal) { return signal.source?.name || '待补充'; }
@@ -2229,7 +2236,7 @@
       ${content}
       <footer class="brief-foot">
         <span class="brief-foot-note">${esc(dataNote())}</span>
-        <span>${esc(meta.scheduleNote || '每日 08:17 (UTC+8) 自动抓取 · 约每 2 小时兜底补跑')} · ${allVerified() ? (meta.autoCollected ? '来源来自官方 RSS' : '来源已核验') : '来源待核验'}</span>
+        <span>${esc(scheduleNoteText(meta))} · ${allVerified() ? (meta.autoCollected ? '来源来自官方 RSS' : '来源已核验') : '来源待核验'}</span>
       </footer>`;
 
     bindBrief(root);
