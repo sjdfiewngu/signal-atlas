@@ -2,52 +2,52 @@
   "meta": {
     "brand": "SIGNAL ATLAS",
     "title": "全球战略资讯地图",
-    "snapshot": "2027-01-01T12:23:36+08:00",
-    "snapshotLabel": "快照 12:23 (UTC+8)",
+    "snapshot": "2027-01-02T00:47:33+08:00",
+    "snapshotLabel": "快照 00:47 (UTC+8)",
     "nextUpdate": "2027-01-02T08:17:00+08:00",
     "cadenceHours": 24,
     "updateWindowLabel": "每日 08:17 (UTC+8)",
-    "scheduleNote": "每日 08:17 (UTC+8) 自动抓取（09:17 / 10:32 补跑）· 最近运行 2027-01-01 12:23",
-    "previousSnapshotLabel": "上一快照 2026-12-31 16:26 (UTC+8)",
+    "scheduleNote": "每日 08:17 (UTC+8) 自动抓取，此后约每 2 小时兜底补跑（当天已有快照则自动跳过）· 最近运行 2027-01-02 00:47",
+    "previousSnapshotLabel": "上一快照 2027-01-01 12:23 (UTC+8)",
     "isSampleData": false,
     "verified": true,
-    "verifiedAt": "2027-01-01T12:23:36+08:00",
+    "verifiedAt": "2027-01-02T00:47:33+08:00",
     "autoCollected": true,
     "collectionMode": "rss",
     "sourceFeeds": [
-      "虎嗅",
       "中国新闻网",
-      "德国之声",
-      "The Hindu",
       "Bloomberg",
-      "South China Morning Post",
-      "法国国际广播电台",
+      "Mint",
+      "德国之声",
       "IT之家",
-      "The Globe and Mail",
-      "Financial Times",
+      "半岛电视台",
+      "法国国际广播电台",
+      "South China Morning Post",
+      "The Straits Times",
       "机核",
       "少数派",
+      "Variety",
       "NPR",
-      "Variety"
+      "TIME"
     ],
     "sourceCount": 14,
     "sourceRegions": [
       "中国大陆",
-      "德国",
-      "印度",
       "美国",
-      "中国香港",
+      "印度",
+      "德国",
+      "卡塔尔",
       "法国",
-      "加拿大",
-      "英国"
+      "中国香港",
+      "新加坡"
     ],
-    "translatedCount": 8,
+    "translatedCount": 9,
     "followUpCount": 1,
     "failedFeeds": [
-      "钛媒体",
+      "Euronews",
       "RNZ·World"
     ],
-    "dataNote": "本轮 17 条（16 条主名额 + 1 条事件线后续进展）由 GitHub Actions 每日 08:17 (UTC+8) 起从 14 家媒体（中国大陆、德国、印度、美国、中国香港等 8 个地区）的 RSS 自动抓取；其中 8 条英文来源的标题与摘要是机器翻译，原文标题、原文摘要与链接可在详情中核对；后续进展只收录能挂到近 30 天事件线上的报道，不占每日 16 条主名额；权重、关联与领域热度按既定锚点与规则自动估算，未逐条人工复核，不构成投资建议。",
+    "dataNote": "本轮 17 条（16 条主名额 + 1 条事件线后续进展）由 GitHub Actions 每日 08:17 (UTC+8) 起从 14 家媒体（中国大陆、美国、印度、德国、卡塔尔等 8 个地区）的 RSS 自动抓取；其中 9 条英文来源的标题与摘要是机器翻译，原文标题、原文摘要与链接可在详情中核对；后续进展只收录能挂到近 30 天事件线上的报道，不占每日 16 条主名额；权重、关联与领域热度按既定锚点与规则自动估算，未逐条人工复核，不构成投资建议。",
     "scoring": {
       "formula": "权重 = 信源充分度(/40) + 政策影响(/35) + 市场敏感度(/25)，满分 100",
       "note": "信源充分度由 source.evidence 按规则算出；政策影响与市场敏感度由抓取脚本按关键词规则自动估算（锚点不变），均为编辑部口径下的自动判断，不是来源网站的事实。",
@@ -238,15 +238,15 @@
   },
   "signals": [
     {
-      "id": "20270101-economy-2",
+      "id": "20270102-economy-2",
       "domain": "economy",
-      "title": "汽车国补只补新能源，2027年车市怎么走",
-      "shortTitle": "汽车国补新能源",
-      "summary": "燃油车此次退出以旧换新补贴，消费者购买燃油车将增加支出，可能更多转向新能源车，燃油车企将面临更大的调整压力。 2026年12月29日，经国务院同意，国家发展改革委、财政部印发《关于2027年实施大规模设备更新和消费品以旧换新政策的通知》。",
+      "title": "美《2026年网联汽车安全法案》成法 中国机电商会：严重关切、坚决反对",
+      "shortTitle": "汽车法案电商",
+      "summary": "12月30日，美方将《2026年网联汽车安全法案》签署成法。该法以“国家安全”为名，行产业保护之实，对中国网联汽车及相关软硬件企业设置系统性市场准入壁垒。中国机电产品进出口商会对此表示严重关切和坚决反对。",
       "weight": 79,
-      "previousWeight": 74,
-      "time": "11:53",
-      "publishedAt": "2027-01-01T11:53:00+08:00",
+      "previousWeight": 77,
+      "time": "20:43",
+      "publishedAt": "2027-01-01T20:43:31+08:00",
       "location": {
         "name": "北京",
         "region": "东亚",
@@ -255,30 +255,175 @@
         "labelSide": "left"
       },
       "source": {
-        "name": "虎嗅",
+        "name": "中国新闻网",
         "region": "中国大陆",
         "lang": "zh",
-        "url": "https://www.huxiu.com/article/4919053.html",
+        "url": "https://www.chinanews.com.cn/cj/2027/01-01/10758732.shtml",
         "verified": true,
-        "articleTitle": "汽车国补只补新能源，2027年车市怎么走",
+        "articleTitle": "美《2026年网联汽车安全法案》成法 中国机电商会：严重关切、坚决反对",
         "evidence": {
-          "tier": "repost",
-          "material": "secondary",
+          "tier": "wire",
+          "material": "primary",
           "granularity": "detailed",
-          "basis": "虎嗅 RSS 自动抓取（2027-01-01 11:53 发布），摘要取自 RSS 描述。"
+          "basis": "中国新闻网·财经 RSS 自动抓取（2027-01-01 20:43 发布），摘要取自 RSS 描述。"
         }
       },
       "weightBreakdown": [
         {
           "key": "source",
           "label": "信源充分度",
-          "score": 27,
+          "score": 37,
           "max": 40
         },
         {
           "key": "policy",
           "label": "政策影响",
-          "score": 31,
+          "score": 25,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 17,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20270102-tech-2",
+          "strength": 2,
+          "label": "安全监管→技术自主"
+        },
+        {
+          "id": "20270102-tech-4",
+          "strength": 2,
+          "label": "安全监管→技术自主"
+        }
+      ]
+    },
+    {
+      "id": "20270102-economy-1",
+      "domain": "economy",
+      "title": "人民论坛实评丨新岁启封：奋斗者再出发",
+      "shortTitle": "人民论坛实评丨新",
+      "summary": "岁启新章，万象更新。站在新年新起点，回望刚刚走过的一年，高质量发展的脉动强劲有力，向新而行的浪潮奔涌不息。新能源、高端装备、人工智能等新兴赛道持续扩容，外贸量质齐升、内需消费潜力释放。稳的基础不断夯实，进的动能加快积蓄。",
+      "weight": 75,
+      "previousWeight": 73,
+      "time": "20:51",
+      "publishedAt": "2027-01-01T20:51:16+08:00",
+      "location": {
+        "name": "北京",
+        "region": "东亚",
+        "lat": 39.9042,
+        "lon": 116.4074,
+        "labelSide": "left"
+      },
+      "source": {
+        "name": "中国新闻网",
+        "region": "中国大陆",
+        "lang": "zh",
+        "url": "https://www.chinanews.com.cn/gn/2027/01-01/10758729.shtml",
+        "verified": true,
+        "articleTitle": "人民论坛实评丨新岁启封：奋斗者再出发",
+        "evidence": {
+          "tier": "wire",
+          "material": "primary",
+          "granularity": "detailed",
+          "basis": "中国新闻网·时政 RSS 自动抓取（2027-01-01 20:51 发布），摘要取自 RSS 描述。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 37,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 21,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 17,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20270102-tech-4",
+          "strength": 2,
+          "label": "供货·英伟达→浪潮信息"
+        },
+        {
+          "id": "20270102-politics-1",
+          "strength": 1,
+          "label": "链条·服务器→大模型"
+        },
+        {
+          "id": "20270102-tech-3",
+          "strength": 1,
+          "label": "链条·服务器→大模型"
+        },
+        {
+          "id": "20270102-politics-4",
+          "strength": 1,
+          "label": "AI监管→算力合规"
+        },
+        {
+          "id": "20270102-politics-2",
+          "strength": 1,
+          "label": "同题·AI产业"
+        }
+      ]
+    },
+    {
+      "id": "20270102-economy-4",
+      "domain": "economy",
+      "title": "印度尼西亚推出新出口系统，以加强贸易监管",
+      "shortTitle": "印度出口贸易",
+      "summary": "印度尼西亚周五启动了一项针对棕榈油、煤炭和铁合金出货的新监测系统，旨在加强对关键大宗商品出口的监管并增加收入。",
+      "weight": 71,
+      "previousWeight": 70,
+      "time": "18:06",
+      "publishedAt": "2027-01-01T18:06:54+08:00",
+      "location": {
+        "name": "雅加达",
+        "region": "东南亚",
+        "lat": -6.2088,
+        "lon": 106.8456,
+        "labelSide": "bottom"
+      },
+      "source": {
+        "name": "Bloomberg",
+        "region": "美国",
+        "lang": "en",
+        "url": "https://www.bloomberg.com/news/articles/2027-01-01/indonesia-launches-new-export-system-to-boost-trade-oversight",
+        "verified": true,
+        "articleTitle": "Indonesia Launches New Export System to Boost Trade Oversight",
+        "originalSummary": "Indonesia launched a new monitoring system for shipments of palm oil, coal and ferroalloys on Friday as it seeks to strengthen oversight of key commodity exports and capture more revenue.",
+        "translated": true,
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "Bloomberg·Markets RSS 自动抓取（2027-01-01 18:06 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 29,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 21,
           "max": 35
         },
         {
@@ -290,289 +435,27 @@
       ],
       "related": [
         {
-          "id": "20270101-politics-2",
-          "strength": 2,
-          "label": "新能源补贴→整车链"
+          "id": "20270102-economy-3",
+          "strength": 1,
+          "label": "同题·能源"
         },
         {
-          "id": "20270101-economy-3",
-          "strength": 2,
-          "label": "紧缩货币↔扩张财政"
+          "id": "20270102-tech-1",
+          "strength": 1,
+          "label": "同题·能源"
         }
       ]
     },
     {
-      "id": "20270101-economy-1",
+      "id": "20270102-economy-3",
       "domain": "economy",
-      "title": "我国2026年电影总票房超341亿元",
-      "shortTitle": "电影票房",
-      "summary": "国家电影局1月1日发布数据，我国2026年电影总票房超341亿元。《飞驰人生3》《欢迎来龙餐馆》《功夫女足》《八仙！》《给阿嬷的情书》位列票房榜前五位。",
-      "weight": 74,
-      "previousWeight": 70,
-      "time": "10:12",
-      "publishedAt": "2027-01-01T10:12:48+08:00",
-      "location": {
-        "name": "北京",
-        "region": "东亚",
-        "lat": 39.9042,
-        "lon": 116.4074,
-        "labelSide": "left"
-      },
-      "source": {
-        "name": "中国新闻网",
-        "region": "中国大陆",
-        "lang": "zh",
-        "url": "https://www.chinanews.com.cn/cj/2027/01-01/10758352.shtml",
-        "verified": true,
-        "articleTitle": "我国2026年电影总票房超341亿元",
-        "evidence": {
-          "tier": "wire",
-          "material": "primary",
-          "granularity": "detailed",
-          "basis": "中国新闻网·财经 RSS 自动抓取（2027-01-01 10:12 发布），摘要取自 RSS 描述。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 37,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 22,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 15,
-          "max": 25
-        }
-      ],
-      "related": [
-        {
-          "id": "20270101-culture-3",
-          "strength": 1,
-          "label": "同题·电影"
-        },
-        {
-          "id": "20270101-culture-4",
-          "strength": 1,
-          "label": "同题·电影"
-        }
-      ]
-    },
-    {
-      "id": "20270101-politics-1",
-      "domain": "politics",
-      "title": "2026年小船偷渡抵英人数降至六年新低",
-      "shortTitle": "小船偷渡抵英人数",
-      "summary": "英国政府12月31日发布数据显示，2026年经英吉利海峡搭乘小型船只偷渡抵达英国的非法移民共计25636人，全年人数有望创下六年来新低。",
-      "weight": 70,
-      "previousWeight": 74,
-      "time": "07:55",
-      "publishedAt": "2027-01-01T07:55:49+08:00",
-      "location": {
-        "name": "伦敦",
-        "region": "欧洲",
-        "lat": 51.5074,
-        "lon": -0.1278,
-        "labelSide": "left"
-      },
-      "source": {
-        "name": "中国新闻网",
-        "region": "中国大陆",
-        "lang": "zh",
-        "url": "https://www.chinanews.com.cn/gj/2027/01-01/10758295.shtml",
-        "verified": true,
-        "articleTitle": "2026年小船偷渡抵英人数降至六年新低",
-        "evidence": {
-          "tier": "wire",
-          "material": "primary",
-          "granularity": "detailed",
-          "basis": "中国新闻网·国际 RSS 自动抓取（2027-01-01 07:55 发布），摘要取自 RSS 描述。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 37,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 22,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 11,
-          "max": 25
-        }
-      ],
-      "related": []
-    },
-    {
-      "id": "20270101-politics-2",
-      "domain": "politics",
-      "title": "特朗普签署法案 中国汽车至少15年进不了美国",
-      "shortTitle": "特朗普法案",
-      "summary": "特朗普签署法案，禁止中国汽车进入美国市场，至少到2042年，商务部还可延长。支持者说，此举事关国家安全和汽车业就业；批评者说，美国消费者将买不到价廉质优的电动车。中国外交部表示“强烈不满、坚决反对”。",
+      "title": "随着油价回落，政府将柴油出口的暴利税降至零",
+      "shortTitle": "油价出口",
+      "summary": "柴油出口的特别附加消费税已降至零，并立即生效。汽油和航空燃油的征税已降至零。",
       "weight": 68,
-      "previousWeight": 72,
-      "time": "19:05",
-      "publishedAt": "2026-12-31T19:05:00+08:00",
-      "location": {
-        "name": "北京",
-        "region": "东亚",
-        "lat": 39.9042,
-        "lon": 116.4074,
-        "labelSide": "left"
-      },
-      "source": {
-        "name": "德国之声",
-        "region": "德国",
-        "lang": "zh",
-        "url": "https://www.dw.com/zh/特朗普签署法案-中国汽车至少15年进不了美国/a-80324777?maca=chi-rss-chi-all-1127-rdf",
-        "verified": true,
-        "articleTitle": "特朗普签署法案 中国汽车至少15年进不了美国",
-        "evidence": {
-          "tier": "original",
-          "material": "secondary",
-          "granularity": "detailed",
-          "basis": "德国之声·中文 RSS 自动抓取（2026-12-31 19:05 发布），摘要取自 RSS 描述。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 29,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 26,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 13,
-          "max": 25
-        }
-      ],
-      "related": [
-        {
-          "id": "20270101-tech-4",
-          "strength": 3,
-          "label": "技术管制→国产替代"
-        },
-        {
-          "id": "20270101-tech-x1",
-          "strength": 3,
-          "label": "技术管制→国产替代"
-        },
-        {
-          "id": "20270101-economy-2",
-          "strength": 2,
-          "label": "新能源补贴→整车链"
-        },
-        {
-          "id": "20270101-politics-3",
-          "strength": 2,
-          "label": "同一主体·特朗普"
-        },
-        {
-          "id": "20270101-tech-2",
-          "strength": 2,
-          "label": "同一主体·特朗普"
-        }
-      ]
-    },
-    {
-      "id": "20270101-politics-3",
-      "domain": "politics",
-      "title": "美国贸易代表格里尔将与印度的贸易协议列为2026年的具体成果之一",
-      "shortTitle": "美国贸易印度",
-      "summary": "12月14日，纳伦德拉·莫迪总理和特朗普先生在迈阿密举行的G20峰会间隙宣布，双边临时贸易协定谈判已基本完成。",
-      "weight": 67,
-      "previousWeight": 70,
-      "time": "10:34",
-      "publishedAt": "2027-01-01T10:34:27+08:00",
-      "location": {
-        "name": "华盛顿",
-        "region": "北美",
-        "lat": 38.9072,
-        "lon": -77.0369,
-        "labelSide": "left"
-      },
-      "source": {
-        "name": "The Hindu",
-        "region": "印度",
-        "lang": "en",
-        "url": "https://www.thehindu.com/news/national/ustr-greer-lists-trade-deal-with-india-among-concrete-wins-in-2026/article71878862.ece",
-        "verified": true,
-        "articleTitle": "USTR Greer lists trade deal with India among concrete wins in 2026",
-        "originalSummary": "Prime Minister Narendra Modi and Mr. Trump announced the substantial conclusion of the interim bilateral trade agreement negotiations on the sidelines of the G20 summit in Miami on December 14",
-        "translated": true,
-        "evidence": {
-          "tier": "original",
-          "material": "secondary",
-          "granularity": "detailed",
-          "basis": "The Hindu·International RSS 自动抓取（2027-01-01 10:34 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 29,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 27,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 11,
-          "max": 25
-        }
-      ],
-      "related": [
-        {
-          "id": "20270101-tech-2",
-          "strength": 2,
-          "label": "同一主体·特朗普"
-        },
-        {
-          "id": "20270101-politics-2",
-          "strength": 2,
-          "label": "同一主体·特朗普"
-        }
-      ]
-    },
-    {
-      "id": "20270101-economy-3",
-      "domain": "economy",
-      "title": "印度央行行长认为加息对印度经济增长的影响有限",
-      "shortTitle": "印度央行加息",
-      "summary": "印度储备银行行长Sanjay Malhotra表示，印度的经济足够强劲，能够承受12月份的大幅加息，从而淡化了对经济放缓的担忧。",
-      "weight": 67,
-      "previousWeight": 63,
-      "time": "11:11",
-      "publishedAt": "2027-01-01T11:11:59+08:00",
+      "previousWeight": 67,
+      "time": "22:41",
+      "publishedAt": "2027-01-01T22:41:17+08:00",
       "location": {
         "name": "新德里",
         "region": "南亚",
@@ -581,519 +464,19 @@
         "labelSide": "right"
       },
       "source": {
-        "name": "Bloomberg",
-        "region": "美国",
+        "name": "Mint",
+        "region": "印度",
         "lang": "en",
-        "url": "https://www.bloomberg.com/news/articles/2027-01-01/rbi-chief-sees-limited-hit-to-india-s-growth-from-rate-hike",
+        "url": "https://www.livemint.com/news/govt-cuts-windfall-tax-on-diesel-exports-to-zero-11798811071979.html",
         "verified": true,
-        "articleTitle": "RBI Chief Sees Limited Hit to India’s Growth From Rate Hike",
-        "originalSummary": "India’s economy is strong enough to withstand December’s jumbo interest-rate hike, Reserve Bank of India Governor Sanjay Malhotra said, downplaying concerns about a slowdown.",
-        "translated": true,
-        "evidence": {
-          "tier": "original",
-          "material": "secondary",
-          "granularity": "detailed",
-          "basis": "Bloomberg·Markets RSS 自动抓取（2027-01-01 11:11 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 29,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 21,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 17,
-          "max": 25
-        }
-      ],
-      "related": [
-        {
-          "id": "20270101-economy-2",
-          "strength": 2,
-          "label": "紧缩货币↔扩张财政"
-        },
-        {
-          "id": "20270101-tech-3",
-          "strength": 2,
-          "label": "加息→风险资产估值"
-        },
-        {
-          "id": "20270101-tech-x1",
-          "strength": 2,
-          "label": "加息→风险资产估值"
-        }
-      ]
-    },
-    {
-      "id": "20270101-economy-4",
-      "domain": "economy",
-      "title": "报告：预计中国富豪将增加对海外资产的投资",
-      "shortTitle": "报告投资",
-      "summary": "据近期一份报告显示，中国富豪预计将增加对海外资产的投资，其中香港仍是首选目的地。中信保诚人寿、保诚集团和胡润百富在报告中表示，中国富豪平均有18.3%的可投资资产以离岸或跨境持股形式持有，预计这一比例在未来三年将上升至22.5%。该报告……",
-      "weight": 67,
-      "previousWeight": 63,
-      "time": "10:00",
-      "publishedAt": "2027-01-01T10:00:26+08:00",
-      "location": {
-        "name": "北京",
-        "region": "东亚",
-        "lat": 39.9042,
-        "lon": 116.4074,
-        "labelSide": "left"
-      },
-      "source": {
-        "name": "South China Morning Post",
-        "region": "中国香港",
-        "lang": "en",
-        "url": "https://www.scmp.com/business/money/money-news/article/3379772/rich-chinese-expected-increase-their-investment-overseas-assets-report",
-        "verified": true,
-        "articleTitle": "Rich Chinese expected to increase their investment in overseas assets: report",
-        "originalSummary": "Rich Chinese are expected to increase their investment in overseas assets, with Hong Kong remaining the top destination, according to a recent report. They hold an average of 18.3 per cent of their investible assets in offshore or cross-border holdings, and expect the share to rise to 22.5 per cent over the next three years, Citic-Prudential Life, Prudential Group and Hurun Report said in the report, which was…",
-        "translated": true,
-        "evidence": {
-          "tier": "original",
-          "material": "secondary",
-          "granularity": "detailed",
-          "basis": "SCMP·Economy RSS 自动抓取（2027-01-01 10:00 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 29,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 21,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 17,
-          "max": 25
-        }
-      ],
-      "related": []
-    },
-    {
-      "id": "20270101-tech-2",
-      "domain": "tech",
-      "title": "特朗普宣布对进口精炼铜征收15%关税，国际铜价一度飙升超9%，AI产业成本恐将继续上涨",
-      "shortTitle": "特朗普进口",
-      "summary": "美国总统特朗普周三（12月30日）宣布，自2027年1月1日起对进口精炼铜征收15%的关税，推动国际铜价大幅上涨。根据这一决定，相关关税税率将在2028年进一步翻倍至30%。铜广泛用于制造电路，受到能源转型、国防开支增加，以及人工智能和数据中心蓬勃发展的共同推动，铜的需求正与日俱增。",
-      "weight": 66,
-      "previousWeight": 62,
-      "time": "02:15",
-      "publishedAt": "2027-01-01T02:15:23+08:00",
-      "location": {
-        "name": "华盛顿",
-        "region": "北美",
-        "lat": 38.9072,
-        "lon": -77.0369,
-        "labelSide": "left"
-      },
-      "source": {
-        "name": "法国国际广播电台",
-        "region": "法国",
-        "lang": "zh",
-        "url": "https://www.rfi.fr/cn/%E6%94%BF%E6%B2%BB/20261231-%E7%89%B9%E6%9C%97%E6%99%AE%E5%AE%A3%E5%B8%83%E5%AF%B9%E8%BF%9B%E5%8F%A3%E7%B2%BE%E7%82%BC%E9%93%9C%E5%BE%81%E6%94%B615-%E5%85%B3%E7%A8%8E%EF%BC%8C%E5%9B%BD%E9%99%85%E9%93%9C%E4%BB%B7%E4%B8%80%E5%BA%A6%E9%A3%99%E5%8D%87%E8%B6%859-%EF%BC%8Cai%E4%BA%A7%E4%B8%9A%E6%88%90%E6%9C%AC%E6%81%90%E5%B0%86%E7%BB%A7%E7%BB%AD%E4%B8%8A%E6%B6%A8",
-        "verified": true,
-        "articleTitle": "特朗普宣布对进口精炼铜征收15%关税，国际铜价一度飙升超9%，AI产业成本恐将继续上涨",
-        "evidence": {
-          "tier": "original",
-          "material": "secondary",
-          "granularity": "detailed",
-          "basis": "法国国际广播电台·中文 RSS 自动抓取（2027-01-01 02:15 发布），摘要取自 RSS 描述。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 29,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 20,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 17,
-          "max": 25
-        }
-      ],
-      "related": [
-        {
-          "id": "20270101-tech-3",
-          "strength": 3,
-          "label": "AI投资→算力需求"
-        },
-        {
-          "id": "20270101-politics-3",
-          "strength": 2,
-          "label": "同一主体·特朗普"
-        },
-        {
-          "id": "20270101-politics-2",
-          "strength": 2,
-          "label": "同一主体·特朗普"
-        },
-        {
-          "id": "20270101-culture-1",
-          "strength": 2,
-          "label": "上游·电力→数据中心"
-        },
-        {
-          "id": "20270101-tech-1",
-          "strength": 1,
-          "label": "链条·AI芯片→数据中心"
-        }
-      ]
-    },
-    {
-      "id": "20270101-tech-1",
-      "domain": "tech",
-      "title": "马斯克不再独舞：美国批准第二座太空数据中心，英伟达押注、最多 8.8 万颗 AI 算力卫星",
-      "shortTitle": "马斯克美国",
-      "summary": "美国联邦通信委员会（FCC）昨日（2026 年 12 月 31 日）发布公告，批准英伟达投资的 Starcloud 公司建设太空数据中心， 最多运营 8.8 万颗算力卫星。",
-      "weight": 65,
-      "previousWeight": 61,
-      "time": "11:28",
-      "publishedAt": "2027-01-01T11:28:06+08:00",
-      "location": {
-        "name": "旧金山",
-        "region": "北美",
-        "lat": 37.7749,
-        "lon": -122.4194,
-        "labelSide": "left"
-      },
-      "source": {
-        "name": "IT之家",
-        "region": "中国大陆",
-        "lang": "zh",
-        "url": "https://www.ithome.com/1/050/721.htm",
-        "verified": true,
-        "articleTitle": "马斯克不再独舞：美国批准第二座太空数据中心，英伟达押注、最多 8.8 万颗 AI 算力卫星",
-        "evidence": {
-          "tier": "original",
-          "material": "secondary",
-          "granularity": "detailed",
-          "basis": "IT之家 RSS 自动抓取（2027-01-01 11:28 发布），摘要取自 RSS 描述。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 29,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 20,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 16,
-          "max": 25
-        }
-      ],
-      "related": [
-        {
-          "id": "20270101-tech-3",
-          "strength": 3,
-          "label": "AI投资→算力需求"
-        },
-        {
-          "id": "20270101-tech-4",
-          "strength": 2,
-          "label": "竞争·英伟达↔英特尔"
-        },
-        {
-          "id": "20270101-tech-x1",
-          "strength": 2,
-          "label": "同一主体·英伟达"
-        },
-        {
-          "id": "20270101-culture-1",
-          "strength": 2,
-          "label": "上游·电力→数据中心"
-        },
-        {
-          "id": "20270101-tech-2",
-          "strength": 1,
-          "label": "链条·AI芯片→数据中心"
-        }
-      ]
-    },
-    {
-      "id": "20270101-tech-4",
-      "domain": "tech",
-      "title": "人工智能芯片供应紧张可能持续到2027年：桑德拉·里韦拉",
-      "shortTitle": "人工智能",
-      "summary": "Equinix董事会成员兼英特尔数据中心与人工智能集团前执行副总裁Sandra Rivera表示，预计2027年半导体需求将继续加速增长，导致需求远远超过供应。（来源：彭博社）",
-      "weight": 63,
-      "previousWeight": 60,
-      "time": "05:13",
-      "publishedAt": "2027-01-01T05:13:22+08:00",
-      "location": {
-        "name": "旧金山",
-        "region": "北美",
-        "lat": 37.7749,
-        "lon": -122.4194,
-        "labelSide": "left"
-      },
-      "source": {
-        "name": "Bloomberg",
-        "region": "美国",
-        "lang": "en",
-        "url": "https://www.bloomberg.com/news/videos/2026-12-31/why-ai-chip-supply-constraints-may-persist-through-2027-video",
-        "verified": true,
-        "articleTitle": "AI Chip Supply Constraints May Persist Through 2027: Sandra Rivera",
-        "originalSummary": "Sandra Rivera, an Equinix board member and former executive vice president of Intel's data center and AI group, says semiconductor demand is expected to keep accelerating in 2027, leaving demand well ahead of supply. (Source: Bloomberg)",
-        "translated": true,
-        "evidence": {
-          "tier": "original",
-          "material": "secondary",
-          "granularity": "detailed",
-          "basis": "Bloomberg·Technology RSS 自动抓取（2027-01-01 05:13 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 29,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 20,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 14,
-          "max": 25
-        }
-      ],
-      "related": [
-        {
-          "id": "20270101-tech-3",
-          "strength": 3,
-          "label": "AI投资→芯片需求"
-        },
-        {
-          "id": "20270101-politics-2",
-          "strength": 3,
-          "label": "技术管制→国产替代"
-        },
-        {
-          "id": "20270101-tech-1",
-          "strength": 2,
-          "label": "竞争·英伟达↔英特尔"
-        },
-        {
-          "id": "20270101-tech-x1",
-          "strength": 2,
-          "label": "竞争·英特尔↔英伟达"
-        },
-        {
-          "id": "20270101-culture-1",
-          "strength": 2,
-          "label": "上游·电力→数据中心"
-        }
-      ]
-    },
-    {
-      "id": "20270101-tech-3",
-      "domain": "tech",
-      "title": "2026全球AI4S融资Top10：生成假设便宜，验证假设昂贵",
-      "shortTitle": "全球融资",
-      "summary": "2026年，全球资本和巨头正在同时争夺AI4S。 年初，谷歌DeepMind的AlphaGenome与Arc研究所的Evo 2先后登上《Nature》，FutureHouse的多智能体系统Robin也在5月发表；",
-      "weight": 63,
-      "previousWeight": 59,
-      "time": "09:01",
-      "publishedAt": "2027-01-01T09:01:13+08:00",
-      "location": {
-        "name": "旧金山",
-        "region": "北美",
-        "lat": 37.7749,
-        "lon": -122.4194,
-        "labelSide": "left"
-      },
-      "source": {
-        "name": "虎嗅",
-        "region": "中国大陆",
-        "lang": "zh",
-        "url": "https://www.huxiu.com/article/4919014.html",
-        "verified": true,
-        "articleTitle": "2026全球AI4S融资Top10：生成假设便宜，验证假设昂贵",
-        "evidence": {
-          "tier": "repost",
-          "material": "secondary",
-          "granularity": "detailed",
-          "basis": "虎嗅 RSS 自动抓取（2027-01-01 09:01 发布），摘要取自 RSS 描述。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 27,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 20,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 16,
-          "max": 25
-        }
-      ],
-      "related": [
-        {
-          "id": "20270101-tech-2",
-          "strength": 3,
-          "label": "AI投资→算力需求"
-        },
-        {
-          "id": "20270101-tech-1",
-          "strength": 3,
-          "label": "AI投资→算力需求"
-        },
-        {
-          "id": "20270101-tech-4",
-          "strength": 3,
-          "label": "AI投资→芯片需求"
-        },
-        {
-          "id": "20270101-tech-x1",
-          "strength": 3,
-          "label": "AI投资→芯片需求"
-        },
-        {
-          "id": "20270101-economy-3",
-          "strength": 2,
-          "label": "加息→风险资产估值"
-        }
-      ]
-    },
-    {
-      "id": "20270101-politics-4",
-      "domain": "politics",
-      "title": "美国计划将对加拿大产乘用车和汽车零部件的关税提高至35%",
-      "shortTitle": "美国加拿大",
-      "summary": "卡尼在声明中表示，如果更高的关税生效，渥太华将“采取适当措施来保护加拿大工人与企业”。",
-      "weight": 62,
-      "previousWeight": 65,
-      "time": "03:24",
-      "publishedAt": "2027-01-01T03:24:14+08:00",
-      "location": {
-        "name": "华盛顿",
-        "region": "北美",
-        "lat": 38.9072,
-        "lon": -77.0369,
-        "labelSide": "left"
-      },
-      "source": {
-        "name": "The Globe and Mail",
-        "region": "加拿大",
-        "lang": "en",
-        "url": "https://www.theglobeandmail.com/world/us-politics/article-trump-imposes-15-per-cent-tariff-on-another-copper-category/",
-        "verified": true,
-        "articleTitle": "U.S. plans to hike tariffs on Canadian-made passenger vehicles and auto parts to 35%",
-        "originalSummary": "Ottawa will ‘take appropriate actions to protect Canadian workers and businesses’ if the higher tariffs take effect, Carney says in statement",
+        "articleTitle": "Govt cuts windfall tax on diesel exports to zero as oil prices ease",
+        "originalSummary": "The special additional excise duty on diesel exports has been reduced to zero with immediate effect. The levy on petrol and aviation turbine fuel is already zero.",
         "translated": true,
         "evidence": {
           "tier": "original",
           "material": "secondary",
           "granularity": "partial",
-          "basis": "The Globe and Mail·World RSS 自动抓取（2027-01-01 03:24 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
-        }
-      },
-      "weightBreakdown": [
-        {
-          "key": "source",
-          "label": "信源充分度",
-          "score": 25,
-          "max": 40
-        },
-        {
-          "key": "policy",
-          "label": "政策影响",
-          "score": 24,
-          "max": 35
-        },
-        {
-          "key": "market",
-          "label": "市场敏感度",
-          "score": 13,
-          "max": 25
-        }
-      ],
-      "related": []
-    },
-    {
-      "id": "20270101-tech-x1",
-      "domain": "tech",
-      "title": "Groq寻求驳回针对200亿美元Nvidia许可交易的诉讼",
-      "shortTitle": "Nvidia",
-      "summary": "这家半导体初创公司表示，“收购型招聘”交易是一笔意外之财，传统的并购法不适用于此",
-      "weight": 62,
-      "previousWeight": 62,
-      "time": "01:32",
-      "publishedAt": "2027-01-01T01:32:38+08:00",
-      "location": {
-        "name": "旧金山",
-        "region": "北美",
-        "lat": 37.7749,
-        "lon": -122.4194,
-        "labelSide": "left"
-      },
-      "followUp": true,
-      "source": {
-        "name": "Financial Times",
-        "region": "英国",
-        "lang": "en",
-        "url": "https://www.ft.com/content/bfea4dfb-cde1-4f41-bc6d-0b11f8a3391d?syn-25a6b1a6=1",
-        "verified": true,
-        "articleTitle": "Groq seeks to dismiss lawsuit over $20bn Nvidia licensing deal",
-        "originalSummary": "Semiconductor start-up says ‘acqui-hire’ deal was a windfall to which traditional M&A law is inapplicable",
-        "translated": true,
-        "evidence": {
-          "tier": "original",
-          "material": "secondary",
-          "granularity": "partial",
-          "basis": "Financial Times RSS 自动抓取（2027-01-01 01:32 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要；作为事件线后续进展额外收录（不占每日 16 条主名额）。"
+          "basis": "Mint RSS 自动抓取（2027-01-01 22:41 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
         }
       },
       "weightBreakdown": [
@@ -1112,48 +495,28 @@
         {
           "key": "market",
           "label": "市场敏感度",
-          "score": 14,
+          "score": 20,
           "max": 25
         }
       ],
       "related": [
         {
-          "id": "20270101-tech-3",
-          "strength": 3,
-          "label": "AI投资→芯片需求"
-        },
-        {
-          "id": "20270101-politics-2",
-          "strength": 3,
-          "label": "技术管制→国产替代"
-        },
-        {
-          "id": "20270101-tech-4",
-          "strength": 2,
-          "label": "竞争·英特尔↔英伟达"
-        },
-        {
-          "id": "20270101-economy-3",
-          "strength": 2,
-          "label": "加息→风险资产估值"
-        },
-        {
-          "id": "20270101-tech-1",
-          "strength": 2,
-          "label": "同一主体·英伟达"
+          "id": "20270102-economy-4",
+          "strength": 1,
+          "label": "同题·能源"
         }
       ]
     },
     {
-      "id": "20270101-culture-1",
-      "domain": "culture",
-      "title": "机核主播“关系网”",
-      "shortTitle": "机核主播关系网",
-      "summary": "先叠个甲：本文纯属娱乐向数据统计。 播客的主持关系，只反映栏目排班、分工和凑局，完全不代表线下真实关系。 图一乐，切勿过度解读！ 平时听机核电台到一定数量，多少有一些朦胧的体感，比如感觉四十二哪儿都能聊，某些主播似乎从来没有一起录过节目，或者有哪位录的越来越少了（并没有特指希易欧）。",
-      "weight": 51,
-      "previousWeight": 51,
-      "time": "10:09",
-      "publishedAt": "2027-01-01T10:09:48+08:00",
+      "id": "20270102-tech-2",
+      "domain": "tech",
+      "title": "中国芯片产业仍高度依赖国外设备与技术",
+      "shortTitle": "芯片产业",
+      "summary": "美国实施全面且严厉的出口以及服务限制措施后，中国在芯片制造领域的软肋明显暴露出来，同时这也将迫使中国提升半导体本土化的速度。",
+      "weight": 67,
+      "previousWeight": 66,
+      "time": "23:01",
+      "publishedAt": "2027-01-01T23:01:00+08:00",
       "location": {
         "name": "北京",
         "region": "东亚",
@@ -1162,17 +525,17 @@
         "labelSide": "left"
       },
       "source": {
-        "name": "机核",
-        "region": "中国大陆",
+        "name": "德国之声",
+        "region": "德国",
         "lang": "zh",
-        "url": "https://www.gcores.com/articles/224284",
+        "url": "https://www.dw.com/zh/中国芯片产业仍高度依赖国外设备与技术/a-80331883?maca=chi-rss-chi-all-1127-rdf",
         "verified": true,
-        "articleTitle": "机核主播“关系网”",
+        "articleTitle": "中国芯片产业仍高度依赖国外设备与技术",
         "evidence": {
           "tier": "original",
           "material": "secondary",
           "granularity": "detailed",
-          "basis": "机核 RSS 自动抓取（2027-01-01 10:09 发布），摘要取自 RSS 描述。"
+          "basis": "德国之声·中文 RSS 自动抓取（2027-01-01 23:01 发布），摘要取自 RSS 描述。"
         }
       },
       "weightBreakdown": [
@@ -1185,63 +548,543 @@
         {
           "key": "policy",
           "label": "政策影响",
-          "score": 14,
+          "score": 22,
           "max": 35
         },
         {
           "key": "market",
           "label": "市场敏感度",
-          "score": 8,
+          "score": 16,
           "max": 25
         }
       ],
       "related": [
         {
-          "id": "20270101-tech-2",
-          "strength": 2,
-          "label": "上游·电力→数据中心"
+          "id": "20270102-tech-4",
+          "strength": 3,
+          "label": "技术管制→国产替代"
         },
         {
-          "id": "20270101-tech-1",
+          "id": "20270102-economy-2",
           "strength": 2,
-          "label": "上游·电力→数据中心"
+          "label": "安全监管→技术自主"
         },
         {
-          "id": "20270101-tech-4",
+          "id": "20270102-politics-1",
           "strength": 2,
-          "label": "上游·电力→数据中心"
+          "label": "AI产业链↔芯片"
         }
       ]
     },
     {
-      "id": "20270101-culture-2",
-      "domain": "culture",
-      "title": "新玩意 258｜少数派的编辑们最近买了啥？",
-      "shortTitle": "新玩意258｜少",
-      "summary": "编注：很多读者都会好奇少数派的编辑们到底平时都「买了啥」。我们希望通过「编辑部的新玩意」介绍编辑部成员们最近在用的新奇产品，让他们自己来谈谈这些新玩意的使用体验究竟如何。内容声明：《新玩意》栏目如含有 ... 查看全文",
-      "weight": 51,
-      "previousWeight": 51,
-      "time": "18:29",
-      "publishedAt": "2026-12-31T18:29:45+08:00",
+      "id": "20270102-tech-1",
+      "domain": "tech",
+      "title": "中国车企首个出口突破 200 万辆：奇瑞集团 2026 年销量首超 300 万辆，新能源汽车首破百万",
+      "shortTitle": "出口销量新能源",
+      "summary": "奇瑞集团 2026 年全年销售汽车 3,023,728 辆，首次突破 300 万辆，创历史新高。 奇瑞集团董事长尹同跃前一天在 2027 年新年献词中已披露集团全年销量突破 300 万辆、出口突破 200 万辆、新能源汽车首次突破 100 万辆三项关键节点。",
+      "weight": 66,
+      "previousWeight": 65,
+      "time": "18:20",
+      "publishedAt": "2027-01-01T18:20:45+08:00",
       "location": {
-        "name": "深圳",
-        "region": "华南",
-        "lat": 22.5431,
-        "lon": 114.0579,
-        "labelSide": "bottom"
+        "name": "北京",
+        "region": "东亚",
+        "lat": 39.9042,
+        "lon": 116.4074,
+        "labelSide": "left"
       },
       "source": {
-        "name": "少数派",
+        "name": "IT之家",
         "region": "中国大陆",
         "lang": "zh",
-        "url": "https://sspai.com/post/122084",
+        "url": "https://www.ithome.com/1/050/803.htm",
         "verified": true,
-        "articleTitle": "新玩意 258｜少数派的编辑们最近买了啥？",
+        "articleTitle": "中国车企首个出口突破 200 万辆：奇瑞集团 2026 年销量首超 300 万辆，新能源汽车首破百万",
         "evidence": {
           "tier": "original",
           "material": "secondary",
           "granularity": "detailed",
-          "basis": "少数派 RSS 自动抓取（2026-12-31 18:29 发布），摘要取自 RSS 描述。"
+          "basis": "IT之家 RSS 自动抓取（2027-01-01 18:20 发布），摘要取自 RSS 描述。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 29,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 20,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 17,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20270102-economy-4",
+          "strength": 1,
+          "label": "同题·能源"
+        }
+      ]
+    },
+    {
+      "id": "20270102-politics-2",
+      "domain": "politics",
+      "title": "中国拟立法防AI失控 极端情况下可下令销毁",
+      "shortTitle": "中国拟立法防AI",
+      "summary": "中国公布人工智能法草案并公开征求意见。草案要求企业防范AI失控，包括自主逃逸和操纵人类，违者可能被罚款；极端情况下，政府可下令关闭或销毁AI。草案同时表示支持AI创新。草案还要经过多次审议，可能修改。",
+      "weight": 64,
+      "previousWeight": 69,
+      "time": "20:22",
+      "publishedAt": "2027-01-01T20:22:00+08:00",
+      "location": {
+        "name": "北京",
+        "region": "东亚",
+        "lat": 39.9042,
+        "lon": 116.4074,
+        "labelSide": "left"
+      },
+      "source": {
+        "name": "德国之声",
+        "region": "德国",
+        "lang": "zh",
+        "url": "https://www.dw.com/zh/中国拟立法防ai失控-极端情况下可下令销毁/a-80331458?maca=chi-rss-chi-all-1127-rdf",
+        "verified": true,
+        "articleTitle": "中国拟立法防AI失控 极端情况下可下令销毁",
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "德国之声·中文 RSS 自动抓取（2027-01-01 20:22 发布），摘要取自 RSS 描述。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 29,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 24,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 11,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20270102-economy-1",
+          "strength": 1,
+          "label": "同题·AI产业"
+        }
+      ]
+    },
+    {
+      "id": "20270102-politics-3",
+      "domain": "politics",
+      "title": "英国劳动法改革正在推进，但“零工时”合同目前仍将保留",
+      "shortTitle": "英国改革",
+      "summary": "英国工党政府继续实施大规模的就业法改革，但在零工时制这一旗舰改革上却陷入停滞。",
+      "weight": 63,
+      "previousWeight": 67,
+      "time": "21:46",
+      "publishedAt": "2027-01-01T21:46:44+08:00",
+      "location": {
+        "name": "伦敦",
+        "region": "欧洲",
+        "lat": 51.5074,
+        "lon": -0.1278,
+        "labelSide": "left"
+      },
+      "source": {
+        "name": "半岛电视台",
+        "region": "卡塔尔",
+        "lang": "en",
+        "url": "https://www.aljazeera.com/economy/2027/1/1/uk-labour-law-reforms-go-ahead-but-hated-zero-hours-contracts-remain?traffic_source=rss",
+        "verified": true,
+        "articleTitle": "UK labour law reforms go ahead, but ‘zero-hours’ contracts remain – for now",
+        "originalSummary": "UK’s Labour government continues to implement sweeping employment law reforms, but stalls on flagship zero-hours reform.",
+        "translated": true,
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "partial",
+          "basis": "Al Jazeera RSS 自动抓取（2027-01-01 21:46 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 25,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 27,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 11,
+          "max": 25
+        }
+      ],
+      "related": []
+    },
+    {
+      "id": "20270102-politics-1",
+      "domain": "politics",
+      "title": "中国发布《人工智能法》草案 域外管辖与AI安全成焦点",
+      "shortTitle": "人工智能",
+      "summary": "据美联社报道，中国周五（1月1日）公布《中华人民共和国人工智能法（草案）》全文，并向社会公开征求意见。草案一方面要求人工智能开发者防范“自主逃逸”“操纵人类”等失控风险，确保AI始终处于人类控制之下；另一方面也提出支持基础模型、开源人工智能和相关产业发展。",
+      "weight": 63,
+      "previousWeight": 68,
+      "time": "23:17",
+      "publishedAt": "2027-01-01T23:17:48+08:00",
+      "location": {
+        "name": "北京",
+        "region": "东亚",
+        "lat": 39.9042,
+        "lon": 116.4074,
+        "labelSide": "left"
+      },
+      "source": {
+        "name": "法国国际广播电台",
+        "region": "法国",
+        "lang": "zh",
+        "url": "https://www.rfi.fr/cn/%E4%B8%AD%E5%9B%BD/20270101-%E4%B8%AD%E5%9B%BD%E5%8F%91%E5%B8%83-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E6%B3%95-%E8%8D%89%E6%A1%88-%E5%9F%9F%E5%A4%96%E7%AE%A1%E8%BE%96%E4%B8%8Eai%E5%AE%89%E5%85%A8%E6%88%90%E7%84%A6%E7%82%B9",
+        "verified": true,
+        "articleTitle": "中国发布《人工智能法》草案 域外管辖与AI安全成焦点",
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "法国国际广播电台·中文 RSS 自动抓取（2027-01-01 23:17 发布），摘要取自 RSS 描述。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 29,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 23,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 11,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20270102-tech-4",
+          "strength": 2,
+          "label": "AI产业链↔芯片"
+        },
+        {
+          "id": "20270102-tech-2",
+          "strength": 2,
+          "label": "AI产业链↔芯片"
+        },
+        {
+          "id": "20270102-economy-1",
+          "strength": 1,
+          "label": "链条·服务器→大模型"
+        },
+        {
+          "id": "20270102-tech-3",
+          "strength": 1,
+          "label": "同题·大模型"
+        },
+        {
+          "id": "20270102-politics-4",
+          "strength": 1,
+          "label": "AI监管→算力合规"
+        }
+      ]
+    },
+    {
+      "id": "20270102-tech-3",
+      "domain": "tech",
+      "title": "美国的人工智能模型正在领先，但北京仍具有优势",
+      "shortTitle": "美国人工智能",
+      "summary": "美国的人工智能模型再次领先于中国的同类模型。两年前，当DeepSeek的R1模型在多项推理测试中与OpenAI的o1不相上下时，它曾登上世界各地的头条新闻。截至2026年7月，在人工智能分析指数上，最强的中国模型（月之暗面的Kimi K3）与领先者（Claude Fable 5）的得分差距不到3分。",
+      "weight": 63,
+      "previousWeight": 63,
+      "time": "20:30",
+      "publishedAt": "2027-01-01T20:30:06+08:00",
+      "location": {
+        "name": "华盛顿",
+        "region": "北美",
+        "lat": 38.9072,
+        "lon": -77.0369,
+        "labelSide": "left"
+      },
+      "source": {
+        "name": "South China Morning Post",
+        "region": "中国香港",
+        "lang": "en",
+        "url": "https://www.scmp.com/opinion/china-opinion/article/3379798/us-ai-models-are-pulling-ahead-beijing-still-has-edge",
+        "verified": true,
+        "articleTitle": "US AI models are pulling ahead, but Beijing still has an edge",
+        "originalSummary": "AI models from the US are again pulling ahead of their Chinese counterparts. Two years ago, DeepSeek made headlines around the world when its R1 model matched OpenAI’s o1 on several reasoning tests. By July 2026, the strongest Chinese model (Moonshot AI’s Kimi K3) was within three points of the leader (Claude Fable 5) on the Artificial Analysis Intelligence Index.",
+        "translated": true,
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "SCMP·Tech RSS 自动抓取（2027-01-01 20:30 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 29,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 20,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 14,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20270102-tech-4",
+          "strength": 2,
+          "label": "供货·英伟达→OpenAI"
+        },
+        {
+          "id": "20270102-economy-1",
+          "strength": 1,
+          "label": "链条·服务器→大模型"
+        },
+        {
+          "id": "20270102-politics-1",
+          "strength": 1,
+          "label": "同题·大模型"
+        },
+        {
+          "id": "20270102-politics-4",
+          "strength": 1,
+          "label": "AI监管→算力合规"
+        }
+      ]
+    },
+    {
+      "id": "20270102-tech-4",
+      "domain": "tech",
+      "title": "为什么中国造不出自己的英伟达？阻碍其实现人工智能芯片雄心的四大挑战",
+      "shortTitle": "英伟达人工智能",
+      "summary": "打造一款能够与英伟达竞争的芯片，需要的不仅仅是设计一款强大的处理器。还需要一个先进的制造生态系统，以及能够获得中国目前难以获得的专用零部件。",
+      "weight": 63,
+      "previousWeight": 63,
+      "time": "23:44",
+      "publishedAt": "2027-01-01T23:44:48+08:00",
+      "location": {
+        "name": "北京",
+        "region": "东亚",
+        "lat": 39.9042,
+        "lon": 116.4074,
+        "labelSide": "left"
+      },
+      "source": {
+        "name": "Mint",
+        "region": "印度",
+        "lang": "en",
+        "url": "https://www.livemint.com/news/world/why-cant-china-make-its-own-nvidia-the-four-big-challenges-holding-back-its-ai-chip-ambitions-11798817209209.html",
+        "verified": true,
+        "articleTitle": "Why can't China make its own Nvidia? The four big challenges holding back its AI chip ambitions",
+        "originalSummary": "Building a chip that can compete with Nvidia requires more than designing a powerful processor. It also requires an advanced manufacturing ecosystem and access to specialised components that China currently struggles to obtain.",
+        "translated": true,
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "Mint RSS 自动抓取（2027-01-01 23:44 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 29,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 20,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 14,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20270102-tech-2",
+          "strength": 3,
+          "label": "技术管制→国产替代"
+        },
+        {
+          "id": "20270102-economy-1",
+          "strength": 2,
+          "label": "供货·英伟达→浪潮信息"
+        },
+        {
+          "id": "20270102-politics-1",
+          "strength": 2,
+          "label": "AI产业链↔芯片"
+        },
+        {
+          "id": "20270102-tech-3",
+          "strength": 2,
+          "label": "供货·英伟达→OpenAI"
+        },
+        {
+          "id": "20270102-economy-2",
+          "strength": 2,
+          "label": "安全监管→技术自主"
+        }
+      ]
+    },
+    {
+      "id": "20270102-politics-4",
+      "domain": "politics",
+      "title": "纽约州新的人工智能安全法要求开发人员在72小时内报告重大事件",
+      "shortTitle": "纽约人工智能",
+      "summary": "该法案是美国各州在涉及人工智能代理的网络攻击事件中监管人工智能的最初举措之一。",
+      "weight": 59,
+      "previousWeight": 63,
+      "time": "19:28",
+      "publishedAt": "2027-01-01T19:28:00+08:00",
+      "location": {
+        "name": "纽约",
+        "region": "北美",
+        "lat": 40.7128,
+        "lon": -74.006,
+        "labelSide": "right"
+      },
+      "source": {
+        "name": "The Straits Times",
+        "region": "新加坡",
+        "lang": "en",
+        "url": "https://www.straitstimes.com/world/united-states/new-yorks-new-ai-safety-law-requires-developers-to-report-critical-incidents-within-72-hours",
+        "verified": true,
+        "articleTitle": "New York’s new AI safety law requires developers to report critical incidents within 72 hours",
+        "originalSummary": "The law is among the first efforts by US states to regulate AI amid cyberbreaches involving AI agents.",
+        "translated": true,
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "partial",
+          "basis": "The Straits Times·World RSS 自动抓取（2027-01-01 19:28 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 25,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 23,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 11,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20270102-economy-1",
+          "strength": 1,
+          "label": "AI监管→算力合规"
+        },
+        {
+          "id": "20270102-politics-1",
+          "strength": 1,
+          "label": "AI监管→算力合规"
+        },
+        {
+          "id": "20270102-tech-3",
+          "strength": 1,
+          "label": "AI监管→算力合规"
+        }
+      ]
+    },
+    {
+      "id": "20270102-culture-1",
+      "domain": "culture",
+      "title": "《哈利·波特》新剧观后闲聊，核市奇谭Vol.133",
+      "shortTitle": "哈利波特新剧观后",
+      "summary": "本期时间轴制作：老斧子 本期我们聊了《哈利·波特》新剧的观后感（有前两集剧情剧透），以及自己印象深刻的改编作品！最后也推荐了最近看的其他作品。祝大家新年快乐！",
+      "weight": 51,
+      "previousWeight": 51,
+      "time": "23:00",
+      "publishedAt": "2027-01-01T23:00:00+08:00",
+      "location": {
+        "name": "北京",
+        "region": "东亚",
+        "lat": 39.9042,
+        "lon": 116.4074,
+        "labelSide": "left"
+      },
+      "source": {
+        "name": "机核",
+        "region": "中国大陆",
+        "lang": "zh",
+        "url": "https://www.gcores.com/radios/224007",
+        "verified": true,
+        "articleTitle": "《哈利·波特》新剧观后闲聊，核市奇谭Vol.133",
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "机核 RSS 自动抓取（2027-01-01 23:00 发布），摘要取自 RSS 描述。"
         }
       },
       "weightBreakdown": [
@@ -1267,15 +1110,140 @@
       "related": []
     },
     {
-      "id": "20270101-culture-3",
+      "id": "20270102-culture-2",
       "domain": "culture",
-      "title": "以下是一些将于2027年进入公共领域的书籍、电影和音乐。",
-      "shortTitle": "电影音乐",
-      "summary": "新的一年将有一批新的书籍、电影和歌曲进入公共领域。美国国家公共电台（NPR）的A·马丁内斯（A Martinez）采访了公共领域研究中心的詹妮弗·詹金斯（Jennifer Jenkins）。",
+      "title": "本周看什么 | 最近值得一看的 9 部作品",
+      "shortTitle": "本周看什么|最近",
+      "summary": "☕️TL;DR近期佳作推荐：[电影]罗摩衍那：传奇崛起、[电影]戴高乐之战：我写下你的名字、[电影]沙丘3、[英剧]少年阿莫的秘密日记、[英剧]万物生灵2026圣诞特别集、[动画]魂环、[纪录片]守护 ... 查看全文",
       "weight": 51,
       "previousWeight": 51,
-      "time": "17:48",
-      "publishedAt": "2026-12-31T17:48:05+08:00",
+      "time": "17:00",
+      "publishedAt": "2027-01-01T17:00:00+08:00",
+      "location": {
+        "name": "深圳",
+        "region": "华南",
+        "lat": 22.5431,
+        "lon": 114.0579,
+        "labelSide": "bottom"
+      },
+      "source": {
+        "name": "少数派",
+        "region": "中国大陆",
+        "lang": "zh",
+        "url": "https://sspai.com/post/122079",
+        "verified": true,
+        "articleTitle": "本周看什么 | 最近值得一看的 9 部作品",
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "少数派 RSS 自动抓取（2027-01-01 17:00 发布），摘要取自 RSS 描述。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 29,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 14,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 8,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20270102-culture-3",
+          "strength": 1,
+          "label": "同题·电影"
+        },
+        {
+          "id": "20270102-culture-4",
+          "strength": 1,
+          "label": "同题·电影"
+        }
+      ]
+    },
+    {
+      "id": "20270102-culture-3",
+      "domain": "culture",
+      "title": "Wyclef Jean、Madeline Nelson担任海地拍摄的翠贝卡电影《The Tropic Sun and His Eyes》的执行制片人（独家）",
+      "shortTitle": "WyclefJe",
+      "summary": "难民营乐队（Fugees）的联合创始人Wyclef Jean和音乐高管Madeline Nelson已加入在海地拍摄的电影《热带太阳与他的眼睛》（The Tropic Sun and His Eyes）的制作团队，担任执行制片人。该片将于2026年在翠贝卡电影节上首映。",
+      "weight": 51,
+      "previousWeight": 51,
+      "time": "21:00",
+      "publishedAt": "2027-01-01T21:00:00+08:00",
+      "location": {
+        "name": "华盛顿",
+        "region": "北美",
+        "lat": 38.9072,
+        "lon": -77.0369,
+        "labelSide": "left"
+      },
+      "source": {
+        "name": "Variety",
+        "region": "美国",
+        "lang": "en",
+        "url": "https://variety.com/2027/film/news/wyclef-jean-haiti-film-tropic-sun-and-his-eyes-1236986827/",
+        "verified": true,
+        "articleTitle": "Wyclef Jean, Madeline Nelson Board Haiti-Shot Tribeca Film ‘The Tropic Sun and His Eyes’ as Executive Producers (EXCLUSIVE)",
+        "originalSummary": "Fugees co-founder Wyclef Jean and music executive Madeline Nelson have joined “The Tropic Sun and His Eyes,” a Haiti-shot film that premiered at the 2026 Tribeca Festival, as executive producers. The film is the directorial debut of Haitian American filmmaker Elisee Junior St Preux, who also wrote and produced it. At Tribeca, the jury gave",
+        "translated": true,
+        "evidence": {
+          "tier": "original",
+          "material": "secondary",
+          "granularity": "detailed",
+          "basis": "Variety RSS 自动抓取（2027-01-01 21:00 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+        }
+      },
+      "weightBreakdown": [
+        {
+          "key": "source",
+          "label": "信源充分度",
+          "score": 29,
+          "max": 40
+        },
+        {
+          "key": "policy",
+          "label": "政策影响",
+          "score": 14,
+          "max": 35
+        },
+        {
+          "key": "market",
+          "label": "市场敏感度",
+          "score": 8,
+          "max": 25
+        }
+      ],
+      "related": [
+        {
+          "id": "20270102-culture-2",
+          "strength": 1,
+          "label": "同题·电影"
+        }
+      ]
+    },
+    {
+      "id": "20270102-culture-4",
+      "domain": "culture",
+      "title": "《烹饪的乐趣》进入公共领域——伴随着俏皮的言语和禁酒时代的鸡尾酒",
+      "shortTitle": "烹饪的乐趣进入公",
+      "summary": "95年前，一位来自圣路易斯的寡妇自费出版了《烹饪的乐趣》。如今，1931年的初版已进入公共领域，为新版、复古食谱，甚至可能是恐怖片，敞开了厨房的大门。",
+      "weight": 51,
+      "previousWeight": 51,
+      "time": "20:00",
+      "publishedAt": "2027-01-01T20:00:00+08:00",
       "location": {
         "name": "华盛顿",
         "region": "北美",
@@ -1287,16 +1255,16 @@
         "name": "NPR",
         "region": "美国",
         "lang": "en",
-        "url": "https://www.npr.org/2026/12/31/nx-s1-6030638/here-are-some-of-the-books-movies-and-music-entering-the-public-domain-in-2027",
+        "url": "https://www.npr.org/2027/01/01/nx-s1-6095403/joy-of-cooking-irma-rombauer-jose-andres",
         "verified": true,
-        "articleTitle": "Here are some of the books, movies and music entering the public domain in 2027",
-        "originalSummary": "The new year brings a new crop of books, movies and songs into the public domain. NPR's A Martinez speaks with Jennifer Jenkins of the Center for the Study of the Public Domain.",
+        "articleTitle": "'The Joy of Cooking' enters the public domain — with banter and Prohibition-era cocktails",
+        "originalSummary": "95 years after a St. Louis widow self-published The Joy of Cooking , the original 1931 edition enters the public domain — opening the kitchen door to new editions, retro recipes and maybe even a slasher film.",
         "translated": true,
         "evidence": {
           "tier": "original",
           "material": "secondary",
           "granularity": "detailed",
-          "basis": "NPR·Arts RSS 自动抓取（2026-12-31 17:48 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+          "basis": "NPR·Arts RSS 自动抓取（2027-01-01 20:00 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
         }
       },
       "weightBreakdown": [
@@ -1321,50 +1289,51 @@
       ],
       "related": [
         {
-          "id": "20270101-economy-1",
+          "id": "20270102-culture-2",
           "strength": 1,
           "label": "同题·电影"
         }
       ]
     },
     {
-      "id": "20270101-culture-4",
+      "id": "20270102-culture-x1",
       "domain": "culture",
-      "title": "《阿维贾特里克》导演苏布拉吉特·米特拉正在筹拍两部曲斯里·罗摩克里希那传记片（独家）",
-      "shortTitle": "阿维贾特里克导演",
-      "summary": "19 世纪孟加拉神秘主义者斯里·罗摩克里希那·帕拉玛汉萨（Sri Ramakrishna Paramahamsa）的追随者将他的教义传播到了印度境外。他的生平故事将由印度国家电影奖获奖影片《Avijatrik》的导演苏布拉吉特·米特拉（Subhrajit Mitra）改编成一部两集电影，搬上大银幕。",
-      "weight": 51,
-      "previousWeight": 51,
-      "time": "10:30",
-      "publishedAt": "2027-01-01T10:30:00+08:00",
+      "title": "解析Netflix兄弟惊悚片《双生》的曲折结局",
+      "shortTitle": "Netflix",
+      "summary": "在这部改编自挪威剧集的Netflix惊悚剧中，杰米·多南（Jamie Dornan）分饰一对不和的兄弟。",
+      "weight": 47,
+      "previousWeight": 47,
+      "time": "19:00",
+      "publishedAt": "2027-01-01T19:00:06+08:00",
       "location": {
-        "name": "新德里",
-        "region": "南亚",
-        "lat": 28.6139,
-        "lon": 77.209,
-        "labelSide": "right"
+        "name": "奥斯陆",
+        "region": "欧洲",
+        "lat": 59.9139,
+        "lon": 10.7522,
+        "labelSide": "left"
       },
+      "followUp": true,
       "source": {
-        "name": "Variety",
+        "name": "TIME",
         "region": "美国",
         "lang": "en",
-        "url": "https://variety.com/2026/film/news/sri-ramakrishna-biopic-subhrajit-mitra-1236985996/",
+        "url": "https://time.com/article/2027/1/1/the-twin-ending-explained-netflix/",
         "verified": true,
-        "articleTitle": "Sri Ramakrishna Two-Part Biopic in the Works From ‘Avijatrik’ Director Subhrajit Mitra (EXCLUSIVE)",
-        "originalSummary": "The life of Sri Ramakrishna Paramahamsa, the 19th-century Bengali mystic whose followers carried his teachings well beyond India, is headed to the big screen in a two-part feature from Subhrajit Mitra, director of the Indian National Film Award-winning “Avijatrik.” Titled “Yugavatar Sri Ramakrishna,” the project will run to about six hours across its two halves.",
+        "articleTitle": "Breaking Down the Twisty Ending of Netflix's Fraternal Thriller The Twin",
+        "originalSummary": "Jamie Dornan plays double duty as brothers at odds in this Netflix thriller adapted from a Norwegian series",
         "translated": true,
         "evidence": {
           "tier": "original",
           "material": "secondary",
-          "granularity": "detailed",
-          "basis": "Variety RSS 自动抓取（2027-01-01 10:30 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+          "granularity": "partial",
+          "basis": "TIME RSS 自动抓取（2027-01-01 19:00 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要；作为事件线后续进展额外收录（不占每日 16 条主名额）。"
         }
       },
       "weightBreakdown": [
         {
           "key": "source",
           "label": "信源充分度",
-          "score": 29,
+          "score": 25,
           "max": 40
         },
         {
@@ -1380,13 +1349,7 @@
           "max": 25
         }
       ],
-      "related": [
-        {
-          "id": "20270101-economy-1",
-          "strength": 1,
-          "label": "同题·电影"
-        }
-      ]
+      "related": []
     }
   ]
 }
