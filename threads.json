@@ -1,13 +1,235 @@
 {
   "meta": {
-    "updatedAt": "2026-12-31T16:26:14+08:00",
+    "updatedAt": "2027-01-01T12:23:36+08:00",
     "windowDays": 30,
     "note": "事件线由 scripts/crawl.mjs 依据「同一主体（机构/公司）+ 同一具体议题」在 30 天内自动归并；只记录首次/最近出现、覆盖天数、证据条数与阶段标签（仅原文出现明确字眼时标注），不做因果推断，也不代表已证实的影响。",
-    "threads": 15,
-    "multiItemThreads": 3,
-    "items": 19
+    "threads": 21,
+    "multiItemThreads": 4,
+    "items": 27
   },
   "threads": [
+    {
+      "id": "th-20261230-tech-4",
+      "title": "英伟达 · AI产业",
+      "anchors": [
+        "nvidia"
+      ],
+      "themes": [
+        "ai",
+        "chip"
+      ],
+      "stage": "ongoing",
+      "stageLabel": "持续跟踪",
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2027-01-01",
+      "coverageDays": 2,
+      "evidenceCount": 3,
+      "items": [
+        {
+          "date": "2026-12-30",
+          "signalId": "20261230-tech-4",
+          "shortTitle": "Nvidia",
+          "title": "中国的非法 Nvidia 芯片贸易如何与其人工智能产业交叉",
+          "domain": "tech",
+          "weight": 59,
+          "stage": "ongoing",
+          "stageLabel": "持续跟踪"
+        },
+        {
+          "date": "2027-01-01",
+          "signalId": "20270101-tech-1",
+          "shortTitle": "马斯克美国",
+          "title": "马斯克不再独舞：美国批准第二座太空数据中心，英伟达押注、最多 8.8 万颗 AI 算力卫星",
+          "domain": "tech",
+          "weight": 65,
+          "stage": "followup",
+          "stageLabel": "后续进展"
+        },
+        {
+          "date": "2027-01-01",
+          "signalId": "20270101-tech-x1",
+          "shortTitle": "Nvidia",
+          "title": "Groq寻求驳回针对200亿美元Nvidia许可交易的诉讼",
+          "domain": "tech",
+          "weight": 62,
+          "stage": "followup",
+          "stageLabel": "后续进展"
+        }
+      ]
+    },
+    {
+      "id": "th-20270101-economy-2",
+      "title": "“两新”政策",
+      "anchors": [
+        "pol:liangxin"
+      ],
+      "themes": [
+        "ev",
+        "energy"
+      ],
+      "stage": "ongoing",
+      "stageLabel": "持续跟踪",
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-01",
+      "coverageDays": 1,
+      "evidenceCount": 1,
+      "items": [
+        {
+          "date": "2027-01-01",
+          "signalId": "20270101-economy-2",
+          "shortTitle": "汽车国补新能源",
+          "title": "汽车国补只补新能源，2027年车市怎么走",
+          "domain": "economy",
+          "weight": 79,
+          "stage": "ongoing",
+          "stageLabel": "持续跟踪"
+        }
+      ]
+    },
+    {
+      "id": "th-20270101-politics-2",
+      "title": "特朗普 · 电动车",
+      "anchors": [
+        "trump"
+      ],
+      "themes": [
+        "ev",
+        "security"
+      ],
+      "stage": "adopted",
+      "stageLabel": "通过/签署",
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-01",
+      "coverageDays": 1,
+      "evidenceCount": 1,
+      "items": [
+        {
+          "date": "2027-01-01",
+          "signalId": "20270101-politics-2",
+          "shortTitle": "特朗普法案",
+          "title": "特朗普签署法案 中国汽车至少15年进不了美国",
+          "domain": "politics",
+          "weight": 68,
+          "stage": "adopted",
+          "stageLabel": "通过/签署"
+        }
+      ]
+    },
+    {
+      "id": "th-20270101-politics-3",
+      "title": "美国贸易印度",
+      "anchors": [
+        "trump"
+      ],
+      "themes": [],
+      "stage": "ongoing",
+      "stageLabel": "持续跟踪",
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-01",
+      "coverageDays": 1,
+      "evidenceCount": 1,
+      "items": [
+        {
+          "date": "2027-01-01",
+          "signalId": "20270101-politics-3",
+          "shortTitle": "美国贸易印度",
+          "title": "美国贸易代表格里尔将与印度的贸易协议列为2026年的具体成果之一",
+          "domain": "politics",
+          "weight": 67,
+          "stage": "ongoing",
+          "stageLabel": "持续跟踪"
+        }
+      ]
+    },
+    {
+      "id": "th-20270101-tech-2",
+      "title": "特朗普 · AI产业",
+      "anchors": [
+        "trump"
+      ],
+      "themes": [
+        "ai",
+        "compute",
+        "energy"
+      ],
+      "stage": "ongoing",
+      "stageLabel": "持续跟踪",
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-01",
+      "coverageDays": 1,
+      "evidenceCount": 1,
+      "items": [
+        {
+          "date": "2027-01-01",
+          "signalId": "20270101-tech-2",
+          "shortTitle": "特朗普进口",
+          "title": "特朗普宣布对进口精炼铜征收15%关税，国际铜价一度飙升超9%，AI产业成本恐将继续上涨",
+          "domain": "tech",
+          "weight": 66,
+          "stage": "ongoing",
+          "stageLabel": "持续跟踪"
+        }
+      ]
+    },
+    {
+      "id": "th-20270101-tech-3",
+      "title": "谷歌 · AI产业",
+      "anchors": [
+        "google"
+      ],
+      "themes": [
+        "ai",
+        "vc"
+      ],
+      "stage": "ongoing",
+      "stageLabel": "持续跟踪",
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-01",
+      "coverageDays": 1,
+      "evidenceCount": 1,
+      "items": [
+        {
+          "date": "2027-01-01",
+          "signalId": "20270101-tech-3",
+          "shortTitle": "全球融资",
+          "title": "2026全球AI4S融资Top10：生成假设便宜，验证假设昂贵",
+          "domain": "tech",
+          "weight": 63,
+          "stage": "ongoing",
+          "stageLabel": "持续跟踪"
+        }
+      ]
+    },
+    {
+      "id": "th-20270101-tech-4",
+      "title": "英特尔 · AI产业",
+      "anchors": [
+        "intel"
+      ],
+      "themes": [
+        "ai",
+        "chip",
+        "compute"
+      ],
+      "stage": "ongoing",
+      "stageLabel": "持续跟踪",
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-01",
+      "coverageDays": 1,
+      "evidenceCount": 1,
+      "items": [
+        {
+          "date": "2027-01-01",
+          "signalId": "20270101-tech-4",
+          "shortTitle": "人工智能",
+          "title": "人工智能芯片供应紧张可能持续到2027年：桑德拉·里韦拉",
+          "domain": "tech",
+          "weight": 63,
+          "stage": "ongoing",
+          "stageLabel": "持续跟踪"
+        }
+      ]
+    },
     {
       "id": "th-deepseek-huawei",
       "title": "华为 · AI产业",
@@ -328,35 +550,6 @@
           "title": "美国民主党拟加强AI监管 马斯克等五大科技巨头掌门人将出席国会听证会",
           "domain": "politics",
           "weight": 63,
-          "stage": "ongoing",
-          "stageLabel": "持续跟踪"
-        }
-      ]
-    },
-    {
-      "id": "th-20261230-tech-4",
-      "title": "英伟达 · AI产业",
-      "anchors": [
-        "nvidia"
-      ],
-      "themes": [
-        "ai",
-        "chip"
-      ],
-      "stage": "ongoing",
-      "stageLabel": "持续跟踪",
-      "firstSeen": "2026-12-30",
-      "lastSeen": "2026-12-30",
-      "coverageDays": 1,
-      "evidenceCount": 1,
-      "items": [
-        {
-          "date": "2026-12-30",
-          "signalId": "20261230-tech-4",
-          "shortTitle": "Nvidia",
-          "title": "中国的非法 Nvidia 芯片贸易如何与其人工智能产业交叉",
-          "domain": "tech",
-          "weight": 59,
           "stage": "ongoing",
           "stageLabel": "持续跟踪"
         }

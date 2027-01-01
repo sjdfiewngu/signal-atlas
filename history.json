@@ -1,11 +1,1156 @@
 {
   "meta": {
-    "updatedAt": "2026-12-31T16:26:14+08:00",
+    "updatedAt": "2027-01-01T12:23:36+08:00",
     "note": "每日归档快照，由 scripts/crawl.mjs 自动维护；days 按日期倒序。",
-    "days": 2,
-    "signals": 32
+    "days": 3,
+    "signals": 50
   },
   "days": [
+    {
+      "date": "2026-12-31",
+      "snapshot": "2026-12-31T16:26:14+08:00",
+      "snapshotLabel": "快照 16:26 (UTC+8)",
+      "archivedAt": "2027-01-01T12:23:36+08:00",
+      "signals": [
+        {
+          "id": "20261231-politics-1",
+          "domain": "politics",
+          "title": "美出口管制法案损人害己",
+          "shortTitle": "出口管制",
+          "summary": "美国东部时间12月21日，美国国会审议通过《2026年出口管制现代化法案》。这项法案，整合了《硬件技术控制多边协同法案》《人工智能监管法案》《芯片安全法案》《阻止美国人工智能被窃取法案》以及《2018年出口管制改革法》修订法案等内容。",
+          "weight": 76,
+          "previousWeight": 74,
+          "time": "14:35",
+          "publishedAt": "2026-12-31T14:35:22+08:00",
+          "location": {
+            "name": "华盛顿",
+            "region": "北美",
+            "lat": 38.9072,
+            "lon": -77.0369,
+            "labelSide": "left"
+          },
+          "source": {
+            "name": "中国新闻网",
+            "region": "中国大陆",
+            "lang": "zh",
+            "url": "https://www.chinanews.com.cn/gj/2026/12-31/10757913.shtml",
+            "verified": true,
+            "articleTitle": "美出口管制法案损人害己",
+            "evidence": {
+              "tier": "wire",
+              "material": "primary",
+              "granularity": "detailed",
+              "basis": "中国新闻网·国际 RSS 自动抓取（2026-12-31 14:35 发布），摘要取自 RSS 描述。"
+            }
+          },
+          "weightBreakdown": [
+            {
+              "key": "source",
+              "label": "信源充分度",
+              "score": 37,
+              "max": 40
+            },
+            {
+              "key": "policy",
+              "label": "政策影响",
+              "score": 26,
+              "max": 35
+            },
+            {
+              "key": "market",
+              "label": "市场敏感度",
+              "score": 13,
+              "max": 25
+            }
+          ],
+          "related": [
+            {
+              "id": "20261231-tech-x1",
+              "strength": 3,
+              "label": "技术管制→国产替代"
+            },
+            {
+              "id": "20261231-politics-3",
+              "strength": 3,
+              "label": "技术管制→国产替代"
+            },
+            {
+              "id": "20261231-politics-4",
+              "strength": 2,
+              "label": "安全监管→技术自主"
+            },
+            {
+              "id": "20261231-tech-1",
+              "strength": 2,
+              "label": "AI产业链↔芯片"
+            },
+            {
+              "id": "20261231-tech-2",
+              "strength": 2,
+              "label": "AI产业链↔芯片"
+            }
+          ]
+        },
+        {
+          "id": "20261231-economy-4",
+          "domain": "economy",
+          "title": "“新的视角”：加密资产报告规则在香港生效",
+          "shortTitle": "加密资产报告规则",
+          "summary": "随着全球监管机构采取行动以加强数字资产的透明度，一项新的税务申报框架将于周五在香港生效，该框架将使监管机构能够更清楚地了解加密货币交易情况。",
+          "weight": 70,
+          "previousWeight": 68,
+          "time": "15:00",
+          "publishedAt": "2026-12-31T15:00:37+08:00",
+          "location": {
+            "name": "香港",
+            "region": "东亚",
+            "lat": 22.3193,
+            "lon": 114.1694,
+            "labelSide": "bottom"
+          },
+          "source": {
+            "name": "South China Morning Post",
+            "region": "中国香港",
+            "lang": "en",
+            "url": "https://www.scmp.com/business/cryptocurrency/article/3379878/new-set-eyes-crypto-asset-reporting-rules-take-effect-hong-kong",
+            "verified": true,
+            "articleTitle": "‘A new set of eyes’: crypto-asset reporting rules to take effect in Hong Kong",
+            "originalSummary": "A new tax reporting framework taking effect in Hong Kong on Friday is set to give authorities greater visibility into cryptocurrency transactions, as global regulators move to strengthen transparency in digital assets.",
+            "translated": true,
+            "evidence": {
+              "tier": "original",
+              "material": "secondary",
+              "granularity": "detailed",
+              "basis": "SCMP·Economy RSS 自动抓取（2026-12-31 15:00 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+            }
+          },
+          "weightBreakdown": [
+            {
+              "key": "source",
+              "label": "信源充分度",
+              "score": 29,
+              "max": 40
+            },
+            {
+              "key": "policy",
+              "label": "政策影响",
+              "score": 26,
+              "max": 35
+            },
+            {
+              "key": "market",
+              "label": "市场敏感度",
+              "score": 15,
+              "max": 25
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "20261231-politics-2",
+          "domain": "politics",
+          "title": "澜湄合作铸就区域合作的“金色样板”",
+          "shortTitle": "澜湄合作铸就区域",
+          "summary": "2026年，澜沧江—湄公河合作机制迈过成果丰硕的“金色十年”，正式踏上2.0新征程。在2026年11月举行的澜湄合作第十一次外长会上，中共中央政治局委员、外交部长王毅指出，澜湄合作已成为最具活力和最具潜力的区域合作“金色样板”。第五次澜湄领导人会议更是广受瞩目，澜湄合作的“金色样板”备受期待。",
+          "weight": 70,
+          "previousWeight": 68,
+          "time": "15:17",
+          "publishedAt": "2026-12-31T15:17:57+08:00",
+          "location": {
+            "name": "北京",
+            "region": "东亚",
+            "lat": 39.9042,
+            "lon": 116.4074,
+            "labelSide": "left"
+          },
+          "source": {
+            "name": "中国新闻网",
+            "region": "中国大陆",
+            "lang": "zh",
+            "url": "https://www.chinanews.com.cn/gn/2026/12-31/10757919.shtml",
+            "verified": true,
+            "articleTitle": "澜湄合作铸就区域合作的“金色样板”",
+            "evidence": {
+              "tier": "wire",
+              "material": "primary",
+              "granularity": "detailed",
+              "basis": "中国新闻网·时政 RSS 自动抓取（2026-12-31 15:17 发布），摘要取自 RSS 描述。"
+            }
+          },
+          "weightBreakdown": [
+            {
+              "key": "source",
+              "label": "信源充分度",
+              "score": 37,
+              "max": 40
+            },
+            {
+              "key": "policy",
+              "label": "政策影响",
+              "score": 22,
+              "max": 35
+            },
+            {
+              "key": "market",
+              "label": "市场敏感度",
+              "score": 11,
+              "max": 25
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "20261231-politics-4",
+          "domain": "politics",
+          "title": "中国新的反间谍法规针对人工智能和无人机，并对检查金融资产的权力进行了规范。",
+          "shortTitle": "人工智能",
+          "summary": "中国发布了一份详细的规则手册，阐明如何实施其全面的反间谍法，明确了执法程序，并扩大了其最高情报机构的法定工具箱。根据周三由国家通讯社新华社发布的报道和包含46条全文的文本，李强总理于周一签署了《国务院令》第855号，颁布了《……实施条例》。",
+          "weight": 69,
+          "previousWeight": 67,
+          "time": "16:01",
+          "publishedAt": "2026-12-31T16:01:45+08:00",
+          "location": {
+            "name": "北京",
+            "region": "东亚",
+            "lat": 39.9042,
+            "lon": 116.4074,
+            "labelSide": "left"
+          },
+          "source": {
+            "name": "South China Morning Post",
+            "region": "中国香港",
+            "lang": "en",
+            "url": "https://www.scmp.com/news/china/politics/article/3379931/chinas-new-anti-spy-rules-target-ai-and-drones-codify-powers-inspect-financial-assets",
+            "verified": true,
+            "articleTitle": "China’s new anti-spy rules target AI and drones, codify powers to inspect financial assets",
+            "originalSummary": "China has unveiled a detailed rule book for how to enforce its sweeping anti-spying law, clarifying enforcement procedures and expanding the statutory toolkit of its top intelligence agency. According to a report and the full 46-article text published by the state Xinhua News Agency on Wednesday, Premier Li Qiang signed State Council Decree No 855 on Monday to promulgate the Regulations on the Implementation of the…",
+            "translated": true,
+            "evidence": {
+              "tier": "original",
+              "material": "secondary",
+              "granularity": "detailed",
+              "basis": "SCMP·China RSS 自动抓取（2026-12-31 16:01 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+            }
+          },
+          "weightBreakdown": [
+            {
+              "key": "source",
+              "label": "信源充分度",
+              "score": 29,
+              "max": 40
+            },
+            {
+              "key": "policy",
+              "label": "政策影响",
+              "score": 29,
+              "max": 35
+            },
+            {
+              "key": "market",
+              "label": "市场敏感度",
+              "score": 11,
+              "max": 25
+            }
+          ],
+          "related": [
+            {
+              "id": "20261231-politics-1",
+              "strength": 2,
+              "label": "安全监管→技术自主"
+            },
+            {
+              "id": "20261231-tech-x1",
+              "strength": 2,
+              "label": "安全监管→技术自主"
+            },
+            {
+              "id": "20261231-tech-4",
+              "strength": 1,
+              "label": "同题·AI产业"
+            },
+            {
+              "id": "20261231-culture-4",
+              "strength": 1,
+              "label": "同题·AI产业"
+            },
+            {
+              "id": "20261231-economy-x2",
+              "strength": 1,
+              "label": "同题·AI产业"
+            }
+          ]
+        },
+        {
+          "id": "20261231-economy-x2",
+          "domain": "economy",
+          "title": "“AI对战AI”：随着金融安全威胁加剧，香港计划开展网络防御试验",
+          "shortTitle": "网络防御",
+          "summary": "香港金融管理局（金管局）计划明年测试使用人工智能工具来应对日益复杂的由人工智能驱动的网络威胁，以期在经历一系列网络安全事件后加强金融行业的防御能力。",
+          "weight": 69,
+          "previousWeight": 69,
+          "time": "15:00",
+          "publishedAt": "2026-12-30T15:00:08+08:00",
+          "location": {
+            "name": "香港",
+            "region": "东亚",
+            "lat": 22.3193,
+            "lon": 114.1694,
+            "labelSide": "bottom"
+          },
+          "followUp": true,
+          "source": {
+            "name": "South China Morning Post",
+            "region": "中国香港",
+            "lang": "en",
+            "url": "https://www.scmp.com/business/banking-finance/article/3379776/ai-vs-ai-hong-kong-plans-cyber-defence-trials-financial-security-threats-grow",
+            "verified": true,
+            "articleTitle": "‘AI vs AI’: Hong Kong plans cyber defence trials as financial security threats grow",
+            "originalSummary": "The Hong Kong Monetary Authority (HKMA) plans to test the use of artificial intelligence tools to counter increasingly sophisticated AI-powered online threats next year as it seeks to bolster the financial sector’s defences amid a series of cybersecurity incidents.",
+            "translated": true,
+            "evidence": {
+              "tier": "original",
+              "material": "secondary",
+              "granularity": "detailed",
+              "basis": "SCMP·Economy RSS 自动抓取（2026-12-30 15:00 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要；作为事件线后续进展额外收录（不占每日 16 条主名额）。"
+            }
+          },
+          "weightBreakdown": [
+            {
+              "key": "source",
+              "label": "信源充分度",
+              "score": 29,
+              "max": 40
+            },
+            {
+              "key": "policy",
+              "label": "政策影响",
+              "score": 23,
+              "max": 35
+            },
+            {
+              "key": "market",
+              "label": "市场敏感度",
+              "score": 17,
+              "max": 25
+            }
+          ],
+          "related": [
+            {
+              "id": "20261231-politics-4",
+              "strength": 1,
+              "label": "同题·AI产业"
+            }
+          ]
+        },
+        {
+          "id": "20261231-economy-2",
+          "domain": "economy",
+          "title": "美报告：中国军售或超俄 海外布局受关注",
+          "shortTitle": "美报告中国军售或",
+          "summary": "五角大楼最新中国军力报告预测，中国在全球武器出口市场所占的份额可能超过俄罗斯。报告也关注中国在海外的商业港口、智慧城市项目以及吸引外国科技人才的举措。",
+          "weight": 68,
+          "previousWeight": 66,
+          "time": "20:22",
+          "publishedAt": "2026-12-30T20:22:00+08:00",
+          "location": {
+            "name": "北京",
+            "region": "东亚",
+            "lat": 39.9042,
+            "lon": 116.4074,
+            "labelSide": "left"
+          },
+          "source": {
+            "name": "德国之声",
+            "region": "德国",
+            "lang": "zh",
+            "url": "https://www.dw.com/zh/美报告：中国军售或超俄-海外布局受关注/a-80320452?maca=chi-rss-chi-all-1127-rdf",
+            "verified": true,
+            "articleTitle": "美报告：中国军售或超俄 海外布局受关注",
+            "evidence": {
+              "tier": "original",
+              "material": "secondary",
+              "granularity": "detailed",
+              "basis": "德国之声·中文 RSS 自动抓取（2026-12-30 20:22 发布），摘要取自 RSS 描述。"
+            }
+          },
+          "weightBreakdown": [
+            {
+              "key": "source",
+              "label": "信源充分度",
+              "score": 29,
+              "max": 40
+            },
+            {
+              "key": "policy",
+              "label": "政策影响",
+              "score": 21,
+              "max": 35
+            },
+            {
+              "key": "market",
+              "label": "市场敏感度",
+              "score": 18,
+              "max": 25
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "20261231-economy-3",
+          "domain": "economy",
+          "title": "欧洲电力价格在年底达到能源危机以来的最高水平",
+          "shortTitle": "欧洲电力能源",
+          "summary": "欧洲正以2022年能源危机以来最昂贵的电价结束本年度，因为创纪录的太阳能和风能发电未能打破该地区对天然气的长期依赖。",
+          "weight": 67,
+          "previousWeight": 66,
+          "time": "15:59",
+          "publishedAt": "2026-12-31T15:59:01+08:00",
+          "location": {
+            "name": "纽约",
+            "region": "北美",
+            "lat": 40.7128,
+            "lon": -74.006,
+            "labelSide": "right"
+          },
+          "source": {
+            "name": "Bloomberg",
+            "region": "美国",
+            "lang": "en",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-31/european-power-prices-ending-year-at-highest-since-energy-crisis",
+            "verified": true,
+            "articleTitle": "European Power Prices Ending Year at Highest Since Energy Crisis",
+            "originalSummary": "Europe is ending the year with the most expensive electricity since the energy crisis of 2022, as record solar and wind generation fail to break the region’s enduring reliance on gas.",
+            "translated": true,
+            "evidence": {
+              "tier": "original",
+              "material": "secondary",
+              "granularity": "detailed",
+              "basis": "Bloomberg·Markets RSS 自动抓取（2026-12-31 15:59 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+            }
+          },
+          "weightBreakdown": [
+            {
+              "key": "source",
+              "label": "信源充分度",
+              "score": 29,
+              "max": 40
+            },
+            {
+              "key": "policy",
+              "label": "政策影响",
+              "score": 21,
+              "max": 35
+            },
+            {
+              "key": "market",
+              "label": "市场敏感度",
+              "score": 17,
+              "max": 25
+            }
+          ],
+          "related": [
+            {
+              "id": "20261231-tech-1",
+              "strength": 2,
+              "label": "上游·电力→数据中心"
+            }
+          ]
+        },
+        {
+          "id": "20261231-politics-3",
+          "domain": "politics",
+          "title": "特朗普签署中国汽车禁令法案，给贸易关系带来新的风险",
+          "shortTitle": "特朗普汽车",
+          "summary": "唐纳德·特朗普总统签署了一项法案，禁止中国汽车进入美国市场，即使在两大经济超级大国同意将贸易休战期延长六个月之后，仍对与中国的经济关系施加了新的压力。",
+          "weight": 66,
+          "previousWeight": 64,
+          "time": "12:01",
+          "publishedAt": "2026-12-31T12:01:50+08:00",
+          "location": {
+            "name": "北京",
+            "region": "东亚",
+            "lat": 39.9042,
+            "lon": 116.4074,
+            "labelSide": "left"
+          },
+          "source": {
+            "name": "Bloomberg",
+            "region": "美国",
+            "lang": "en",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-31/trump-signs-chinese-car-ban-bill-in-fresh-threat-to-trade-ties",
+            "verified": true,
+            "articleTitle": "Trump Signs Chinese Car Ban Bill in Fresh Risk to Trade Ties",
+            "originalSummary": "President Donald Trump signed a bill banning Chinese cars from the US market, putting fresh pressure on economic ties with China even after the two economic superpowers agreed to a six-month extension of their trade truce.",
+            "translated": true,
+            "evidence": {
+              "tier": "original",
+              "material": "secondary",
+              "granularity": "detailed",
+              "basis": "Bloomberg·Politics RSS 自动抓取（2026-12-31 12:01 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+            }
+          },
+          "weightBreakdown": [
+            {
+              "key": "source",
+              "label": "信源充分度",
+              "score": 29,
+              "max": 40
+            },
+            {
+              "key": "policy",
+              "label": "政策影响",
+              "score": 24,
+              "max": 35
+            },
+            {
+              "key": "market",
+              "label": "市场敏感度",
+              "score": 13,
+              "max": 25
+            }
+          ],
+          "related": [
+            {
+              "id": "20261231-politics-1",
+              "strength": 3,
+              "label": "技术管制→国产替代"
+            },
+            {
+              "id": "20261231-tech-x1",
+              "strength": 3,
+              "label": "技术管制→国产替代"
+            }
+          ]
+        },
+        {
+          "id": "20261231-economy-1",
+          "domain": "economy",
+          "title": "国内最大宠物医疗集团48岁副总裁去世，高瓴、腾讯曾投资但盈利承压",
+          "shortTitle": "腾讯投资",
+          "summary": "对于不少养宠人士而言，张延忠的名字或许有些陌生，但瑞鹏、芭比堂、宠颐生、美联众合、安安宠医、艾贝尔、佳雯等遍布全国各地的宠物医院品牌，均隶属于他生前掌舵的新瑞鹏宠物医院集团。",
+          "weight": 65,
+          "previousWeight": 64,
+          "time": "13:53",
+          "publishedAt": "2026-12-31T13:53:15+08:00",
+          "location": {
+            "name": "深圳",
+            "region": "华南",
+            "lat": 22.5431,
+            "lon": 114.0579,
+            "labelSide": "bottom"
+          },
+          "source": {
+            "name": "虎嗅",
+            "region": "中国大陆",
+            "lang": "zh",
+            "url": "https://www.huxiu.com/article/4918769.html",
+            "verified": true,
+            "articleTitle": "国内最大宠物医疗集团48岁副总裁去世，高瓴、腾讯曾投资但盈利承压",
+            "evidence": {
+              "tier": "repost",
+              "material": "secondary",
+              "granularity": "detailed",
+              "basis": "虎嗅 RSS 自动抓取（2026-12-31 13:53 发布），摘要取自 RSS 描述。"
+            }
+          },
+          "weightBreakdown": [
+            {
+              "key": "source",
+              "label": "信源充分度",
+              "score": 27,
+              "max": 40
+            },
+            {
+              "key": "policy",
+              "label": "政策影响",
+              "score": 21,
+              "max": 35
+            },
+            {
+              "key": "market",
+              "label": "市场敏感度",
+              "score": 17,
+              "max": 25
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "20261231-tech-1",
+          "domain": "tech",
+          "title": "从发现金到雇居民当说客，美国数据中心开发商想方设法化解建设阻力",
+          "shortTitle": "美国数据中心",
+          "summary": "据英国《金融时报》当地时间今日报道，随着美国各地反对 AI 基础设施建设的声浪日益高涨，数据中心开发商正投入数百万美元改善与当地社区的关系，甚至直接向居民发放现金，以争取他们对项目建设的支持。",
+          "weight": 65,
+          "previousWeight": 68,
+          "time": "15:43",
+          "publishedAt": "2026-12-31T15:43:25+08:00",
+          "location": {
+            "name": "华盛顿",
+            "region": "北美",
+            "lat": 38.9072,
+            "lon": -77.0369,
+            "labelSide": "left"
+          },
+          "source": {
+            "name": "IT之家",
+            "region": "中国大陆",
+            "lang": "zh",
+            "url": "https://www.ithome.com/1/050/391.htm",
+            "verified": true,
+            "articleTitle": "从发现金到雇居民当说客，美国数据中心开发商想方设法化解建设阻力",
+            "evidence": {
+              "tier": "original",
+              "material": "secondary",
+              "granularity": "detailed",
+              "basis": "IT之家 RSS 自动抓取（2026-12-31 15:43 发布），摘要取自 RSS 描述。"
+            }
+          },
+          "weightBreakdown": [
+            {
+              "key": "source",
+              "label": "信源充分度",
+              "score": 29,
+              "max": 40
+            },
+            {
+              "key": "policy",
+              "label": "政策影响",
+              "score": 20,
+              "max": 35
+            },
+            {
+              "key": "market",
+              "label": "市场敏感度",
+              "score": 16,
+              "max": 25
+            }
+          ],
+          "related": [
+            {
+              "id": "20261231-tech-x1",
+              "strength": 2,
+              "label": "上游·数据中心→大模型"
+            },
+            {
+              "id": "20261231-politics-1",
+              "strength": 2,
+              "label": "AI产业链↔芯片"
+            },
+            {
+              "id": "20261231-economy-3",
+              "strength": 2,
+              "label": "上游·电力→数据中心"
+            }
+          ]
+        },
+        {
+          "id": "20261231-tech-x1",
+          "domain": "tech",
+          "title": "8192 张昇腾芯片练出 285B AI 大模型：中国电信开源 Xing4.1-Flash，智能指数超 DeepSeek-V4.1-Flash-1017",
+          "shortTitle": "DeepSeek",
+          "summary": "中国电信人工智能科技（北京）有限公司星辰 AGI 实验室昨日（12 月 30 日）开源星辰语义大模型 Xing4.1-Flash， 在国产算力与框架上训练，主打智能体与编程场景。",
+          "weight": 63,
+          "previousWeight": 63,
+          "time": "12:25",
+          "publishedAt": "2026-12-31T12:25:13+08:00",
+          "location": {
+            "name": "北京",
+            "region": "东亚",
+            "lat": 39.9042,
+            "lon": 116.4074,
+            "labelSide": "left"
+          },
+          "followUp": true,
+          "source": {
+            "name": "IT之家",
+            "region": "中国大陆",
+            "lang": "zh",
+            "url": "https://www.ithome.com/1/050/221.htm",
+            "verified": true,
+            "articleTitle": "8192 张昇腾芯片练出 285B AI 大模型：中国电信开源 Xing4.1-Flash，智能指数超 DeepSeek-V4.1-Flash-1017",
+            "evidence": {
+              "tier": "original",
+              "material": "secondary",
+              "granularity": "detailed",
+              "basis": "IT之家 RSS 自动抓取（2026-12-31 12:25 发布），摘要取自 RSS 描述；作为事件线后续进展额外收录（不占每日 16 条主名额）。"
+            }
+          },
+          "weightBreakdown": [
+            {
+              "key": "source",
+              "label": "信源充分度",
+              "score": 29,
+              "max": 40
+            },
+            {
+              "key": "policy",
+              "label": "政策影响",
+              "score": 20,
+              "max": 35
+            },
+            {
+              "key": "market",
+              "label": "市场敏感度",
+              "score": 14,
+              "max": 25
+            }
+          ],
+          "related": [
+            {
+              "id": "20261231-politics-1",
+              "strength": 3,
+              "label": "技术管制→国产替代"
+            },
+            {
+              "id": "20261231-politics-3",
+              "strength": 3,
+              "label": "技术管制→国产替代"
+            },
+            {
+              "id": "20261231-tech-1",
+              "strength": 2,
+              "label": "上游·数据中心→大模型"
+            },
+            {
+              "id": "20261231-tech-2",
+              "strength": 2,
+              "label": "AI产业链↔芯片"
+            },
+            {
+              "id": "20261231-politics-4",
+              "strength": 2,
+              "label": "安全监管→技术自主"
+            }
+          ]
+        },
+        {
+          "id": "20261231-tech-2",
+          "domain": "tech",
+          "title": "AI算力的下一个瓶颈在网络建设丨ToB产业观察",
+          "shortTitle": "算力产业",
+          "summary": "如今，网络从算力基础设施背后的“管道”，变成决定算力能否被真正用起来的“发动机”之一。",
+          "weight": 59,
+          "previousWeight": 62,
+          "time": "16:13",
+          "publishedAt": "2026-12-31T16:13:03+08:00",
+          "location": {
+            "name": "北京",
+            "region": "东亚",
+            "lat": 39.9042,
+            "lon": 116.4074,
+            "labelSide": "left"
+          },
+          "source": {
+            "name": "钛媒体",
+            "region": "中国大陆",
+            "lang": "zh",
+            "url": "https://www.tmtpost.com/8259245.html",
+            "verified": true,
+            "articleTitle": "AI算力的下一个瓶颈在网络建设丨ToB产业观察",
+            "evidence": {
+              "tier": "original",
+              "material": "secondary",
+              "granularity": "partial",
+              "basis": "钛媒体 RSS 自动抓取（2026-12-31 16:13 发布），摘要取自 RSS 描述。"
+            }
+          },
+          "weightBreakdown": [
+            {
+              "key": "source",
+              "label": "信源充分度",
+              "score": 25,
+              "max": 40
+            },
+            {
+              "key": "policy",
+              "label": "政策影响",
+              "score": 20,
+              "max": 35
+            },
+            {
+              "key": "market",
+              "label": "市场敏感度",
+              "score": 14,
+              "max": 25
+            }
+          ],
+          "related": [
+            {
+              "id": "20261231-tech-x1",
+              "strength": 2,
+              "label": "AI产业链↔芯片"
+            },
+            {
+              "id": "20261231-politics-1",
+              "strength": 2,
+              "label": "AI产业链↔芯片"
+            }
+          ]
+        },
+        {
+          "id": "20261231-tech-3",
+          "domain": "tech",
+          "title": "随着网络侦探开始搜寻由人工智能生成的作品，文学界掀起轩然大波",
+          "shortTitle": "人工智能",
+          "summary": "人工智能检测工具正在标记大量短篇小说和诗歌，引发了文学界的分歧。",
+          "weight": 59,
+          "previousWeight": 62,
+          "time": "15:55",
+          "publishedAt": "2026-12-31T15:55:36+08:00",
+          "location": {
+            "name": "多哈",
+            "region": "中东",
+            "lat": 25.2854,
+            "lon": 51.531,
+            "labelSide": "right"
+          },
+          "source": {
+            "name": "半岛电视台",
+            "region": "卡塔尔",
+            "lang": "en",
+            "url": "https://www.aljazeera.com/economy/2026/12/31/upheaval-in-literary-world-as-online-sleuths-hunt-for-ai-generated-works?traffic_source=rss",
+            "verified": true,
+            "articleTitle": "Upheaval in literary world as online sleuths hunt for AI-generated works",
+            "originalSummary": "AI-detection tools are flagging numerous short stories and poems, prompting divisions within literary circles.",
+            "translated": true,
+            "evidence": {
+              "tier": "original",
+              "material": "secondary",
+              "granularity": "partial",
+              "basis": "Al Jazeera RSS 自动抓取（2026-12-31 15:55 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+            }
+          },
+          "weightBreakdown": [
+            {
+              "key": "source",
+              "label": "信源充分度",
+              "score": 25,
+              "max": 40
+            },
+            {
+              "key": "policy",
+              "label": "政策影响",
+              "score": 20,
+              "max": 35
+            },
+            {
+              "key": "market",
+              "label": "市场敏感度",
+              "score": 14,
+              "max": 25
+            }
+          ],
+          "related": [
+            {
+              "id": "20261231-culture-1",
+              "strength": 1,
+              "label": "链条·IP版权→游戏发行"
+            },
+            {
+              "id": "20261231-culture-3",
+              "strength": 1,
+              "label": "链条·IP版权→发行平台"
+            }
+          ]
+        },
+        {
+          "id": "20261231-tech-4",
+          "domain": "tech",
+          "title": "随着日本在人工智能应用方面落后，生成式人工智能认证考试越来越受欢迎",
+          "shortTitle": "日本人工智能",
+          "summary": "随着人工智能技能被认为在职场中越来越必不可少，更多人希望证明自己的资质。",
+          "weight": 59,
+          "previousWeight": 62,
+          "time": "13:47",
+          "publishedAt": "2026-12-31T13:47:00+08:00",
+          "location": {
+            "name": "东京",
+            "region": "东亚",
+            "lat": 35.6762,
+            "lon": 139.6503,
+            "labelSide": "right"
+          },
+          "source": {
+            "name": "The Japan Times",
+            "region": "日本",
+            "lang": "en",
+            "url": "https://www.japantimes.co.jp/news/2026/12/31/japan/science-health/ai-certification-test-japan/",
+            "verified": true,
+            "articleTitle": "Generative AI certification test gains popularity as Japan lags in AI adoption",
+            "originalSummary": "More are looking to prove their qualifications as artificial intelligence skills are seen as increasingly necessary to keep up in the workplace.",
+            "translated": true,
+            "evidence": {
+              "tier": "original",
+              "material": "secondary",
+              "granularity": "partial",
+              "basis": "The Japan Times RSS 自动抓取（2026-12-31 13:47 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+            }
+          },
+          "weightBreakdown": [
+            {
+              "key": "source",
+              "label": "信源充分度",
+              "score": 25,
+              "max": 40
+            },
+            {
+              "key": "policy",
+              "label": "政策影响",
+              "score": 20,
+              "max": 35
+            },
+            {
+              "key": "market",
+              "label": "市场敏感度",
+              "score": 14,
+              "max": 25
+            }
+          ],
+          "related": [
+            {
+              "id": "20261231-politics-4",
+              "strength": 1,
+              "label": "同题·AI产业"
+            }
+          ]
+        },
+        {
+          "id": "20261231-culture-1",
+          "domain": "culture",
+          "title": "《零境·入侵》已获游戏版号 确认参展第40届广州萤火虫",
+          "shortTitle": "零境入侵已获游戏",
+          "summary": "昨日，由 Streetlamp Studio 研发的3D横版动作肉鸽游戏《零境·入侵》（SlashZero）正式获得游戏版号，国内发行筹备工作有序推进中。同时游戏将亮相第40届萤火虫动漫游戏嘉年华广州站。",
+          "weight": 51,
+          "previousWeight": 48,
+          "time": "15:06",
+          "publishedAt": "2026-12-31T15:06:22+08:00",
+          "location": {
+            "name": "广州",
+            "region": "华南",
+            "lat": 23.1291,
+            "lon": 113.2644,
+            "labelSide": "bottom"
+          },
+          "source": {
+            "name": "机核",
+            "region": "中国大陆",
+            "lang": "zh",
+            "url": "https://www.gcores.com/articles/224256",
+            "verified": true,
+            "articleTitle": "《零境·入侵》已获游戏版号 确认参展第40届广州萤火虫",
+            "evidence": {
+              "tier": "original",
+              "material": "secondary",
+              "granularity": "detailed",
+              "basis": "机核 RSS 自动抓取（2026-12-31 15:06 发布），摘要取自 RSS 描述。"
+            }
+          },
+          "weightBreakdown": [
+            {
+              "key": "source",
+              "label": "信源充分度",
+              "score": 29,
+              "max": 40
+            },
+            {
+              "key": "policy",
+              "label": "政策影响",
+              "score": 14,
+              "max": 35
+            },
+            {
+              "key": "market",
+              "label": "市场敏感度",
+              "score": 8,
+              "max": 25
+            }
+          ],
+          "related": [
+            {
+              "id": "20261231-tech-3",
+              "strength": 1,
+              "label": "链条·IP版权→游戏发行"
+            }
+          ]
+        },
+        {
+          "id": "20261231-culture-2",
+          "domain": "culture",
+          "title": "城市漫游指南：在神户、在山与海之间散步",
+          "shortTitle": "城市漫游指南在神",
+          "summary": "从大阪到神户离开海游馆，我们折回大阪市区。原本的打算很简单，先把路上缺的东西买齐，再动身去神户。大阪站和梅田连成一片，地上地下层层相接，像一副咬合得很好的齿轮，置办些日用品并不费什么力气。东西拎在手里 ... 查看全文",
+          "weight": 51,
+          "previousWeight": 48,
+          "time": "11:04",
+          "publishedAt": "2026-12-31T11:04:55+08:00",
+          "location": {
+            "name": "深圳",
+            "region": "华南",
+            "lat": 22.5431,
+            "lon": 114.0579,
+            "labelSide": "bottom"
+          },
+          "source": {
+            "name": "少数派",
+            "region": "中国大陆",
+            "lang": "zh",
+            "url": "https://sspai.com/post/121822",
+            "verified": true,
+            "articleTitle": "城市漫游指南：在神户、在山与海之间散步",
+            "evidence": {
+              "tier": "original",
+              "material": "secondary",
+              "granularity": "detailed",
+              "basis": "少数派 RSS 自动抓取（2026-12-31 11:04 发布），摘要取自 RSS 描述。"
+            }
+          },
+          "weightBreakdown": [
+            {
+              "key": "source",
+              "label": "信源充分度",
+              "score": 29,
+              "max": 40
+            },
+            {
+              "key": "policy",
+              "label": "政策影响",
+              "score": 14,
+              "max": 35
+            },
+            {
+              "key": "market",
+              "label": "市场敏感度",
+              "score": 8,
+              "max": 25
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "20261231-culture-3",
+          "domain": "culture",
+          "title": "Netflix 播出的圣诞节比尔斯队对野马队比赛创下 3600 万美国观众的收视纪录",
+          "shortTitle": "Netflix",
+          "summary": "Netflix 播出的水牛城比尔队在圣诞节战胜丹佛野马队的比赛正式成为流媒体平台上观看人数最多的 NFL 比赛。据Netflix称，比尔队以24-20逆转取胜的比赛平均有3600万美国观众观看，如果将全球流媒体观看人数计入在内，则增至4000万观众。这超过了流媒体创下的纪录",
+          "weight": 51,
+          "previousWeight": 49,
+          "time": "06:40",
+          "publishedAt": "2026-12-31T06:40:00+08:00",
+          "location": {
+            "name": "华盛顿",
+            "region": "北美",
+            "lat": 38.9072,
+            "lon": -77.0369,
+            "labelSide": "left"
+          },
+          "source": {
+            "name": "Variety",
+            "region": "美国",
+            "lang": "en",
+            "url": "https://variety.com/2026/tv/news/bills-broncos-christmas-game-netflix-viewership-record-1236986544/",
+            "verified": true,
+            "articleTitle": "Netflix’s Bills-Broncos Christmas Day Game Scores Record 36 Million U.S. Viewers",
+            "originalSummary": "The Netflix broadcast of the Buffalo Bills’ victory over the Denver Broncos on Christmas Day is officially the most-watched NFL game ever on streaming. According to Netflix, the Bills’ 24-20 comeback victory averaged 36 million US viewers, rising to 40 million viewers when factoring in worldwide streaming. That surpasses the record set by a streaming",
+            "translated": true,
+            "evidence": {
+              "tier": "original",
+              "material": "secondary",
+              "granularity": "detailed",
+              "basis": "Variety RSS 自动抓取（2026-12-31 06:40 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+            }
+          },
+          "weightBreakdown": [
+            {
+              "key": "source",
+              "label": "信源充分度",
+              "score": 29,
+              "max": 40
+            },
+            {
+              "key": "policy",
+              "label": "政策影响",
+              "score": 14,
+              "max": 35
+            },
+            {
+              "key": "market",
+              "label": "市场敏感度",
+              "score": 8,
+              "max": 25
+            }
+          ],
+          "related": [
+            {
+              "id": "20261231-tech-3",
+              "strength": 1,
+              "label": "链条·IP版权→发行平台"
+            }
+          ]
+        },
+        {
+          "id": "20261231-culture-4",
+          "domain": "culture",
+          "title": "中国的宠物主人会为他们的狗举办盛大的婚礼，并为已故宠物焚烧冥纸，而有些人则转向人工智能甚至砖块等不太传统的伴侣。",
+          "shortTitle": "人工智能",
+          "summary": "中国的宠物主人会为他们的狗举办盛大的婚礼，并为已故宠物焚烧冥纸，而有些人则转向人工智能甚至砖块等不太传统的伴侣。",
+          "weight": 51,
+          "previousWeight": 49,
+          "time": "15:00",
+          "publishedAt": "2026-12-31T15:00:00+08:00",
+          "location": {
+            "name": "北京",
+            "region": "东亚",
+            "lat": 39.9042,
+            "lon": 116.4074,
+            "labelSide": "left"
+          },
+          "source": {
+            "name": "TIME",
+            "region": "美国",
+            "lang": "en",
+            "url": "https://time.com/article/2026/12/31/china-pet-economy-dogs-cats-ai-companions/",
+            "verified": true,
+            "articleTitle": "Pet owners in China are throwing elaborate weddings for their dogs and burning funerary paper treats for their deceased pets, while some turn to less conventional companions like AI and even bricks.",
+            "originalSummary": "Pet owners in China are throwing elaborate weddings for their dogs and burning funerary paper treats for their deceased pets, while some turn to less conventional companions like AI and even bricks.",
+            "translated": true,
+            "evidence": {
+              "tier": "original",
+              "material": "secondary",
+              "granularity": "detailed",
+              "basis": "TIME RSS 自动抓取（2026-12-31 15:00 发布），摘要取自 RSS 描述；英文标题与摘要经机器翻译为中文，原文见原文标题与原文摘要。"
+            }
+          },
+          "weightBreakdown": [
+            {
+              "key": "source",
+              "label": "信源充分度",
+              "score": 29,
+              "max": 40
+            },
+            {
+              "key": "policy",
+              "label": "政策影响",
+              "score": 14,
+              "max": 35
+            },
+            {
+              "key": "market",
+              "label": "市场敏感度",
+              "score": 8,
+              "max": 25
+            }
+          ],
+          "related": [
+            {
+              "id": "20261231-politics-4",
+              "strength": 1,
+              "label": "同题·AI产业"
+            }
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-30",
       "snapshot": "2026-12-30T15:58:57+08:00",
